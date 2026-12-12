@@ -20249,52 +20249,10 @@
     },
     {
       "map": 88212759,
-      "npc": 5992,
-      "cell": 94,
-      "orientation": 1,
-      "why": "Jondo: vendedor de recursos de fabricacion de sets."
-    },
-    {
-      "map": 88212759,
       "npc": 23,
       "cell": 86,
       "orientation": 1,
-      "why": "Jondo: vendedor de recursos de fabricacion de sets."
-    },
-    {
-      "map": 88212759,
-      "npc": 35,
-      "cell": 87,
-      "orientation": 1,
-      "why": "Jondo: vendedor de recursos de fabricacion de sets."
-    },
-    {
-      "map": 88212759,
-      "npc": 81,
-      "cell": 88,
-      "orientation": 1,
-      "why": "Jondo: vendedor de recursos de fabricacion de sets."
-    },
-    {
-      "map": 88212759,
-      "npc": 115,
-      "cell": 89,
-      "orientation": 1,
-      "why": "Jondo: vendedor de recursos de fabricacion de sets."
-    },
-    {
-      "map": 88212759,
-      "npc": 127,
-      "cell": 90,
-      "orientation": 1,
-      "why": "Jondo: vendedor de recursos de fabricacion de sets."
-    },
-    {
-      "map": 88212759,
-      "npc": 163,
-      "cell": 91,
-      "orientation": 1,
-      "why": "Jondo: vendedor de recursos de fabricacion de sets."
+      "why": "Jondo: vendedor de panes, pocimas, peces y todo lo que devuelve vida, pagado en moneda draconica."
     }
   ]
 }

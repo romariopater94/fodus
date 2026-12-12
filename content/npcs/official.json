@@ -5951,46 +5951,10 @@
           "name": "Vendedor de llaves"
         },
         {
-          "npc": 5992,
-          "cell": 94,
-          "orientation": 1,
-          "name": "Vendedor de recursos"
-        },
-        {
           "npc": 23,
           "cell": 86,
           "orientation": 1,
-          "name": "Vendedor de recursos"
-        },
-        {
-          "npc": 35,
-          "cell": 87,
-          "orientation": 1,
-          "name": "Vendedor de recursos"
-        },
-        {
-          "npc": 81,
-          "cell": 88,
-          "orientation": 1,
-          "name": "Vendedor de recursos"
-        },
-        {
-          "npc": 115,
-          "cell": 89,
-          "orientation": 1,
-          "name": "Vendedor de recursos"
-        },
-        {
-          "npc": 127,
-          "cell": 90,
-          "orientation": 1,
-          "name": "Vendedor de recursos"
-        },
-        {
-          "npc": 163,
-          "cell": 91,
-          "orientation": 1,
-          "name": "Vendedor de recursos"
+          "name": "Vendedor de alimentos"
         }
       ]
     },
