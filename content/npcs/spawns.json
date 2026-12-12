@@ -13890,14 +13890,6 @@
       "why": "The suspect behind the tree of the inn's garden (2200 16989). INFERRED cell."
     },
     {
-      "map": 211293184,
-      "npc": 5992,
-      "cell": 176,
-      "orientation": 1,
-      "criterion": "",
-      "why": "Urakoru, the tavern keeper of the Forbidden Inn upper room, who sells the pizwa and the pandasahi (2200 16985). INFERRED cell."
-    },
-    {
       "map": 211294208,
       "npc": 5962,
       "cell": 412,
@@ -20253,6 +20245,13 @@
       "cell": 86,
       "orientation": 1,
       "why": "Jondo: vendedor de panes, pocimas, peces y todo lo que devuelve vida, pagado en moneda draconica."
+    },
+    {
+      "map": 191105026,
+      "npc": 5992,
+      "cell": 370,
+      "orientation": 3,
+      "why": "Jondo: vendedor de recursos, junto a Tokageko (celda 369)."
     }
   ]
 }

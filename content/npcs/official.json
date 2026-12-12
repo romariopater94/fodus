@@ -20757,6 +20757,12 @@
           "orientation": 1,
           "name": "Aventureira Experiente",
           "kept": "authored in Jondo, not shown to the capturing character"
+        },
+        {
+          "npc": 5992,
+          "cell": 370,
+          "orientation": 3,
+          "name": "Vendedor de recursos"
         }
       ]
     },
