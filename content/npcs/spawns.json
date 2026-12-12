@@ -20234,13 +20234,6 @@
       "why": "Jondo: vendedor de llaves junto al zaap de Astrub."
     },
     {
-      "map": 88212759,
-      "npc": 5992,
-      "cell": 94,
-      "orientation": 1,
-      "why": "Jondo: vendedor de recursos junto al zaap de Astrub."
-    },
-    {
       "map": 54172969,
       "npc": 4464,
       "cell": 93,
@@ -20253,6 +20246,55 @@
       "cell": 94,
       "orientation": 3,
       "why": "Jondo: Frigostina, contratos F1-F3."
+    },
+    {
+      "map": 88212759,
+      "npc": 5992,
+      "cell": 94,
+      "orientation": 1,
+      "why": "Jondo: vendedor de recursos de fabricacion de sets."
+    },
+    {
+      "map": 88212759,
+      "npc": 23,
+      "cell": 86,
+      "orientation": 1,
+      "why": "Jondo: vendedor de recursos de fabricacion de sets."
+    },
+    {
+      "map": 88212759,
+      "npc": 35,
+      "cell": 87,
+      "orientation": 1,
+      "why": "Jondo: vendedor de recursos de fabricacion de sets."
+    },
+    {
+      "map": 88212759,
+      "npc": 81,
+      "cell": 88,
+      "orientation": 1,
+      "why": "Jondo: vendedor de recursos de fabricacion de sets."
+    },
+    {
+      "map": 88212759,
+      "npc": 115,
+      "cell": 89,
+      "orientation": 1,
+      "why": "Jondo: vendedor de recursos de fabricacion de sets."
+    },
+    {
+      "map": 88212759,
+      "npc": 127,
+      "cell": 90,
+      "orientation": 1,
+      "why": "Jondo: vendedor de recursos de fabricacion de sets."
+    },
+    {
+      "map": 88212759,
+      "npc": 163,
+      "cell": 91,
+      "orientation": 1,
+      "why": "Jondo: vendedor de recursos de fabricacion de sets."
     }
   ]
 }
