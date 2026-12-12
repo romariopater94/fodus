@@ -396,6 +396,27 @@ namespace Jondo.Unity.Server.Handlers
             SessionContext.State.OpenDialogueMapId = mapId;
             SessionContext.State.OpenDialogueMessage = pregunta;
 
+            // The adventurer's new button is blank: her template only knows the two answers of
+            // her old quest. Say what the blank one does behind the question.
+            if (npc.NpcId == Managers.DungeonContracts.GiverNpc)
+            {
+                await DecirleAsync(stream,
+                    "Adventurer: press «Seguiré tu consejo» (or the textless button) to accept the " +
+                    "contract: five dungeons of your level or below, eighteen stages. " +
+                    "You can also write .contrato.");
+            }
+
+            // Frigostina's two visible buttons carry bread lines, so say what they really do.
+            // She is a different template from Astrub's adventurer: no shared notice, no clash.
+            if (npc.NpcId == Managers.IceDofusContracts.GiverNpc
+                && SessionContext.State.OpenDialogueMapId == Managers.IceDofusContracts.GiverMap)
+            {
+                await DecirleAsync(stream,
+                    "Frigostina: «Toma los frostizz frescos.» accepts the Ice Dofus contract " +
+                    "(F1, F2 and F3); «Toma los sacos.» shows your progress. " +
+                    "You can also write .hielo.");
+            }
+
             // A guardian with no written tree and no door reply left -- no key, no keyring -- says his
             // line with nothing to answer, and the client's cross closes it: PreguntarAsync's fallback,
             // his template's last reply, is Rotabla's «Retourner dans cette salle.» again.
@@ -1430,6 +1451,35 @@ namespace Jondo.Unity.Server.Handlers
 
             // A dimension's portal: its one reply goes through it.
             if (await DimensionPortalHandler.ReplyAsync(session, reply)) return;
+
+            // The adventurer's dungeon contract (NPC 4464): her blank button, or her own visible
+            // answer, takes it and the conversation is closed on the spot.
+            if (SessionContext.State.OpenDialogueNpcId == Managers.DungeonContracts.GiverNpc
+                && (reply == Managers.DungeonContracts.StartReply
+                    || reply == Managers.DungeonContracts.VisibleReply))
+            {
+                await CloseAsync(session);
+                await Managers.DungeonContracts.StartAsync(stream, GameState.CharacterId);
+                return;
+            }
+
+            // The Ice Dofus contract (Frigostina, at the zaap of the Burgo de Frigost): her two
+            // visible buttons take it and report its progress, her blank ones back them up.
+            bool iceAccept = reply == Managers.IceDofusContracts.AcceptReply
+                             || reply == Managers.IceDofusContracts.VisibleAcceptReply;
+            bool iceStatus = reply == Managers.IceDofusContracts.StatusReply
+                             || reply == Managers.IceDofusContracts.VisibleStatusReply;
+            if (SessionContext.State.OpenDialogueNpcId == Managers.IceDofusContracts.GiverNpc
+                && SessionContext.State.OpenDialogueMapId == Managers.IceDofusContracts.GiverMap
+                && (iceAccept || iceStatus))
+            {
+                await CloseAsync(session);
+                if (iceAccept)
+                    await Managers.IceDofusContracts.StartAsync(stream, GameState.CharacterId);
+                else
+                    await Managers.IceDofusContracts.StatusAsync(stream, GameState.CharacterId);
+                return;
+            }
 
             // A reply that starts a fight (content/fights/npc_fights.json): the tutorial's chafers.
             long talkedOn = SessionContext.State.OpenDialogueMapId != 0 ? SessionContext.State.OpenDialogueMapId : SessionContext.State.MapId;

@@ -41,6 +41,64 @@ namespace Jondo.Unity.Server.Managers
         /// Random used from two threads breaks for good and draws zeros.</summary>
         private static readonly Random _rand = Random.Shared;
 
+        /// <summary>Between two draws of the same character: six hours.</summary>
+        public static readonly TimeSpan Cooldown = TimeSpan.FromHours(6);
+
+        /// <summary>Seconds this character still has to wait; zero when he may draw.</summary>
+        public static long CooldownLeft(long characterId)
+        {
+            try
+            {
+                using var connection = Open();
+                using var command = connection.CreateCommand();
+                command.CommandText = "SELECT LastDraw FROM CharacterLottery WHERE CharacterId = $c;";
+                command.Parameters.AddWithValue("$c", characterId);
+                if (command.ExecuteScalar() is long ultima && ultima > 0)
+                {
+                    long quedan = ultima + (long)Cooldown.TotalSeconds - DateTimeOffset.UtcNow.ToUnixTimeSeconds();
+                    return quedan > 0 ? quedan : 0;
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"[Lottery] Could not read the draws of {characterId}: {ex.Message}");
+            }
+            return 0;
+        }
+
+        /// <summary>Notes that this character has just drawn, for the next six hours.</summary>
+        private static void MarkDrawn(long characterId)
+        {
+            try
+            {
+                using var connection = Open();
+                using var command = connection.CreateCommand();
+                command.CommandText = @"
+                    CREATE TABLE IF NOT EXISTS CharacterLottery (
+                        CharacterId INTEGER PRIMARY KEY,
+                        LastDraw INTEGER NOT NULL
+                    );";
+                command.ExecuteNonQuery();
+                command.CommandText =
+                    "INSERT INTO CharacterLottery (CharacterId, LastDraw) VALUES ($c, $t) " +
+                    "ON CONFLICT(CharacterId) DO UPDATE SET LastDraw = $t;";
+                command.Parameters.AddWithValue("$c", characterId);
+                command.Parameters.AddWithValue("$t", DateTimeOffset.UtcNow.ToUnixTimeSeconds());
+                command.ExecuteNonQuery();
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"[Lottery] Could not note the draw of {characterId}: {ex.Message}");
+            }
+        }
+
+        private static Microsoft.Data.Sqlite.SqliteConnection Open()
+        {
+            var connection = new Microsoft.Data.Sqlite.SqliteConnection(DatabaseManager.WorldConnectionString);
+            connection.Open();
+            return connection;
+        }
+
         /// <summary>A prize: which effect and between which values, all above what exists.</summary>
         private readonly record struct Prize(int Effect, int Min, int Max);
 
@@ -87,32 +145,20 @@ namespace Jondo.Unity.Server.Managers
         /// <summary>
         /// One roll. Returns the item already written to the database and to the inventory, or null
         /// if it could not be done.
+        ///
+        /// The item comes out ORIGINAL: its own effects, each rolled once inside the ranges its
+        /// template declares, and nothing else. No impossible PA, no five hundred of an element --
+        /// the machine hands out a plain piece of equipment of the level its player has.
         /// </summary>
         public static HavenBagStore.StoredItem? Draw(long characterId)
         {
-            int gid = PickWearable();
+            int gid = PickWearable(characterId);
             if (gid == 0) return null;
 
-            var effects = new List<int[]>();
-
-            // One or two of the impossible ones, and two or three characteristics in a big way.
-            var exotic = new List<Prize>(Exotic);
-            int howManyExotic = _rand.Next(1, 3);
-            for (int i = 0; i < howManyExotic && exotic.Count > 0; i++)
-            {
-                int pick = _rand.Next(exotic.Count);
-                effects.Add(Roll(exotic[pick]));
-                exotic.RemoveAt(pick);
-            }
-
-            var elemental = new List<Prize>(Elemental);
-            int howManyStats = _rand.Next(2, 4);
-            for (int i = 0; i < howManyStats && elemental.Count > 0; i++)
-            {
-                int pick = _rand.Next(elemental.Count);
-                effects.Add(Roll(elemental[pick]));
-                elemental.RemoveAt(pick);
-            }
+            var template = Forgemagic.TemplateOf(gid);
+            var effects = (template != null ? Forgemagic.Roll(template, _rand) : new List<Equipment.ItemEffect>())
+                .Select(e => new[] { (int)e.Effect, (int)e.Value, (int)e.DiceNum, (int)e.DiceSide })
+                .ToList();
 
             long uid = NextUid();
             string json = Serialise(effects);
@@ -121,8 +167,9 @@ namespace Jondo.Unity.Server.Managers
                 return null;
 
             Equipment.Add(uid, gid, 1, Equipment.Bag, json);
+            MarkDrawn(characterId);
 
-            Console.WriteLine($"[Lottery] Item {gid} comes out (uid {uid}) with {effects.Count} effects.");
+            Console.WriteLine($"[Lottery] Item {gid} comes out (uid {uid}) with its own {effects.Count} effect(s).");
 
             return new HavenBagStore.StoredItem
             {
@@ -141,47 +188,90 @@ namespace Jondo.Unity.Server.Managers
         }
 
         /// <summary>
-        /// The effects as the database stores them, and the signature at the end.
+        /// The effects the way the database keeps them:
         ///
-        ///   [[118,650,0,0], ..., [988,0,0,0,"#LOTTERY#"]]
+        ///   [[118,650,0,0], [127,40,35,45], ...]
         ///
-        /// The signature's fifth element is the string: it is what tells a text effect apart from
-        /// a number one, and what makes the item look exomaged and not freshly out of an
-        /// anonymous workshop.
+        /// All four numbers, because a weapon damage line keeps its range in the last two, and no
+        /// signature: the item that comes out is an original one and must not look exomaged.
         /// </summary>
         private static string Serialise(List<int[]> effects)
         {
             var sb = new StringBuilder("[");
-            foreach (var e in effects)
+            for (int i = 0; i < effects.Count; i++)
             {
-                if (sb.Length > 1) sb.Append(',');
-                sb.Append('[').Append(e[0]).Append(',').Append(e[1]).Append(",0,0]");
+                var e = effects[i];
+                if (i > 0) sb.Append(',');
+                sb.Append('[').Append(e[0]).Append(',').Append(e[1])
+                  .Append(',').Append(e[2]).Append(',').Append(e[3]).Append(']');
             }
-            if (sb.Length > 1) sb.Append(',');
-            sb.Append('[').Append(SignatureEffect).Append(",0,0,0,\"").Append(Forgemage).Append("\"]");
             return sb.Append(']').ToString();
         }
 
-        /// <summary>Any piece of equipment from the catalogue, to hang the effects on.</summary>
-        private static int PickWearable()
+        /// <summary>
+        /// The item the machine hangs its effects on: a piece of equipment of the level its player
+        /// has — never a level-200 cape on a level-10 character — and one draw in a hundred a
+        /// dofus instead, the only way one ever comes out of here.
+        /// </summary>
+        private static int PickWearable(long characterId)
         {
+            int nivel = LevelOf(characterId);
             try
             {
                 using var connection = new Microsoft.Data.Sqlite.SqliteConnection(
                     DatabaseManager.WorldConnectionString);
                 connection.Open();
 
-                var command = connection.CreateCommand();
-                command.CommandText =
-                    "SELECT Id FROM ItemTemplates WHERE Type IN (" +
-                    string.Join(",", WearableTypes) + ") ORDER BY RANDOM() LIMIT 1;";
-                if (command.ExecuteScalar() is long gid) return (int)gid;
+                // One in a hundred: a dofus.
+                if (_rand.Next(100) == 0)
+                {
+                    var dofus = connection.CreateCommand();
+                    dofus.CommandText =
+                        "SELECT Id FROM ItemTemplates WHERE Type = 23 ORDER BY RANDOM() LIMIT 1;";
+                    if (dofus.ExecuteScalar() is long cual && cual > 0) return (int)cual;
+                }
+
+                // Equipment of his own level, ten below at the most, and anything below if the
+                // catalogue has nothing in that band.
+                foreach (string banda in new[] { "BETWEEN $a AND $b", "<= $n" })
+                {
+                    var command = connection.CreateCommand();
+                    command.CommandText =
+                        "SELECT Id FROM ItemTemplates WHERE Type IN (" +
+                        string.Join(",", WearableTypes) + ") AND " +
+                        "CAST(json_extract(Data, '$.level') AS INTEGER) " + banda +
+                        " ORDER BY RANDOM() LIMIT 1;";
+                    command.Parameters.AddWithValue("$n", nivel);
+                    command.Parameters.AddWithValue("$a", Math.Max(1, nivel - 10));
+                    command.Parameters.AddWithValue("$b", nivel);
+                    if (command.ExecuteScalar() is long gid && gid > 0) return (int)gid;
+                }
             }
             catch (Exception ex)
             {
                 Console.WriteLine($"[Lottery] Could not pick an item: {ex.Message}");
             }
             return 0;
+        }
+
+        /// <summary>The level of whoever is rolling, one when there is no such character.</summary>
+        private static int LevelOf(long characterId)
+        {
+            try
+            {
+                using var connection = new Microsoft.Data.Sqlite.SqliteConnection(
+                    DatabaseManager.WorldConnectionString);
+                connection.Open();
+                var command = connection.CreateCommand();
+                command.CommandText = "SELECT Level FROM Characters WHERE Id = $c;";
+                command.Parameters.AddWithValue("$c", characterId);
+                if (command.ExecuteScalar() is long level && level > 0) return (int)level;
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"[Lottery] Could not read the level of {characterId}: {ex.Message}");
+            }
+            return 1;
         }
 
         /// <summary>The prize's uid. DatabaseManager hands it out, one for the whole server.</summary>

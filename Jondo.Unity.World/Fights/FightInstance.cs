@@ -1443,6 +1443,12 @@ namespace Jondo.Unity.World.Fights
         public HashSet<long> StruckDownThisCast { get; set; } = new HashSet<long>();
 
         /// <summary>
+        /// Whether the Count's clock tried to wipe the room and was talked out of it. Set once
+        /// per fight so the log says it happened without saying it once for every victim.
+        /// </summary>
+        public bool ClockWipePrevented { get; set; }
+
+        /// <summary>
         /// The creatures a monster spell's own summon rows brought out, while its later rows are
         /// resolved (FightHandler.LanzarPorOrdenAsync): who cast it, which spell and grade, and
         /// the newborns' ids. Null outside such a cast.

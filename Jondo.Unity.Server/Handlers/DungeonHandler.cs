@@ -555,6 +555,18 @@ namespace Jondo.Unity.Server.Handlers
             return dungeon != null && dungeon.LastRoom == mapId;
         }
 
+        /// <summary>The dungeon whose last room this map is, or 0 when it is not one.</summary>
+        /// <remarks>
+        /// The adventurer's contract counts a dungeon only once its last room falls, so this is
+        /// asked of the map the fight was fought on, before the win moves anybody anywhere.
+        /// </remarks>
+        internal static int LastRoomDungeonId(long roomMapId)
+        {
+            var dungeon = DungeonManager.OfRoom(roomMapId);
+            if (dungeon == null) return 0;
+            return DungeonManager.NextRoom(dungeon, roomMapId) == 0 ? dungeon.Id : 0;
+        }
+
         internal enum EntryMethod { Key, Keyring }
 
         /// <summary>

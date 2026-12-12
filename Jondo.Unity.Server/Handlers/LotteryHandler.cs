@@ -45,6 +45,14 @@ namespace Jondo.Unity.Server.Handlers
                 return;
             }
 
+            // One draw every six hours per character: the machine refuses in between.
+            if (Lottery.CooldownLeft(session.CharacterId) > 0)
+            {
+                Console.WriteLine("[Lottery] Still cooling down; the machine refuses.");
+                await session.SendAsync(ConnectionProtocol.Push(Op.Jbs, ConnectionProtocol.BuildLotteryRefused()));
+                return;
+            }
+
             var prize = Lottery.Draw(session.CharacterId);
             if (prize == null)
             {

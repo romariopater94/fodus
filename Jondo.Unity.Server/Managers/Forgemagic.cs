@@ -1,4 +1,4 @@
-﻿using Jondo.Unity.Launcher;
+using Jondo.Unity.Launcher;
 using System;
 using System.Collections.Concurrent;
 using System.Collections.Generic;
@@ -10,48 +10,30 @@ using Microsoft.Data.Sqlite;
 namespace Jondo.Unity.Server.Managers
 {
     /// <summary>
-    /// Smithmagic: what a rune does to an item, and how likely it is to do it.
+    /// Smithmagic: the global pool of 101 weight, and the table of what each point costs.
     /// </summary>
     /// <remarks>
-    /// ─── What is measured ───────────────────────────────────────────────────────────────────
+    /// An item carries one bag of <see cref="WeightCap"/> of weight for its modifications — the
+    /// part of every line above what the template rolls, and every exo line in full. Natural
+    /// statistics weigh nothing against the bag.
     ///
-    /// The WIRE is measured: 114 runes applied by a level-200 magus in two captures (Oficios/
-    /// "envio invitacion a maguear ..."). Each one answers kdr { f2 { f1: pool change, f3: pool,
-    /// f4: the item }, f3: 1 failure / 2 success }, and the numbers in them say how the pool and
-    /// the losses work:
+    /// A rune adds its points at a 100 % success and takes nothing off the item: there are no
+    /// partial successes, no failures that hurt, and no pool to pay. If the points the rune would
+    /// add do not fit in the bag, or the line is at its cap, the rune is refused and NOT spent.
     ///
-    ///   the weight of a point is the client's own effectPowerRate (EffectsDataRoot): vitality
-    ///   0.2, strength 1, AP 100... A Vi rune (+5 vitality) weighs 1.
+    /// The weight of a point is the client's own effectPowerRate (EffectsDataRoot), read from
+    /// datos/effect_weights.json: vitality 0,2, a characteristic 1, power 2, wisdom 3, fixed
+    /// resistance 2, % resistance 6, elemental damage 5, fixed damage 20, critical 10, summons
+    /// 30, range 51, MP 90 and AP 100. That is the second column of the table and gives its
+    /// third one: 505 of vitality, 101 of a characteristic, 50 of power, 33 of wisdom, 16 of %,
+    /// 20 of elemental damage, 5 of fixed damage, 10 of critical, 3 summons, 1 range, 1 MP, 1 AP.
     ///
-    ///   a failure that costs "19 -> 13 vitality" (1.2 of weight) for a rune of weight 1 leaves
-    ///   0.2 in the pool: pool += weight lost - weight of the rune. A later partial success
-    ///   whose rune weighs 1 takes the 0.2 of the pool first and 0.8 (4 vitality) off the item.
+    /// Items below level 180, and lines the template does not roll, use the reduced caps:
+    /// 200 vitality, 50 of a characteristic, 15 of fixed damage and 2 critical. PA and PM are
+    /// mutually exclusive and there is at most one exo of PA, PM and range; range stops at six.
     ///
-    /// ─── What is not ────────────────────────────────────────────────────────────────────────
-    ///
-    /// The ODDS are a server rule, and Ankama never published them: nothing in the client carries
-    /// them. The model below is the one the community describes, with its constants in the open:
-    ///
-    ///   a weak item                66% clean, 34% partial,  0% failure
-    ///   an item at its perfect jet 43% clean, 50% partial,  7% failure
-    ///   the floor, beyond that     15% clean, 50% partial, 35% failure
-    ///   exo AP, MP or range         1% clean, and only one of the three per item
-    ///   over and exo               never past a weight of 101 on one characteristic, unless
-    ///                              the item's own maximum is already heavier
-    ///
-    /// plus one rule for the rune's own reach, calibrated with the owner of the server: a +1
-    /// strength rune enters well up to 25-30 strength, a +3 up to 50, a +10 up to 100 or more, and
-    /// a +1 is all but hopeless from 99 to 100. That is a reach of 30·√(rune weight): 30, 52 and
-    /// 95. Past its reach a rune's clean chance fades, down to 1% at 3.3 times it.
-    ///
-    /// The captures agree well enough to keep it: in range 70% of the runes entered (43% clean),
-    /// over the maximum 43% (28% clean).
-    ///
-    /// ─── The pool travels with the item ─────────────────────────────────────────────────────
-    ///
-    /// It is kept as one more line of the item's effects, <see cref="PoolEffect"/>, in hundredths
-    /// of weight. The client never sees it (it is not a real effect and it is left off the wire),
-    /// but it lives where the item lives: the bag, a chest, a bank, the next owner.
+    /// Transcendence runes close the item to any further smithmagic. Audit is off: items already
+    /// over the pool are left as they are rather than reverted to their base jet.
     /// </remarks>
     public static class Forgemagic
     {
@@ -73,37 +55,20 @@ namespace Jondo.Unity.Server.Managers
         public const int ActionPoints = 111;
         public const int MovementPoints = 128;
         public const int Range = 117;
+        public const int Invocations = 182;
 
-        /// <summary>No characteristic weighs more than this, over or exo.</summary>
+        /// <summary>The ONE bag an item has for its modifications, in weight (overs and exos).</summary>
         public const double WeightCap = 101;
 
-        public const double WeakClean = 0.66;
-        public const double PerfectClean = 0.43;
-        public const double FloorClean = 0.15;
-        public const double PerfectFailure = 0.07;
-        public const double FloorFailure = 0.35;
+        /// <summary>Below this level the reduced caps of the table apply.</summary>
+        public const int LowLevel = 180;
+        public const int LowVitalityCap = 200;
+        public const int LowStatCap = 50;
+        public const int LowFixedDamageCap = 15;
+        public const int LowCritCap = 2;
 
-        /// <summary>How far past its perfect jet an item falls to the floor: half its weight.</summary>
-        public const double FloorPastPerfect = 0.5;
-
-        /// <summary>A rune's reach, in weight: this times the square root of its own weight.</summary>
-        public const double ReachCoefficient = 30;
-
-        /// <summary>At this many times its reach a rune's clean chance is gone (down to 1%).</summary>
-        public const double ReachFade = 3.3;
-
-        public const double LeastClean = 0.01;
-
-        /// <summary>What is left of the clean chance above the maximum, before the cap bites.</summary>
-        public const double OverClean = 0.65;
-
-        /// <summary>What is left of it on a characteristic the item does not have.</summary>
-        public const double ExoClean = 0.3;
-
-        public const double ExoApMpRange = 0.01;
-
-        /// <summary>The share of failures that take nothing away.</summary>
-        public const double HarmlessFailure = 0.4;
+        /// <summary>Total range an item may carry, natural and exo together.</summary>
+        public const int MaxRange = 6;
 
         // ─── The client's effect catalogue ──────────────────────────────────────────────────
 
@@ -346,39 +311,30 @@ namespace Jondo.Unity.Server.Managers
             return null;
         }
 
-        // ─── The odds ───────────────────────────────────────────────────────────────────────
+        // ─── The rules ───────────────────────────────────────────────────────────────────────
 
+        /// <summary>What happened to the rune.</summary>
         public enum Outcome
         {
-            /// <summary>The rune enters and nothing else moves.</summary>
+            /// <summary>The rune entered; nothing else moved.</summary>
             Clean,
-
-            /// <summary>The rune enters, and the item loses its weight elsewhere.</summary>
+            /// <summary>Kept for the wire: the new table has no partial success.</summary>
             Partial,
-
-            /// <summary>The rune does not enter; the item may lose its weight anyway.</summary>
+            /// <summary>The rune did not enter and nothing was spent.</summary>
             Failure,
         }
 
-        /// <summary>What happened to the pool, as kdr's f2.f1 says it.</summary>
-        public enum PoolChange
-        {
-            Same = 0,
-            Up = 1,
-            Down = 2,
-        }
+        /// <summary>The hidden pool line, kept only so old items still read the same.</summary>
+        public enum PoolChange { Same = 0, Up = 1, Down = 2 }
 
+        /// <summary>The odds are now only 100 % when it fits and 0 % when it does not.</summary>
         public readonly record struct Odds(double Clean, double Partial, double Failure);
 
-        /// <summary>
-        /// The characteristic lines of an item, the ones a rune can move: bonuses, and the maluses a
-        /// rune eats. Weapon damage weighs too (2 a point) but a rune never touches it.
-        /// </summary>
+        /// <summary>The characteristic lines of an item, the ones a rune can move.</summary>
         private static bool IsStatLine(Equipment.ItemEffect e)
             => e.Effect > 0 && e.Text == null && e.DiceNum == 0 && e.DiceSide == 0 && WeightOf(e.Effect) != 0
                && !InfoOf(e.Effect).IsWeaponDamage;
 
-        /// <summary>What an item weighs: every characteristic at its weight, the maluses taking away.</summary>
         public static double WeightOfItem(IEnumerable<Equipment.ItemEffect> effects)
             => effects.Where(IsStatLine).Sum(e => e.Value * WeightOf(e.Effect));
 
@@ -390,178 +346,99 @@ namespace Jondo.Unity.Server.Managers
         private static bool IsApMpRange(int effect)
             => effect == ActionPoints || effect == MovementPoints || effect == Range;
 
-        /// <summary>How likely a rune is to enter this item.</summary>
-        public static Odds OddsOf(Template template, IReadOnlyList<Equipment.ItemEffect> effects, Rune rune)
+        private static bool AnyPositive(IReadOnlyList<Equipment.ItemEffect> effects, int effect)
+            => effects.Any(e => e.Effect == effect && IsStatLine(e) && e.Value > 0);
+
+        /// <summary>
+        /// How much of an item's weight is already spent on modifications: only what a line
+        /// passes its natural maximum, and every exo line in full. Natural stats weigh nothing.
+        /// </summary>
+        public static double OverWeightOf(Template template, IReadOnlyList<Equipment.ItemEffect> effects)
         {
-            double w = WeightOf(rune.Effect);
-            if (w <= 0) return new Odds(0, 0, 1);
-            int current = (int)effects.Where(e => e.Effect == rune.Effect && IsStatLine(e)).Sum(e => e.Value);
+            double total = 0;
+            foreach (var e in effects)
+            {
+                if (e.Effect == PoolEffect || !IsStatLine(e) || e.Value <= 0) continue;
+                int natural = template.MaxOf(e.Effect) ?? 0;
+                if (e.Value <= natural) continue;
+                total += (e.Value - natural) * WeightOf(e.Effect);
+            }
+            return total;
+        }
+
+        /// <summary>
+        /// The third column of the table: the most points this line may hold. What is not on the
+        /// item naturally, or is on an item under level 180, gets the reduced cap.
+        /// </summary>
+        public static int CapacityOf(Template template, int effect)
+        {
+            double w = WeightOf(effect);
+            if (w <= 0) return 0;
+            int natural = template.MaxOf(effect) ?? 0;
+            bool reduced = template.Level < LowLevel || natural <= 0;
+            int broad = (int)Math.Floor(WeightCap / w + 1e-9);
+
+            if (Math.Abs(w - 0.2) < 1e-9) return reduced ? LowVitalityCap : broad;   // vitalidad 505 / 200
+            if (Math.Abs(w - 1.0) < 1e-9) return reduced ? LowStatCap : broad;       // fue/int/sue/agi 101 / 50
+            if (Math.Abs(w - 20.0) < 1e-9) return reduced ? LowFixedDamageCap : broad; // daño fijo 5 / 15
+            if (Math.Abs(w - 10.0) < 1e-9) return natural > 0 ? natural + 1 : LowCritCap; // críticos
+            if (effect == Range) return Math.Min(natural + 1, MaxRange); // +1 alcance sobre el natural
+            return broad;
+        }
+
+        /// <summary>Whether this rune fits the bag and the line cap, and what it would weigh.</summary>
+        private static bool Fits(Template template, IReadOnlyList<Equipment.ItemEffect> effects, Rune rune,
+                                 out double used, out double add)
+        {
+            used = OverWeightOf(template, effects);
+            add = 0;
+            if (template == null || rune.Points <= 0) return false;
+            if (effects.Any(e => e.Effect == NoMoreSmithmagic)) return false; // item cerrado por una trascendental
+
+            int effect = rune.Effect;
+            double w = WeightOf(effect);
+            if (w <= 0) return false;
+
+            int natural = template.MaxOf(effect) ?? 0;
+            int current = effects.Where(e => e.Effect == effect && IsStatLine(e)).Sum(e => (int)e.Value);
             int after = current + rune.Points;
-            int? max = template.MaxOf(rune.Effect);
 
-            // A rune that eats the item's opposite malus is no exo, even when the template only
-            // rolls the malus: +strength on an item that carries -strength.
-            int opposite = InfoOf(rune.Effect).Opposite;
-            bool eatsMalus = opposite != 0 && InfoOf(opposite).IsMalus
-                             && effects.Any(e => e.Effect == opposite && IsStatLine(e) && e.Value > 0);
-            if ((max == null || max <= 0) && eatsMalus)
-            {
-                var (malusClean, malusFailure) = Base(template, effects);
-                return Normalised(malusClean, malusFailure);
-            }
+            // PA y PM se excluyen; un solo exo mayor de PA, PM y alcance.
+            if (effect == ActionPoints && (AnyPositive(effects, MovementPoints) || (current > 0 && natural <= 0))) return false;
+            if (effect == MovementPoints && (AnyPositive(effects, ActionPoints) || (current > 0 && natural <= 0))) return false;
+            if (effect == Range && current > 0 && natural <= 0) return false;
 
-            // Exo: a characteristic the template does not roll.
-            if (max == null || max <= 0)
-            {
-                if (after * w > WeightCap) return new Odds(0, 0, 1);
-                if (IsApMpRange(rune.Effect))
-                {
-                    bool anotherExo = effects.Any(e => IsApMpRange(e.Effect) && e.Effect != rune.Effect
-                                                       && (template.MaxOf(e.Effect) ?? 0) <= 0 && e.Value > 0);
-                    if (anotherExo || current > 0) return new Odds(0, 0, 1);
-                    return new Odds(ExoApMpRange, 0, 1 - ExoApMpRange);
-                }
-                var (baseClean, baseFailure) = Base(template, effects);
-                double clean = baseClean * ExoClean * (1 - after * w / WeightCap);
-                double partial = (1 - baseClean - baseFailure) * ExoClean;
-                return Normalised(clean, 1 - clean - partial);
-            }
-
-            var (c, f) = Base(template, effects);
-            double cleanOdds = c, failureOdds = f, partialOdds = 1 - c - f;
-
-            // The rune's reach: past 30·√weight of the characteristic it fades.
-            double reach = ReachCoefficient * Math.Sqrt(rune.Weight);
-            double x = current * w / reach;
-            if (x > 1)
-            {
-                double fade = Math.Clamp(1 - (x - 1) / (ReachFade - 1), 0, 1);
-                double kept = Math.Min(cleanOdds, Math.Max(LeastClean, cleanOdds * fade));
-                double removed = cleanOdds - kept;
-                cleanOdds = kept;
-                partialOdds += removed / 2;
-                failureOdds += removed / 2;
-            }
-
-            // Over: past the template's maximum, never past the cap.
-            if (after > max.Value)
-            {
-                double maxWeight = max.Value * w;
-                double cap = Math.Max(WeightCap, maxWeight);
-                if (after * w > cap) return new Odds(0, 0, 1);
-                double share = (after * w - maxWeight) / Math.Max(cap - maxWeight, 1e-9);
-                double kept = cleanOdds * OverClean * (1 - share);
-                double removed = cleanOdds - kept;
-                cleanOdds = kept;
-                partialOdds += removed / 3;
-                failureOdds += removed * 2 / 3;
-            }
-
-            return Normalised(cleanOdds, failureOdds);
+            if (after > CapacityOf(template, effect)) return false;
+            if (effect == Range && after > MaxRange) return false;
+            add = Math.Max(0, (after - Math.Max(current, natural)) * w);
+            return used + add <= WeightCap + 1e-9;
         }
 
-        /// <summary>The odds before the rune's own reach: how full the item is.</summary>
-        internal static (double Clean, double Failure) Base(Template template, IReadOnlyList<Equipment.ItemEffect> effects)
-        {
-            double max = MaxWeightOf(template);
-            double fill = max > 0 ? WeightOfItem(effects) / max : 1;
-            if (fill <= 1)
-            {
-                fill = Math.Max(0, fill);
-                return (WeakClean - (WeakClean - PerfectClean) * fill, PerfectFailure * fill);
-            }
-            double t = Math.Min(1, (fill - 1) / FloorPastPerfect);
-            return (PerfectClean - (PerfectClean - FloorClean) * t,
-                    PerfectFailure + (FloorFailure - PerfectFailure) * t);
-        }
-
-        private static Odds Normalised(double clean, double failure)
-        {
-            clean = Math.Clamp(clean, 0, 1);
-            failure = Math.Clamp(failure, 0, 1 - clean);
-            return new Odds(clean, 1 - clean - failure, failure);
-        }
-
-        // ─── Applying it ────────────────────────────────────────────────────────────────────
+        /// <summary>A rune enters at 100 % when it fits; otherwise it is refused at 0 %.</summary>
+        public static Odds OddsOf(Template template, IReadOnlyList<Equipment.ItemEffect> effects, Rune rune)
+            => Fits(template, effects, rune, out _, out _)
+               ? new Odds(1, 0, 0) : new Odds(0, 0, 1);
 
         /// <summary>What a rune did.</summary>
         public sealed class Result
         {
             public Outcome Outcome { get; init; }
             public PoolChange PoolChange { get; init; }
-            /// <summary>The pool afterwards, in weight.</summary>
+            /// <summary>The hidden pool line afterwards: the new rules never move it.</summary>
             public double Pool { get; init; }
             public List<Equipment.ItemEffect> Effects { get; init; } = new List<Equipment.ItemEffect>();
             public Odds Odds { get; init; }
-            /// <summary>What the item lost, effect by effect, in points.</summary>
+            /// <summary>Always empty now: a rune never takes anything off the item.</summary>
             public Dictionary<int, int> Lost { get; init; } = new Dictionary<int, int>();
             public bool Succeeded => Outcome != Outcome.Failure;
         }
 
-        /// <summary>The pool an item carries, in weight.</summary>
+        /// <summary>The pool an item carries, in weight, as its hidden line (hundredths).</summary>
         public static double PoolOf(IEnumerable<Equipment.ItemEffect> effects)
             => effects.Where(e => e.Effect == PoolEffect).Sum(e => e.Value) / 100.0;
 
-        /// <summary>Rolls a rune on an item and says what came of it. The effects are not touched.</summary>
-        public static Result Apply(Template template, IReadOnlyList<Equipment.ItemEffect> effects, Rune rune, Random dice)
-        {
-            var odds = OddsOf(template, effects, rune);
-            double roll = dice.NextDouble();
-            var outcome = roll < odds.Clean ? Outcome.Clean
-                        : roll < odds.Clean + odds.Partial ? Outcome.Partial
-                        : Outcome.Failure;
-            return Resolve(template, effects, rune, outcome, odds, dice);
-        }
-
-        /// <summary>
-        /// What an outcome does to the item, with the pool paying first. Kept apart from the roll
-        /// so a test can ask for one outcome and check the arithmetic against the captures.
-        /// </summary>
-        public static Result Resolve(Template template, IReadOnlyList<Equipment.ItemEffect> effects, Rune rune,
-                                     Outcome outcome, Odds odds, Random dice)
-        {
-            var lines = new Dictionary<int, int>();
-            var order = new List<int>();
-            var others = new List<Equipment.ItemEffect>();
-            foreach (var e in effects)
-            {
-                if (e.Effect == PoolEffect) continue;
-                if (!IsStatLine(e)) { others.Add(e); continue; }
-                if (!lines.ContainsKey(e.Effect)) order.Add(e.Effect);
-                lines[e.Effect] = lines.TryGetValue(e.Effect, out int had) ? had + (int)e.Value : (int)e.Value;
-            }
-            double pool = PoolOf(effects);
-            double poolBefore = pool;
-            var lost = new Dictionary<int, int>();
-
-            if (outcome != Outcome.Failure) Add(lines, order, rune);
-
-            bool loses = outcome == Outcome.Partial
-                         || (outcome == Outcome.Failure && dice.NextDouble() >= HarmlessFailure);
-            if (loses)
-                pool = Lose(template, lines, rune, rune.Weight, pool, lost, dice,
-                            spareTarget: outcome == Outcome.Partial);
-
-            var result = new List<Equipment.ItemEffect>(others);
-            foreach (int effect in order)
-            {
-                int v = lines[effect];
-                if (v != 0) result.Add(new Equipment.ItemEffect(effect, v, 0, 0));
-            }
-            int hundredths = (int)Math.Round(pool * 100);
-            if (hundredths > 0) result.Add(new Equipment.ItemEffect(PoolEffect, hundredths, 0, 0));
-
-            var change = Math.Abs(pool - poolBefore) < 0.005 ? PoolChange.Same
-                       : pool > poolBefore ? PoolChange.Up : PoolChange.Down;
-            return new Result
-            {
-                Outcome = outcome, PoolChange = change, Pool = hundredths / 100.0, Effects = result,
-                Odds = odds, Lost = lost,
-            };
-        }
-
-        /// <summary>The rune's points go in, eating the opposite malus first.</summary>
-        private static void Add(Dictionary<int, int> lines, List<int> order, Rune rune)
+        /// <summary>The points go in, eating the opposite malus first. With a template the line cap bites.</summary>
+        private static void Add(Dictionary<int, int> lines, List<int> order, Rune rune, Template? template)
         {
             int points = rune.Points;
             int opposite = InfoOf(rune.Effect).Opposite;
@@ -573,44 +450,67 @@ namespace Jondo.Unity.Server.Managers
             }
             if (points <= 0) return;
             if (!lines.ContainsKey(rune.Effect)) order.Add(rune.Effect);
-            lines[rune.Effect] = (lines.TryGetValue(rune.Effect, out int had) ? had : 0) + points;
+            int had = lines.TryGetValue(rune.Effect, out int antes) ? antes : 0;
+            int nuevo = had + points;
+            if (template != null) nuevo = Math.Min(nuevo, CapacityOf(template, rune.Effect));
+            lines[rune.Effect] = nuevo;
+        }
+
+        private static Result Refused(IReadOnlyList<Equipment.ItemEffect> effects, Odds odds)
+            => new Result
+            {
+                Outcome = Outcome.Failure, PoolChange = PoolChange.Same,
+                Pool = PoolOf(effects), Effects = effects.ToList(), Odds = odds,
+            };
+
+        private static Result Done(Template template, IReadOnlyList<Equipment.ItemEffect> effects,
+                                   Rune rune, int points)
+        {
+            var lines = new Dictionary<int, int>();
+            var order = new List<int>();
+            var others = new List<Equipment.ItemEffect>();
+            foreach (var e in effects)
+            {
+                if (e.Effect == PoolEffect) continue;
+                if (!IsStatLine(e)) { others.Add(e); continue; }
+                if (!lines.ContainsKey(e.Effect)) order.Add(e.Effect);
+                lines[e.Effect] = lines.TryGetValue(e.Effect, out int had) ? had + (int)e.Value : (int)e.Value;
+            }
+            Add(lines, order, new Rune(rune.Gid, rune.Effect, points), template);
+
+            var result = new List<Equipment.ItemEffect>(others);
+            foreach (int effect in order)
+                if (lines[effect] != 0) result.Add(new Equipment.ItemEffect(effect, lines[effect], 0, 0));
+            result.AddRange(effects.Where(e => e.Effect == PoolEffect));
+            return new Result
+            {
+                Outcome = Outcome.Clean, PoolChange = PoolChange.Same, Pool = PoolOf(effects),
+                Effects = result, Odds = new Odds(1, 0, 0),
+            };
         }
 
         /// <summary>
-        /// The item loses <paramref name="weight"/>: out of the pool first, then point by point
-        /// off its characteristics, over-maximum ones first, the rune's own last. Whatever a whole
-        /// point takes beyond the weight goes back to the pool.
+        /// Put a rune on an item. When it fits there is no roll: it enters at 100 % and nothing is
+        /// lost. When it does not, the rune is refused and is not consumed (WorkshopHandler spends
+        /// it only when the outcome succeeds).
         /// </summary>
-        private static double Lose(Template template, Dictionary<int, int> lines, Rune rune, double weight,
-                                   double pool, Dictionary<int, int> lost, Random dice, bool spareTarget)
+        public static Result Apply(Template template, IReadOnlyList<Equipment.ItemEffect> effects,
+                                   Rune rune, Random dice)
         {
-            if (pool >= weight - 1e-9) return pool - weight;
-            double need = weight - pool;
-            pool = 0;
-
-            while (need > 1e-9)
-            {
-                var candidates = lines.Where(kv => kv.Value > 0 && !InfoOf(kv.Key).IsMalus
-                                                    && (kv.Key != rune.Effect || !spareTarget))
-                                      .Select(kv => kv.Key).ToList();
-                if (candidates.Count == 0 && spareTarget)
-                    candidates = lines.Where(kv => kv.Value > 0 && kv.Key == rune.Effect).Select(kv => kv.Key).ToList();
-                if (candidates.Count == 0) break;
-
-                // Over-maximum lines go first; among the rest, any one.
-                var over = candidates.Where(k => lines[k] > (template.MaxOf(k) ?? 0)).ToList();
-                var from = over.Count > 0 ? over : candidates;
-                int effect = from[dice.Next(from.Count)];
-
-                double w = WeightOf(effect);
-                int points = Math.Min(lines[effect], Math.Max(1, (int)Math.Ceiling(need / w - 1e-9)));
-                lines[effect] -= points;
-                lost[effect] = (lost.TryGetValue(effect, out int had) ? had : 0) + points;
-                need -= points * w;
-            }
-            if (need < 0) pool += -need;
-            return pool;
+            if (!Fits(template, effects, rune, out _, out _))
+                return Refused(effects, new Odds(0, 0, 1));
+            return Done(template, effects, rune, rune.Points);
         }
+
+        /// <summary>
+        /// For the forgegod path: the administrator's rune enters whatever the table says. A
+        /// failure still leaves the item untouched.
+        /// </summary>
+        public static Result Resolve(Template template, IReadOnlyList<Equipment.ItemEffect> effects,
+                                     Rune rune, Outcome outcome, Odds odds, Random dice, double castigo = 0)
+            => outcome == Outcome.Failure
+               ? Refused(effects, odds)
+               : Done(template, effects, rune, rune.Points);
 
         // ─── Transcendence ──────────────────────────────────────────────────────────────────
 
@@ -689,7 +589,7 @@ namespace Jondo.Unity.Server.Managers
                 if (!lines.ContainsKey(e.Effect)) order.Add(e.Effect);
                 lines[e.Effect] = lines.TryGetValue(e.Effect, out int had) ? had + (int)e.Value : (int)e.Value;
             }
-            Add(lines, order, new Rune(rune.Gid, rune.Effect, rune.Points));
+            Add(lines, order, new Rune(rune.Gid, rune.Effect, rune.Points), template: null);
 
             var result = new List<Equipment.ItemEffect>(others.Where(o => o.Effect != PoolEffect));
             foreach (int effect in order)

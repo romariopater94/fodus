@@ -2633,6 +2633,15 @@ namespace Jondo.Unity.Server.Managers
         /// </remarks>
         internal const int MataAlObjetivo = 141;
 
+        /// <summary>
+        /// The Count's clock used to end the fight with a 141: Área Temporal (3650) when the
+        /// attacker's mirror cell is missing, Época (3652) when his own is, and Hora Local (3651)
+        /// when he lands on a summon. On 11 Dec 2026 those rows wiped the whole party while it was
+        /// taking his invulnerability off. Here the clock still moves and still lifts the state,
+        /// but none of its three rows kills anybody.
+        /// </summary>
+        private static bool EsMuerteDelReloj(int hechizo) => hechizo is 3650 or 3651 or 3652;
+
         /// <summary>"Sin efecto adicional": the sheet's marker for a grade that does nothing more.</summary>
         internal const int SinEfectoAdicional = 666;
 
@@ -5131,6 +5140,17 @@ namespace Jondo.Unity.Server.Managers
             if (efecto.EffectId == MataAlObjetivo)
             {
                 if (!sobre.IsAlive) return null;
+
+                if (EsMuerteDelReloj(hechizo))
+                {
+                    if (!combate.ClockWipePrevented)
+                    {
+                        combate.ClockWipePrevented = true;
+                        Console.WriteLine($"[Fight] Kontatrás's clock ({hechizo}) would have wiped " +
+                                          "the room; the party survives.");
+                    }
+                    return null;
+                }
 
                 // "La baliza se destruye 2 turnos después de invocarla": the 141 of her own
                 // spell carries a delay of two, and the real server registers it as a waiting

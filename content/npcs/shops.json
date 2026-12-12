@@ -68,33 +68,114 @@
       "currency": 13052,
       "source": "https://dofuswiki.fandom.com/wiki/Astrub_Jail_Guard",
       "items": [
-        {"gid": 798, "price": 20},
-        {"gid": 809, "price": 20},
-        {"gid": 686, "price": 20},
-        {"gid": 683, "price": 20},
-        {"gid": 806, "price": 20},
-        {"gid": 802, "price": 20},
-        {"gid": 799, "price": 60},
-        {"gid": 811, "price": 60},
-        {"gid": 815, "price": 60},
-        {"gid": 795, "price": 60},
-        {"gid": 807, "price": 60},
-        {"gid": 803, "price": 60},
-        {"gid": 800, "price": 140},
-        {"gid": 812, "price": 140},
-        {"gid": 816, "price": 140},
-        {"gid": 796, "price": 140},
-        {"gid": 808, "price": 140},
-        {"gid": 804, "price": 140},
-        {"gid": 15271, "price": 200},
-        {"gid": 801, "price": 340},
-        {"gid": 814, "price": 340},
-        {"gid": 817, "price": 340},
-        {"gid": 797, "price": 340},
-        {"gid": 810, "price": 340},
-        {"gid": 805, "price": 340},
-        {"gid": 27974, "price": 5000},
-        {"gid": 27987, "price": 5000}
+        {
+          "gid": 798,
+          "price": 20
+        },
+        {
+          "gid": 809,
+          "price": 20
+        },
+        {
+          "gid": 686,
+          "price": 20
+        },
+        {
+          "gid": 683,
+          "price": 20
+        },
+        {
+          "gid": 806,
+          "price": 20
+        },
+        {
+          "gid": 802,
+          "price": 20
+        },
+        {
+          "gid": 799,
+          "price": 60
+        },
+        {
+          "gid": 811,
+          "price": 60
+        },
+        {
+          "gid": 815,
+          "price": 60
+        },
+        {
+          "gid": 795,
+          "price": 60
+        },
+        {
+          "gid": 807,
+          "price": 60
+        },
+        {
+          "gid": 803,
+          "price": 60
+        },
+        {
+          "gid": 800,
+          "price": 140
+        },
+        {
+          "gid": 812,
+          "price": 140
+        },
+        {
+          "gid": 816,
+          "price": 140
+        },
+        {
+          "gid": 796,
+          "price": 140
+        },
+        {
+          "gid": 808,
+          "price": 140
+        },
+        {
+          "gid": 804,
+          "price": 140
+        },
+        {
+          "gid": 15271,
+          "price": 200
+        },
+        {
+          "gid": 801,
+          "price": 340
+        },
+        {
+          "gid": 814,
+          "price": 340
+        },
+        {
+          "gid": 817,
+          "price": 340
+        },
+        {
+          "gid": 797,
+          "price": 340
+        },
+        {
+          "gid": 810,
+          "price": 340
+        },
+        {
+          "gid": 805,
+          "price": 340
+        },
+        {
+          "gid": 27974,
+          "price": 5000
+        },
+        {
+          "gid": 27987,
+          "price": 5000
+        }
       ]
     },
     {
@@ -102,33 +183,114 @@
       "currency": 13052,
       "source": "https://dofuswiki.fandom.com/wiki/Baka_Laive",
       "items": [
-        {"gid": 798, "price": 20},
-        {"gid": 809, "price": 20},
-        {"gid": 686, "price": 20},
-        {"gid": 683, "price": 20},
-        {"gid": 806, "price": 20},
-        {"gid": 802, "price": 20},
-        {"gid": 799, "price": 60},
-        {"gid": 811, "price": 60},
-        {"gid": 815, "price": 60},
-        {"gid": 795, "price": 60},
-        {"gid": 807, "price": 60},
-        {"gid": 803, "price": 60},
-        {"gid": 800, "price": 140},
-        {"gid": 812, "price": 140},
-        {"gid": 816, "price": 140},
-        {"gid": 796, "price": 140},
-        {"gid": 808, "price": 140},
-        {"gid": 804, "price": 140},
-        {"gid": 15271, "price": 200},
-        {"gid": 801, "price": 340},
-        {"gid": 814, "price": 340},
-        {"gid": 817, "price": 340},
-        {"gid": 797, "price": 340},
-        {"gid": 810, "price": 340},
-        {"gid": 805, "price": 340},
-        {"gid": 27974, "price": 5000},
-        {"gid": 27987, "price": 5000}
+        {
+          "gid": 798,
+          "price": 20
+        },
+        {
+          "gid": 809,
+          "price": 20
+        },
+        {
+          "gid": 686,
+          "price": 20
+        },
+        {
+          "gid": 683,
+          "price": 20
+        },
+        {
+          "gid": 806,
+          "price": 20
+        },
+        {
+          "gid": 802,
+          "price": 20
+        },
+        {
+          "gid": 799,
+          "price": 60
+        },
+        {
+          "gid": 811,
+          "price": 60
+        },
+        {
+          "gid": 815,
+          "price": 60
+        },
+        {
+          "gid": 795,
+          "price": 60
+        },
+        {
+          "gid": 807,
+          "price": 60
+        },
+        {
+          "gid": 803,
+          "price": 60
+        },
+        {
+          "gid": 800,
+          "price": 140
+        },
+        {
+          "gid": 812,
+          "price": 140
+        },
+        {
+          "gid": 816,
+          "price": 140
+        },
+        {
+          "gid": 796,
+          "price": 140
+        },
+        {
+          "gid": 808,
+          "price": 140
+        },
+        {
+          "gid": 804,
+          "price": 140
+        },
+        {
+          "gid": 15271,
+          "price": 200
+        },
+        {
+          "gid": 801,
+          "price": 340
+        },
+        {
+          "gid": 814,
+          "price": 340
+        },
+        {
+          "gid": 817,
+          "price": 340
+        },
+        {
+          "gid": 797,
+          "price": 340
+        },
+        {
+          "gid": 810,
+          "price": 340
+        },
+        {
+          "gid": 805,
+          "price": 340
+        },
+        {
+          "gid": 27974,
+          "price": 5000
+        },
+        {
+          "gid": 27987,
+          "price": 5000
+        }
       ]
     },
     {
@@ -136,33 +298,114 @@
       "currency": 13052,
       "source": "https://dofuswiki.fandom.com/wiki/Peter_S._Hilton",
       "items": [
-        {"gid": 798, "price": 20},
-        {"gid": 809, "price": 20},
-        {"gid": 686, "price": 20},
-        {"gid": 683, "price": 20},
-        {"gid": 806, "price": 20},
-        {"gid": 802, "price": 20},
-        {"gid": 799, "price": 60},
-        {"gid": 811, "price": 60},
-        {"gid": 815, "price": 60},
-        {"gid": 795, "price": 60},
-        {"gid": 807, "price": 60},
-        {"gid": 803, "price": 60},
-        {"gid": 800, "price": 140},
-        {"gid": 812, "price": 140},
-        {"gid": 816, "price": 140},
-        {"gid": 796, "price": 140},
-        {"gid": 808, "price": 140},
-        {"gid": 804, "price": 140},
-        {"gid": 15271, "price": 200},
-        {"gid": 801, "price": 340},
-        {"gid": 814, "price": 340},
-        {"gid": 817, "price": 340},
-        {"gid": 797, "price": 340},
-        {"gid": 810, "price": 340},
-        {"gid": 805, "price": 340},
-        {"gid": 27974, "price": 5000},
-        {"gid": 27987, "price": 5000}
+        {
+          "gid": 798,
+          "price": 20
+        },
+        {
+          "gid": 809,
+          "price": 20
+        },
+        {
+          "gid": 686,
+          "price": 20
+        },
+        {
+          "gid": 683,
+          "price": 20
+        },
+        {
+          "gid": 806,
+          "price": 20
+        },
+        {
+          "gid": 802,
+          "price": 20
+        },
+        {
+          "gid": 799,
+          "price": 60
+        },
+        {
+          "gid": 811,
+          "price": 60
+        },
+        {
+          "gid": 815,
+          "price": 60
+        },
+        {
+          "gid": 795,
+          "price": 60
+        },
+        {
+          "gid": 807,
+          "price": 60
+        },
+        {
+          "gid": 803,
+          "price": 60
+        },
+        {
+          "gid": 800,
+          "price": 140
+        },
+        {
+          "gid": 812,
+          "price": 140
+        },
+        {
+          "gid": 816,
+          "price": 140
+        },
+        {
+          "gid": 796,
+          "price": 140
+        },
+        {
+          "gid": 808,
+          "price": 140
+        },
+        {
+          "gid": 804,
+          "price": 140
+        },
+        {
+          "gid": 15271,
+          "price": 200
+        },
+        {
+          "gid": 801,
+          "price": 340
+        },
+        {
+          "gid": 814,
+          "price": 340
+        },
+        {
+          "gid": 817,
+          "price": 340
+        },
+        {
+          "gid": 797,
+          "price": 340
+        },
+        {
+          "gid": 810,
+          "price": 340
+        },
+        {
+          "gid": 805,
+          "price": 340
+        },
+        {
+          "gid": 27974,
+          "price": 5000
+        },
+        {
+          "gid": 27987,
+          "price": 5000
+        }
       ]
     },
     {
@@ -170,7 +413,10 @@
       "currency": 0,
       "source": "https://dofuswiki.fandom.com/wiki/Salah_Connol",
       "items": [
-        {"gid": 19951, "price": 100}
+        {
+          "gid": 19951,
+          "price": 100
+        }
       ]
     },
     {
@@ -178,76 +424,307 @@
       "currency": 13330,
       "source": "https://dofuswiki.fandom.com/wiki/Xanamla",
       "items": [
-        {"gid": 13332, "price": 1},
-        {"gid": 13352, "price": 1},
-        {"gid": 13353, "price": 2},
-        {"gid": 13350, "price": 2},
-        {"gid": 28515, "price": 2},
-        {"gid": 13357, "price": 3},
-        {"gid": 13358, "price": 3},
-        {"gid": 13351, "price": 3},
-        {"gid": 13361, "price": 3},
-        {"gid": 29726, "price": 3, "criterion": "Qf=1135&PO=29563"},
-        {"gid": 13356, "price": 3},
-        {"gid": 13355, "price": 3},
-        {"gid": 13337, "price": 3},
-        {"gid": 13359, "price": 3},
-        {"gid": 13354, "price": 3},
-        {"gid": 13363, "price": 3},
-        {"gid": 13360, "price": 3},
-        {"gid": 13362, "price": 3},
-        {"gid": 13365, "price": 3},
-        {"gid": 13364, "price": 3},
-        {"gid": 29707, "price": 4},
-        {"gid": 29698, "price": 4},
-        {"gid": 29706, "price": 4},
-        {"gid": 29704, "price": 4},
-        {"gid": 29705, "price": 4},
-        {"gid": 14270, "price": 5},
-        {"gid": 29708, "price": 6},
-        {"gid": 29711, "price": 6},
-        {"gid": 29709, "price": 6},
-        {"gid": 29710, "price": 6},
-        {"gid": 29685, "price": 15},
-        {"gid": 29686, "price": 15},
-        {"gid": 29687, "price": 15},
-        {"gid": 29688, "price": 15},
-        {"gid": 29689, "price": 15},
-        {"gid": 29690, "price": 15},
-        {"gid": 13366, "price": 15},
-        {"gid": 32502, "price": 30, "criterion": "Qf=2540&Qf=2541&Qf=2542&Qf=2543"},
-        {"gid": 13660, "price": 50, "criterion": "Qf=1198"},
-        {"gid": 29691, "price": 75, "criterion": "PO!29691&Ot!399", "single": true},
-        {"gid": 29736, "price": 75, "criterion": "Qf=1135&PO=29563&PO!29736&Ot!407", "single": true},
-        {"gid": 12323, "price": 75},
-        {"gid": 13367, "price": 75},
-        {"gid": 29658, "price": 100, "criterion": "PO>29637,3&Qf=1006&PO!29658&Ot!396", "single": true},
-        {"gid": 11013, "price": 150},
-        {"gid": 11011, "price": 150},
-        {"gid": 13369, "price": 150},
-        {"gid": 11014, "price": 150},
-        {"gid": 29692, "price": 150, "criterion": "PO!29692&Ot!400", "single": true},
-        {"gid": 13368, "price": 200},
-        {"gid": 13370, "price": 200},
-        {"gid": 13507, "price": 200},
-        {"gid": 12331, "price": 200},
-        {"gid": 29693, "price": 200, "criterion": "PO!29693&Ot!401&(PO>13345,29|Qf=954)", "single": true},
-        {"gid": 721, "price": 200},
-        {"gid": 13506, "price": 300},
-        {"gid": 13372, "price": 300},
-        {"gid": 14269, "price": 300},
-        {"gid": 29694, "price": 300, "criterion": "PO!29694&Ot!402", "single": true},
-        {"gid": 29697, "price": 500, "criterion": "PO!29697&Ot!405", "single": true},
-        {"gid": 13371, "price": 500},
-        {"gid": 29695, "price": 500, "criterion": "PO!29695&Ot!403", "single": true},
-        {"gid": 29696, "price": 500, "criterion": "PO!29696&Ot!404", "single": true},
-        {"gid": 28285, "price": 750},
-        {"gid": 27982, "price": 750},
-        {"gid": 29729, "price": 800},
-        {"gid": 29727, "price": 800},
-        {"gid": 29728, "price": 800},
-        {"gid": 29730, "price": 800},
-        {"gid": 29735, "price": 1000}
+        {
+          "gid": 13332,
+          "price": 1
+        },
+        {
+          "gid": 13352,
+          "price": 1
+        },
+        {
+          "gid": 13353,
+          "price": 2
+        },
+        {
+          "gid": 13350,
+          "price": 2
+        },
+        {
+          "gid": 28515,
+          "price": 2
+        },
+        {
+          "gid": 13357,
+          "price": 3
+        },
+        {
+          "gid": 13358,
+          "price": 3
+        },
+        {
+          "gid": 13351,
+          "price": 3
+        },
+        {
+          "gid": 13361,
+          "price": 3
+        },
+        {
+          "gid": 29726,
+          "price": 3,
+          "criterion": "Qf=1135&PO=29563"
+        },
+        {
+          "gid": 13356,
+          "price": 3
+        },
+        {
+          "gid": 13355,
+          "price": 3
+        },
+        {
+          "gid": 13337,
+          "price": 3
+        },
+        {
+          "gid": 13359,
+          "price": 3
+        },
+        {
+          "gid": 13354,
+          "price": 3
+        },
+        {
+          "gid": 13363,
+          "price": 3
+        },
+        {
+          "gid": 13360,
+          "price": 3
+        },
+        {
+          "gid": 13362,
+          "price": 3
+        },
+        {
+          "gid": 13365,
+          "price": 3
+        },
+        {
+          "gid": 13364,
+          "price": 3
+        },
+        {
+          "gid": 29707,
+          "price": 4
+        },
+        {
+          "gid": 29698,
+          "price": 4
+        },
+        {
+          "gid": 29706,
+          "price": 4
+        },
+        {
+          "gid": 29704,
+          "price": 4
+        },
+        {
+          "gid": 29705,
+          "price": 4
+        },
+        {
+          "gid": 14270,
+          "price": 5
+        },
+        {
+          "gid": 29708,
+          "price": 6
+        },
+        {
+          "gid": 29711,
+          "price": 6
+        },
+        {
+          "gid": 29709,
+          "price": 6
+        },
+        {
+          "gid": 29710,
+          "price": 6
+        },
+        {
+          "gid": 29685,
+          "price": 15
+        },
+        {
+          "gid": 29686,
+          "price": 15
+        },
+        {
+          "gid": 29687,
+          "price": 15
+        },
+        {
+          "gid": 29688,
+          "price": 15
+        },
+        {
+          "gid": 29689,
+          "price": 15
+        },
+        {
+          "gid": 29690,
+          "price": 15
+        },
+        {
+          "gid": 13366,
+          "price": 15
+        },
+        {
+          "gid": 32502,
+          "price": 30,
+          "criterion": "Qf=2540&Qf=2541&Qf=2542&Qf=2543"
+        },
+        {
+          "gid": 13660,
+          "price": 50,
+          "criterion": "Qf=1198"
+        },
+        {
+          "gid": 29691,
+          "price": 75,
+          "criterion": "PO!29691&Ot!399",
+          "single": true
+        },
+        {
+          "gid": 29736,
+          "price": 75,
+          "criterion": "Qf=1135&PO=29563&PO!29736&Ot!407",
+          "single": true
+        },
+        {
+          "gid": 12323,
+          "price": 75
+        },
+        {
+          "gid": 13367,
+          "price": 75
+        },
+        {
+          "gid": 29658,
+          "price": 100,
+          "criterion": "PO>29637,3&Qf=1006&PO!29658&Ot!396",
+          "single": true
+        },
+        {
+          "gid": 11013,
+          "price": 150
+        },
+        {
+          "gid": 11011,
+          "price": 150
+        },
+        {
+          "gid": 13369,
+          "price": 150
+        },
+        {
+          "gid": 11014,
+          "price": 150
+        },
+        {
+          "gid": 29692,
+          "price": 150,
+          "criterion": "PO!29692&Ot!400",
+          "single": true
+        },
+        {
+          "gid": 13368,
+          "price": 200
+        },
+        {
+          "gid": 13370,
+          "price": 200
+        },
+        {
+          "gid": 13507,
+          "price": 200
+        },
+        {
+          "gid": 12331,
+          "price": 200
+        },
+        {
+          "gid": 29693,
+          "price": 200,
+          "criterion": "PO!29693&Ot!401&(PO>13345,29|Qf=954)",
+          "single": true
+        },
+        {
+          "gid": 721,
+          "price": 200
+        },
+        {
+          "gid": 13506,
+          "price": 300
+        },
+        {
+          "gid": 13372,
+          "price": 300
+        },
+        {
+          "gid": 14269,
+          "price": 300
+        },
+        {
+          "gid": 29694,
+          "price": 300,
+          "criterion": "PO!29694&Ot!402",
+          "single": true
+        },
+        {
+          "gid": 29697,
+          "price": 500,
+          "criterion": "PO!29697&Ot!405",
+          "single": true
+        },
+        {
+          "gid": 13371,
+          "price": 500
+        },
+        {
+          "gid": 29695,
+          "price": 500,
+          "criterion": "PO!29695&Ot!403",
+          "single": true
+        },
+        {
+          "gid": 29696,
+          "price": 500,
+          "criterion": "PO!29696&Ot!404",
+          "single": true
+        },
+        {
+          "gid": 28285,
+          "price": 750
+        },
+        {
+          "gid": 27982,
+          "price": 750
+        },
+        {
+          "gid": 29729,
+          "price": 800
+        },
+        {
+          "gid": 29727,
+          "price": 800
+        },
+        {
+          "gid": 29728,
+          "price": 800
+        },
+        {
+          "gid": 29730,
+          "price": 800
+        },
+        {
+          "gid": 29735,
+          "price": 1000
+        }
       ]
     },
     {
@@ -255,33 +732,114 @@
       "currency": 13052,
       "source": "https://dofuswiki.fandom.com/wiki/Wes_of_Tubsterville",
       "items": [
-        {"gid": 798, "price": 20},
-        {"gid": 809, "price": 20},
-        {"gid": 686, "price": 20},
-        {"gid": 683, "price": 20},
-        {"gid": 806, "price": 20},
-        {"gid": 802, "price": 20},
-        {"gid": 799, "price": 60},
-        {"gid": 811, "price": 60},
-        {"gid": 815, "price": 60},
-        {"gid": 795, "price": 60},
-        {"gid": 807, "price": 60},
-        {"gid": 803, "price": 60},
-        {"gid": 800, "price": 140},
-        {"gid": 812, "price": 140},
-        {"gid": 816, "price": 140},
-        {"gid": 796, "price": 140},
-        {"gid": 808, "price": 140},
-        {"gid": 804, "price": 140},
-        {"gid": 15271, "price": 200},
-        {"gid": 801, "price": 340},
-        {"gid": 814, "price": 340},
-        {"gid": 817, "price": 340},
-        {"gid": 797, "price": 340},
-        {"gid": 810, "price": 340},
-        {"gid": 805, "price": 340},
-        {"gid": 27974, "price": 5000},
-        {"gid": 27987, "price": 5000}
+        {
+          "gid": 798,
+          "price": 20
+        },
+        {
+          "gid": 809,
+          "price": 20
+        },
+        {
+          "gid": 686,
+          "price": 20
+        },
+        {
+          "gid": 683,
+          "price": 20
+        },
+        {
+          "gid": 806,
+          "price": 20
+        },
+        {
+          "gid": 802,
+          "price": 20
+        },
+        {
+          "gid": 799,
+          "price": 60
+        },
+        {
+          "gid": 811,
+          "price": 60
+        },
+        {
+          "gid": 815,
+          "price": 60
+        },
+        {
+          "gid": 795,
+          "price": 60
+        },
+        {
+          "gid": 807,
+          "price": 60
+        },
+        {
+          "gid": 803,
+          "price": 60
+        },
+        {
+          "gid": 800,
+          "price": 140
+        },
+        {
+          "gid": 812,
+          "price": 140
+        },
+        {
+          "gid": 816,
+          "price": 140
+        },
+        {
+          "gid": 796,
+          "price": 140
+        },
+        {
+          "gid": 808,
+          "price": 140
+        },
+        {
+          "gid": 804,
+          "price": 140
+        },
+        {
+          "gid": 15271,
+          "price": 200
+        },
+        {
+          "gid": 801,
+          "price": 340
+        },
+        {
+          "gid": 814,
+          "price": 340
+        },
+        {
+          "gid": 817,
+          "price": 340
+        },
+        {
+          "gid": 797,
+          "price": 340
+        },
+        {
+          "gid": 810,
+          "price": 340
+        },
+        {
+          "gid": 805,
+          "price": 340
+        },
+        {
+          "gid": 27974,
+          "price": 5000
+        },
+        {
+          "gid": 27987,
+          "price": 5000
+        }
       ]
     },
     {
@@ -289,39 +847,172 @@
       "currency": 11196,
       "source": "https://dofuswiki.fandom.com/wiki/Ess_Jeesy",
       "items": [
-        {"gid": 34376, "price": 1, "criterion": "Qf=1309&HA!893&HA!896&PO!34376", "single": true},
-        {"gid": 13920, "price": 4, "criterion": "Qf=626"},
-        {"gid": 13985, "price": 4, "criterion": "Qf=1309"},
-        {"gid": 13989, "price": 4, "criterion": "Qf=1309"},
-        {"gid": 13942, "price": 4, "criterion": "Qf=626"},
-        {"gid": 13916, "price": 4, "criterion": "Qf=626"},
-        {"gid": 13914, "price": 4, "criterion": "Qf=626"},
-        {"gid": 13950, "price": 4, "criterion": "Qf=626"},
-        {"gid": 13930, "price": 4, "criterion": "Qf=626"},
-        {"gid": 13940, "price": 4, "criterion": "Qf=626"},
-        {"gid": 13922, "price": 4, "criterion": "Qf=626"},
-        {"gid": 13976, "price": 4, "criterion": "Qf=626"},
-        {"gid": 13938, "price": 4, "criterion": "Qf=626"},
-        {"gid": 13993, "price": 4, "criterion": "Qf=1309"},
-        {"gid": 13974, "price": 4, "criterion": "Qf=626"},
-        {"gid": 13926, "price": 4, "criterion": "Qf=626"},
-        {"gid": 13917, "price": 4, "criterion": "Qf=626"},
-        {"gid": 13934, "price": 4, "criterion": "Qf=626"},
-        {"gid": 13978, "price": 4, "criterion": "Qf=626"},
-        {"gid": 13991, "price": 4, "criterion": "Qf=1309"},
-        {"gid": 13932, "price": 4, "criterion": "Qf=626"},
-        {"gid": 13946, "price": 4, "criterion": "Qf=626"},
-        {"gid": 13928, "price": 4, "criterion": "Qf=626"},
-        {"gid": 13944, "price": 4, "criterion": "Qf=626"},
-        {"gid": 13972, "price": 4, "criterion": "Qf=626"},
-        {"gid": 13987, "price": 4, "criterion": "Qf=1309"},
-        {"gid": 20963, "price": 6, "criterion": "Qf=1324"},
-        {"gid": 14141, "price": 8, "criterion": "Qf=626"},
-        {"gid": 14144, "price": 8, "criterion": "Qf=626"},
-        {"gid": 14145, "price": 8, "criterion": "Qf=1309"},
-        {"gid": 14142, "price": 8, "criterion": "Qf=626"},
-        {"gid": 14143, "price": 8, "criterion": "Qf=626"},
-        {"gid": 34374, "price": 200, "criterion": "Qf=1309&(Ot!475|PO!34374)"}
+        {
+          "gid": 34376,
+          "price": 1,
+          "criterion": "Qf=1309&HA!893&HA!896&PO!34376",
+          "single": true
+        },
+        {
+          "gid": 13920,
+          "price": 4,
+          "criterion": "Qf=626"
+        },
+        {
+          "gid": 13985,
+          "price": 4,
+          "criterion": "Qf=1309"
+        },
+        {
+          "gid": 13989,
+          "price": 4,
+          "criterion": "Qf=1309"
+        },
+        {
+          "gid": 13942,
+          "price": 4,
+          "criterion": "Qf=626"
+        },
+        {
+          "gid": 13916,
+          "price": 4,
+          "criterion": "Qf=626"
+        },
+        {
+          "gid": 13914,
+          "price": 4,
+          "criterion": "Qf=626"
+        },
+        {
+          "gid": 13950,
+          "price": 4,
+          "criterion": "Qf=626"
+        },
+        {
+          "gid": 13930,
+          "price": 4,
+          "criterion": "Qf=626"
+        },
+        {
+          "gid": 13940,
+          "price": 4,
+          "criterion": "Qf=626"
+        },
+        {
+          "gid": 13922,
+          "price": 4,
+          "criterion": "Qf=626"
+        },
+        {
+          "gid": 13976,
+          "price": 4,
+          "criterion": "Qf=626"
+        },
+        {
+          "gid": 13938,
+          "price": 4,
+          "criterion": "Qf=626"
+        },
+        {
+          "gid": 13993,
+          "price": 4,
+          "criterion": "Qf=1309"
+        },
+        {
+          "gid": 13974,
+          "price": 4,
+          "criterion": "Qf=626"
+        },
+        {
+          "gid": 13926,
+          "price": 4,
+          "criterion": "Qf=626"
+        },
+        {
+          "gid": 13917,
+          "price": 4,
+          "criterion": "Qf=626"
+        },
+        {
+          "gid": 13934,
+          "price": 4,
+          "criterion": "Qf=626"
+        },
+        {
+          "gid": 13978,
+          "price": 4,
+          "criterion": "Qf=626"
+        },
+        {
+          "gid": 13991,
+          "price": 4,
+          "criterion": "Qf=1309"
+        },
+        {
+          "gid": 13932,
+          "price": 4,
+          "criterion": "Qf=626"
+        },
+        {
+          "gid": 13946,
+          "price": 4,
+          "criterion": "Qf=626"
+        },
+        {
+          "gid": 13928,
+          "price": 4,
+          "criterion": "Qf=626"
+        },
+        {
+          "gid": 13944,
+          "price": 4,
+          "criterion": "Qf=626"
+        },
+        {
+          "gid": 13972,
+          "price": 4,
+          "criterion": "Qf=626"
+        },
+        {
+          "gid": 13987,
+          "price": 4,
+          "criterion": "Qf=1309"
+        },
+        {
+          "gid": 20963,
+          "price": 6,
+          "criterion": "Qf=1324"
+        },
+        {
+          "gid": 14141,
+          "price": 8,
+          "criterion": "Qf=626"
+        },
+        {
+          "gid": 14144,
+          "price": 8,
+          "criterion": "Qf=626"
+        },
+        {
+          "gid": 14145,
+          "price": 8,
+          "criterion": "Qf=1309"
+        },
+        {
+          "gid": 14142,
+          "price": 8,
+          "criterion": "Qf=626"
+        },
+        {
+          "gid": 14143,
+          "price": 8,
+          "criterion": "Qf=626"
+        },
+        {
+          "gid": 34374,
+          "price": 200,
+          "criterion": "Qf=1309&(Ot!475|PO!34374)"
+        }
       ]
     },
     {
@@ -329,7 +1020,10 @@
       "currency": 14635,
       "source": "https://dofuswiki.fandom.com/wiki/Gobilingua",
       "items": [
-        {"gid": 30093, "price": 20}
+        {
+          "gid": 30093,
+          "price": 20
+        }
       ]
     },
     {
@@ -337,33 +1031,114 @@
       "currency": 13052,
       "source": "https://dofuswiki.fandom.com/wiki/Maeve_Lightdance",
       "items": [
-        {"gid": 798, "price": 20},
-        {"gid": 809, "price": 20},
-        {"gid": 686, "price": 20},
-        {"gid": 683, "price": 20},
-        {"gid": 806, "price": 20},
-        {"gid": 802, "price": 20},
-        {"gid": 799, "price": 60},
-        {"gid": 811, "price": 60},
-        {"gid": 815, "price": 60},
-        {"gid": 795, "price": 60},
-        {"gid": 807, "price": 60},
-        {"gid": 803, "price": 60},
-        {"gid": 800, "price": 140},
-        {"gid": 812, "price": 140},
-        {"gid": 816, "price": 140},
-        {"gid": 796, "price": 140},
-        {"gid": 808, "price": 140},
-        {"gid": 804, "price": 140},
-        {"gid": 15271, "price": 200},
-        {"gid": 801, "price": 340},
-        {"gid": 814, "price": 340},
-        {"gid": 817, "price": 340},
-        {"gid": 797, "price": 340},
-        {"gid": 810, "price": 340},
-        {"gid": 805, "price": 340},
-        {"gid": 27974, "price": 5000},
-        {"gid": 27987, "price": 5000}
+        {
+          "gid": 798,
+          "price": 20
+        },
+        {
+          "gid": 809,
+          "price": 20
+        },
+        {
+          "gid": 686,
+          "price": 20
+        },
+        {
+          "gid": 683,
+          "price": 20
+        },
+        {
+          "gid": 806,
+          "price": 20
+        },
+        {
+          "gid": 802,
+          "price": 20
+        },
+        {
+          "gid": 799,
+          "price": 60
+        },
+        {
+          "gid": 811,
+          "price": 60
+        },
+        {
+          "gid": 815,
+          "price": 60
+        },
+        {
+          "gid": 795,
+          "price": 60
+        },
+        {
+          "gid": 807,
+          "price": 60
+        },
+        {
+          "gid": 803,
+          "price": 60
+        },
+        {
+          "gid": 800,
+          "price": 140
+        },
+        {
+          "gid": 812,
+          "price": 140
+        },
+        {
+          "gid": 816,
+          "price": 140
+        },
+        {
+          "gid": 796,
+          "price": 140
+        },
+        {
+          "gid": 808,
+          "price": 140
+        },
+        {
+          "gid": 804,
+          "price": 140
+        },
+        {
+          "gid": 15271,
+          "price": 200
+        },
+        {
+          "gid": 801,
+          "price": 340
+        },
+        {
+          "gid": 814,
+          "price": 340
+        },
+        {
+          "gid": 817,
+          "price": 340
+        },
+        {
+          "gid": 797,
+          "price": 340
+        },
+        {
+          "gid": 810,
+          "price": 340
+        },
+        {
+          "gid": 805,
+          "price": 340
+        },
+        {
+          "gid": 27974,
+          "price": 5000
+        },
+        {
+          "gid": 27987,
+          "price": 5000
+        }
       ]
     },
     {
@@ -371,33 +1146,114 @@
       "currency": 13052,
       "source": "https://dofuswiki.fandom.com/wiki/Cold_Turnkey",
       "items": [
-        {"gid": 798, "price": 20},
-        {"gid": 809, "price": 20},
-        {"gid": 686, "price": 20},
-        {"gid": 683, "price": 20},
-        {"gid": 806, "price": 20},
-        {"gid": 802, "price": 20},
-        {"gid": 799, "price": 60},
-        {"gid": 811, "price": 60},
-        {"gid": 815, "price": 60},
-        {"gid": 795, "price": 60},
-        {"gid": 807, "price": 60},
-        {"gid": 803, "price": 60},
-        {"gid": 800, "price": 140},
-        {"gid": 812, "price": 140},
-        {"gid": 816, "price": 140},
-        {"gid": 796, "price": 140},
-        {"gid": 808, "price": 140},
-        {"gid": 804, "price": 140},
-        {"gid": 15271, "price": 200},
-        {"gid": 801, "price": 340},
-        {"gid": 814, "price": 340},
-        {"gid": 817, "price": 340},
-        {"gid": 797, "price": 340},
-        {"gid": 810, "price": 340},
-        {"gid": 805, "price": 340},
-        {"gid": 27974, "price": 5000},
-        {"gid": 27987, "price": 5000}
+        {
+          "gid": 798,
+          "price": 20
+        },
+        {
+          "gid": 809,
+          "price": 20
+        },
+        {
+          "gid": 686,
+          "price": 20
+        },
+        {
+          "gid": 683,
+          "price": 20
+        },
+        {
+          "gid": 806,
+          "price": 20
+        },
+        {
+          "gid": 802,
+          "price": 20
+        },
+        {
+          "gid": 799,
+          "price": 60
+        },
+        {
+          "gid": 811,
+          "price": 60
+        },
+        {
+          "gid": 815,
+          "price": 60
+        },
+        {
+          "gid": 795,
+          "price": 60
+        },
+        {
+          "gid": 807,
+          "price": 60
+        },
+        {
+          "gid": 803,
+          "price": 60
+        },
+        {
+          "gid": 800,
+          "price": 140
+        },
+        {
+          "gid": 812,
+          "price": 140
+        },
+        {
+          "gid": 816,
+          "price": 140
+        },
+        {
+          "gid": 796,
+          "price": 140
+        },
+        {
+          "gid": 808,
+          "price": 140
+        },
+        {
+          "gid": 804,
+          "price": 140
+        },
+        {
+          "gid": 15271,
+          "price": 200
+        },
+        {
+          "gid": 801,
+          "price": 340
+        },
+        {
+          "gid": 814,
+          "price": 340
+        },
+        {
+          "gid": 817,
+          "price": 340
+        },
+        {
+          "gid": 797,
+          "price": 340
+        },
+        {
+          "gid": 810,
+          "price": 340
+        },
+        {
+          "gid": 805,
+          "price": 340
+        },
+        {
+          "gid": 27974,
+          "price": 5000
+        },
+        {
+          "gid": 27987,
+          "price": 5000
+        }
       ]
     },
     {
@@ -405,15 +1261,48 @@
       "currency": 32387,
       "source": "https://dofuswiki.fandom.com/wiki/Rhia",
       "items": [
-        {"gid": 32403, "price": 1},
-        {"gid": 32434, "price": 1},
-        {"gid": 15233, "price": 5},
-        {"gid": 32388, "price": 5, "criterion": "PO!32388&Ot!511", "single": true},
-        {"gid": 15232, "price": 10},
-        {"gid": 32389, "price": 10, "criterion": "PO!32389&Ot!512", "single": true},
-        {"gid": 15231, "price": 15},
-        {"gid": 15234, "price": 20},
-        {"gid": 32436, "price": 20, "criterion": "PO!32436&Ot!519", "single": true}
+        {
+          "gid": 32403,
+          "price": 1
+        },
+        {
+          "gid": 32434,
+          "price": 1
+        },
+        {
+          "gid": 15233,
+          "price": 5
+        },
+        {
+          "gid": 32388,
+          "price": 5,
+          "criterion": "PO!32388&Ot!511",
+          "single": true
+        },
+        {
+          "gid": 15232,
+          "price": 10
+        },
+        {
+          "gid": 32389,
+          "price": 10,
+          "criterion": "PO!32389&Ot!512",
+          "single": true
+        },
+        {
+          "gid": 15231,
+          "price": 15
+        },
+        {
+          "gid": 15234,
+          "price": 20
+        },
+        {
+          "gid": 32436,
+          "price": 20,
+          "criterion": "PO!32436&Ot!519",
+          "single": true
+        }
       ]
     },
     {
@@ -421,17 +1310,50 @@
       "currency": 15206,
       "source": "https://dofuswiki.fandom.com/wiki/Kyper_the_Collector",
       "items": [
-        {"gid": 17523, "price": 2},
-        {"gid": 31662, "price": 2},
-        {"gid": 15805, "price": 2},
-        {"gid": 15227, "price": 2},
-        {"gid": 15411, "price": 2},
-        {"gid": 15219, "price": 5},
-        {"gid": 15214, "price": 100},
-        {"gid": 15209, "price": 300},
-        {"gid": 15211, "price": 500},
-        {"gid": 31885, "price": 500},
-        {"gid": 31926, "price": 750}
+        {
+          "gid": 17523,
+          "price": 2
+        },
+        {
+          "gid": 31662,
+          "price": 2
+        },
+        {
+          "gid": 15805,
+          "price": 2
+        },
+        {
+          "gid": 15227,
+          "price": 2
+        },
+        {
+          "gid": 15411,
+          "price": 2
+        },
+        {
+          "gid": 15219,
+          "price": 5
+        },
+        {
+          "gid": 15214,
+          "price": 100
+        },
+        {
+          "gid": 15209,
+          "price": 300
+        },
+        {
+          "gid": 15211,
+          "price": 500
+        },
+        {
+          "gid": 31885,
+          "price": 500
+        },
+        {
+          "gid": 31926,
+          "price": 750
+        }
       ]
     },
     {
@@ -439,16 +1361,46 @@
       "currency": 15206,
       "source": "https://dofuswiki.fandom.com/wiki/Megistus_the_Collector",
       "items": [
-        {"gid": 15224, "price": 1},
-        {"gid": 15226, "price": 1},
-        {"gid": 15225, "price": 1},
-        {"gid": 15230, "price": 1},
-        {"gid": 15229, "price": 2},
-        {"gid": 15228, "price": 3},
-        {"gid": 15182, "price": 5},
-        {"gid": 15254, "price": 500},
-        {"gid": 15249, "price": 500},
-        {"gid": 15243, "price": 750}
+        {
+          "gid": 15224,
+          "price": 1
+        },
+        {
+          "gid": 15226,
+          "price": 1
+        },
+        {
+          "gid": 15225,
+          "price": 1
+        },
+        {
+          "gid": 15230,
+          "price": 1
+        },
+        {
+          "gid": 15229,
+          "price": 2
+        },
+        {
+          "gid": 15228,
+          "price": 3
+        },
+        {
+          "gid": 15182,
+          "price": 5
+        },
+        {
+          "gid": 15254,
+          "price": 500
+        },
+        {
+          "gid": 15249,
+          "price": 500
+        },
+        {
+          "gid": 15243,
+          "price": 750
+        }
       ]
     },
     {
@@ -456,33 +1408,114 @@
       "currency": 13052,
       "source": "https://dofuswiki.fandom.com/wiki/The_Colonel's_Krosmoglob",
       "items": [
-        {"gid": 798, "price": 20},
-        {"gid": 809, "price": 20},
-        {"gid": 686, "price": 20},
-        {"gid": 683, "price": 20},
-        {"gid": 806, "price": 20},
-        {"gid": 802, "price": 20},
-        {"gid": 799, "price": 60},
-        {"gid": 811, "price": 60},
-        {"gid": 815, "price": 60},
-        {"gid": 795, "price": 60},
-        {"gid": 807, "price": 60},
-        {"gid": 803, "price": 60},
-        {"gid": 800, "price": 140},
-        {"gid": 812, "price": 140},
-        {"gid": 816, "price": 140},
-        {"gid": 796, "price": 140},
-        {"gid": 808, "price": 140},
-        {"gid": 804, "price": 140},
-        {"gid": 15271, "price": 200},
-        {"gid": 801, "price": 340},
-        {"gid": 814, "price": 340},
-        {"gid": 817, "price": 340},
-        {"gid": 797, "price": 340},
-        {"gid": 810, "price": 340},
-        {"gid": 805, "price": 340},
-        {"gid": 27974, "price": 5000},
-        {"gid": 27987, "price": 5000}
+        {
+          "gid": 798,
+          "price": 20
+        },
+        {
+          "gid": 809,
+          "price": 20
+        },
+        {
+          "gid": 686,
+          "price": 20
+        },
+        {
+          "gid": 683,
+          "price": 20
+        },
+        {
+          "gid": 806,
+          "price": 20
+        },
+        {
+          "gid": 802,
+          "price": 20
+        },
+        {
+          "gid": 799,
+          "price": 60
+        },
+        {
+          "gid": 811,
+          "price": 60
+        },
+        {
+          "gid": 815,
+          "price": 60
+        },
+        {
+          "gid": 795,
+          "price": 60
+        },
+        {
+          "gid": 807,
+          "price": 60
+        },
+        {
+          "gid": 803,
+          "price": 60
+        },
+        {
+          "gid": 800,
+          "price": 140
+        },
+        {
+          "gid": 812,
+          "price": 140
+        },
+        {
+          "gid": 816,
+          "price": 140
+        },
+        {
+          "gid": 796,
+          "price": 140
+        },
+        {
+          "gid": 808,
+          "price": 140
+        },
+        {
+          "gid": 804,
+          "price": 140
+        },
+        {
+          "gid": 15271,
+          "price": 200
+        },
+        {
+          "gid": 801,
+          "price": 340
+        },
+        {
+          "gid": 814,
+          "price": 340
+        },
+        {
+          "gid": 817,
+          "price": 340
+        },
+        {
+          "gid": 797,
+          "price": 340
+        },
+        {
+          "gid": 810,
+          "price": 340
+        },
+        {
+          "gid": 805,
+          "price": 340
+        },
+        {
+          "gid": 27974,
+          "price": 5000
+        },
+        {
+          "gid": 27987,
+          "price": 5000
+        }
       ]
     },
     {
@@ -490,15 +1523,42 @@
       "currency": 15206,
       "source": "https://dofuswiki.fandom.com/wiki/Collector_Por",
       "items": [
-        {"gid": 15408, "price": 1},
-        {"gid": 15416, "price": 1},
-        {"gid": 15410, "price": 1},
-        {"gid": 15409, "price": 1},
-        {"gid": 15415, "price": 2},
-        {"gid": 15414, "price": 3},
-        {"gid": 15444, "price": 5},
-        {"gid": 15469, "price": 500},
-        {"gid": 10106, "price": 500}
+        {
+          "gid": 15408,
+          "price": 1
+        },
+        {
+          "gid": 15416,
+          "price": 1
+        },
+        {
+          "gid": 15410,
+          "price": 1
+        },
+        {
+          "gid": 15409,
+          "price": 1
+        },
+        {
+          "gid": 15415,
+          "price": 2
+        },
+        {
+          "gid": 15414,
+          "price": 3
+        },
+        {
+          "gid": 15444,
+          "price": 5
+        },
+        {
+          "gid": 15469,
+          "price": 500
+        },
+        {
+          "gid": 10106,
+          "price": 500
+        }
       ]
     },
     {
@@ -506,16 +1566,46 @@
       "currency": 15206,
       "source": "https://dofuswiki.fandom.com/wiki/Vertime_the_Collector",
       "items": [
-        {"gid": 29379, "price": 1},
-        {"gid": 15802, "price": 1},
-        {"gid": 15804, "price": 1},
-        {"gid": 15803, "price": 1},
-        {"gid": 15809, "price": 1},
-        {"gid": 15810, "price": 2},
-        {"gid": 15811, "price": 3},
-        {"gid": 15733, "price": 5},
-        {"gid": 15978, "price": 500},
-        {"gid": 7707, "price": 500}
+        {
+          "gid": 29379,
+          "price": 1
+        },
+        {
+          "gid": 15802,
+          "price": 1
+        },
+        {
+          "gid": 15804,
+          "price": 1
+        },
+        {
+          "gid": 15803,
+          "price": 1
+        },
+        {
+          "gid": 15809,
+          "price": 1
+        },
+        {
+          "gid": 15810,
+          "price": 2
+        },
+        {
+          "gid": 15811,
+          "price": 3
+        },
+        {
+          "gid": 15733,
+          "price": 5
+        },
+        {
+          "gid": 15978,
+          "price": 500
+        },
+        {
+          "gid": 7707,
+          "price": 500
+        }
       ]
     },
     {
@@ -523,83 +1613,391 @@
       "currency": 14635,
       "source": "https://dofuswiki.fandom.com/wiki/Harvey_Terran",
       "items": [
-        {"gid": 15884, "price": 10, "minimumSubscriptionDays": 14},
-        {"gid": 15752, "price": 10, "minimumSubscriptionDays": 30},
-        {"gid": 15753, "price": 10, "minimumSubscriptionDays": 90},
-        {"gid": 15754, "price": 10, "minimumSubscriptionDays": 180},
-        {"gid": 15755, "price": 10, "minimumSubscriptionDays": 270},
-        {"gid": 15756, "price": 10, "minimumSubscriptionDays": 360},
-        {"gid": 15757, "price": 10, "minimumSubscriptionDays": 390},
-        {"gid": 15758, "price": 10, "minimumSubscriptionDays": 450},
-        {"gid": 15759, "price": 10, "minimumSubscriptionDays": 540},
-        {"gid": 15761, "price": 10, "minimumSubscriptionDays": 630},
-        {"gid": 15763, "price": 10, "minimumSubscriptionDays": 720},
-        {"gid": 15765, "price": 10, "minimumSubscriptionDays": 750},
-        {"gid": 15766, "price": 10, "minimumSubscriptionDays": 810},
-        {"gid": 15767, "price": 10, "minimumSubscriptionDays": 900},
-        {"gid": 15769, "price": 10, "minimumSubscriptionDays": 990},
-        {"gid": 15770, "price": 10, "minimumSubscriptionDays": 1080},
-        {"gid": 15772, "price": 10, "minimumSubscriptionDays": 1110},
-        {"gid": 15774, "price": 10, "minimumSubscriptionDays": 1170},
-        {"gid": 15775, "price": 10, "minimumSubscriptionDays": 1260},
-        {"gid": 15777, "price": 10, "minimumSubscriptionDays": 1350},
-        {"gid": 15885, "price": 10, "minimumSubscriptionDays": 1440},
-        {"gid": 15785, "price": 10, "minimumSubscriptionDays": 1470},
-        {"gid": 15786, "price": 10, "minimumSubscriptionDays": 1530},
-        {"gid": 15787, "price": 10, "minimumSubscriptionDays": 1620},
-        {"gid": 15788, "price": 10, "minimumSubscriptionDays": 1710},
-        {"gid": 15790, "price": 10, "minimumSubscriptionDays": 1800},
-        {"gid": 15792, "price": 10, "minimumSubscriptionDays": 1830},
-        {"gid": 15797, "price": 10, "minimumSubscriptionDays": 1890},
-        {"gid": 15812, "price": 10, "minimumSubscriptionDays": 1980},
-        {"gid": 15813, "price": 10, "minimumSubscriptionDays": 2070},
-        {"gid": 15814, "price": 10, "minimumSubscriptionDays": 2160},
-        {"gid": 15815, "price": 10, "minimumSubscriptionDays": 2190},
-        {"gid": 15816, "price": 10, "minimumSubscriptionDays": 2250},
-        {"gid": 15817, "price": 10, "minimumSubscriptionDays": 2340},
-        {"gid": 15818, "price": 10, "minimumSubscriptionDays": 2430},
-        {"gid": 15819, "price": 10, "minimumSubscriptionDays": 2520},
-        {"gid": 15820, "price": 10, "minimumSubscriptionDays": 2550},
-        {"gid": 15821, "price": 10, "minimumSubscriptionDays": 2610},
-        {"gid": 15822, "price": 10, "minimumSubscriptionDays": 2700},
-        {"gid": 15825, "price": 10, "minimumSubscriptionDays": 2790},
-        {"gid": 12322, "price": 10, "minimumSubscriptionDays": 2880},
-        {"gid": 15829, "price": 10, "minimumSubscriptionDays": 2910},
-        {"gid": 15830, "price": 10, "minimumSubscriptionDays": 2970},
-        {"gid": 15846, "price": 10, "minimumSubscriptionDays": 3060},
-        {"gid": 15847, "price": 10, "minimumSubscriptionDays": 3150},
-        {"gid": 15849, "price": 10, "minimumSubscriptionDays": 3240},
-        {"gid": 15856, "price": 10, "minimumSubscriptionDays": 3270},
-        {"gid": 15857, "price": 10, "minimumSubscriptionDays": 3330},
-        {"gid": 15858, "price": 10, "minimumSubscriptionDays": 3420},
-        {"gid": 15859, "price": 10, "minimumSubscriptionDays": 3510},
-        {"gid": 15861, "price": 10, "minimumSubscriptionDays": 3600},
-        {"gid": 15862, "price": 10, "minimumSubscriptionDays": 3630},
-        {"gid": 15863, "price": 10, "minimumSubscriptionDays": 3690},
-        {"gid": 15864, "price": 10, "minimumSubscriptionDays": 3780},
-        {"gid": 15865, "price": 10, "minimumSubscriptionDays": 3870},
-        {"gid": 15826, "price": 10, "minimumSubscriptionDays": 3960},
-        {"gid": 15867, "price": 10, "minimumSubscriptionDays": 3990},
-        {"gid": 15869, "price": 10, "minimumSubscriptionDays": 4050},
-        {"gid": 15881, "price": 10, "minimumSubscriptionDays": 4140},
-        {"gid": 15883, "price": 10, "minimumSubscriptionDays": 4230},
-        {"gid": 15888, "price": 10, "minimumSubscriptionDays": 4320},
-        {"gid": 19196, "price": 10, "minimumSubscriptionDays": 4350},
-        {"gid": 19197, "price": 10, "minimumSubscriptionDays": 4410},
-        {"gid": 19198, "price": 10, "minimumSubscriptionDays": 4500},
-        {"gid": 19199, "price": 10, "minimumSubscriptionDays": 4590},
-        {"gid": 19200, "price": 10, "minimumSubscriptionDays": 4680},
-        {"gid": 19202, "price": 10, "minimumSubscriptionDays": 4710},
-        {"gid": 19203, "price": 10, "minimumSubscriptionDays": 4770},
-        {"gid": 19204, "price": 10, "minimumSubscriptionDays": 4860},
-        {"gid": 19205, "price": 10, "minimumSubscriptionDays": 4950},
-        {"gid": 20304, "price": 10, "minimumSubscriptionDays": 4970},
-        {"gid": 19201, "price": 10, "minimumSubscriptionDays": 5040},
-        {"gid": 20302, "price": 10, "minimumSubscriptionDays": 5130},
-        {"gid": 20300, "price": 10, "minimumSubscriptionDays": 5220},
-        {"gid": 20303, "price": 10, "minimumSubscriptionDays": 5310},
-        {"gid": 20301, "price": 10, "minimumSubscriptionDays": 5400},
-        {"gid": 27450, "price": 10, "minimumSubscriptionDays": 5760}
+        {
+          "gid": 15884,
+          "price": 10,
+          "minimumSubscriptionDays": 14
+        },
+        {
+          "gid": 15752,
+          "price": 10,
+          "minimumSubscriptionDays": 30
+        },
+        {
+          "gid": 15753,
+          "price": 10,
+          "minimumSubscriptionDays": 90
+        },
+        {
+          "gid": 15754,
+          "price": 10,
+          "minimumSubscriptionDays": 180
+        },
+        {
+          "gid": 15755,
+          "price": 10,
+          "minimumSubscriptionDays": 270
+        },
+        {
+          "gid": 15756,
+          "price": 10,
+          "minimumSubscriptionDays": 360
+        },
+        {
+          "gid": 15757,
+          "price": 10,
+          "minimumSubscriptionDays": 390
+        },
+        {
+          "gid": 15758,
+          "price": 10,
+          "minimumSubscriptionDays": 450
+        },
+        {
+          "gid": 15759,
+          "price": 10,
+          "minimumSubscriptionDays": 540
+        },
+        {
+          "gid": 15761,
+          "price": 10,
+          "minimumSubscriptionDays": 630
+        },
+        {
+          "gid": 15763,
+          "price": 10,
+          "minimumSubscriptionDays": 720
+        },
+        {
+          "gid": 15765,
+          "price": 10,
+          "minimumSubscriptionDays": 750
+        },
+        {
+          "gid": 15766,
+          "price": 10,
+          "minimumSubscriptionDays": 810
+        },
+        {
+          "gid": 15767,
+          "price": 10,
+          "minimumSubscriptionDays": 900
+        },
+        {
+          "gid": 15769,
+          "price": 10,
+          "minimumSubscriptionDays": 990
+        },
+        {
+          "gid": 15770,
+          "price": 10,
+          "minimumSubscriptionDays": 1080
+        },
+        {
+          "gid": 15772,
+          "price": 10,
+          "minimumSubscriptionDays": 1110
+        },
+        {
+          "gid": 15774,
+          "price": 10,
+          "minimumSubscriptionDays": 1170
+        },
+        {
+          "gid": 15775,
+          "price": 10,
+          "minimumSubscriptionDays": 1260
+        },
+        {
+          "gid": 15777,
+          "price": 10,
+          "minimumSubscriptionDays": 1350
+        },
+        {
+          "gid": 15885,
+          "price": 10,
+          "minimumSubscriptionDays": 1440
+        },
+        {
+          "gid": 15785,
+          "price": 10,
+          "minimumSubscriptionDays": 1470
+        },
+        {
+          "gid": 15786,
+          "price": 10,
+          "minimumSubscriptionDays": 1530
+        },
+        {
+          "gid": 15787,
+          "price": 10,
+          "minimumSubscriptionDays": 1620
+        },
+        {
+          "gid": 15788,
+          "price": 10,
+          "minimumSubscriptionDays": 1710
+        },
+        {
+          "gid": 15790,
+          "price": 10,
+          "minimumSubscriptionDays": 1800
+        },
+        {
+          "gid": 15792,
+          "price": 10,
+          "minimumSubscriptionDays": 1830
+        },
+        {
+          "gid": 15797,
+          "price": 10,
+          "minimumSubscriptionDays": 1890
+        },
+        {
+          "gid": 15812,
+          "price": 10,
+          "minimumSubscriptionDays": 1980
+        },
+        {
+          "gid": 15813,
+          "price": 10,
+          "minimumSubscriptionDays": 2070
+        },
+        {
+          "gid": 15814,
+          "price": 10,
+          "minimumSubscriptionDays": 2160
+        },
+        {
+          "gid": 15815,
+          "price": 10,
+          "minimumSubscriptionDays": 2190
+        },
+        {
+          "gid": 15816,
+          "price": 10,
+          "minimumSubscriptionDays": 2250
+        },
+        {
+          "gid": 15817,
+          "price": 10,
+          "minimumSubscriptionDays": 2340
+        },
+        {
+          "gid": 15818,
+          "price": 10,
+          "minimumSubscriptionDays": 2430
+        },
+        {
+          "gid": 15819,
+          "price": 10,
+          "minimumSubscriptionDays": 2520
+        },
+        {
+          "gid": 15820,
+          "price": 10,
+          "minimumSubscriptionDays": 2550
+        },
+        {
+          "gid": 15821,
+          "price": 10,
+          "minimumSubscriptionDays": 2610
+        },
+        {
+          "gid": 15822,
+          "price": 10,
+          "minimumSubscriptionDays": 2700
+        },
+        {
+          "gid": 15825,
+          "price": 10,
+          "minimumSubscriptionDays": 2790
+        },
+        {
+          "gid": 12322,
+          "price": 10,
+          "minimumSubscriptionDays": 2880
+        },
+        {
+          "gid": 15829,
+          "price": 10,
+          "minimumSubscriptionDays": 2910
+        },
+        {
+          "gid": 15830,
+          "price": 10,
+          "minimumSubscriptionDays": 2970
+        },
+        {
+          "gid": 15846,
+          "price": 10,
+          "minimumSubscriptionDays": 3060
+        },
+        {
+          "gid": 15847,
+          "price": 10,
+          "minimumSubscriptionDays": 3150
+        },
+        {
+          "gid": 15849,
+          "price": 10,
+          "minimumSubscriptionDays": 3240
+        },
+        {
+          "gid": 15856,
+          "price": 10,
+          "minimumSubscriptionDays": 3270
+        },
+        {
+          "gid": 15857,
+          "price": 10,
+          "minimumSubscriptionDays": 3330
+        },
+        {
+          "gid": 15858,
+          "price": 10,
+          "minimumSubscriptionDays": 3420
+        },
+        {
+          "gid": 15859,
+          "price": 10,
+          "minimumSubscriptionDays": 3510
+        },
+        {
+          "gid": 15861,
+          "price": 10,
+          "minimumSubscriptionDays": 3600
+        },
+        {
+          "gid": 15862,
+          "price": 10,
+          "minimumSubscriptionDays": 3630
+        },
+        {
+          "gid": 15863,
+          "price": 10,
+          "minimumSubscriptionDays": 3690
+        },
+        {
+          "gid": 15864,
+          "price": 10,
+          "minimumSubscriptionDays": 3780
+        },
+        {
+          "gid": 15865,
+          "price": 10,
+          "minimumSubscriptionDays": 3870
+        },
+        {
+          "gid": 15826,
+          "price": 10,
+          "minimumSubscriptionDays": 3960
+        },
+        {
+          "gid": 15867,
+          "price": 10,
+          "minimumSubscriptionDays": 3990
+        },
+        {
+          "gid": 15869,
+          "price": 10,
+          "minimumSubscriptionDays": 4050
+        },
+        {
+          "gid": 15881,
+          "price": 10,
+          "minimumSubscriptionDays": 4140
+        },
+        {
+          "gid": 15883,
+          "price": 10,
+          "minimumSubscriptionDays": 4230
+        },
+        {
+          "gid": 15888,
+          "price": 10,
+          "minimumSubscriptionDays": 4320
+        },
+        {
+          "gid": 19196,
+          "price": 10,
+          "minimumSubscriptionDays": 4350
+        },
+        {
+          "gid": 19197,
+          "price": 10,
+          "minimumSubscriptionDays": 4410
+        },
+        {
+          "gid": 19198,
+          "price": 10,
+          "minimumSubscriptionDays": 4500
+        },
+        {
+          "gid": 19199,
+          "price": 10,
+          "minimumSubscriptionDays": 4590
+        },
+        {
+          "gid": 19200,
+          "price": 10,
+          "minimumSubscriptionDays": 4680
+        },
+        {
+          "gid": 19202,
+          "price": 10,
+          "minimumSubscriptionDays": 4710
+        },
+        {
+          "gid": 19203,
+          "price": 10,
+          "minimumSubscriptionDays": 4770
+        },
+        {
+          "gid": 19204,
+          "price": 10,
+          "minimumSubscriptionDays": 4860
+        },
+        {
+          "gid": 19205,
+          "price": 10,
+          "minimumSubscriptionDays": 4950
+        },
+        {
+          "gid": 20304,
+          "price": 10,
+          "minimumSubscriptionDays": 4970
+        },
+        {
+          "gid": 19201,
+          "price": 10,
+          "minimumSubscriptionDays": 5040
+        },
+        {
+          "gid": 20302,
+          "price": 10,
+          "minimumSubscriptionDays": 5130
+        },
+        {
+          "gid": 20300,
+          "price": 10,
+          "minimumSubscriptionDays": 5220
+        },
+        {
+          "gid": 20303,
+          "price": 10,
+          "minimumSubscriptionDays": 5310
+        },
+        {
+          "gid": 20301,
+          "price": 10,
+          "minimumSubscriptionDays": 5400
+        },
+        {
+          "gid": 27450,
+          "price": 10,
+          "minimumSubscriptionDays": 5760
+        }
       ]
     },
     {
@@ -607,16 +2005,58 @@
       "currency": 17863,
       "source": "https://dofuswiki.fandom.com/wiki/Pink_Tada",
       "items": [
-        {"gid": 17867, "price": 20, "criterion": "Qf=1740"},
-        {"gid": 17865, "price": 20, "criterion": "Qf=1734"},
-        {"gid": 17864, "price": 5},
-        {"gid": 17868, "price": 20, "criterion": "Qf=1742"},
-        {"gid": 17869, "price": 20, "criterion": "Qf=1745"},
-        {"gid": 17870, "price": 20, "criterion": "Qf=1756"},
-        {"gid": 17866, "price": 20, "criterion": "Qf=1743"},
-        {"gid": 18111, "price": 150, "criterion": "Qf=1764&PO!18111&Ot!207", "single": true},
-        {"gid": 18116, "price": 150, "criterion": "Qf=1765&PO!18116&Ot!206", "single": true},
-        {"gid": 18117, "price": 150, "criterion": "Qf=1757&PO!18117&Ot!208", "single": true}
+        {
+          "gid": 17867,
+          "price": 20,
+          "criterion": "Qf=1740"
+        },
+        {
+          "gid": 17865,
+          "price": 20,
+          "criterion": "Qf=1734"
+        },
+        {
+          "gid": 17864,
+          "price": 5
+        },
+        {
+          "gid": 17868,
+          "price": 20,
+          "criterion": "Qf=1742"
+        },
+        {
+          "gid": 17869,
+          "price": 20,
+          "criterion": "Qf=1745"
+        },
+        {
+          "gid": 17870,
+          "price": 20,
+          "criterion": "Qf=1756"
+        },
+        {
+          "gid": 17866,
+          "price": 20,
+          "criterion": "Qf=1743"
+        },
+        {
+          "gid": 18111,
+          "price": 150,
+          "criterion": "Qf=1764&PO!18111&Ot!207",
+          "single": true
+        },
+        {
+          "gid": 18116,
+          "price": 150,
+          "criterion": "Qf=1765&PO!18116&Ot!206",
+          "single": true
+        },
+        {
+          "gid": 18117,
+          "price": 150,
+          "criterion": "Qf=1757&PO!18117&Ot!208",
+          "single": true
+        }
       ]
     },
     {
@@ -624,33 +2064,114 @@
       "currency": 13052,
       "source": "https://dofuswiki.fandom.com/wiki/Walter_Worde",
       "items": [
-        {"gid": 798, "price": 20},
-        {"gid": 809, "price": 20},
-        {"gid": 686, "price": 20},
-        {"gid": 683, "price": 20},
-        {"gid": 806, "price": 20},
-        {"gid": 802, "price": 20},
-        {"gid": 799, "price": 60},
-        {"gid": 811, "price": 60},
-        {"gid": 815, "price": 60},
-        {"gid": 795, "price": 60},
-        {"gid": 807, "price": 60},
-        {"gid": 803, "price": 60},
-        {"gid": 800, "price": 140},
-        {"gid": 812, "price": 140},
-        {"gid": 816, "price": 140},
-        {"gid": 796, "price": 140},
-        {"gid": 808, "price": 140},
-        {"gid": 804, "price": 140},
-        {"gid": 15271, "price": 200},
-        {"gid": 801, "price": 340},
-        {"gid": 814, "price": 340},
-        {"gid": 817, "price": 340},
-        {"gid": 797, "price": 340},
-        {"gid": 810, "price": 340},
-        {"gid": 805, "price": 340},
-        {"gid": 27974, "price": 5000},
-        {"gid": 27987, "price": 5000}
+        {
+          "gid": 798,
+          "price": 20
+        },
+        {
+          "gid": 809,
+          "price": 20
+        },
+        {
+          "gid": 686,
+          "price": 20
+        },
+        {
+          "gid": 683,
+          "price": 20
+        },
+        {
+          "gid": 806,
+          "price": 20
+        },
+        {
+          "gid": 802,
+          "price": 20
+        },
+        {
+          "gid": 799,
+          "price": 60
+        },
+        {
+          "gid": 811,
+          "price": 60
+        },
+        {
+          "gid": 815,
+          "price": 60
+        },
+        {
+          "gid": 795,
+          "price": 60
+        },
+        {
+          "gid": 807,
+          "price": 60
+        },
+        {
+          "gid": 803,
+          "price": 60
+        },
+        {
+          "gid": 800,
+          "price": 140
+        },
+        {
+          "gid": 812,
+          "price": 140
+        },
+        {
+          "gid": 816,
+          "price": 140
+        },
+        {
+          "gid": 796,
+          "price": 140
+        },
+        {
+          "gid": 808,
+          "price": 140
+        },
+        {
+          "gid": 804,
+          "price": 140
+        },
+        {
+          "gid": 15271,
+          "price": 200
+        },
+        {
+          "gid": 801,
+          "price": 340
+        },
+        {
+          "gid": 814,
+          "price": 340
+        },
+        {
+          "gid": 817,
+          "price": 340
+        },
+        {
+          "gid": 797,
+          "price": 340
+        },
+        {
+          "gid": 810,
+          "price": 340
+        },
+        {
+          "gid": 805,
+          "price": 340
+        },
+        {
+          "gid": 27974,
+          "price": 5000
+        },
+        {
+          "gid": 27987,
+          "price": 5000
+        }
       ]
     },
     {
@@ -658,33 +2179,114 @@
       "currency": 13052,
       "source": "https://dofuswiki.fandom.com/wiki/Talky_Walker",
       "items": [
-        {"gid": 798, "price": 20},
-        {"gid": 809, "price": 20},
-        {"gid": 686, "price": 20},
-        {"gid": 683, "price": 20},
-        {"gid": 806, "price": 20},
-        {"gid": 802, "price": 20},
-        {"gid": 799, "price": 60},
-        {"gid": 811, "price": 60},
-        {"gid": 815, "price": 60},
-        {"gid": 795, "price": 60},
-        {"gid": 807, "price": 60},
-        {"gid": 803, "price": 60},
-        {"gid": 800, "price": 140},
-        {"gid": 812, "price": 140},
-        {"gid": 816, "price": 140},
-        {"gid": 796, "price": 140},
-        {"gid": 808, "price": 140},
-        {"gid": 804, "price": 140},
-        {"gid": 15271, "price": 200},
-        {"gid": 801, "price": 340},
-        {"gid": 814, "price": 340},
-        {"gid": 817, "price": 340},
-        {"gid": 797, "price": 340},
-        {"gid": 810, "price": 340},
-        {"gid": 805, "price": 340},
-        {"gid": 27974, "price": 5000},
-        {"gid": 27987, "price": 5000}
+        {
+          "gid": 798,
+          "price": 20
+        },
+        {
+          "gid": 809,
+          "price": 20
+        },
+        {
+          "gid": 686,
+          "price": 20
+        },
+        {
+          "gid": 683,
+          "price": 20
+        },
+        {
+          "gid": 806,
+          "price": 20
+        },
+        {
+          "gid": 802,
+          "price": 20
+        },
+        {
+          "gid": 799,
+          "price": 60
+        },
+        {
+          "gid": 811,
+          "price": 60
+        },
+        {
+          "gid": 815,
+          "price": 60
+        },
+        {
+          "gid": 795,
+          "price": 60
+        },
+        {
+          "gid": 807,
+          "price": 60
+        },
+        {
+          "gid": 803,
+          "price": 60
+        },
+        {
+          "gid": 800,
+          "price": 140
+        },
+        {
+          "gid": 812,
+          "price": 140
+        },
+        {
+          "gid": 816,
+          "price": 140
+        },
+        {
+          "gid": 796,
+          "price": 140
+        },
+        {
+          "gid": 808,
+          "price": 140
+        },
+        {
+          "gid": 804,
+          "price": 140
+        },
+        {
+          "gid": 15271,
+          "price": 200
+        },
+        {
+          "gid": 801,
+          "price": 340
+        },
+        {
+          "gid": 814,
+          "price": 340
+        },
+        {
+          "gid": 817,
+          "price": 340
+        },
+        {
+          "gid": 797,
+          "price": 340
+        },
+        {
+          "gid": 810,
+          "price": 340
+        },
+        {
+          "gid": 805,
+          "price": 340
+        },
+        {
+          "gid": 27974,
+          "price": 5000
+        },
+        {
+          "gid": 27987,
+          "price": 5000
+        }
       ]
     },
     {
@@ -692,8 +2294,16 @@
       "currency": 14635,
       "source": "https://dofuswiki.fandom.com/wiki/Talok",
       "items": [
-        {"gid": 20675, "price": 30, "criterion": "Qf=2042"},
-        {"gid": 20452, "price": 1500, "criterion": "Qf=2042"}
+        {
+          "gid": 20675,
+          "price": 30,
+          "criterion": "Qf=2042"
+        },
+        {
+          "gid": 20452,
+          "price": 1500,
+          "criterion": "Qf=2042"
+        }
       ]
     },
     {
@@ -701,10 +2311,22 @@
       "currency": 0,
       "source": "https://dofuswiki.fandom.com/wiki/Chonayu",
       "items": [
-        {"gid": 23179, "price": 40},
-        {"gid": 7049, "price": 40},
-        {"gid": 7050, "price": 40},
-        {"gid": 23150, "price": 50}
+        {
+          "gid": 23179,
+          "price": 40
+        },
+        {
+          "gid": 7049,
+          "price": 40
+        },
+        {
+          "gid": 7050,
+          "price": 40
+        },
+        {
+          "gid": 23150,
+          "price": 50
+        }
       ]
     },
     {
@@ -712,7 +2334,12 @@
       "currency": 0,
       "source": "https://dofuswiki.fandom.com/wiki/Tanuha_Ping",
       "items": [
-        {"gid": 23334, "price": 1000, "criterion": "PO!23334&Qa=2157", "single": true}
+        {
+          "gid": 23334,
+          "price": 1000,
+          "criterion": "PO!23334&Qa=2157",
+          "single": true
+        }
       ]
     },
     {
@@ -720,11 +2347,27 @@
       "currency": 0,
       "source": "https://dofuswiki.fandom.com/wiki/Niki_Minawa",
       "items": [
-        {"gid": 6765, "price": 4},
-        {"gid": 23732, "price": 80},
-        {"gid": 24057, "price": 80},
-        {"gid": 23822, "price": 200},
-        {"gid": 23823, "price": 2000, "criterion": "Qf=2205"}
+        {
+          "gid": 6765,
+          "price": 4
+        },
+        {
+          "gid": 23732,
+          "price": 80
+        },
+        {
+          "gid": 24057,
+          "price": 80
+        },
+        {
+          "gid": 23822,
+          "price": 200
+        },
+        {
+          "gid": 23823,
+          "price": 2000,
+          "criterion": "Qf=2205"
+        }
       ]
     },
     {
@@ -732,7 +2375,10 @@
       "currency": 0,
       "source": "https://dofuswiki.fandom.com/wiki/Yennefer_Scrapmetal",
       "items": [
-        {"gid": 2090, "price": 20}
+        {
+          "gid": 2090,
+          "price": 20
+        }
       ]
     },
     {
@@ -740,22 +2386,70 @@
       "currency": 26264,
       "source": "https://dofuswiki.fandom.com/wiki/Jykel",
       "items": [
-        {"gid": 26280, "price": 3},
-        {"gid": 26265, "price": 6},
-        {"gid": 26266, "price": 6},
-        {"gid": 26267, "price": 6},
-        {"gid": 26268, "price": 6},
-        {"gid": 26269, "price": 6},
-        {"gid": 26270, "price": 6},
-        {"gid": 26271, "price": 6},
-        {"gid": 26272, "price": 6},
-        {"gid": 26273, "price": 6},
-        {"gid": 26274, "price": 6},
-        {"gid": 26275, "price": 6},
-        {"gid": 26276, "price": 6},
-        {"gid": 26277, "price": 6},
-        {"gid": 26278, "price": 6},
-        {"gid": 26279, "price": 6}
+        {
+          "gid": 26280,
+          "price": 3
+        },
+        {
+          "gid": 26265,
+          "price": 6
+        },
+        {
+          "gid": 26266,
+          "price": 6
+        },
+        {
+          "gid": 26267,
+          "price": 6
+        },
+        {
+          "gid": 26268,
+          "price": 6
+        },
+        {
+          "gid": 26269,
+          "price": 6
+        },
+        {
+          "gid": 26270,
+          "price": 6
+        },
+        {
+          "gid": 26271,
+          "price": 6
+        },
+        {
+          "gid": 26272,
+          "price": 6
+        },
+        {
+          "gid": 26273,
+          "price": 6
+        },
+        {
+          "gid": 26274,
+          "price": 6
+        },
+        {
+          "gid": 26275,
+          "price": 6
+        },
+        {
+          "gid": 26276,
+          "price": 6
+        },
+        {
+          "gid": 26277,
+          "price": 6
+        },
+        {
+          "gid": 26278,
+          "price": 6
+        },
+        {
+          "gid": 26279,
+          "price": 6
+        }
       ]
     },
     {
@@ -763,24 +2457,78 @@
       "currency": 27504,
       "source": "https://dofuswiki.fandom.com/wiki/Tokagecko",
       "items": [
-        {"gid": 27500, "price": 10},
-        {"gid": 27423, "price": 10},
-        {"gid": 27424, "price": 10},
-        {"gid": 27425, "price": 10},
-        {"gid": 27458, "price": 10},
-        {"gid": 27463, "price": 10},
-        {"gid": 27466, "price": 10},
-        {"gid": 27462, "price": 10},
-        {"gid": 27468, "price": 10},
-        {"gid": 27499, "price": 10},
-        {"gid": 27465, "price": 10},
-        {"gid": 27467, "price": 10},
-        {"gid": 27464, "price": 10},
-        {"gid": 27456, "price": 15},
-        {"gid": 27457, "price": 15},
-        {"gid": 27455, "price": 20},
-        {"gid": 27519, "price": 30},
-        {"gid": 27432, "price": 60}
+        {
+          "gid": 27500,
+          "price": 10
+        },
+        {
+          "gid": 27423,
+          "price": 10
+        },
+        {
+          "gid": 27424,
+          "price": 10
+        },
+        {
+          "gid": 27425,
+          "price": 10
+        },
+        {
+          "gid": 27458,
+          "price": 10
+        },
+        {
+          "gid": 27463,
+          "price": 10
+        },
+        {
+          "gid": 27466,
+          "price": 10
+        },
+        {
+          "gid": 27462,
+          "price": 10
+        },
+        {
+          "gid": 27468,
+          "price": 10
+        },
+        {
+          "gid": 27499,
+          "price": 10
+        },
+        {
+          "gid": 27465,
+          "price": 10
+        },
+        {
+          "gid": 27467,
+          "price": 10
+        },
+        {
+          "gid": 27464,
+          "price": 10
+        },
+        {
+          "gid": 27456,
+          "price": 15
+        },
+        {
+          "gid": 27457,
+          "price": 15
+        },
+        {
+          "gid": 27455,
+          "price": 20
+        },
+        {
+          "gid": 27519,
+          "price": 30
+        },
+        {
+          "gid": 27432,
+          "price": 60
+        }
       ]
     },
     {
@@ -788,132 +2536,510 @@
       "currency": 30529,
       "source": "https://dofuswiki.fandom.com/wiki/Loya_Loken",
       "items": [
-        {"gid": 30676, "price": 10},
-        {"gid": 29162, "price": 30},
-        {"gid": 29291, "price": 30},
-        {"gid": 29267, "price": 30},
-        {"gid": 29287, "price": 30},
-        {"gid": 29295, "price": 30},
-        {"gid": 34259, "price": 30},
-        {"gid": 34481, "price": 30},
-        {"gid": 34480, "price": 30},
-        {"gid": 34483, "price": 30},
-        {"gid": 34484, "price": 30},
-        {"gid": 34482, "price": 30},
-        {"gid": 29733, "price": 30},
-        {"gid": 29732, "price": 30},
-        {"gid": 29731, "price": 30},
-        {"gid": 32170, "price": 30},
-        {"gid": 32169, "price": 30},
-        {"gid": 32171, "price": 30},
-        {"gid": 32172, "price": 30},
-        {"gid": 34264, "price": 30},
-        {"gid": 34260, "price": 30},
-        {"gid": 33544, "price": 30},
-        {"gid": 29160, "price": 30},
-        {"gid": 29290, "price": 30},
-        {"gid": 29294, "price": 30},
-        {"gid": 29269, "price": 30},
-        {"gid": 29312, "price": 30},
-        {"gid": 29327, "price": 30},
-        {"gid": 25029, "price": 30},
-        {"gid": 25028, "price": 30},
-        {"gid": 25031, "price": 30},
-        {"gid": 25030, "price": 30},
-        {"gid": 34265, "price": 30},
-        {"gid": 27180, "price": 30},
-        {"gid": 27194, "price": 30},
-        {"gid": 27178, "price": 30},
-        {"gid": 27179, "price": 30},
-        {"gid": 33548, "price": 30},
-        {"gid": 33545, "price": 30},
-        {"gid": 33547, "price": 30},
-        {"gid": 33549, "price": 30},
-        {"gid": 33546, "price": 30},
-        {"gid": 29319, "price": 30},
-        {"gid": 27168, "price": 30},
-        {"gid": 27170, "price": 30},
-        {"gid": 27192, "price": 30},
-        {"gid": 27169, "price": 30},
-        {"gid": 29292, "price": 30},
-        {"gid": 29159, "price": 30},
-        {"gid": 29268, "price": 30},
-        {"gid": 29299, "price": 30},
-        {"gid": 29323, "price": 30},
-        {"gid": 29288, "price": 30},
-        {"gid": 34261, "price": 30},
-        {"gid": 25774, "price": 30},
-        {"gid": 25773, "price": 30},
-        {"gid": 25775, "price": 30},
-        {"gid": 25776, "price": 30},
-        {"gid": 29467, "price": 30},
-        {"gid": 29466, "price": 30},
-        {"gid": 29472, "price": 30},
-        {"gid": 29465, "price": 30},
-        {"gid": 30237, "price": 30},
-        {"gid": 30236, "price": 30},
-        {"gid": 31507, "price": 30},
-        {"gid": 29551, "price": 30},
-        {"gid": 31492, "price": 30},
-        {"gid": 29552, "price": 30},
-        {"gid": 29550, "price": 30},
-        {"gid": 31506, "price": 30},
-        {"gid": 30423, "price": 30},
-        {"gid": 27172, "price": 30},
-        {"gid": 27174, "price": 30},
-        {"gid": 27173, "price": 30},
-        {"gid": 27193, "price": 30},
-        {"gid": 29161, "price": 30},
-        {"gid": 29293, "price": 30},
-        {"gid": 29289, "price": 30},
-        {"gid": 29270, "price": 30},
-        {"gid": 29326, "price": 30},
-        {"gid": 29308, "price": 30},
-        {"gid": 31911, "price": 30},
-        {"gid": 31907, "price": 30},
-        {"gid": 31910, "price": 30},
-        {"gid": 31908, "price": 30},
-        {"gid": 31906, "price": 30},
-        {"gid": 31909, "price": 30},
-        {"gid": 27182, "price": 30},
-        {"gid": 27181, "price": 30},
-        {"gid": 27183, "price": 30},
-        {"gid": 27195, "price": 30},
-        {"gid": 30203, "price": 30},
-        {"gid": 30208, "price": 30},
-        {"gid": 30205, "price": 30},
-        {"gid": 30206, "price": 30},
-        {"gid": 29271, "price": 90},
-        {"gid": 33551, "price": 90},
-        {"gid": 34263, "price": 90},
-        {"gid": 34551, "price": 90},
-        {"gid": 25941, "price": 90},
-        {"gid": 32177, "price": 90},
-        {"gid": 32178, "price": 90},
-        {"gid": 34266, "price": 90},
-        {"gid": 29273, "price": 90},
-        {"gid": 34485, "price": 90},
-        {"gid": 30209, "price": 90},
-        {"gid": 29734, "price": 90},
-        {"gid": 33552, "price": 90},
-        {"gid": 29272, "price": 90},
-        {"gid": 30528, "price": 90},
-        {"gid": 29473, "price": 90},
-        {"gid": 31508, "price": 90},
-        {"gid": 31500, "price": 90},
-        {"gid": 29274, "price": 90},
-        {"gid": 31913, "price": 90},
-        {"gid": 31905, "price": 90},
-        {"gid": 30527, "price": 90},
-        {"gid": 34486, "price": 180},
-        {"gid": 30210, "price": 180},
-        {"gid": 30021, "price": 180},
-        {"gid": 32179, "price": 180},
-        {"gid": 33550, "price": 180},
-        {"gid": 31501, "price": 180},
-        {"gid": 34262, "price": 180},
-        {"gid": 29474, "price": 180},
-        {"gid": 31904, "price": 180}
+        {
+          "gid": 30676,
+          "price": 10
+        },
+        {
+          "gid": 29162,
+          "price": 30
+        },
+        {
+          "gid": 29291,
+          "price": 30
+        },
+        {
+          "gid": 29267,
+          "price": 30
+        },
+        {
+          "gid": 29287,
+          "price": 30
+        },
+        {
+          "gid": 29295,
+          "price": 30
+        },
+        {
+          "gid": 34259,
+          "price": 30
+        },
+        {
+          "gid": 34481,
+          "price": 30
+        },
+        {
+          "gid": 34480,
+          "price": 30
+        },
+        {
+          "gid": 34483,
+          "price": 30
+        },
+        {
+          "gid": 34484,
+          "price": 30
+        },
+        {
+          "gid": 34482,
+          "price": 30
+        },
+        {
+          "gid": 29733,
+          "price": 30
+        },
+        {
+          "gid": 29732,
+          "price": 30
+        },
+        {
+          "gid": 29731,
+          "price": 30
+        },
+        {
+          "gid": 32170,
+          "price": 30
+        },
+        {
+          "gid": 32169,
+          "price": 30
+        },
+        {
+          "gid": 32171,
+          "price": 30
+        },
+        {
+          "gid": 32172,
+          "price": 30
+        },
+        {
+          "gid": 34264,
+          "price": 30
+        },
+        {
+          "gid": 34260,
+          "price": 30
+        },
+        {
+          "gid": 33544,
+          "price": 30
+        },
+        {
+          "gid": 29160,
+          "price": 30
+        },
+        {
+          "gid": 29290,
+          "price": 30
+        },
+        {
+          "gid": 29294,
+          "price": 30
+        },
+        {
+          "gid": 29269,
+          "price": 30
+        },
+        {
+          "gid": 29312,
+          "price": 30
+        },
+        {
+          "gid": 29327,
+          "price": 30
+        },
+        {
+          "gid": 25029,
+          "price": 30
+        },
+        {
+          "gid": 25028,
+          "price": 30
+        },
+        {
+          "gid": 25031,
+          "price": 30
+        },
+        {
+          "gid": 25030,
+          "price": 30
+        },
+        {
+          "gid": 34265,
+          "price": 30
+        },
+        {
+          "gid": 27180,
+          "price": 30
+        },
+        {
+          "gid": 27194,
+          "price": 30
+        },
+        {
+          "gid": 27178,
+          "price": 30
+        },
+        {
+          "gid": 27179,
+          "price": 30
+        },
+        {
+          "gid": 33548,
+          "price": 30
+        },
+        {
+          "gid": 33545,
+          "price": 30
+        },
+        {
+          "gid": 33547,
+          "price": 30
+        },
+        {
+          "gid": 33549,
+          "price": 30
+        },
+        {
+          "gid": 33546,
+          "price": 30
+        },
+        {
+          "gid": 29319,
+          "price": 30
+        },
+        {
+          "gid": 27168,
+          "price": 30
+        },
+        {
+          "gid": 27170,
+          "price": 30
+        },
+        {
+          "gid": 27192,
+          "price": 30
+        },
+        {
+          "gid": 27169,
+          "price": 30
+        },
+        {
+          "gid": 29292,
+          "price": 30
+        },
+        {
+          "gid": 29159,
+          "price": 30
+        },
+        {
+          "gid": 29268,
+          "price": 30
+        },
+        {
+          "gid": 29299,
+          "price": 30
+        },
+        {
+          "gid": 29323,
+          "price": 30
+        },
+        {
+          "gid": 29288,
+          "price": 30
+        },
+        {
+          "gid": 34261,
+          "price": 30
+        },
+        {
+          "gid": 25774,
+          "price": 30
+        },
+        {
+          "gid": 25773,
+          "price": 30
+        },
+        {
+          "gid": 25775,
+          "price": 30
+        },
+        {
+          "gid": 25776,
+          "price": 30
+        },
+        {
+          "gid": 29467,
+          "price": 30
+        },
+        {
+          "gid": 29466,
+          "price": 30
+        },
+        {
+          "gid": 29472,
+          "price": 30
+        },
+        {
+          "gid": 29465,
+          "price": 30
+        },
+        {
+          "gid": 30237,
+          "price": 30
+        },
+        {
+          "gid": 30236,
+          "price": 30
+        },
+        {
+          "gid": 31507,
+          "price": 30
+        },
+        {
+          "gid": 29551,
+          "price": 30
+        },
+        {
+          "gid": 31492,
+          "price": 30
+        },
+        {
+          "gid": 29552,
+          "price": 30
+        },
+        {
+          "gid": 29550,
+          "price": 30
+        },
+        {
+          "gid": 31506,
+          "price": 30
+        },
+        {
+          "gid": 30423,
+          "price": 30
+        },
+        {
+          "gid": 27172,
+          "price": 30
+        },
+        {
+          "gid": 27174,
+          "price": 30
+        },
+        {
+          "gid": 27173,
+          "price": 30
+        },
+        {
+          "gid": 27193,
+          "price": 30
+        },
+        {
+          "gid": 29161,
+          "price": 30
+        },
+        {
+          "gid": 29293,
+          "price": 30
+        },
+        {
+          "gid": 29289,
+          "price": 30
+        },
+        {
+          "gid": 29270,
+          "price": 30
+        },
+        {
+          "gid": 29326,
+          "price": 30
+        },
+        {
+          "gid": 29308,
+          "price": 30
+        },
+        {
+          "gid": 31911,
+          "price": 30
+        },
+        {
+          "gid": 31907,
+          "price": 30
+        },
+        {
+          "gid": 31910,
+          "price": 30
+        },
+        {
+          "gid": 31908,
+          "price": 30
+        },
+        {
+          "gid": 31906,
+          "price": 30
+        },
+        {
+          "gid": 31909,
+          "price": 30
+        },
+        {
+          "gid": 27182,
+          "price": 30
+        },
+        {
+          "gid": 27181,
+          "price": 30
+        },
+        {
+          "gid": 27183,
+          "price": 30
+        },
+        {
+          "gid": 27195,
+          "price": 30
+        },
+        {
+          "gid": 30203,
+          "price": 30
+        },
+        {
+          "gid": 30208,
+          "price": 30
+        },
+        {
+          "gid": 30205,
+          "price": 30
+        },
+        {
+          "gid": 30206,
+          "price": 30
+        },
+        {
+          "gid": 29271,
+          "price": 90
+        },
+        {
+          "gid": 33551,
+          "price": 90
+        },
+        {
+          "gid": 34263,
+          "price": 90
+        },
+        {
+          "gid": 34551,
+          "price": 90
+        },
+        {
+          "gid": 25941,
+          "price": 90
+        },
+        {
+          "gid": 32177,
+          "price": 90
+        },
+        {
+          "gid": 32178,
+          "price": 90
+        },
+        {
+          "gid": 34266,
+          "price": 90
+        },
+        {
+          "gid": 29273,
+          "price": 90
+        },
+        {
+          "gid": 34485,
+          "price": 90
+        },
+        {
+          "gid": 30209,
+          "price": 90
+        },
+        {
+          "gid": 29734,
+          "price": 90
+        },
+        {
+          "gid": 33552,
+          "price": 90
+        },
+        {
+          "gid": 29272,
+          "price": 90
+        },
+        {
+          "gid": 30528,
+          "price": 90
+        },
+        {
+          "gid": 29473,
+          "price": 90
+        },
+        {
+          "gid": 31508,
+          "price": 90
+        },
+        {
+          "gid": 31500,
+          "price": 90
+        },
+        {
+          "gid": 29274,
+          "price": 90
+        },
+        {
+          "gid": 31913,
+          "price": 90
+        },
+        {
+          "gid": 31905,
+          "price": 90
+        },
+        {
+          "gid": 30527,
+          "price": 90
+        },
+        {
+          "gid": 34486,
+          "price": 180
+        },
+        {
+          "gid": 30210,
+          "price": 180
+        },
+        {
+          "gid": 30021,
+          "price": 180
+        },
+        {
+          "gid": 32179,
+          "price": 180
+        },
+        {
+          "gid": 33550,
+          "price": 180
+        },
+        {
+          "gid": 31501,
+          "price": 180
+        },
+        {
+          "gid": 34262,
+          "price": 180
+        },
+        {
+          "gid": 29474,
+          "price": 180
+        },
+        {
+          "gid": 31904,
+          "price": 180
+        }
       ]
     },
     {
@@ -921,13 +3047,34 @@
       "currency": 30853,
       "source": "https://dofuswiki.fandom.com/wiki/Pauly_Gees",
       "items": [
-        {"gid": 30848, "price": 1},
-        {"gid": 30847, "price": 1},
-        {"gid": 30851, "price": 1},
-        {"gid": 30552, "price": 1},
-        {"gid": 30551, "price": 1},
-        {"gid": 30850, "price": 1},
-        {"gid": 30849, "price": 1}
+        {
+          "gid": 30848,
+          "price": 1
+        },
+        {
+          "gid": 30847,
+          "price": 1
+        },
+        {
+          "gid": 30851,
+          "price": 1
+        },
+        {
+          "gid": 30552,
+          "price": 1
+        },
+        {
+          "gid": 30551,
+          "price": 1
+        },
+        {
+          "gid": 30850,
+          "price": 1
+        },
+        {
+          "gid": 30849,
+          "price": 1
+        }
       ]
     },
     {
@@ -935,18 +3082,54 @@
       "currency": 15206,
       "source": "https://dofuswiki.fandom.com/wiki/Collector_Tramshandy",
       "items": [
-        {"gid": 31584, "price": 1},
-        {"gid": 31652, "price": 1},
-        {"gid": 31660, "price": 1},
-        {"gid": 31661, "price": 1},
-        {"gid": 31653, "price": 2},
-        {"gid": 31654, "price": 3},
-        {"gid": 31655, "price": 5},
-        {"gid": 31852, "price": 300},
-        {"gid": 31850, "price": 300},
-        {"gid": 31851, "price": 300},
-        {"gid": 31862, "price": 500},
-        {"gid": 31886, "price": 750}
+        {
+          "gid": 31584,
+          "price": 1
+        },
+        {
+          "gid": 31652,
+          "price": 1
+        },
+        {
+          "gid": 31660,
+          "price": 1
+        },
+        {
+          "gid": 31661,
+          "price": 1
+        },
+        {
+          "gid": 31653,
+          "price": 2
+        },
+        {
+          "gid": 31654,
+          "price": 3
+        },
+        {
+          "gid": 31655,
+          "price": 5
+        },
+        {
+          "gid": 31852,
+          "price": 300
+        },
+        {
+          "gid": 31850,
+          "price": 300
+        },
+        {
+          "gid": 31851,
+          "price": 300
+        },
+        {
+          "gid": 31862,
+          "price": 500
+        },
+        {
+          "gid": 31886,
+          "price": 750
+        }
       ]
     },
     {
@@ -1293,392 +3476,804 @@
     },
     {
       "npc": 240,
-      "items": [{"gid": 1895}],
+      "items": [
+        {
+          "gid": 1895
+        }
+      ],
       "why": "Nek Feubuk, the Feubuk tavern's keeper (actions 1 and 3: he sells and talks), serves its beer: Dofus pour les noobs («On dirait le Sud»): «acheter 1 x Bière du Feubuk à Nek Feubuk»."
     },
     {
       "npc": 5595,
-      "items": [{"gid": 7045, "price": 40}, {"gid": 23179, "price": 40}, {"gid": 23180, "price": 40}, {"gid": 23482, "price": 1000}],
+      "items": [
+        {
+          "gid": 7045,
+          "price": 40
+        },
+        {
+          "gid": 23179,
+          "price": 40
+        },
+        {
+          "gid": 23180,
+          "price": 40
+        },
+        {
+          "gid": 23482,
+          "price": 1000
+        }
+      ],
       "why": "Quest 2152 (DPLN, Au nom de l'Art): «En [20,-29] achetez 1 x Alcool a 99% pour 1 000 kamas a Hintikou», so the keeper also sells the Alcohol 99% (23482), the balm's ingredient, at 1000 kamas. Pantruku, keeper of the Pandazaap tavern [20,-29] (actions 1 and 3: he sells and talks), serves the Pandaburg (7045), the Pandasahi (23179) and the Pandaporo (23180), each at its template price (40). Dofus pour les noobs («À la croisée des mondes»): «La Pandaburg peut s'acheter à la taverne en [20,-29]» and «Pandazahi ou du Pandaporo (achat taverne en [20,-29])». INFERRED: the rest of his catalogue."
     },
     {
       "npc": 81,
       "items": [
-        {"gid": 351, "price": 20}
+        {
+          "gid": 351,
+          "price": 20
+        }
       ],
       "why": "Linda Malibou: catalogue and kama prices transcribed from https://dofuswiki.fandom.com/wiki/Linda_Malibou. Community wiki source; current official stock has not been verified."
     },
     {
       "npc": 115,
       "items": [
-        {"gid": 6765, "price": 4}
+        {
+          "gid": 6765,
+          "price": 4
+        }
       ],
       "why": "Aga Dou: catalogue and kama prices transcribed from https://dofuswiki.fandom.com/wiki/Aga_Dou. Community wiki source; current official stock has not been verified."
     },
     {
       "npc": 127,
       "items": [
-        {"gid": 1717, "price": 50},
-        {"gid": 2173, "price": 50},
-        {"gid": 1716, "price": 50},
-        {"gid": 1715, "price": 50},
-        {"gid": 23121, "price": 100},
-        {"gid": 1512, "price": 150},
-        {"gid": 1625, "price": 150},
-        {"gid": 1567, "price": 150}
+        {
+          "gid": 1717,
+          "price": 50
+        },
+        {
+          "gid": 2173,
+          "price": 50
+        },
+        {
+          "gid": 1716,
+          "price": 50
+        },
+        {
+          "gid": 1715,
+          "price": 50
+        },
+        {
+          "gid": 23121,
+          "price": 100
+        },
+        {
+          "gid": 1512,
+          "price": 150
+        },
+        {
+          "gid": 1625,
+          "price": 150
+        },
+        {
+          "gid": 1567,
+          "price": 150
+        }
       ],
       "why": "Harry Stottel: catalogue and kama prices transcribed from https://dofuswiki.fandom.com/wiki/Harry_Stottel. Community wiki source; current official stock has not been verified."
     },
     {
       "npc": 163,
       "items": [
-        {"gid": 6662, "price": 100},
-        {"gid": 6660, "price": 100}
+        {
+          "gid": 6662,
+          "price": 100
+        },
+        {
+          "gid": 6660,
+          "price": 100
+        }
       ],
       "why": "Priest: catalogue and kama prices transcribed from https://dofuswiki.fandom.com/wiki/Priest. Community wiki source; current official stock has not been verified."
     },
     {
       "npc": 166,
       "items": [
-        {"gid": 1459, "price": 5},
-        {"gid": 1460, "price": 10},
-        {"gid": 1468, "price": 100}
+        {
+          "gid": 1459,
+          "price": 5
+        },
+        {
+          "gid": 1460,
+          "price": 10
+        },
+        {
+          "gid": 1468,
+          "price": 100
+        }
       ],
       "why": "Uba Tesse: catalogue and kama prices transcribed from https://dofuswiki.fandom.com/wiki/Uba_Tesse. Community wiki source; current official stock has not been verified."
     },
     {
       "npc": 176,
       "items": [
-        {"gid": 1572, "price": 100},
-        {"gid": 1634, "price": 100},
-        {"gid": 1567, "price": 150}
+        {
+          "gid": 1572,
+          "price": 100
+        },
+        {
+          "gid": 1634,
+          "price": 100
+        },
+        {
+          "gid": 1567,
+          "price": 150
+        }
       ],
       "why": "Hel Munster: catalogue and kama prices transcribed from https://dofuswiki.fandom.com/wiki/Hel_Munster. Community wiki source; current official stock has not been verified."
     },
     {
       "npc": 201,
       "items": [
-        {"gid": 1459, "price": 5},
-        {"gid": 1460, "price": 10},
-        {"gid": 1468, "price": 100}
+        {
+          "gid": 1459,
+          "price": 5
+        },
+        {
+          "gid": 1460,
+          "price": 10
+        },
+        {
+          "gid": 1468,
+          "price": 100
+        }
       ],
       "why": "Larry Poller: catalogue and kama prices transcribed from https://dofuswiki.fandom.com/wiki/Larry_Poller. Community wiki source; current official stock has not been verified."
     },
     {
       "npc": 221,
       "items": [
-        {"gid": 6601, "price": 1}
+        {
+          "gid": 6601,
+          "price": 1
+        }
       ],
       "why": "Moob Tsinhcetoryp: catalogue and kama prices transcribed from https://dofuswiki.fandom.com/wiki/Moob_Tsinhcetoryp. Community wiki source; current official stock has not been verified."
     },
     {
       "npc": 236,
       "items": [
-        {"gid": 6765, "price": 4}
+        {
+          "gid": 6765,
+          "price": 4
+        }
       ],
       "why": "Connie Vini: catalogue and kama prices transcribed from https://dofuswiki.fandom.com/wiki/Connie_Vini. Community wiki source; current official stock has not been verified."
     },
     {
       "npc": 244,
       "items": [
-        {"gid": 2085, "price": 20}
+        {
+          "gid": 2085,
+          "price": 20
+        }
       ],
       "why": "Kikim Indabutt: catalogue and kama prices transcribed from https://dofuswiki.fandom.com/wiki/Kikim_Indabutt. Community wiki source; current official stock has not been verified."
     },
     {
       "npc": 280,
       "items": [
-        {"gid": 1459, "price": 5},
-        {"gid": 1460, "price": 10},
-        {"gid": 1468, "price": 100}
+        {
+          "gid": 1459,
+          "price": 5
+        },
+        {
+          "gid": 1460,
+          "price": 10
+        },
+        {
+          "gid": 1468,
+          "price": 100
+        }
       ],
       "why": "Sotsiah Peh: catalogue and kama prices transcribed from https://dofuswiki.fandom.com/wiki/Sotsiah_Peh. Community wiki source; current official stock has not been verified."
     },
     {
       "npc": 293,
       "items": [
-        {"gid": 2086, "price": 20}
+        {
+          "gid": 2086,
+          "price": 20
+        }
       ],
       "why": "Agatha Atyusirvis: catalogue and kama prices transcribed from https://dofuswiki.fandom.com/wiki/Agatha_Atyusirvis. Community wiki source; current official stock has not been verified."
     },
     {
       "npc": 295,
       "items": [
-        {"gid": 2089, "price": 20}
+        {
+          "gid": 2089,
+          "price": 20
+        }
       ],
       "why": "Chef Pinchaut: catalogue and kama prices transcribed from https://dofuswiki.fandom.com/wiki/Chef_Pinchaut. Community wiki source; current official stock has not been verified."
     },
     {
       "npc": 312,
       "items": [
-        {"gid": 2044, "price": 20}
+        {
+          "gid": 2044,
+          "price": 20
+        }
       ],
       "why": "Burnd Nettik: catalogue and kama prices transcribed from https://dofuswiki.fandom.com/wiki/Burnd_Nettik. Community wiki source; current official stock has not been verified."
     },
     {
       "npc": 322,
       "items": [
-        {"gid": 16840, "price": 20}
+        {
+          "gid": 16840,
+          "price": 20
+        }
       ],
       "why": "Kro Burk: catalogue and kama prices transcribed from https://dofuswiki.fandom.com/wiki/Kro_Burk. Community wiki source; current official stock has not been verified."
     },
     {
       "npc": 326,
       "items": [
-        {"gid": 16839, "price": 20}
+        {
+          "gid": 16839,
+          "price": 20
+        }
       ],
       "why": "Malicia Misery: catalogue and kama prices transcribed from https://dofuswiki.fandom.com/wiki/Malicia_Misery. Community wiki source; current official stock has not been verified."
     },
     {
       "npc": 328,
       "items": [
-        {"gid": 16837, "price": 20}
+        {
+          "gid": 16837,
+          "price": 20
+        }
       ],
       "why": "Alcey Itoevrywoan: catalogue and kama prices transcribed from https://dofuswiki.fandom.com/wiki/Alcey_Itoevrywoan. Community wiki source; current official stock has not been verified."
     },
     {
       "npc": 502,
       "items": [
-        {"gid": 6765, "price": 4}
+        {
+          "gid": 6765,
+          "price": 4
+        }
       ],
       "why": "Seth Sourcet: catalogue and kama prices transcribed from https://dofuswiki.fandom.com/wiki/Seth_Sourcet. Community wiki source; current official stock has not been verified."
     },
     {
       "npc": 681,
       "items": [
-        {"gid": 7149, "price": 200},
-        {"gid": 7147, "price": 200},
-        {"gid": 7148, "price": 200}
+        {
+          "gid": 7149,
+          "price": 200
+        },
+        {
+          "gid": 7147,
+          "price": 200
+        },
+        {
+          "gid": 7148,
+          "price": 200
+        }
       ],
       "why": "Stayfun Bonnawa: catalogue and kama prices transcribed from https://dofuswiki.fandom.com/wiki/Stayfun_Bonnawa. Community wiki source; current official stock has not been verified."
     },
     {
       "npc": 704,
       "items": [
-        {"gid": 7363, "price": 50},
-        {"gid": 7366, "price": 50},
-        {"gid": 8011, "price": 50},
-        {"gid": 7362, "price": 50},
-        {"gid": 7364, "price": 50},
-        {"gid": 7365, "price": 50},
-        {"gid": 7360, "price": 50},
-        {"gid": 7371, "price": 50},
-        {"gid": 7361, "price": 50},
-        {"gid": 7359, "price": 50},
-        {"gid": 23207, "price": 50},
-        {"gid": 7372, "price": 50}
+        {
+          "gid": 7363,
+          "price": 50
+        },
+        {
+          "gid": 7366,
+          "price": 50
+        },
+        {
+          "gid": 8011,
+          "price": 50
+        },
+        {
+          "gid": 7362,
+          "price": 50
+        },
+        {
+          "gid": 7364,
+          "price": 50
+        },
+        {
+          "gid": 7365,
+          "price": 50
+        },
+        {
+          "gid": 7360,
+          "price": 50
+        },
+        {
+          "gid": 7371,
+          "price": 50
+        },
+        {
+          "gid": 7361,
+          "price": 50
+        },
+        {
+          "gid": 7359,
+          "price": 50
+        },
+        {
+          "gid": 23207,
+          "price": 50
+        },
+        {
+          "gid": 7372,
+          "price": 50
+        }
       ],
       "why": "Dick Kerboo Brandtawa: catalogue and kama prices transcribed from https://dofuswiki.fandom.com/wiki/Dick_Kerboo_Brandtawa. Community wiki source; current official stock has not been verified."
     },
     {
       "npc": 711,
       "items": [
-        {"gid": 7517, "price": 20}
+        {
+          "gid": 7517,
+          "price": 20
+        }
       ],
       "why": "Ripate Inkeeper: catalogue and kama prices transcribed from https://dofuswiki.fandom.com/wiki/Ripate_Inkeeper. Community wiki source; current official stock has not been verified."
     },
     {
       "npc": 730,
       "items": [
-        {"gid": 7366, "price": 50},
-        {"gid": 8011, "price": 50}
+        {
+          "gid": 7366,
+          "price": 50
+        },
+        {
+          "gid": 8011,
+          "price": 50
+        }
       ],
       "why": "Virgil Onamaz: catalogue and kama prices transcribed from https://dofuswiki.fandom.com/wiki/Virgil_Onamaz. Community wiki source; current official stock has not been verified."
     },
     {
       "npc": 771,
       "items": [
-        {"gid": 7799, "price": 1000}
+        {
+          "gid": 7799,
+          "price": 1000
+        }
       ],
       "why": "Smakko: catalogue and kama prices transcribed from https://dofuswiki.fandom.com/wiki/Smakko. Community wiki source; current official stock has not been verified."
     },
     {
       "npc": 825,
       "items": [
-        {"gid": 20799, "price": 200},
-        {"gid": 6670, "price": 300}
+        {
+          "gid": 20799,
+          "price": 200
+        },
+        {
+          "gid": 6670,
+          "price": 300
+        }
       ],
       "why": "Gordo McRamsay: catalogue and kama prices transcribed from https://dofuswiki.fandom.com/wiki/Gordo_McRamsay. Community wiki source; current official stock has not been verified."
     },
     {
       "npc": 1244,
       "items": [
-        {"gid": 11370, "price": 2}
+        {
+          "gid": 11370,
+          "price": 2
+        }
       ],
       "why": "Walter Aygo: catalogue and kama prices transcribed from https://dofuswiki.fandom.com/wiki/Walter_Aygo. Community wiki source; current official stock has not been verified."
     },
     {
       "npc": 1260,
       "items": [
-        {"gid": 1459, "price": 5},
-        {"gid": 1460, "price": 10},
-        {"gid": 1468, "price": 100}
+        {
+          "gid": 1459,
+          "price": 5
+        },
+        {
+          "gid": 1460,
+          "price": 10
+        },
+        {
+          "gid": 1468,
+          "price": 100
+        }
       ],
       "why": "Jon Burrowman: catalogue and kama prices transcribed from https://dofuswiki.fandom.com/wiki/Jon_Burrowman. Community wiki source; current official stock has not been verified."
     },
     {
       "npc": 1272,
       "items": [
-        {"gid": 6765, "price": 4},
-        {"gid": 11568, "price": 10},
-        {"gid": 1334, "price": 1000}
+        {
+          "gid": 6765,
+          "price": 4
+        },
+        {
+          "gid": 11568,
+          "price": 10
+        },
+        {
+          "gid": 1334,
+          "price": 1000
+        }
       ],
       "why": "Ernest Laye: catalogue and kama prices transcribed from https://dofuswiki.fandom.com/wiki/Ernest_Laye. Community wiki source; current official stock has not been verified."
     },
     {
       "npc": 1447,
       "items": [
-        {"gid": 12585, "price": 49},
-        {"gid": 12589, "price": 49},
-        {"gid": 12584, "price": 99},
-        {"gid": 12582, "price": 99},
-        {"gid": 12583, "price": 99},
-        {"gid": 12586, "price": 199},
-        {"gid": 12587, "price": 199}
+        {
+          "gid": 12585,
+          "price": 49
+        },
+        {
+          "gid": 12589,
+          "price": 49
+        },
+        {
+          "gid": 12584,
+          "price": 99
+        },
+        {
+          "gid": 12582,
+          "price": 99
+        },
+        {
+          "gid": 12583,
+          "price": 99
+        },
+        {
+          "gid": 12586,
+          "price": 199
+        },
+        {
+          "gid": 12587,
+          "price": 199
+        }
       ],
       "why": "Ivan Hartvigg: catalogue and kama prices transcribed from https://dofuswiki.fandom.com/wiki/Ivan_Hartvigg. Community wiki source; current official stock has not been verified."
     },
     {
       "npc": 1590,
       "items": [
-        {"gid": 7363, "price": 50},
-        {"gid": 7366, "price": 50},
-        {"gid": 8011, "price": 50},
-        {"gid": 7362, "price": 50},
-        {"gid": 7364, "price": 50},
-        {"gid": 7365, "price": 50},
-        {"gid": 7360, "price": 50},
-        {"gid": 7371, "price": 50},
-        {"gid": 7361, "price": 50},
-        {"gid": 7359, "price": 50},
-        {"gid": 7372, "price": 50},
-        {"gid": 12772, "price": 2000},
-        {"gid": 12773, "price": 2000}
+        {
+          "gid": 7363,
+          "price": 50
+        },
+        {
+          "gid": 7366,
+          "price": 50
+        },
+        {
+          "gid": 8011,
+          "price": 50
+        },
+        {
+          "gid": 7362,
+          "price": 50
+        },
+        {
+          "gid": 7364,
+          "price": 50
+        },
+        {
+          "gid": 7365,
+          "price": 50
+        },
+        {
+          "gid": 7360,
+          "price": 50
+        },
+        {
+          "gid": 7371,
+          "price": 50
+        },
+        {
+          "gid": 7361,
+          "price": 50
+        },
+        {
+          "gid": 7359,
+          "price": 50
+        },
+        {
+          "gid": 7372,
+          "price": 50
+        },
+        {
+          "gid": 12772,
+          "price": 2000
+        },
+        {
+          "gid": 12773,
+          "price": 2000
+        }
       ],
       "why": "Doctor Hoo: catalogue and kama prices transcribed from https://dofuswiki.fandom.com/wiki/Doctor_Hoo. Community wiki source; current official stock has not been verified."
     },
     {
       "npc": 1600,
       "items": [
-        {"gid": 6765, "price": 4}
+        {
+          "gid": 6765,
+          "price": 4
+        }
       ],
       "why": "Jake Combes: catalogue and kama prices transcribed from https://dofuswiki.fandom.com/wiki/Jake_Combes. Community wiki source; current official stock has not been verified."
     },
     {
       "npc": 2488,
       "items": [
-        {"gid": 15577, "price": 60}
+        {
+          "gid": 15577,
+          "price": 60
+        }
       ],
       "why": "Sevrain the Torturer: catalogue and kama prices transcribed from https://dofuswiki.fandom.com/wiki/Sevrain_the_Torturer. Community wiki source; current official stock has not been verified."
     },
     {
       "npc": 3517,
       "items": [
-        {"gid": 18535, "price": 20}
+        {
+          "gid": 18535,
+          "price": 20
+        }
       ],
       "why": "Ovee Haych: catalogue and kama prices transcribed from https://dofuswiki.fandom.com/wiki/Ovee_Haych. Community wiki source; current official stock has not been verified."
     },
     {
       "npc": 3627,
       "items": [
-        {"gid": 18536, "price": 20}
+        {
+          "gid": 18536,
+          "price": 20
+        }
       ],
       "why": "Pikmama: catalogue and kama prices transcribed from https://dofuswiki.fandom.com/wiki/Pikmama. Community wiki source; current official stock has not been verified."
     },
     {
       "npc": 3865,
       "items": [
-        {"gid": 18811, "price": 20}
+        {
+          "gid": 18811,
+          "price": 20
+        }
       ],
       "why": "Drenba: catalogue and kama prices transcribed from https://dofuswiki.fandom.com/wiki/Drenba. Community wiki source; current official stock has not been verified."
     },
     {
       "npc": 3877,
       "items": [
-        {"gid": 18810, "price": 20}
+        {
+          "gid": 18810,
+          "price": 20
+        }
       ],
       "why": "Metally Cutey: catalogue and kama prices transcribed from https://dofuswiki.fandom.com/wiki/Metally_Cutey. Community wiki source; current official stock has not been verified."
     },
     {
       "npc": 4310,
       "items": [
-        {"gid": 7363, "price": 50},
-        {"gid": 7362, "price": 50},
-        {"gid": 7364, "price": 50},
-        {"gid": 7365, "price": 50},
-        {"gid": 7360, "price": 50},
-        {"gid": 7371, "price": 50},
-        {"gid": 7361, "price": 50},
-        {"gid": 7359, "price": 50},
-        {"gid": 19701, "price": 50},
-        {"gid": 7372, "price": 50},
-        {"gid": 20038, "price": 500},
-        {"gid": 20328, "price": 500},
-        {"gid": 20329, "price": 500},
-        {"gid": 20039, "price": 500},
-        {"gid": 20764, "price": 1000}
+        {
+          "gid": 7363,
+          "price": 50
+        },
+        {
+          "gid": 7362,
+          "price": 50
+        },
+        {
+          "gid": 7364,
+          "price": 50
+        },
+        {
+          "gid": 7365,
+          "price": 50
+        },
+        {
+          "gid": 7360,
+          "price": 50
+        },
+        {
+          "gid": 7371,
+          "price": 50
+        },
+        {
+          "gid": 7361,
+          "price": 50
+        },
+        {
+          "gid": 7359,
+          "price": 50
+        },
+        {
+          "gid": 19701,
+          "price": 50
+        },
+        {
+          "gid": 7372,
+          "price": 50
+        },
+        {
+          "gid": 20038,
+          "price": 500
+        },
+        {
+          "gid": 20328,
+          "price": 500
+        },
+        {
+          "gid": 20329,
+          "price": 500
+        },
+        {
+          "gid": 20039,
+          "price": 500
+        },
+        {
+          "gid": 20764,
+          "price": 1000
+        }
       ],
       "why": "Aisling: catalogue and kama prices transcribed from https://dofuswiki.fandom.com/wiki/Aisling. Community wiki source; current official stock has not been verified."
     },
     {
       "npc": 4344,
       "items": [
-        {"gid": 1459, "price": 5},
-        {"gid": 1460, "price": 10},
-        {"gid": 1468, "price": 100}
+        {
+          "gid": 1459,
+          "price": 5
+        },
+        {
+          "gid": 1460,
+          "price": 10
+        },
+        {
+          "gid": 1468,
+          "price": 100
+        }
       ],
       "why": "Dragonsly: catalogue and kama prices transcribed from https://dofuswiki.fandom.com/wiki/Dragonsly. Community wiki source; current official stock has not been verified."
     },
     {
       "npc": 4353,
       "items": [
-        {"gid": 1339, "price": 1000},
-        {"gid": 1324, "price": 1000}
+        {
+          "gid": 1339,
+          "price": 1000
+        },
+        {
+          "gid": 1324,
+          "price": 1000
+        }
       ],
       "why": "Sirea: catalogue and kama prices transcribed from https://dofuswiki.fandom.com/wiki/Sirea. Community wiki source; current official stock has not been verified."
     },
     {
       "npc": 4361,
       "items": [
-        {"gid": 6765, "price": 4},
-        {"gid": 6857, "price": 40}
+        {
+          "gid": 6765,
+          "price": 4
+        },
+        {
+          "gid": 6857,
+          "price": 40
+        }
       ],
       "why": "Tek Abir: catalogue and kama prices transcribed from https://dofuswiki.fandom.com/wiki/Tek_Abir. Community wiki source; current official stock has not been verified."
     },
     {
       "npc": 4504,
       "items": [
-        {"gid": 19962, "price": 100},
-        {"gid": 19961, "price": 200},
-        {"gid": 20020, "price": 500},
-        {"gid": 19954, "price": 1000}
+        {
+          "gid": 19962,
+          "price": 100
+        },
+        {
+          "gid": 19961,
+          "price": 200
+        },
+        {
+          "gid": 20020,
+          "price": 500
+        },
+        {
+          "gid": 19954,
+          "price": 1000
+        }
       ],
       "why": "Lambik: catalogue and kama prices transcribed from https://dofuswiki.fandom.com/wiki/Lambik. Community wiki source; current official stock has not been verified."
     },
     {
       "npc": 5992,
       "items": [
-        {"gid": 7047, "price": 20, "criterion": "PG=12"},
-        {"gid": 7055, "price": 20},
-        {"gid": 23180, "price": 40},
-        {"gid": 23179, "price": 40},
-        {"gid": 23972, "price": 100},
-        {"gid": 24007, "price": 200},
-        {"gid": 7053, "price": 200, "criterion": "Qf=2406"},
-        {"gid": 24008, "price": 2000},
-        {"gid": 23844, "price": 2000, "criterion": "Qf=2158"},
-        {"gid": 24021, "price": 2000, "criterion": "Qa=2200|Qf=2200"}
+        {
+          "gid": 7047,
+          "price": 20,
+          "criterion": "PG=12"
+        },
+        {
+          "gid": 7055,
+          "price": 20
+        },
+        {
+          "gid": 23180,
+          "price": 40
+        },
+        {
+          "gid": 23179,
+          "price": 40
+        },
+        {
+          "gid": 23972,
+          "price": 100
+        },
+        {
+          "gid": 24007,
+          "price": 200
+        },
+        {
+          "gid": 7053,
+          "price": 200,
+          "criterion": "Qf=2406"
+        },
+        {
+          "gid": 24008,
+          "price": 2000
+        },
+        {
+          "gid": 23844,
+          "price": 2000,
+          "criterion": "Qf=2158"
+        },
+        {
+          "gid": 24021,
+          "price": 2000,
+          "criterion": "Qa=2200|Qf=2200"
+        }
       ],
       "why": "Urakoru: catalogue and kama prices transcribed from https://dofuswiki.fandom.com/wiki/Urakoru. Community wiki source; current official stock has not been verified."
     },
     {
       "npc": 6383,
       "items": [
-        {"gid": 7934, "price": 10},
-        {"gid": 10678, "price": 10},
-        {"gid": 7879, "price": 10},
-        {"gid": 12772, "price": 2000},
-        {"gid": 12773, "price": 2000}
+        {
+          "gid": 7934,
+          "price": 10
+        },
+        {
+          "gid": 10678,
+          "price": 10
+        },
+        {
+          "gid": 7879,
+          "price": 10
+        },
+        {
+          "gid": 12772,
+          "price": 2000
+        },
+        {
+          "gid": 12773,
+          "price": 2000
+        }
       ],
       "why": "Liam Nesswiltee: catalogue and kama prices transcribed from https://dofuswiki.fandom.com/wiki/Liam_Nesswiltee. Community wiki source; current official stock has not been verified."
     },
@@ -1686,142 +4281,581 @@
       "npc": 1511,
       "currency": 12736,
       "items": [
-        {"gid": 12737, "price": 10, "criterion": "KL>18|PL>49"},
-        {"gid": 20125, "price": 100},
-        {"gid": 12738, "price": 100, "criterion": "KL>30|PL>99"},
-        {"gid": 29444, "price": 500, "criterion": "KL>36|PL>149"},
-        {"gid": 14871, "price": 1000, "criterion": "KL>18|PL>49"},
-        {"gid": 12326, "price": 1000, "criterion": "KL>18|PL>49"},
-        {"gid": 12324, "price": 1000, "criterion": "KL>18|PL>49"},
-        {"gid": 684, "price": 1000},
-        {"gid": 12740, "price": 1000, "criterion": "KL>38|PL>189"},
-        {"gid": 20384, "price": 2000, "criterion": "KL>30|PL>99"},
-        {"gid": 20138, "price": 2000},
-        {"gid": 25981, "price": 2000, "criterion": "KL>18"},
-        {"gid": 14873, "price": 3000, "criterion": "KL>38|PL>149"},
-        {"gid": 25990, "price": 3000, "criterion": "KL>18"},
-        {"gid": 13420, "price": 4000, "criterion": "KL>38|PL>149"},
-        {"gid": 13418, "price": 4000, "criterion": "KL>38|PL>149"},
-        {"gid": 13422, "price": 4000, "criterion": "KL>38|PL>149"},
-        {"gid": 13419, "price": 4000, "criterion": "KL>38|PL>149"},
-        {"gid": 25979, "price": 4000, "criterion": "KL>18"},
-        {"gid": 13421, "price": 5000, "criterion": "KL>38|PL>149"},
-        {"gid": 25978, "price": 6000, "criterion": "KL>18"},
-        {"gid": 31538, "price": 7500},
-        {"gid": 31894, "price": 7500},
-        {"gid": 32154, "price": 7500},
-        {"gid": 32422, "price": 7500},
-        {"gid": 34402, "price": 7500},
-        {"gid": 30988, "price": 7500},
-        {"gid": 30155, "price": 7500},
-        {"gid": 30151, "price": 7500},
-        {"gid": 30248, "price": 7500},
-        {"gid": 29442, "price": 7500},
-        {"gid": 30246, "price": 7500},
-        {"gid": 29746, "price": 7500},
-        {"gid": 31535, "price": 15000},
-        {"gid": 31536, "price": 15000},
-        {"gid": 31537, "price": 15000},
-        {"gid": 31896, "price": 15000},
-        {"gid": 31897, "price": 15000},
-        {"gid": 31895, "price": 15000},
-        {"gid": 32160, "price": 15000},
-        {"gid": 32156, "price": 15000},
-        {"gid": 32158, "price": 15000},
-        {"gid": 32420, "price": 15000},
-        {"gid": 32421, "price": 15000},
-        {"gid": 32419, "price": 15000},
-        {"gid": 34215, "price": 15000},
-        {"gid": 34217, "price": 15000},
-        {"gid": 34216, "price": 15000},
-        {"gid": 34396, "price": 15000},
-        {"gid": 34398, "price": 15000},
-        {"gid": 34400, "price": 15000},
-        {"gid": 30460, "price": 15000},
-        {"gid": 30459, "price": 15000},
-        {"gid": 30458, "price": 15000},
-        {"gid": 30461, "price": 15000},
-        {"gid": 30152, "price": 15000},
-        {"gid": 30986, "price": 15000},
-        {"gid": 30992, "price": 15000},
-        {"gid": 30987, "price": 15000},
-        {"gid": 30985, "price": 15000},
-        {"gid": 31542, "price": 15000},
-        {"gid": 31898, "price": 15000},
-        {"gid": 32155, "price": 15000},
-        {"gid": 32426, "price": 15000},
-        {"gid": 34222, "price": 15000},
-        {"gid": 34403, "price": 15000},
-        {"gid": 30249, "price": 15000},
-        {"gid": 29443, "price": 15000},
-        {"gid": 30153, "price": 15000},
-        {"gid": 30149, "price": 15000},
-        {"gid": 29436, "price": 15000},
-        {"gid": 29438, "price": 15000},
-        {"gid": 29440, "price": 15000},
-        {"gid": 30247, "price": 15000},
-        {"gid": 29750, "price": 15000},
-        {"gid": 29744, "price": 15000},
-        {"gid": 29743, "price": 15000},
-        {"gid": 29745, "price": 15000},
-        {"gid": 13182, "price": 20000, "criterion": "KL>40"},
-        {"gid": 30156, "price": 30000},
-        {"gid": 30154, "price": 30000},
-        {"gid": 30150, "price": 30000},
-        {"gid": 30990, "price": 30000},
-        {"gid": 30991, "price": 30000},
-        {"gid": 30989, "price": 30000},
-        {"gid": 31539, "price": 30000},
-        {"gid": 31540, "price": 30000},
-        {"gid": 31541, "price": 30000},
-        {"gid": 31900, "price": 30000},
-        {"gid": 31899, "price": 30000},
-        {"gid": 31901, "price": 30000},
-        {"gid": 32161, "price": 30000},
-        {"gid": 32157, "price": 30000},
-        {"gid": 32159, "price": 30000},
-        {"gid": 32424, "price": 30000},
-        {"gid": 32425, "price": 30000},
-        {"gid": 32423, "price": 30000},
-        {"gid": 34219, "price": 30000},
-        {"gid": 34221, "price": 30000},
-        {"gid": 34220, "price": 30000},
-        {"gid": 34397, "price": 30000},
-        {"gid": 34399, "price": 30000},
-        {"gid": 34401, "price": 30000},
-        {"gid": 29437, "price": 30000},
-        {"gid": 29439, "price": 30000},
-        {"gid": 29441, "price": 30000},
-        {"gid": 30464, "price": 30000},
-        {"gid": 30463, "price": 30000},
-        {"gid": 30462, "price": 30000},
-        {"gid": 30465, "price": 30000},
-        {"gid": 29748, "price": 30000},
-        {"gid": 29747, "price": 30000},
-        {"gid": 29749, "price": 30000},
-        {"gid": 19044, "price": 50000, "criterion": "KL>40"},
-        {"gid": 13465, "price": 50000, "criterion": "KL>40"},
-        {"gid": 27969, "price": 50000},
-        {"gid": 27971, "price": 50000},
-        {"gid": 27968, "price": 50000},
-        {"gid": 27967, "price": 50000},
-        {"gid": 27970, "price": 50000},
-        {"gid": 29431, "price": 50000, "criterion": "KL>40"},
-        {"gid": 29430, "price": 50000, "criterion": "KL>40"},
-        {"gid": 13603, "price": 50000, "criterion": "KL>40"},
-        {"gid": 29432, "price": 50000, "criterion": "KL>40"},
-        {"gid": 25293, "price": 50000, "criterion": "KL>40"},
-        {"gid": 29433, "price": 50000, "criterion": "KL>40"},
-        {"gid": 23093, "price": 100000},
-        {"gid": 18558, "price": 200000},
-        {"gid": 21294, "price": 200000},
-        {"gid": 19344, "price": 200000}
+        {
+          "gid": 12737,
+          "price": 10,
+          "criterion": "KL>18|PL>49"
+        },
+        {
+          "gid": 20125,
+          "price": 100
+        },
+        {
+          "gid": 12738,
+          "price": 100,
+          "criterion": "KL>30|PL>99"
+        },
+        {
+          "gid": 29444,
+          "price": 500,
+          "criterion": "KL>36|PL>149"
+        },
+        {
+          "gid": 14871,
+          "price": 1000,
+          "criterion": "KL>18|PL>49"
+        },
+        {
+          "gid": 12326,
+          "price": 1000,
+          "criterion": "KL>18|PL>49"
+        },
+        {
+          "gid": 12324,
+          "price": 1000,
+          "criterion": "KL>18|PL>49"
+        },
+        {
+          "gid": 684,
+          "price": 1000
+        },
+        {
+          "gid": 12740,
+          "price": 1000,
+          "criterion": "KL>38|PL>189"
+        },
+        {
+          "gid": 20384,
+          "price": 2000,
+          "criterion": "KL>30|PL>99"
+        },
+        {
+          "gid": 20138,
+          "price": 2000
+        },
+        {
+          "gid": 25981,
+          "price": 2000,
+          "criterion": "KL>18"
+        },
+        {
+          "gid": 14873,
+          "price": 3000,
+          "criterion": "KL>38|PL>149"
+        },
+        {
+          "gid": 25990,
+          "price": 3000,
+          "criterion": "KL>18"
+        },
+        {
+          "gid": 13420,
+          "price": 4000,
+          "criterion": "KL>38|PL>149"
+        },
+        {
+          "gid": 13418,
+          "price": 4000,
+          "criterion": "KL>38|PL>149"
+        },
+        {
+          "gid": 13422,
+          "price": 4000,
+          "criterion": "KL>38|PL>149"
+        },
+        {
+          "gid": 13419,
+          "price": 4000,
+          "criterion": "KL>38|PL>149"
+        },
+        {
+          "gid": 25979,
+          "price": 4000,
+          "criterion": "KL>18"
+        },
+        {
+          "gid": 13421,
+          "price": 5000,
+          "criterion": "KL>38|PL>149"
+        },
+        {
+          "gid": 25978,
+          "price": 6000,
+          "criterion": "KL>18"
+        },
+        {
+          "gid": 31538,
+          "price": 7500
+        },
+        {
+          "gid": 31894,
+          "price": 7500
+        },
+        {
+          "gid": 32154,
+          "price": 7500
+        },
+        {
+          "gid": 32422,
+          "price": 7500
+        },
+        {
+          "gid": 34402,
+          "price": 7500
+        },
+        {
+          "gid": 30988,
+          "price": 7500
+        },
+        {
+          "gid": 30155,
+          "price": 7500
+        },
+        {
+          "gid": 30151,
+          "price": 7500
+        },
+        {
+          "gid": 30248,
+          "price": 7500
+        },
+        {
+          "gid": 29442,
+          "price": 7500
+        },
+        {
+          "gid": 30246,
+          "price": 7500
+        },
+        {
+          "gid": 29746,
+          "price": 7500
+        },
+        {
+          "gid": 31535,
+          "price": 15000
+        },
+        {
+          "gid": 31536,
+          "price": 15000
+        },
+        {
+          "gid": 31537,
+          "price": 15000
+        },
+        {
+          "gid": 31896,
+          "price": 15000
+        },
+        {
+          "gid": 31897,
+          "price": 15000
+        },
+        {
+          "gid": 31895,
+          "price": 15000
+        },
+        {
+          "gid": 32160,
+          "price": 15000
+        },
+        {
+          "gid": 32156,
+          "price": 15000
+        },
+        {
+          "gid": 32158,
+          "price": 15000
+        },
+        {
+          "gid": 32420,
+          "price": 15000
+        },
+        {
+          "gid": 32421,
+          "price": 15000
+        },
+        {
+          "gid": 32419,
+          "price": 15000
+        },
+        {
+          "gid": 34215,
+          "price": 15000
+        },
+        {
+          "gid": 34217,
+          "price": 15000
+        },
+        {
+          "gid": 34216,
+          "price": 15000
+        },
+        {
+          "gid": 34396,
+          "price": 15000
+        },
+        {
+          "gid": 34398,
+          "price": 15000
+        },
+        {
+          "gid": 34400,
+          "price": 15000
+        },
+        {
+          "gid": 30460,
+          "price": 15000
+        },
+        {
+          "gid": 30459,
+          "price": 15000
+        },
+        {
+          "gid": 30458,
+          "price": 15000
+        },
+        {
+          "gid": 30461,
+          "price": 15000
+        },
+        {
+          "gid": 30152,
+          "price": 15000
+        },
+        {
+          "gid": 30986,
+          "price": 15000
+        },
+        {
+          "gid": 30992,
+          "price": 15000
+        },
+        {
+          "gid": 30987,
+          "price": 15000
+        },
+        {
+          "gid": 30985,
+          "price": 15000
+        },
+        {
+          "gid": 31542,
+          "price": 15000
+        },
+        {
+          "gid": 31898,
+          "price": 15000
+        },
+        {
+          "gid": 32155,
+          "price": 15000
+        },
+        {
+          "gid": 32426,
+          "price": 15000
+        },
+        {
+          "gid": 34222,
+          "price": 15000
+        },
+        {
+          "gid": 34403,
+          "price": 15000
+        },
+        {
+          "gid": 30249,
+          "price": 15000
+        },
+        {
+          "gid": 29443,
+          "price": 15000
+        },
+        {
+          "gid": 30153,
+          "price": 15000
+        },
+        {
+          "gid": 30149,
+          "price": 15000
+        },
+        {
+          "gid": 29436,
+          "price": 15000
+        },
+        {
+          "gid": 29438,
+          "price": 15000
+        },
+        {
+          "gid": 29440,
+          "price": 15000
+        },
+        {
+          "gid": 30247,
+          "price": 15000
+        },
+        {
+          "gid": 29750,
+          "price": 15000
+        },
+        {
+          "gid": 29744,
+          "price": 15000
+        },
+        {
+          "gid": 29743,
+          "price": 15000
+        },
+        {
+          "gid": 29745,
+          "price": 15000
+        },
+        {
+          "gid": 13182,
+          "price": 20000,
+          "criterion": "KL>40"
+        },
+        {
+          "gid": 30156,
+          "price": 30000
+        },
+        {
+          "gid": 30154,
+          "price": 30000
+        },
+        {
+          "gid": 30150,
+          "price": 30000
+        },
+        {
+          "gid": 30990,
+          "price": 30000
+        },
+        {
+          "gid": 30991,
+          "price": 30000
+        },
+        {
+          "gid": 30989,
+          "price": 30000
+        },
+        {
+          "gid": 31539,
+          "price": 30000
+        },
+        {
+          "gid": 31540,
+          "price": 30000
+        },
+        {
+          "gid": 31541,
+          "price": 30000
+        },
+        {
+          "gid": 31900,
+          "price": 30000
+        },
+        {
+          "gid": 31899,
+          "price": 30000
+        },
+        {
+          "gid": 31901,
+          "price": 30000
+        },
+        {
+          "gid": 32161,
+          "price": 30000
+        },
+        {
+          "gid": 32157,
+          "price": 30000
+        },
+        {
+          "gid": 32159,
+          "price": 30000
+        },
+        {
+          "gid": 32424,
+          "price": 30000
+        },
+        {
+          "gid": 32425,
+          "price": 30000
+        },
+        {
+          "gid": 32423,
+          "price": 30000
+        },
+        {
+          "gid": 34219,
+          "price": 30000
+        },
+        {
+          "gid": 34221,
+          "price": 30000
+        },
+        {
+          "gid": 34220,
+          "price": 30000
+        },
+        {
+          "gid": 34397,
+          "price": 30000
+        },
+        {
+          "gid": 34399,
+          "price": 30000
+        },
+        {
+          "gid": 34401,
+          "price": 30000
+        },
+        {
+          "gid": 29437,
+          "price": 30000
+        },
+        {
+          "gid": 29439,
+          "price": 30000
+        },
+        {
+          "gid": 29441,
+          "price": 30000
+        },
+        {
+          "gid": 30464,
+          "price": 30000
+        },
+        {
+          "gid": 30463,
+          "price": 30000
+        },
+        {
+          "gid": 30462,
+          "price": 30000
+        },
+        {
+          "gid": 30465,
+          "price": 30000
+        },
+        {
+          "gid": 29748,
+          "price": 30000
+        },
+        {
+          "gid": 29747,
+          "price": 30000
+        },
+        {
+          "gid": 29749,
+          "price": 30000
+        },
+        {
+          "gid": 19044,
+          "price": 50000,
+          "criterion": "KL>40"
+        },
+        {
+          "gid": 13465,
+          "price": 50000,
+          "criterion": "KL>40"
+        },
+        {
+          "gid": 27969,
+          "price": 50000
+        },
+        {
+          "gid": 27971,
+          "price": 50000
+        },
+        {
+          "gid": 27968,
+          "price": 50000
+        },
+        {
+          "gid": 27967,
+          "price": 50000
+        },
+        {
+          "gid": 27970,
+          "price": 50000
+        },
+        {
+          "gid": 29431,
+          "price": 50000,
+          "criterion": "KL>40"
+        },
+        {
+          "gid": 29430,
+          "price": 50000,
+          "criterion": "KL>40"
+        },
+        {
+          "gid": 13603,
+          "price": 50000,
+          "criterion": "KL>40"
+        },
+        {
+          "gid": 29432,
+          "price": 50000,
+          "criterion": "KL>40"
+        },
+        {
+          "gid": 25293,
+          "price": 50000,
+          "criterion": "KL>40"
+        },
+        {
+          "gid": 29433,
+          "price": 50000,
+          "criterion": "KL>40"
+        },
+        {
+          "gid": 23093,
+          "price": 100000
+        },
+        {
+          "gid": 18558,
+          "price": 200000
+        },
+        {
+          "gid": 21294,
+          "price": 200000
+        },
+        {
+          "gid": 19344,
+          "price": 200000
+        }
       ],
       "source": "https://dofuswiki.fandom.com/wiki/Glad_Yator",
       "why": "Gladis Hadora, the koliseo's token seller (buy action 11 in the client's data), in the back room of the koliseo amphitheatre [-13,-29]: the whole of her stock for Kolichas (12736), the koliseo's victory token, with the wiki's prices and conditions of sale. «League > X» in 1v1, 2v2 or 3v3 is KL (the highest league this season, by its id in datos/koliseo_ligas: Silver III 18, Gold IV 30, Platinum I 36, Platinum III 38, Platinum V 40); «or Level > N» is PL. The Big Wave scroll is 20384, the account-linked one the wiki lists, not 14872."
     },
-  {"npc": 5854, "items": [{"gid": 23595, "price": 2000}, {"gid": 23731, "price": 80}], "why": "Namabiru sells the beer «Dernière pour la route» for 2000 kamas (Dofus pour les noobs, «Jusqu'à leur dernier soupir», Récupérer 1 x Dernière pour la route). INFERRED: which of the two Cemetery Inn maps."},
-  {"npc": 6051, "items": [{"gid": 24056, "price": 100}], "why": "Itamawe sells the Pwimen (24056) needed for the Offering to the Wukang (2201 17045); Dofus pour les noobs («Deux souffles, une inspiration») names him as the seller, no price source: INFERRED 100 kamas."},
+    {
+      "npc": 5854,
+      "items": [
+        {
+          "gid": 23595,
+          "price": 2000
+        },
+        {
+          "gid": 23731,
+          "price": 80
+        }
+      ],
+      "why": "Namabiru sells the beer «Dernière pour la route» for 2000 kamas (Dofus pour les noobs, «Jusqu'à leur dernier soupir», Récupérer 1 x Dernière pour la route). INFERRED: which of the two Cemetery Inn maps."
+    },
+    {
+      "npc": 6051,
+      "items": [
+        {
+          "gid": 24056,
+          "price": 100
+        }
+      ],
+      "why": "Itamawe sells the Pwimen (24056) needed for the Offering to the Wukang (2201 17045); Dofus pour les noobs («Deux souffles, une inspiration») names him as the seller, no price source: INFERRED 100 kamas."
+    },
     {
       "npc": 6851,
       "items": [
@@ -1831,6 +4865,266 @@
         }
       ],
       "why": "Valonia2473/2474 QA reconstruction. Native catalogue owns IDs, text, objectives, templates and rewards. Dialogue edges and supplemental cells are reconstructed, not captured official transitions. Preserve other wares; ten beers cost5000 kamas, no free grant."
+    },
+    {
+      "npc": 9001,
+      "items": [
+        {
+          "gid": 289
+        },
+        {
+          "gid": 303
+        },
+        {
+          "gid": 311
+        },
+        {
+          "gid": 312
+        },
+        {
+          "gid": 421
+        },
+        {
+          "gid": 537
+        },
+        {
+          "gid": 1782
+        },
+        {
+          "gid": 2187
+        },
+        {
+          "gid": 12473
+        },
+        {
+          "gid": 13239
+        },
+        {
+          "gid": 18087
+        },
+        {
+          "gid": 598
+        },
+        {
+          "gid": 400
+        },
+        {
+          "gid": 428
+        },
+        {
+          "gid": 441
+        },
+        {
+          "gid": 473
+        },
+        {
+          "gid": 1844
+        },
+        {
+          "gid": 1757
+        },
+        {
+          "gid": 395
+        },
+        {
+          "gid": 442
+        },
+        {
+          "gid": 476
+        },
+        {
+          "gid": 533
+        },
+        {
+          "gid": 603
+        },
+        {
+          "gid": 1750
+        },
+        {
+          "gid": 380
+        },
+        {
+          "gid": 401
+        },
+        {
+          "gid": 443
+        },
+        {
+          "gid": 460
+        },
+        {
+          "gid": 1794
+        },
+        {
+          "gid": 1805
+        },
+        {
+          "gid": 2358
+        },
+        {
+          "gid": 423
+        },
+        {
+          "gid": 445
+        },
+        {
+          "gid": 471
+        },
+        {
+          "gid": 593
+        },
+        {
+          "gid": 1847
+        },
+        {
+          "gid": 600
+        },
+        {
+          "gid": 2357
+        },
+        {
+          "gid": 27375
+        },
+        {
+          "gid": 444
+        },
+        {
+          "gid": 461
+        },
+        {
+          "gid": 532
+        },
+        {
+          "gid": 594
+        },
+        {
+          "gid": 7018
+        },
+        {
+          "gid": 7032
+        },
+        {
+          "gid": 16461
+        },
+        {
+          "gid": 7013
+        },
+        {
+          "gid": 16463
+        },
+        {
+          "gid": 350
+        },
+        {
+          "gid": 405
+        },
+        {
+          "gid": 474
+        },
+        {
+          "gid": 1801
+        },
+        {
+          "gid": 7059
+        },
+        {
+          "gid": 1784
+        },
+        {
+          "gid": 16488
+        },
+        {
+          "gid": 425
+        },
+        {
+          "gid": 446
+        },
+        {
+          "gid": 449
+        },
+        {
+          "gid": 16385
+        },
+        {
+          "gid": 16465
+        },
+        {
+          "gid": 602
+        },
+        {
+          "gid": 7925
+        },
+        {
+          "gid": 15351
+        },
+        {
+          "gid": 313
+        },
+        {
+          "gid": 472
+        },
+        {
+          "gid": 1779
+        },
+        {
+          "gid": 16387
+        },
+        {
+          "gid": 16454
+        },
+        {
+          "gid": 7016
+        },
+        {
+          "gid": 16467
+        },
+        {
+          "gid": 470
+        },
+        {
+          "gid": 7033
+        },
+        {
+          "gid": 16389
+        },
+        {
+          "gid": 16456
+        },
+        {
+          "gid": 16469
+        },
+        {
+          "gid": 7014
+        },
+        {
+          "gid": 11102
+        },
+        {
+          "gid": 11106
+        },
+        {
+          "gid": 11107
+        },
+        {
+          "gid": 11109
+        },
+        {
+          "gid": 17991
+        },
+        {
+          "gid": 17992
+        },
+        {
+          "gid": 17993
+        },
+        {
+          "gid": 17994
+        },
+        {
+          "gid": 17995
+        }
+      ]
     }
   ]
 }

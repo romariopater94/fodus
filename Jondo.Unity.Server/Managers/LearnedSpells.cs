@@ -113,7 +113,57 @@ namespace Jondo.Unity.Server.Managers
 
         /// <summary>What a character has to draw his spells with: all of them for an administrator.</summary>
         public static IReadOnlyCollection<int> For(long characterId, long accountId)
-            => AdminSpells.Para(accountId) ? OfAdministrator(characterId) : Of(characterId);
+            => AdminSpells.Para(accountId) ? OfAdministrator(characterId)
+                                           : WithoutKills(Of(characterId));
+
+        /// <summary>
+        /// The set with every spell that carries «mata al objetivo» (141) taken out: that spell is
+        /// not for a player, only for whoever administers the server.
+        /// </summary>
+        public static IReadOnlyCollection<int> WithoutKills(IReadOnlyCollection<int> spells)
+        {
+            if (spells == null || spells.Count == 0) return Array.Empty<int>();
+            var sinMatar = new HashSet<int>();
+            foreach (int spell in spells)
+                if (!Kills(spell)) sinMatar.Add(spell);
+            return sinMatar;
+        }
+
+        private static readonly System.Collections.Concurrent.ConcurrentDictionary<int, bool> _kills = new();
+
+        /// <summary>Whether a spell carries the effect that strikes the target down (141).</summary>
+        public static bool Kills(int spell)
+            => _kills.GetOrAdd(spell, id =>
+            {
+                try
+                {
+                    using var connection = Open();
+                    using var command = connection.CreateCommand();
+                    command.CommandText = "SELECT EffectsJson FROM SpellLevels WHERE SpellId = $s;";
+                    command.Parameters.AddWithValue("$s", id);
+                    using var reader = command.ExecuteReader();
+                    while (reader.Read())
+                    {
+                        if (reader.IsDBNull(0)) continue;
+                        var rows = System.Text.Json.JsonDocument.Parse(reader.GetString(0));
+                        foreach (var row in rows.RootElement.EnumerateArray())
+                        {
+                            if (row.ValueKind != System.Text.Json.JsonValueKind.Object) continue;
+                            if (row.TryGetProperty("effectId", out var efecto)
+                                && efecto.TryGetInt32(out int cual) && cual == MataAlObjetivo)
+                                return true;
+                        }
+                    }
+                }
+                catch (Exception ex)
+                {
+                    Console.WriteLine($"[Spells] Could not tell whether {id} strikes down: {ex.Message}");
+                }
+                return false;
+            });
+
+        /// <summary>Effect 141: «Mata al objetivo».</summary>
+        private const int MataAlObjetivo = 141;
 
         /// <summary>
         /// An administrator's set: every spell scrolls and pairs teach, and what the character has

@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using Microsoft.Data.Sqlite;
 
 namespace Jondo.Unity.Server.Managers
 {
@@ -69,6 +70,47 @@ namespace Jondo.Unity.Server.Managers
             }
             lock (_gate) _foods[template] = food;
             return food;
+        }
+
+        private static (int Gid, string Name)[]? _croquettes;
+
+        /// <summary>
+        /// The croquettes that give a power, with the names the player types in .croqueta. Read
+        /// once: the names are the client's own translations, and the ones without a power (or the
+        /// one that gives the legendary status) are not croquettes for this command.
+        /// </summary>
+        public static (int Gid, string Name)[] Croquettes()
+        {
+            lock (_gate)
+            {
+                if (_croquettes != null) return _croquettes;
+                var list = new List<(int Gid, string Name)>();
+                try
+                {
+                    using var connection = new SqliteConnection(DatabaseManager.WorldConnectionString);
+                    connection.Open();
+                    using var command = connection.CreateCommand();
+                    command.CommandText = @"
+                        SELECT i.Id, t.Text FROM ItemTemplates i
+                        JOIN Translations t ON t.Key = CAST(i.NameId AS TEXT)
+                        WHERE instr(lower(t.Text), 'croqueta') > 0
+                           OR instr(lower(t.Text), 'croquette') > 0;";
+                    using var reader = command.ExecuteReader();
+                    while (reader.Read())
+                    {
+                        int gid = reader.GetInt32(0);
+                        string name = reader.GetString(1);
+                        if (FoodOf(gid) is { GivesStatus: false } && !list.Any(c => c.Gid == gid))
+                            list.Add((gid, name));
+                    }
+                }
+                catch (Exception ex)
+                {
+                    Console.WriteLine($"[Legendary pets] Could not list the croquettes: {ex.Message}");
+                }
+                _croquettes = list.OrderBy(c => c.Name).ToArray();
+                return _croquettes;
+            }
         }
 
         public static bool IsPet(int template) => PetTypes.Contains(Mounts.TypeOf(template));

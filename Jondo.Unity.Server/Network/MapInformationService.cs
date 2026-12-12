@@ -89,6 +89,12 @@ internal sealed class MapInformationService(IMapInformationBackend backend)
         await backend.EnterAchievementMapAsync(session, subAreaId);
         await backend.EnterConquestMapAsync(session, subAreaId);
         await backend.EnterLingeringRoomAsync(session);
+
+        // Every entry into a dungeon room, from the door or from the room after a win, says
+        // hello and repeats the live xp bonus (the adventurer's contract).
+        var mazmorra = Managers.DungeonManager.OfRoom(session.MapId);
+        if (mazmorra != null && session.Stream is { } roomStream)
+            await Managers.DungeonContracts.WelcomeAsync(roomStream, mazmorra.Id, session.MapId);
         await backend.RestorePhantomAsync(session);
         await backend.ShowMapStagingAsync(session);
         await backend.PlacePendingBonusItemsAsync(session);

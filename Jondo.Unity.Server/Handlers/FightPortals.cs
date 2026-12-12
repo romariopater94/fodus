@@ -211,7 +211,7 @@ namespace Jondo.Unity.Server.Handlers
 
             int from = traveller.CellId;
             traveller.MoverA(exit.Cell);
-            CarriedFollows(fight, traveller);
+            await CarriedFollowsAsync(fight, traveller);
             await ATodosAsync(fight, CombatActions.Teleport(traveller.Id, traveller.Id, exit.Cell));
             await RefreshPortalsAsync(fight);
             await ATodosAsync(fight, CombatActions.GlyphTriggered(exit.Owner, exit.Id, exit.Cell, traveller.Id, walkedIn: false));
@@ -367,7 +367,7 @@ namespace Jondo.Unity.Server.Handlers
             await ATodosAsync(fight, new Game.SequenceEndEvent(fight.SiguienteAccion(), follower.Id));
             follower.MoverA(best[best.Count - 1]);
             follower.LastFacing = facing;
-            CarriedFollows(fight, follower);
+            await CarriedFollowsAsync(fight, follower);
             Program.LogDebug($"[Fight] {follower.Id} follows {leader.Id}: {best[0]} to {best[best.Count - 1]}.");
             await RefreshPortalsAsync(fight);
         }

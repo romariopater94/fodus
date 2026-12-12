@@ -725,8 +725,9 @@ namespace Jondo.Unity.Server.Handlers
                         };
                 }
 
-                // 1. The rune enters (kcj only: a slotted rune is already on the table).
-                if (directRequestUid.HasValue)
+                // 1. The rune enters (kcj only: a slotted rune is already on the table). A rune
+                // refused by the table of weight does NOT enter, so nothing is announced as added.
+                if (directRequestUid.HasValue && result.Succeeded)
                 {
                     await crafter.SendAsync(WorkshopMessages.Added(WorkshopMessages.Stack(rune!, 1), commission == null));
                     await SendAsync(customer, WorkshopMessages.Added(WorkshopMessages.Stack(rune!, 1), false, remote: true));
@@ -749,7 +750,8 @@ namespace Jondo.Unity.Server.Handlers
                     ? Managers.Almanax.BonusPercent(Managers.Almanax.BonusType.RuneKept,
                                                     Managers.Almanax.Where.AtWork(magus.ParentJobId, bench.SkillId))
                     : 0;
-                bool runeSpent = (kept > 0 && Dice.Next(100) < kept) || await ConsumeAsync(runeOwner, rune, 1);
+                bool runeSpent = !result.Succeeded
+                    || (kept > 0 && Dice.Next(100) < kept) || await ConsumeAsync(runeOwner, rune, 1);
                 if (!runeSpent)
                 {
                     // A rune that could not be spent does nothing to the item.
@@ -757,12 +759,15 @@ namespace Jondo.Unity.Server.Handlers
                     Console.WriteLine($"[Workshop] Rune {rune.Template} could not be spent; the item is left as it was.");
                     return;
                 }
-                await crafter.SendAsync(WorkshopMessages.Removed(runeUid));
-                await SendAsync(customer, WorkshopMessages.Removed(runeUid, remote: true));
+                if (result.Succeeded)
+                {
+                    await crafter.SendAsync(WorkshopMessages.Removed(runeUid));
+                    await SendAsync(customer, WorkshopMessages.Removed(runeUid, remote: true));
+                }
                 if (!directRequestUid.HasValue) bench.RuneSlot = null;
 
                 // 4. So is the signature laid beside it.
-                if (signature != null && signatureOwner != null)
+                if (result.Succeeded && signature != null && signatureOwner != null)
                 {
                     long signatureUid = signature.Uid;
                     await ConsumeAsync(signatureOwner, signature, 1);

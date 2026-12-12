@@ -8,6 +8,7 @@ using System.Threading;
 using System.Threading.Tasks;
 using Jondo.Protocol;
 using Jondo.Unity.Protocol;
+using Game = Jondo.Unity.Protocol.Game;
 using Jondo.Unity.Server.Managers;
 using Jondo.Unity.Server.Network;
 using Jondo.Unity.World.Fights;
@@ -190,6 +191,8 @@ namespace Jondo.Unity.Server.Handlers
                 case ".remove": await RemoveAsync(stream, rest, channel); break;
                 case ".gate": await GateAsync(stream, rest, channel); break;
                 case ".gift": await GiftAsync(stream, rest, channel); break;
+                case ".evolucionar": await EvolucionarAsync(stream, channel); break;
+                case ".croqueta": await CroquetaAsync(stream, rest, channel); break;
             }
         }
 
@@ -1004,6 +1007,90 @@ namespace Jondo.Unity.Server.Handlers
             ActivityJournal.Current.Write("admin.gift", SessionContext.Current.AccountId, target.CharacterId,
                 new { gift = id, account = target.AccountId, gid, quantity });
             await NotifyAsync(stream, T("gift.sent", gid, quantity, target.State.CharacterName), channel, 0);
+        }
+
+        /// <summary>
+        /// ".evolucionar": the legendary status on a pet, the one the croquettes need. The pet
+        /// worn in slot 8 first, otherwise the first pet of the bag.
+        /// </summary>
+        private static async Task EvolucionarAsync(NetworkStream stream, int channel)
+        {
+            if (!await NotInAFightAsync(stream, channel)) return;
+            var session = SessionContext.Current;
+            var worn = Equipment.InSlot(LegendaryPets.PetSlot);
+            var pet = worn != null && LegendaryPets.IsPet(worn.Template)
+                ? worn
+                : Equipment.All.FirstOrDefault(i => i.Position == EquipmentHandler.Bag && LegendaryPets.IsPet(i.Template));
+            if (pet == null)
+            {
+                await NotifyAsync(stream, T("evolucionar.none"), channel, 0);
+                return;
+            }
+            if (LegendaryPets.IsLegendary(pet))
+            {
+                await NotifyAsync(stream, T("evolucionar.already", session.State.CharacterName), channel, 0);
+                return;
+            }
+
+            var effects = pet.Effects.ToList();
+            effects.Add(new Equipment.ItemEffect(LegendaryPets.LegendaryStatus, 0, 0, 0));
+            if (!DatabaseManager.UpdateCharacterItem(session.CharacterId, pet.Uid, pet.Quantity,
+                                                     Forgemagic.Serialize(effects))) return;
+            pet.Effects.Clear();
+            pet.Effects.AddRange(effects);
+            if (Equipment.IsWorn(pet.Position)) Equipment.RememberWorn(pet.Uid, pet.Position, pet.Effects);
+
+            await session.SendAsync(new Game.ObjectModifiedEvent(InventoryMessages.FromCatalogue.InventoryItem(pet)));
+            ActivityJournal.Current.Write("admin.evolved", session.AccountId, session.CharacterId,
+                                          new { pet = pet.Template, uid = pet.Uid });
+            await NotifyAsync(stream, T("evolucionar.result", session.State.CharacterName, pet.Template), channel, 0);
+        }
+
+        /// <summary>
+        /// ".croqueta <name>": the power of an impregnated croquette, given by name instead of
+        /// dropping the item on the pet. The pet must be worn and already legendary.
+        /// </summary>
+        private static async Task CroquetaAsync(NetworkStream stream, string rest, int channel)
+        {
+            string wanted = (rest ?? "").Trim();
+            if (wanted.Length == 0)
+            {
+                await NotifyAsync(stream, Usage(".croqueta"), channel, 0);
+                return;
+            }
+            if (!await NotInAFightAsync(stream, channel)) return;
+
+            var croquettes = LegendaryPets.Croquettes();
+            var match = int.TryParse(wanted, out int gid)
+                ? croquettes.FirstOrDefault(c => c.Gid == gid)
+                : croquettes.FirstOrDefault(c => c.Name.Contains(wanted, StringComparison.OrdinalIgnoreCase));
+            if (match.Gid == 0)
+            {
+                await NotifyAsync(stream, T("croqueta.unknown", wanted), channel, 0);
+                return;
+            }
+
+            var session = SessionContext.Current;
+            var food = LegendaryPets.FoodOf(match.Gid);
+            var pet = Equipment.InSlot(LegendaryPets.PetSlot);
+            string? why = LegendaryPets.WhyNotFeed(pet, food);
+            if (why != null)
+            {
+                await NotifyAsync(stream, T("croqueta.refused", why), channel, 0);
+                return;
+            }
+
+            var fed = LegendaryPets.Fed(pet!.Effects, food);
+            if (!DatabaseManager.UpdateCharacterItem(session.CharacterId, pet.Uid, pet.Quantity,
+                                                     Forgemagic.Serialize(fed))) return;
+            pet.Effects.Clear();
+            pet.Effects.AddRange(fed);
+            Equipment.RememberWorn(pet.Uid, pet.Position, pet.Effects);
+
+            await session.SendAsync(new Game.ObjectModifiedEvent(InventoryMessages.FromCatalogue.InventoryItem(pet)));
+            ActivityJournal.Current.Write("admin.croquette", session.AccountId, session.CharacterId,
+                                          new { gid = match.Gid, name = match.Name });
+            await NotifyAsync(stream, T("croqueta.result", session.State.CharacterName, match.Name), channel, 0);
         }
     }
 }

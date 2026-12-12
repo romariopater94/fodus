@@ -353,11 +353,35 @@ namespace Jondo.Unity.Server.Managers
         /// all worth the same and there was no need to repeat it.
         /// </summary>
         public static long PriceOf(int gid)
-            => _prices.TryGetValue(gid, out long price) ? price : DefaultPrice;
+            => PricePerLevel * Math.Max(1, TemplateLevelOf(gid));
 
-        public static long PriceOf(int npcId, int gid)
-            => _pricedCatalogues.TryGetValue(npcId, out var shop) && shop.TokenGid == 0
-                && shop.Prices.TryGetValue(gid, out long price) ? price : PriceOf(gid);
+        /// <summary>Every catalogue item costs a thousand kamas per level.</summary>
+        public const long PricePerLevel = 1000;
+
+        private static readonly System.Collections.Concurrent.ConcurrentDictionary<int, int> _templateLevels = new();
+
+        /// <summary>The template's level requirement (all 21,748 items carry one), at least 1.</summary>
+        internal static int TemplateLevelOf(int gid) => _templateLevels.GetOrAdd(gid, static gid =>
+        {
+            try
+            {
+                using var connection = new SqliteConnection(DatabaseManager.WorldConnectionString);
+                connection.Open();
+                using var command = connection.CreateCommand();
+                command.CommandText = "SELECT Data FROM ItemTemplates WHERE Id = $gid;";
+                command.Parameters.AddWithValue("$gid", gid);
+                if (command.ExecuteScalar() is not string data) return 1;
+                using var doc = JsonDocument.Parse(data);
+                return doc.RootElement.TryGetProperty("level", out var level) && level.ValueKind == JsonValueKind.Number
+                    && level.TryGetInt32(out int value) ? Math.Max(1, value) : 1;
+            }
+            catch (Exception)
+            {
+                return 1;
+            }
+        });
+
+        public static long PriceOf(int npcId, int gid) => PriceOf(gid);
 
         /// <summary>A vendor buys back at a tenth of the item's own price: «se vend à 30 000k à un PNJ […] 1/10 du prix».</summary>
         public const int BuyBackDivisor = 10;

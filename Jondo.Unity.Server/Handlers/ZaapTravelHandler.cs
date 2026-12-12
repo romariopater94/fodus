@@ -107,6 +107,22 @@ namespace Jondo.Unity.Server.Handlers
                               $"{destinations.Count} destinations.");
         }
 
+        /// <summary>The window from anywhere: the same list, without having to stand on a zaap.</summary>
+        /// <remarks>
+        /// What <c>.zaap</c> opens. The list is the character's, and with discovery off it is the
+        /// whole world's; the source element is null because there is no click to release -- the
+        /// window itself is the answer.
+        /// </remarks>
+        public static async Task OpenAnywhereAsync(GameSession session)
+        {
+            using var scope = SessionContext.Push(session);
+            var destinations = Destinations(session.MapId);
+            long saved = FightHandler.SavePointOf(session.CharacterId).Map;
+            await TravelWindow.ShowAsync(session, 0, saved == 0 ? null : saved, destinations, null, 0);
+            Console.WriteLine($"[Zaap] Opened from a command on map {session.MapId}: " +
+                              $"{destinations.Count} destinations.");
+        }
+
         /// <summary>
         /// The close button. The client sends an empty kla and waits: the window does not close until the
         /// server answers.

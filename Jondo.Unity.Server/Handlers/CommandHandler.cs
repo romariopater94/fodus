@@ -57,6 +57,7 @@ namespace Jondo.Unity.Server.Handlers
                 [".teleport"] = "usage.teleport",
                 [".relative"] = "usage.relative",
                 [".shop"] = "usage.shop",
+                [".zaap"] = "usage.zaap",
                 [".size"] = "usage.size",
                 [".item"] = "usage.item",
                 [".itemset"] = "usage.itemset",
@@ -98,6 +99,10 @@ namespace Jondo.Unity.Server.Handlers
                 [".shutdown"] = "usage.shutdown",
                 [".quest"] = "usage.quest",
                 [".quests"] = "usage.quests",
+                [".contrato"] = "usage.contrato",
+                [".hielo"] = "usage.hielo",
+                [".dung"] = "usage.dung",
+                [".mazmorra"] = "usage.dung",
                 [".energy"] = "usage.energy",
                 [".heal"] = "usage.heal",
                 [".stats"] = "usage.stats",
@@ -106,6 +111,8 @@ namespace Jondo.Unity.Server.Handlers
                 [".gate"] = "usage.gate",
                 [".gift"] = "usage.gift",
                 [".skin"] = "usage.skin",
+                [".evolucionar"] = "usage.evolucionar",
+                [".croqueta"] = "usage.croqueta",
             };
 
         /// <summary>
@@ -137,8 +144,16 @@ namespace Jondo.Unity.Server.Handlers
                 [".dream"] = Roles.Administrador,
                 [".reve"] = Roles.Administrador,
                 [".size"] = Roles.GameMaster,
-                [".shop"] = Roles.GameMaster,
+                // The shop and the zaaps are for everybody: they are doors, not powers.
+                [".shop"] = Roles.Jugador,
+                [".zaap"] = Roles.Jugador,
                 [".gremio"] = Roles.Jugador,
+                // The adventurer's two contracts: any player reads his own progress with them.
+                [".contrato"] = Roles.Jugador,
+                [".hielo"] = Roles.Jugador,
+                // The dungeon window is a door too: everybody opens it.
+                [".dung"] = Roles.Jugador,
+                [".mazmorra"] = Roles.Jugador,
 
                 // Information and moving about, to go and help somebody: a moderator's.
                 [".who"] = Roles.Moderador,
@@ -174,6 +189,8 @@ namespace Jondo.Unity.Server.Handlers
                 // The server itself: an administrator's. Written out although it is the default.
                 // A gift creates any item on an account, like .item: an administrator's.
                 [".gift"] = Roles.Administrador,
+                [".evolucionar"] = Roles.Jugador,
+                [".croqueta"] = Roles.Jugador,
                 [".announce"] = Roles.Administrador,
                 [".save"] = Roles.Administrador,
                 [".reload"] = Roles.Administrador,
@@ -396,12 +413,17 @@ namespace Jondo.Unity.Server.Handlers
                 case ".teleport": await TeleportAsync(stream, rest, channel, accountId); break;
                 case ".relative": await RelativeAsync(stream, rest, channel, accountId); break;
                 case ".shop": await ShopAsync(stream, channel, accountId); break;
+                case ".zaap": await ZaapAsync(stream, rest, channel, accountId); break;
+                case ".dung":
+                case ".mazmorra": await DungeonCommandAsync(stream, rest, channel, accountId); break;
                 case ".size": await SizeAsync(stream, rest, channel, accountId); break;
                 case ".item": await ItemAsync(stream, rest, channel, accountId); break;
                 case ".itemset": await ItemSetAsync(stream, rest, channel, accountId); break;
                 case ".receta": await RecipeAsync(stream, rest, channel, accountId); break;
                 case ".packets": await PacketsAsync(stream, rest, channel, accountId); break;
                 case ".gremio": await GremioAsync(stream, rest, channel, accountId); break;
+                case ".contrato": await Managers.DungeonContracts.StatusAsync(stream, GameState.CharacterId); break;
+                case ".hielo": await Managers.IceDofusContracts.CommandAsync(stream, GameState.CharacterId, rest); break;
                 case ".oficio": await JobAsync(stream, rest, channel, accountId); break;
                 case ".oficios": await AllJobsAsync(stream, rest, channel, accountId); break;
                 case ".forjadios":
@@ -879,6 +901,127 @@ namespace Jondo.Unity.Server.Handlers
         /// on the second, so a tie is not possible; and if another map is populated one day, the command
         /// still takes you where the vendors are without having to be touched.
         /// </summary>
+        /// <summary>
+        /// <c>.dung</c> / <c>.mazmorra</c>: the window with every dungeon, or the travel to one of
+        /// them by its id or by its name. For everybody: it is a door, not a power.
+        /// </summary>
+        private static async Task DungeonCommandAsync(NetworkStream stream, string rest, int channel, long accountId)
+        {
+            if (GameState.IsInFight)
+            {
+                await NotifyAsync(stream, T("teleport.in_fight"), channel, accountId);
+                return;
+            }
+
+            string query = (rest ?? "").Trim();
+            if (query.Length == 0)
+            {
+                var destinations = DungeonTeleporter.Destinations();
+                await Jondo.Protocol.NetworkMessage.WriteFrameAsync(stream,
+                    ConnectionProtocol.Push(Op.Hjj, ConnectionProtocol.BuildZaapList(
+                        0, destinations, Zaapis.Teleporter)));
+                Console.WriteLine($"[DungeonTeleporter] Dungeon list opened (.dung): " +
+                                  $"{destinations.Count} destinations.");
+                await NotifyAsync(stream, T("dungeon.list", destinations.Count), channel, accountId);
+                return;
+            }
+
+            DungeonManager.Dungeon? target = null;
+            if (int.TryParse(query, out int dungId) && DungeonManager.All.TryGetValue(dungId, out var byId))
+            {
+                target = byId;
+            }
+            else
+            {
+                target = DungeonManager.All.Values.FirstOrDefault(
+                    d => d.Name.Contains(query, StringComparison.OrdinalIgnoreCase));
+
+                // A name typed from memory: both sides are stripped of vowels first, so the match
+                // lands on the consonants a name is told apart by.
+                if (target == null)
+                {
+                    string sinVocales = SinVocales(query);
+                    if (sinVocales.Length >= 4)
+                        target = DungeonManager.All.Values.FirstOrDefault(
+                            d => SinVocales(d.Name).Contains(sinVocales, StringComparison.OrdinalIgnoreCase));
+                }
+            }
+
+            // A number that names no dungeon is a MAP: .dung 96338950 goes straight to it.
+            if (target == null && long.TryParse(query, out long mapaSolo)
+                && MapManager.GetMapInfo(mapaSolo) != null)
+            {
+                int celda = await TeleportHandler.ToMapAsync(Network.SessionContext.Current, mapaSolo);
+                await NotifyAsync(stream, celda >= 0
+                    ? T("dungeon.teleport_map", mapaSolo)
+                    : T("teleport.no_such_map", mapaSolo), channel, accountId);
+                return;
+            }
+
+            if (target == null)
+            {
+                await NotifyAsync(stream, T("dungeon.unknown", query), channel, accountId);
+                return;
+            }
+
+            long targetMap = target.EntranceMapId != 0 ? target.EntranceMapId : target.FirstRoom;
+            int celdaEntrada = await TeleportHandler.ToMapAsync(Network.SessionContext.Current, targetMap);
+            await NotifyAsync(stream, celdaEntrada >= 0
+                ? T("dungeon.teleport", target.Name)
+                : T("teleport.no_such_map", targetMap), channel, accountId);
+        }
+
+        /// <summary>A name with its vowels taken out, so a dungeon typed from memory still lands.</summary>
+        private static string SinVocales(string texto)
+        {
+            var normal = texto.Normalize(System.Text.NormalizationForm.FormD);
+            var sb = new System.Text.StringBuilder(normal.Length);
+            foreach (char c in normal)
+            {
+                if ("aeiouAEIOU".IndexOf(c) >= 0) continue;
+                if (char.IsLetter(c)) sb.Append(c);
+            }
+            return sb.ToString();
+        }
+
+        /// <summary>
+        /// <c>.zaap</c>: the zaaps this character may travel to, or the travel itself with an id.
+        ///
+        /// With discovery off (ServerSettings.RequireZaapDiscovery) every zaap in the world is
+        /// open, so this command is both the list and the door for whoever has no window at hand:
+        /// <c>.zaap</c> lists them, <c>.zaap &lt;mapa&gt;</c> goes to one of them.
+        /// </summary>
+        private static async Task ZaapAsync(NetworkStream stream, string rest, int channel, long accountId)
+        {
+            var conocidos = ZaapDiscoveries.KnownMaps(GameState.CharacterId).ToList();
+            string pedido = (rest ?? "").Trim();
+
+            // No argument: the zaap window itself, the one touching a zaap opens, with everything
+            // this character may travel to.
+            if (pedido.Length == 0)
+            {
+                await ZaapTravelHandler.OpenAnywhereAsync(Network.SessionContext.Current);
+                await NotifyAsync(stream, T("zaap.list", conocidos.Count, ""), channel, accountId);
+                return;
+            }
+
+            if (!long.TryParse(pedido, NumberStyles.Integer, CultureInfo.InvariantCulture, out long destino)
+                || !conocidos.Contains(destino))
+            {
+                await NotifyAsync(stream, T("zaap.unknown", pedido), channel, accountId);
+                return;
+            }
+
+            if (GameState.IsInFight)
+            {
+                await NotifyAsync(stream, T("teleport.in_fight"), channel, accountId);
+                return;
+            }
+
+            await TeleportHandler.ToMapAsync(Network.SessionContext.Current, destino);
+            await NotifyAsync(stream, T("zaap.go", destino), channel, accountId);
+        }
+
         private static async Task ShopAsync(NetworkStream stream, int channel, long accountId)
         {
             if (GameState.IsInFight)
@@ -887,12 +1030,9 @@ namespace Jondo.Unity.Server.Handlers
                 return;
             }
 
-            var (mapId, npcs) = DatabaseManager.GetMapWithMostNpcSpawns();
-            if (mapId <= 0)
-            {
-                await NotifyAsync(stream, T("shop.no_npcs"), channel, accountId);
-                return;
-            }
+            // The shop street of the Amakna Village, [-1,0]: the vendors the world carries stand
+            // there and the dofus seller is among them.
+            long mapId = 88212759;
 
             int cell = await TeleportHandler.ToMapAsync(SessionContext.Current, mapId);
             if (cell < 0)
@@ -905,8 +1045,10 @@ namespace Jondo.Unity.Server.Handlers
             string where = info != null
                 ? $"[{info.PosX},{info.PosY}], {SubAreaName(info.SubAreaId)}"
                 : T("shop.unknown_place");
+            await NotifyAsync(stream, T("shop.result", mapId, where, Npcs.OnMap(mapId).Count, cell),
+                              channel, accountId);
 
-            await NotifyAsync(stream, T("shop.result", mapId, where, npcs, cell),
+            await NotifyAsync(stream, T("shop.result", mapId, where, Npcs.OnMap(mapId).Count, cell),
                               channel, accountId);
         }
 

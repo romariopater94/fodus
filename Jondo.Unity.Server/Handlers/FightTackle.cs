@@ -201,7 +201,7 @@ namespace Jondo.Unity.Server.Handlers
             // 185-190.
             bool onAPortal = walked.Count > 1 && PortalCatches(fight, mover, walked[walked.Count - 1]);
             mover.Andar(walked);
-            CarriedFollows(fight, mover);
+            await CarriedFollowsAsync(fight, mover);
             if (onAPortal) await CrossPortalAsync(stream, fight, mover, walkedIn: true);
             else if (walked.Count > 1) await RefreshPortalsAsync(fight);
 

@@ -1342,6 +1342,105 @@ namespace Jondo.Unity.Server.Managers
             return exit != 0 ? exit : dungeon.EntranceMapId;
         }
 
+        /// <summary>
+        /// The base dungeon's id behind an expedition's own, which is the one the adventurer's
+        /// contract asks for: a guild expedition falls with its own id and the contract counts
+        /// the dungeon its name is built from.
+        /// </summary>
+        public static int BaseDeLaExpedicion(int id)
+        {
+            var dungeon = Get(id);
+            if (dungeon == null) return id;
+
+            string? baseName = BaseDeLaExpedicion(dungeon.Name);
+            if (baseName == null) return id;
+
+            foreach (var otro in _byId.Values)
+            {
+                if (otro.Id == id || BaseDeLaExpedicion(otro.Name) != null) continue;
+                if (string.Equals(otro.Name, baseName, StringComparison.OrdinalIgnoreCase))
+                    return otro.Id;
+                if (SoloLetras(otro.Name) == SoloLetras(baseName)) return otro.Id;
+            }
+            return id;
+        }
+
+        /// <summary>
+        /// The base dungeon's name behind an expedition's own, or null when the name is not an
+        /// expedition's. Two of the sixty have no entry of their own to match exactly — «Sala de
+        /// Minotot» against the base's «Sala del Minotot» — which is what the caller's second,
+        /// accentless and article-less pass is for.
+        /// </summary>
+        public static string? BaseDeLaExpedicion(string nombre)
+        {
+            foreach (string prefijo in new[] { "Expedición de Audacia - ", "Expedición de Bravura - ",
+                                               "Expedición - " })
+            {
+                if (nombre.StartsWith(prefijo, StringComparison.Ordinal))
+                    return nombre.Substring(prefijo.Length);
+            }
+            return null;
+        }
+
+        /// <summary>A name as letters only: no accents, no articles, no case, no spaces.</summary>
+        private static string SoloLetras(string texto)
+        {
+            texto = texto.Normalize(System.Text.NormalizationForm.FormD).ToLowerInvariant();
+            var sb = new System.Text.StringBuilder(texto.Length);
+            foreach (char c in texto)
+            {
+                if (System.Globalization.CharUnicodeInfo.GetUnicodeCategory(c)
+                    == System.Globalization.UnicodeCategory.NonSpacingMark) continue;
+                if (!char.IsLetter(c)) continue;
+                sb.Append(c);
+            }
+            string limpio = sb.ToString();
+            foreach (string articulo in new[] { "las", "los", "del", "uno", "una", "de", "la", "el" })
+                limpio = limpio.Replace(articulo, "");
+            return limpio;
+        }
+
+        /// <summary>
+        /// The monsters whose behaviour spell must leave the invulnerability out (§58), read once
+        /// from the authored <c>sinInvulnerable</c> list of <c>content/dungeons/rooms.json</c>.
+        /// Null until the first question.
+        /// </summary>
+        private static HashSet<int>? _sinInvulnerable;
+
+        /// <summary>
+        /// Whether this monster's behaviour spell must not carry the invulnerability: the Antro
+        /// del Cil (59) writes <c>sinInvulnerable: [2968, 2908]</c> -- Cil himself and the
+        /// Dremoan standing at his door -- and that is the whole of the rule.
+        /// </summary>
+        public static bool SinInvulnerable(int monsterId)
+        {
+            if (monsterId <= 0) return false;
+            if (_sinInvulnerable == null)
+            {
+                var ids = new HashSet<int>();
+                try
+                {
+                    string path = Paths.ContentFile("dungeons/rooms.json");
+                    if (File.Exists(path))
+                    {
+                        using var doc = JsonDocument.Parse(File.ReadAllText(path));
+                        if (doc.RootElement.TryGetProperty("sinInvulnerable", out var list)
+                            && list.ValueKind == JsonValueKind.Array)
+                            foreach (var one in list.EnumerateArray())
+                                if (one.TryGetInt32(out int id) && id > 0) ids.Add(id);
+                    }
+                }
+                catch (Exception ex)
+                {
+                    Console.WriteLine($"[Dungeon] Could not read sinInvulnerable: {ex.Message}");
+                }
+                _sinInvulnerable = ids;
+                if (ids.Count > 0)
+                    Console.WriteLine($"[Dungeon] {ids.Count} monster(s) whose behaviour spell gives no invulnerability.");
+            }
+            return _sinInvulnerable.Contains(monsterId);
+        }
+
         private static string Text(JsonElement e, string name)
             => e.TryGetProperty(name, out var v) && v.ValueKind == JsonValueKind.String ? (v.GetString() ?? "") : "";
 
