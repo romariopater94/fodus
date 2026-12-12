@@ -1,0 +1,262 @@
+{
+  "_comment": [
+    "Workshop stations declared element by element, over what data/talleres_3.6.10.10.json says of",
+    "their graphic (measured in the captures). For an element whose station is not its graphic's.",
+    "",
+    "  { map, element, gfx, type, skills, why }"
+  ],
+  "stations": [
+    {"map": 197132288, "element": 538505, "gfx": 900534, "type": 298, "skills": [373], "why": "The existing Fleaster vat hosts the native docility ration recipe through skill 373. Interactive type inferred."},
+    {
+      "map": 211295234,
+      "element": 520706,
+      "gfx": 303539,
+      "type": 298,
+      "skills": [390],
+      "why": "The brewing machine of the Forbidden Inn brewery (2200 16992): skill 390 «Fabricar cerveza fuerte» (job 1) has the one recipe 23733, the strong beer (Pandasahi 23179, Pandneken 7055, Spice 1977, Alcohol 99% 23482). Dofus pour les noobs («Main dans la main»): «cliquez de nouveau sur la machine de brassage». INFERRED: type 298 is borrowed from another single-skill station declared here; the real type of this machine is unknown."
+    },
+    {
+      "map": 156762631,
+      "element": 500694,
+      "gfx": 49504,
+      "type": 13,
+      "skills": [110],
+      "why": "The workbench by Kaponor's raft on the Tortuga beach [36,11] of the isle of Moon: «allez crafter en [36,11] à l'aide de l'établi : 6 x Planche en bois de kokoko, 2 x Poutre en bois de kokoko» (Dofus pour les noobs, «Le radeau ivre»). Skill 110, «Utilizar banco de trabajo», has those two recipes and no other; the captures saw the graphic (49504) as a handyman's workbench elsewhere (171)."
+    },
+    {
+      "map": 139993605,
+      "element": 508889,
+      "gfx": 34674,
+      "type": 145,
+      "skills": [209],
+      "why": "Rubén Paket Hado's packing table in his tent at the Trool fair: «Primero, uno de los numerosos papeles de regalo que hay en mi tienda. Cuando lo tengas, usa uno de los talleres de empaquetado para envolver el objeto» (11401). The client's interactive type 145 is «Taller de empaquetado» and skill 209 «Envolver un regalo»; a paper and any one thing make the present the paper names (GiftWrapping)."
+    },
+    {
+      "map": 139993605,
+      "element": 508890,
+      "gfx": 34674,
+      "type": 145,
+      "skills": [209],
+      "why": "The tent's second packing table (cell 359), the same as the first."
+    },
+    {
+      "map": 158336514,
+      "element": 509207,
+      "gfx": 3910,
+      "type": 298,
+      "skills": [349],
+      "why": "Natacha Manka's workshop at [-12,-60], the only quest element of her map (cell 246): «Ahora, utiliza mi material, vamos a tallar los troncos encantados juntos» (24836). The client's interactive type 298 and skill 349 are both «Taller de Natacha Manka», and 349 makes only the «Tronco encantado» (18203): ten bombu wood and a tamed corbac feather, five of them for «Pájaro de mal agüero»."
+    },
+    {
+      "map": 155975694,
+      "element": 509216,
+      "gfx": 3157,
+      "type": 299,
+      "skills": [350],
+      "why": "The fresh eggs at [-15,-45] of the Litneg wood, the only quest element of the map (cell 183): «Cliquez sur les Oeufs frais (qui est en fait un atelier) pour fabriquer le Gâtrool Krosmique» (Dofus pour les noobs, «Jeu de Trooll»). The client's interactive type 299 and skill 350 are both «Huevos frescos», and 350 makes only the «Gatrool krósmico» (18208): a gatrool, twenty wild mint and ten cherries."
+    },
+    {
+      "map": 99356682,
+      "element": 484125,
+      "gfx": 16545,
+      "type": -1,
+      "skills": [
+        246
+      ],
+      "why": "Bowis' workshop in [5,1]: «Examina el taller para descubrir las cantidades exactas» (Bowis, 16768; Dofus pour les noobs, «Qui botte les fesses des Bottes Fesses ?»: «Allez ensuite fabriquer les semelles de vent dans l'atelier spécial de Bowisse»). The client's skill 246, «Fabricar suelas», crafts the Suelas de viento (14980) and nothing else: 6 alas de escarahoja blanco, 8 semillas de la discordia, 10 plumas de kwak de viento, 2 piedras de esmeralda and 4 resinas. The element is the quest's own (484125, cell 315); the client names no interactive for the skill, so the type is the quest elements' -1."
+    },
+    {
+      "map": 88083220,
+      "element": 532236,
+      "gfx": 49573,
+      "type": 13,
+      "skills": [415],
+      "why": "Harmonie Daule's idol bench in her camp beside the Amakna church [6,3]: «Pour cela il faut se rendre en [6,3], là où une Huppermage spécialisée dans les idoles s'est installée. Il faudra crafter chaque idole nécessaire pour la quête. Pour cela il faut utiliser l'atelier spécial prévu à cet effet en [6,3] «Fabriquer une Idole»» (Dofus pour les noobs, «La bénédiction de Viti»); her own «Puedes fabricarlo usando mi mesa de trabajo» (55758). Skill 415 «Fabricar un ídolo» makes the thirteen idols, each one only while its quest asks for it (craftFeasibleCriterion «Qa=1660&PO!28444»). The element is the table of idols at cell 238, the only element of the map with no known type (gfx 49573). INFERRED type: 13, the plain workbench's."
+    },
+    {
+      "map": 192937988,
+      "element": 515516,
+      "gfx": 15369,
+      "type": 90,
+      "skills": [23],
+      "why": "Measured on the official server (2026-11-20/21): the map's contents declare it with type 90 and skill 23 «Preparar uma poção»; Jondo offered nothing on it."
+    },
+    {
+      "map": 192937988,
+      "element": 515520,
+      "gfx": 15369,
+      "type": 90,
+      "skills": [23],
+      "why": "Measured on the official server (2026-11-20/21): the map's contents declare it with type 90 and skill 23 «Preparar uma poção»; Jondo offered nothing on it."
+    },
+    {
+      "map": 99353612,
+      "element": 474697,
+      "gfx": 9794,
+      "type": 27,
+      "skills": [32],
+      "why": "Measured on the official server (2026-11-20/21): the map's contents declare it with type 27 and skill 32 «Fundir»; Jondo offered nothing on it."
+    },
+    {
+      "map": 99353612,
+      "element": 474698,
+      "gfx": 9794,
+      "type": 27,
+      "skills": [32],
+      "why": "Measured on the official server (2026-11-20/21): the map's contents declare it with type 27 and skill 32 «Fundir»; Jondo offered nothing on it."
+    },
+    {
+      "map": 99353612,
+      "element": 474696,
+      "gfx": 9795,
+      "type": 41,
+      "skills": [48],
+      "why": "Measured on the official server (2026-11-20/21): the map's contents declare it with type 41 and skill 48 «Polir uma pedra»; Jondo offered nothing on it."
+    },
+    {
+      "map": 192940040,
+      "element": 518018,
+      "gfx": 65158,
+      "type": 12,
+      "skills": [380],
+      "why": "Measured on the official server (2026-11-20/21): the map's contents declare it with type 12 and skill 380 «Criar um Prismaradita»; Jondo offered nothing on it."
+    },
+    {
+      "map": 217320454,
+      "element": 521662,
+      "gfx": 259750,
+      "type": -1,
+      "skills": [22],
+      "why": "Measured on the official server (2026-11-20/21): the map's contents declare it with type -1 and skill 22 «Descascar»; Jondo offered nothing on it."
+    },
+    {
+      "map": 217320454,
+      "element": 521732,
+      "gfx": 259750,
+      "type": -1,
+      "skills": [22],
+      "why": "Measured on the official server (2026-11-20/21): the map's contents declare it with type -1 and skill 22 «Descascar»; Jondo offered nothing on it."
+    },
+    {
+      "map": 216663042,
+      "element": 522413,
+      "gfx": 304158,
+      "type": 49,
+      "skills": [22],
+      "why": "Measured on the official server (2026-11-20/21): the map's contents declare it with type 49 and skill 22 «Descascar»; Jondo offered nothing on it."
+    },
+    {
+      "map": 221249536,
+      "element": 524200,
+      "gfx": 70688,
+      "type": 13,
+      "skills": [401],
+      "why": "The sylvan athanor of the cuerboks' clearing, where the enchanted amber (26369) is crafted (skill 401). Type copied from the other recipe stations."
+    },
+  {
+   "map": 168559616,
+   "element": 508406,
+   "gfx": 53900,
+   "type": 13,
+   "skills": [346],
+   "why": "The workshop of the plateau of R'lyugluglu [26,26] beside Umra Tawil: «Utilisez l'atelier pour craft les objets» (Dofus pour les noobs, «L'odeur devant le seuil»). Skill 346 has only the iridescent globes (18082) and the protoplasmic flesh (18083); INFERRED which element."
+  },
+  {"map": 186385924, "element": 511904, "gfx": 52977, "type": 13, "skills": [358], "why": "The improvised workshop at Zrid Rahys' camp [-47,-80]: «vous pouvez craft à l'aide de l'atelier de fortune présent sur la même map» the Zrid Gloves (19415, skill 358: 3 Quisnoa, 3 Sepiolite, 3 Salikronia) (Dofus pour les noobs, «Algue au rythme»). The only element of the map with no skill."},
+  {
+   "map": 234752517,
+   "element": 539051,
+   "gfx": 69571,
+   "type": -1,
+   "skills": [429],
+   "why": "The anvil platform of the outpost [0,18] (element 539051, cell 355): «Fabricar una placa aislante» (skill 429, recipe 31499) of «Un problème de taille» (Dofus pour les noobs). INFERRED which element."
+  },
+  {
+   "map": 205520902,
+   "element": 538734,
+   "gfx": 49496,
+   "type": 13,
+   "skills": [15, 387],
+   "why": "The wooden workbench at [24,-29] (Gokwa 2182, «allez en [24,-29] pour utiliser l'établi en bois»): skill 387 has only the Bastón en bambú espiritual (23522); INFERRED which element."
+  },
+    {
+      "map": 207619086,
+      "element": 519615,
+      "gfx": 16891,
+      "type": -1,
+      "skills": [385],
+      "why": "The still of the Shaku distillery [20,-25]: skill 385 «Preparar una mezcla fermentada» (23364: 20 rice, 15 pandouille seeds, 5 sacred and 20 dark bamboo wood); the DPLN: click the still in the top corner (element INFERRED by cell)."
+    },
+  {
+   "map": 209457156,
+   "element": 538683,
+   "gfx": 13493,
+   "type": 119,
+   "skills": [384],
+   "why": "The katana forge on the upper floor of the Terrdala forge [24,-22] (Yonkwa 2183, «Forge de Katana»): skill 384 crafts the blade, handle and five katanas 23312-23316; INFERRED which of the two 13493 elements."
+  },
+  {
+   "map": 207624196,
+   "element": 519864,
+   "gfx": 301101,
+   "type": -1,
+   "skills": [388],
+   "why": "The workshop behind Stayfun Bonnawa [23,-27] (cell 330, the only skill-less prop of the map): «cliquez sur l'atelier qui se trouve derrière Stayfun Bonnawa et fabriquez une dizaine de chaque Wanchio» (Dofus pour les noobs («Le festival de la lanterne»)). Skill 388 makes only the two wanchiaos (23167 with sesame, 23175 with beans); INFERRED which element."
+  },
+  {
+    "map": 145228295,
+    "element": 486770,
+    "gfx": 48697,
+    "type": -1,
+    "skills": [279],
+    "why": "The workshop at the back of the Xelorium outpost [1,6], where the giant soap is made (1588 9113, Dofus pour les noobs, «Anomalies temporelles»: «Allez au fond de l'avant-poste pour fabriquer la savonnette... Ensuite cliquez sur l'atelier»). Skill 279 «Fabricar una pastilla de jabón» holds the one recipe (15828: rose petal 309, sunflower oil 389, kokoko nut 997). Element 486770 is the map's only one without a skill."
+  },
+    {
+      "map": 145228299,
+      "element": 486769,
+      "gfx": 48650,
+      "type": -1,
+      "skills": [278],
+      "why": "The clockmaker's bench of the Xelorium outpost [1,6] (map 145228299): the only interactive element of that room, a worktable with a microscope. Skill 278 «Fabricar un reloj» holds the two recipes 15909 (retarded watch: kaxaco + trasgolog pixels) and 15910 (advanced watch: cublak + recixel pixels). The client keeps no skill per element, so the station is INFERRED from the map drawing; no capture shows it."
+    },
+    {
+      "map": 14421249,
+      "element": 455978,
+      "gfx": 9790,
+      "type": 298,
+      "skills": [
+        151
+      ],
+      "why": "Native pyrotechnic workbench candidate and storm-hunter fairy recipe 29010; verify in client."
+    },
+    {
+      "map": 183763984,
+      "element": 534983,
+      "gfx": 300188,
+      "type": 298,
+      "skills": [
+        417
+      ],
+      "why": "Central anvil on cell 299, identified visually in the native client; recipe 29110 uses skill 417."
+    },
+    {
+      "map": 227279878,
+      "element": 529578,
+      "gfx": 300190,
+      "type": 402,
+      "skills": [
+        412
+      ],
+      "why": "Native 3.6.10.11 IDs/text, objective/reward data, recipe and asset evidence; dialogue links reconstructed. Prepared only, no client replay and zero coverage credit. Native map element529578/cell271/gfx300190 is the pictured anvil; native interactive402=Enclume des Marteaux-Aigris; native skill412 and recipe27714. No invented craft output."
+    },
+    {
+      "map": 224790533,
+      "element": 529540,
+      "gfx": 71180,
+      "type": -1,
+      "skills": [
+        413
+      ],
+      "why": "Quest2482: native quest2482/step3139/reward7004, NPC messages/replies, items/followers, recipe413, monsters and map assets from 3.6.10.10 catalogue. Dialogue edges, conditional actor cells and workshop association are reconstructed, requiring native replay. Route and encounter sizes checked against https://www.dofuspourlesnoobs.com/les-risques-du-metier.html. Native drops, statistics, recipe and rewards unchanged. Candidate only, no played credit. Recipe27746 consumes10x27748 and native objective18825 requires crafting then closing. Skill association inferred from camp tools position; graphic71180 is a white interaction mask, not a recognisable tool sprite. Needs native client confirmation."
+    }
+  ]
+}

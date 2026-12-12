@@ -1,0 +1,144 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <!-- One Avalonia desktop on Windows and Linux; headless mode bypasses desktop initialization. -->
+    <OutputType>Exe</OutputType>
+    <OutputType Condition="$(RuntimeIdentifier.StartsWith('win-')) Or ('$(RuntimeIdentifier)' == '' And '$(OS)' == 'Windows_NT')">WinExe</OutputType>
+    <AssemblyName>Jondo Server</AssemblyName>
+    <RootNamespace>Jondo.Unity.Launcher</RootNamespace>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>annotations</Nullable>
+    <ApplicationIcon>icono_servidor.ico</ApplicationIcon>
+    <!-- It runs as whoever starts it, never as administrator, on Windows 10 and 11. -->
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <AssemblyTitle>Jondo Server</AssemblyTitle>
+    <!-- Bundle managed assemblies and native SQLite/Skia libraries in the apphost.
+         Framework-dependent packages require the .NET 10 runtime on the destination machine. -->
+    <RuntimeIdentifier Condition="'$(RuntimeIdentifier)' == ''">$(NETCoreSdkRuntimeIdentifier)</RuntimeIdentifier>
+    <SelfContained>false</SelfContained>
+    <PublishSingleFile>true</PublishSingleFile>
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Avalonia" Version="11.2.3" />
+    <PackageReference Include="Avalonia.Desktop" Version="11.2.3" />
+    <PackageReference Include="Avalonia.Themes.Fluent" Version="11.2.3" />
+    <!-- Match the repository's patched Avalonia Linux DBus dependency. -->
+    <PackageReference Include="Tmds.DBus.Protocol" Version="0.21.3" />
+    <PackageReference Include="ApacheThrift" Version="0.23.0" />
+    <PackageReference Include="Google.Protobuf" Version="3.35.1" />
+    <PackageReference Include="Microsoft.Data.Sqlite" Version="10.0.9" />
+    <!-- Microsoft.Data.Sqlite 10.0.9 drags in SQLitePCLRaw 2.1.11, and that carries a SQLite
+         with CVE-2025-6965: high severity, range «<= 2.1.11». There is no newer stable Microsoft.Data.Sqlite
+         that fixes it —11.0.0 is at preview.7—, so the package
+         underneath is pinned here, which is what really brings the native library. When 11 stable comes out this
+         can be removed, checking that NU1903 still does not appear. -->
+    <PackageReference Include="SQLitePCLRaw.bundle_e_sqlite3" Version="2.1.13" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Remove="world.db" />
+    <Content Remove="auth.db" />
+    <None Update="world.db" CopyToOutputDirectory="Never" />
+    <None Update="auth.db" CopyToOutputDirectory="Never" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="Database/Migrations/20261112-character-colors.sql"
+                      LogicalName="Jondo.Unity.Server.Database.Migrations.CharacterColors.sql" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Jondo.Unity.Contract\Jondo.Unity.Contract.csproj" />
+    <ProjectReference Include="..\Jondo.Unity.Protocol\Jondo.Unity.Protocol.csproj" />
+    <ProjectReference Include="..\Jondo.Unity.Protocol.Connection.Wire\Jondo.Unity.Protocol.Connection.Wire.csproj" />
+    <ProjectReference Include="..\Jondo.Unity.Protocol.Game.Wire\Jondo.Unity.Protocol.Game.Wire.csproj" />
+    <ProjectReference Include="..\Jondo.Unity.World\Jondo.Unity.World.csproj" />
+    <ProjectReference Include="..\Jondo.Unity.Sprites\Jondo.Unity.Sprites.csproj" />
+  </ItemGroup>
+
+  <!-- The launcher's look: its palette, star field, neon sign, flags and line icons, compiled
+       into this window's own namespace (Jondo.Unity.Server.UI.Skin) so both programs share one drawing. -->
+  <PropertyGroup>
+    <DefineConstants>$(DefineConstants);JONDO_SERVER</DefineConstants>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="..\Jondo.Unity.Launcher\UI\LauncherSkin.cs" Link="UI\Skin\LauncherSkin.cs" />
+    <Compile Include="..\Jondo.Unity.Launcher\UI\Widgets\FlagIcon.cs" Link="UI\Skin\FlagIcon.cs" />
+    <Compile Include="..\Jondo.Unity.Launcher\UI\Widgets\Icon.cs" Link="UI\Skin\Icon.cs" />
+    <Compile Include="..\Jondo.Unity.Launcher\UI\Widgets\LogoBanner.cs" Link="UI\Skin\LogoBanner.cs" />
+    <Compile Include="..\Jondo.Unity.Launcher\UI\Widgets\SpacedText.cs" Link="UI\Skin\SpacedText.cs" />
+    <Compile Include="..\Jondo.Unity.Launcher\UI\Widgets\StarField.cs" Link="UI\Skin\StarField.cs" />
+    <Compile Include="..\Jondo.Unity.Launcher\UI\Widgets\StatusDot.cs" Link="UI\Skin\StatusDot.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <AvaloniaResource Include="../launcher_assets/servidor_fondo.jpg" Link="Assets/servidor_fondo.jpg" />
+    <AvaloniaResource Include="icono_servidor.ico" Link="Assets/icono_servidor.ico" />
+  </ItemGroup>
+
+  <!-- NOTHING GETS PUBLISHED WITH A RED TEST.
+
+       The split between what runs at startup and what runs under `dotnet test` only holds if the
+       tests actually run, and "somebody remembers" is not a mechanism. Publishing is the right
+       gate: it is the one step between writing code and a player running it, and it is already
+       the step that copies the executable to the root.
+
+       Deliberately NOT on build. The inner loop stays fast, and a half-written change can still be
+       compiled to see whether it type-checks.
+
+       It runs as a separate `dotnet test` process rather than as a ProjectReference on purpose:
+       Jondo.Unity.Tests references this project, so wiring it in would be a cycle. The MSBuild
+       variables are cleared for the child process because a nested build inherits the parent's SDK
+       paths and fails to resolve its own.
+
+       In an emergency: dotnet publish -p:SkipTests=true. That is the whole escape hatch, and it
+       leaves a trace in the command line rather than in a config file nobody reads. -->
+  <Target Name="RunTestsBeforePublish" BeforeTargets="Publish" DependsOnTargets="ValidateJondoProtocolTarget" Condition="'$(SkipTests)' != 'true'">
+    <PropertyGroup>
+      <!-- Keep nested test builds off a cross-published project's intermediate files. -->
+      <TestArtifactsArgument Condition="'$(ArtifactsPath)' != ''">--artifacts-path &quot;$(ArtifactsPath)/publish-tests&quot;</TestArtifactsArgument>
+      <TestProtocolArgument Condition="'$(JondoProtocolTarget)' != ''">-p:JondoProtocolTarget=$(JondoProtocolTarget)</TestProtocolArgument>
+      <GameTestFilter Condition="'$(JondoProtocolTarget)' == '3.8.2.5'">--filter &quot;FullyQualifiedName~DecemberProtocolTests|FullyQualifiedName~EnvelopeGeneratorTests|FullyQualifiedName~ShortcutStorageTests&quot;</GameTestFilter>
+      <ServerTestFilter Condition="'$(JondoProtocolTarget)' == '3.8.2.5'">--filter &quot;FullyQualifiedName~DecemberProtocolTests|FullyQualifiedName~MovementDispatchTests|FullyQualifiedName~ShortcutRowsMigrationTests|FullyQualifiedName~ConnectionTests|FullyQualifiedName~GameEntryInitialMessagesTests&quot;</ServerTestFilter>
+       <GameTestFilter Condition="'$(JondoProtocolTarget)' == '3.8.1.2'">--filter &quot;FullyQualifiedName~NovemberProtocolTests|FullyQualifiedName~EnvelopeGeneratorTests|FullyQualifiedName~ShortcutStorageTests&quot;</GameTestFilter>
+        <ServerTestFilter Condition="'$(JondoProtocolTarget)' == '3.8.1.2'">--filter &quot;FullyQualifiedName~NovemberProtocolTests|FullyQualifiedName~ShortcutRowsMigrationTests|FullyQualifiedName~TaxCollectorMessagesTests|FullyQualifiedName~KothProtocolTests|FullyQualifiedName~PhantomHandlerTests|FullyQualifiedName~MovementDispatchTests|FullyQualifiedName~InteractiveUseDispatchTests|FullyQualifiedName~ConnectionTests|FullyQualifiedName~GameTrafficTests|FullyQualifiedName~Production_sequence_keeps_both_room_dispatches&quot;</ServerTestFilter>
+    </PropertyGroup>
+    <Message Text="[Tests] Running general, server and protocol tests before publishing..." Importance="high" Condition="'$(JondoProtocolTarget)' == ''" />
+    <Message Text="[Tests] Running semantic protocol and transport tests for $(JondoProtocolTarget)..." Importance="high" Condition="'$(JondoProtocolTarget)' != ''" />
+    <!-- The general workflow suite includes legacy/raw wire fixtures. -->
+    <Exec Condition="'$(JondoProtocolTarget)' == '3.8.2.5'" Command="dotnet test &quot;$(MSBuildProjectDirectory)/../Jondo.Unity.Tests/Jondo.Unity.Tests.csproj&quot; $(TestArtifactsArgument) $(TestProtocolArgument) --filter &quot;FullyQualifiedName~TutorialFlowTests|FullyQualifiedName~World.PresetTests|FullyQualifiedName~DecemberProtocol|FullyQualifiedName~NativeClientTests&quot; --nologo --verbosity quiet" />
+    <Exec Condition="'$(JondoProtocolTarget)' == '3.8.1.2'" Command="dotnet test &quot;$(MSBuildProjectDirectory)/../Jondo.Unity.Tests/Jondo.Unity.Tests.csproj&quot; $(TestArtifactsArgument) $(TestProtocolArgument) --filter &quot;FullyQualifiedName~Marketplace_transactions|FullyQualifiedName~Bulk_storage|FullyQualifiedName~SpecialInteractiveFlowTests|FullyQualifiedName~Property_service_click|FullyQualifiedName~PropertyServiceFlowTests|FullyQualifiedName~Live_followers_receive|FullyQualifiedName~Ordinary_zaap_discovery|FullyQualifiedName~QuestFromDocumentTests|FullyQualifiedName~Clicking_the_guarded_book|FullyQualifiedName~Economy.GatheringTests|FullyQualifiedName~ProfessionStationFlowTests|FullyQualifiedName~InteractiveContentFlowTests|FullyQualifiedName~InteractiveTravelFlowTests|FullyQualifiedName~TutorialFlowTests|FullyQualifiedName~Typed_border_crossing|FullyQualifiedName~TypedCombatMovementTests.Live_|FullyQualifiedName~Combat.FightEndTests|FullyQualifiedName~DreamMapClickTests|FullyQualifiedName~DreamSouvenirTests|FullyQualifiedName~DreamFinalTests|FullyQualifiedName~TypedMarkTests|FullyQualifiedName~The_other_side_sees_the_trap|FullyQualifiedName~Allied_Roublardise|FullyQualifiedName~World.PresetTests|FullyQualifiedName~Social.OutfitTests.A_build_puts_on_the_outfit_it_was_given&quot; --nologo --verbosity quiet" IgnoreStandardErrorWarningFormat="true" ContinueOnError="false" />
+    <Exec Condition="'$(JondoProtocolTarget)' == ''" Command="dotnet test &quot;$(MSBuildProjectDirectory)/../Jondo.Unity.Tests/Jondo.Unity.Tests.csproj&quot; $(TestArtifactsArgument) --nologo --verbosity quiet" IgnoreStandardErrorWarningFormat="true" ContinueOnError="false" />
+    <Exec Command="dotnet test &quot;$(MSBuildProjectDirectory)/../Jondo.Unity.Protocol.Connection.Tests/Jondo.Unity.Protocol.Connection.Tests.csproj&quot; $(TestArtifactsArgument) $(TestProtocolArgument) --nologo --verbosity quiet" IgnoreStandardErrorWarningFormat="true" ContinueOnError="false" />
+    <Exec Command="dotnet test &quot;$(MSBuildProjectDirectory)/../Jondo.Unity.Protocol.Game.Tests/Jondo.Unity.Protocol.Game.Tests.csproj&quot; $(TestArtifactsArgument) $(TestProtocolArgument) $(GameTestFilter) --nologo --verbosity quiet" IgnoreStandardErrorWarningFormat="true" ContinueOnError="false" />
+    <Exec Command="dotnet test &quot;$(MSBuildProjectDirectory)/../Jondo.Unity.Server.Tests/Jondo.Unity.Server.Tests.csproj&quot; $(TestArtifactsArgument) $(TestProtocolArgument) $(ServerTestFilter) --nologo --verbosity quiet" IgnoreStandardErrorWarningFormat="true" ContinueOnError="false" />
+    <Message Text="[Tests] Green. Publishing." Importance="high" />
+  </Target>
+
+  <!-- Auto-deploy: only the .exe to the root. If some loose dll was left from an earlier
+       publish, it is deleted so that the folder is not left half done. -->
+  <Target Name="DeployServer" AfterTargets="Publish" Condition="'$(SkipRootDeploy)' != 'true'">
+    <ItemGroup Condition="$(RuntimeIdentifier.StartsWith('win-'))">
+      <SueltasDeAntes Include="$(MSBuildProjectDirectory)\..\Google.Protobuf.dll;&#xD;&#xA;                               $(MSBuildProjectDirectory)\..\Thrift.dll;&#xD;&#xA;                               $(MSBuildProjectDirectory)\..\Microsoft.Data.Sqlite.dll;&#xD;&#xA;                               $(MSBuildProjectDirectory)\..\SQLitePCLRaw.core.dll;&#xD;&#xA;                               $(MSBuildProjectDirectory)\..\SQLitePCLRaw.provider.e_sqlite3.dll;&#xD;&#xA;                               $(MSBuildProjectDirectory)\..\SQLitePCLRaw.batteries_v2.dll;&#xD;&#xA;                               $(MSBuildProjectDirectory)\..\System.Net.Http.WinHttpHandler.dll;&#xD;&#xA;                               $(MSBuildProjectDirectory)\..\e_sqlite3.dll;&#xD;&#xA;                               $(MSBuildProjectDirectory)\..\Jondo.Unity.Core.dll;&#xD;&#xA;                               $(MSBuildProjectDirectory)\..\Jondo.Unity.Core.pdb;&#xD;&#xA;                               $(MSBuildProjectDirectory)\..\Jondo.Unity.Protocol.dll;&#xD;&#xA;                               $(MSBuildProjectDirectory)\..\Jondo.Unity.Protocol.pdb;&#xD;&#xA;                               $(MSBuildProjectDirectory)\..\Jondo.Unity.World.dll;&#xD;&#xA;                               $(MSBuildProjectDirectory)\..\Jondo.Unity.World.pdb" />
+    </ItemGroup>
+    <Delete Files="@(SueltasDeAntes)" ContinueOnError="true" Condition="$(RuntimeIdentifier.StartsWith('win-'))" />
+    <Copy SourceFiles="$(PublishDir)$(AssemblyName)$(_NativeExecutableExtension)" DestinationFiles="$(MSBuildProjectDirectory)/../$(AssemblyName)$(_NativeExecutableExtension)" OverwriteReadOnlyFiles="true" SkipUnchangedFiles="true" />
+    <Message Text="[Deploy] Servidor en la raiz." Importance="high" />
+  </Target>
+
+  <Target Name="ValidateOutputDirectory" BeforeTargets="BeforeBuild;BeforeRebuild">
+    <PropertyGroup>
+      <FullOutDir>$([System.IO.Path]::GetFullPath('$(OutDir)'))</FullOutDir>
+      <FullRootDir>$([System.IO.Path]::GetFullPath('$(MSBuildProjectDirectory)\..\'))</FullRootDir>
+    </PropertyGroup>
+    <Error Condition="'$(FullOutDir)' == '$(FullRootDir)' Or '$(FullOutDir)' == '$(FullRootDir)\'" Text="[Build Error] Do not build directly into the emulator root directory." />
+  </Target>
+
+</Project>

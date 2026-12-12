@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>annotations</Nullable>
+    <!-- Drawing a character from its look string, taking it from the Dofus client's own
+         bones. It was inside Studio and now both use it: Studio for
+         the maps' NPCs and the launcher for the team's portraits.
+
+         Here there is neither database nor protocol: it is given a look string and returns a
+         bitmap. WHICH look to draw is the caller's business. -->
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Avalonia" Version="11.2.3" />
+    <PackageReference Include="AssetsTools.NET" Version="3.0.5" />
+    <PackageReference Include="AssetsTools.NET.Texture" Version="3.0.2" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Jondo.Unity.Core\Jondo.Unity.Core.csproj" />
+  </ItemGroup>
+
+</Project>

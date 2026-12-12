@@ -1,0 +1,1040 @@
+{
+  "_comment": [
+    "Monster groups put somewhere on purpose, and Ankama's own taken away.",
+    "",
+    "The 38,744 groups in world.db are generated from the client's subarea rosters, so",
+    "neither adding to them nor removing from them can be done in that file: the work would",
+    "vanish the next time anybody rebuilt the database, without a word.",
+    "",
+    "  { \"map\": 241438721, \"group\": -2000000, \"cell\": 327,",
+    "    \"members\": [ { \"monster\": 2549, \"grade\": 0 } ] }",
+    "  { \"map\": 241438721, \"group\": -1000000, \"remove\": true }",
+    "",
+    "Ids for groups placed by hand start at -2000000 and go down. The seeded ones run from",
+    "-1000000 to -1038743, so the two bands cannot meet and an id says which kind it is at a",
+    "glance.",
+    "",
+    "The level of a member is not written down. It follows from the monster and the grade, the",
+    "server works it out, and a second copy of a derived number goes stale the day a grade table",
+    "changes.",
+    "",
+    "A group written here is placed even on a map the indoor veto covers. That veto is a rule",
+    "about what Ankama scattered on its own, not about what somebody puts here knowingly.",
+    "",
+    "THE KANOJEDO'S PUNCHING BAGS. Six Puch Ingball (494) on 'The Kanojedo' 99090957, one per grade",
+    "from level 1 to level 200, and the same six on the tester dojo 146801922. Cells, facings and",
+    "grades are measured off the jss of Clases/Hipermago (99090957) and Clases/Ocra (146801922):",
+    "every group is one monster, closes with f5 = -1, and the level-200 one travels as grade 6.",
+    "They never move and are never replaced: a kanojedo map fights under the training rulebook,",
+    "which leaves the group where it was after a win.",
+    "",
+    "'orientation' is which way the group faces, 1 to 7, south-east when absent.",
+    "",
+    "'playerTurn' is how long a character's turn lasts in a fight against the group, in tenths of",
+    "a second; when absent, the fight's own clock (40 s, 90 s in a dream).",
+    "",
+    "THE ASTRUB MILITIA TOWER'S PUNCHING BAGS. The same six Puch Ingball on 192415754, the",
+    "tower's training room, where the master stands too. Cells, facings and grades are",
+    "measured off the four jss of that room in 'bastante combate con steamer': one monster a",
+    "group, Puch Ingball at every level, drawn as the Kanojedo ones are ({431|||100}).",
+    "",
+    "THE ORBALANTIR'S EPIC FIGHTS. Nine maps the Orbalantir de Meriana (3687) takes one to, each with",
+    "one epic monster alone -- Dark Vlad (3578), the Minogólem secular (3740) and so on --, measured off the jss of",
+    "'orbalantir de meriana-teleport a todas las peleas epicas': cell, facing, grade 1. The base's",
+    "groups on them, and on Meriana's house 122422272 where none stands, are a subarea's roster and go.",
+    "",
+    "THE GUIDED TUTORIAL. Its nine maps (subarea 536) hold no scattered monsters in the capture of",
+    "the whole tutorial: the 28 groups world.db puts there are removed. What stands there is one",
+    "Puch celestial (2785, grade 1) on Ganymed's platform 241438721, cell 327 facing 1, and a",
+    "Jalatín celestial (8017) leading a Jalató celestial (2781), both grade 1, on the pen 241439745,",
+    "cell 327 facing 3, as the jss of each map in that capture has them. The chafers of the last",
+    "room are NPCs there, not a group (content/npcs/spawns.json). The Puch celestial's fight gives",
+    "ten-minute turns (playerTurn 6000): every jzc of that fight in the capture carries 6000, so the",
+    "player can read the tutorial's bubbles, while the pen's and the chafers' carry 300.",
+    "",
+    "THE MINOTOROR'S LABYRINTH. The base's groups on the antechamber 34473476, the Entrance 34476296",
+    "and its copy 34476294 (subarea 210) hold the Minotoror (121) and the Minotot (827), the two",
+    "dungeon bosses, and go. The antechamber is the room after the Minotoror and the Minotot's door;",
+    "Lorkos and the great flask stand in the Entrance. The labyrinth's monsters live in its",
+    "24 combat rooms (subarea 319, indoor_spawns.json). The central room 13 is the passage to the boss.",
+    "",
+    "THE BLOP ENCLAVE. Bibiblop's hall 166990848, where the Royal Blop is chosen after the fourth room,",
+    "and the exit room 166989826, where he takes whoever holds its key into the Royal Rainbow Blop's lair,",
+    "hold no fight (Dofus pour les noobs, «Clos des Blops»): the base's groups there, the subarea's roster",
+    "with Royal Blops among them, go. The rooms' own groups are the dungeons' (content/world/dungeons.json).",
+    "",
+    "THE JELLITH DIMENSION. The Fifth Room 98568707, where the four royals send the run on to the room its",
+    "puddles open, and the Exit room 98568705, with the magic door out, hold no fight (Dofus pour les noobs,",
+    "«Gelaxième Dimension»: after the fourth room «parlez à n'importe laquelle d'entre elles pour accéder à la",
+    "salle du boss»): the base's groups there, the subarea's roster with royals among them, go.",
+    "",
+    "VISIBLE TO SOME ONLY. A group may carry a criterion, judged for each character as the NPC spawns'",
+    "are: a character it fails for does not see the group, cannot attack it and is not aggressed by it.",
+    "\"winItems\" are items given to each winner who holds none yet. Together they make a per-player",
+    "respawn: the win gives a marker (usually an invisible item, type 203), the criterion asks PO!marker,",
+    "and content/items/lifetimes.json takes the marker away after so many minutes.",
+    "",
+    "  { \"map\": 205259777, \"group\": -2198003, \"cell\": 331, \"members\": [ ... ],",
+    "    \"criterion\": \"PO=23635&PO!23633\", \"winItems\": [ 23633 ], \"why\": \"...\" }",
+    "",
+    "Quest bands go below -2000000 by quest id: quest 2198's groups are -2198001 and down."
+  ],
+  "groups": [
+    {
+      "map": 99090957,
+      "group": -2000000,
+      "cell": 453,
+      "orientation": 5,
+      "_level": 1,
+      "members": [
+        {
+          "monster": 494,
+          "grade": 0
+        }
+      ]
+    },
+    {
+      "map": 99090957,
+      "group": -2000001,
+      "cell": 409,
+      "orientation": 1,
+      "_level": 25,
+      "members": [
+        {
+          "monster": 494,
+          "grade": 1
+        }
+      ]
+    },
+    {
+      "map": 99090957,
+      "group": -2000002,
+      "cell": 325,
+      "orientation": 3,
+      "_level": 50,
+      "members": [
+        {
+          "monster": 494,
+          "grade": 2
+        }
+      ]
+    },
+    {
+      "map": 99090957,
+      "group": -2000003,
+      "cell": 285,
+      "orientation": 3,
+      "_level": 75,
+      "members": [
+        {
+          "monster": 494,
+          "grade": 3
+        }
+      ]
+    },
+    {
+      "map": 99090957,
+      "group": -2000004,
+      "cell": 288,
+      "orientation": 1,
+      "_level": 100,
+      "members": [
+        {
+          "monster": 494,
+          "grade": 4
+        }
+      ]
+    },
+    {
+      "map": 99090957,
+      "group": -2000005,
+      "cell": 331,
+      "orientation": 3,
+      "_level": 200,
+      "members": [
+        {
+          "monster": 494,
+          "grade": 5
+        }
+      ]
+    },
+    {
+      "map": 146801922,
+      "group": -2000006,
+      "cell": 311,
+      "orientation": 3,
+      "_level": 1,
+      "members": [
+        {
+          "monster": 494,
+          "grade": 0
+        }
+      ]
+    },
+    {
+      "map": 146801922,
+      "group": -2000007,
+      "cell": 353,
+      "orientation": 7,
+      "_level": 25,
+      "members": [
+        {
+          "monster": 494,
+          "grade": 1
+        }
+      ]
+    },
+    {
+      "map": 146801922,
+      "group": -2000008,
+      "cell": 396,
+      "orientation": 3,
+      "_level": 50,
+      "members": [
+        {
+          "monster": 494,
+          "grade": 2
+        }
+      ]
+    },
+    {
+      "map": 146801922,
+      "group": -2000009,
+      "cell": 425,
+      "orientation": 1,
+      "_level": 75,
+      "members": [
+        {
+          "monster": 494,
+          "grade": 3
+        }
+      ]
+    },
+    {
+      "map": 146801922,
+      "group": -2000010,
+      "cell": 440,
+      "orientation": 1,
+      "_level": 100,
+      "members": [
+        {
+          "monster": 494,
+          "grade": 4
+        }
+      ]
+    },
+    {
+      "map": 146801922,
+      "group": -2000011,
+      "cell": 456,
+      "orientation": 3,
+      "_level": 200,
+      "members": [
+        {
+          "monster": 494,
+          "grade": 5
+        }
+      ]
+    },
+    {
+      "map": 192415754,
+      "group": -2000012,
+      "cell": 352,
+      "orientation": 1,
+      "_level": 1,
+      "members": [
+        {
+          "monster": 494,
+          "grade": 0
+        }
+      ]
+    },
+    {
+      "map": 192415754,
+      "group": -2000013,
+      "cell": 298,
+      "orientation": 5,
+      "_level": 25,
+      "members": [
+        {
+          "monster": 494,
+          "grade": 1
+        }
+      ]
+    },
+    {
+      "map": 192415754,
+      "group": -2000014,
+      "cell": 244,
+      "orientation": 3,
+      "_level": 50,
+      "members": [
+        {
+          "monster": 494,
+          "grade": 2
+        }
+      ]
+    },
+    {
+      "map": 192415754,
+      "group": -2000015,
+      "cell": 190,
+      "orientation": 5,
+      "_level": 75,
+      "members": [
+        {
+          "monster": 494,
+          "grade": 3
+        }
+      ]
+    },
+    {
+      "map": 192415754,
+      "group": -2000016,
+      "cell": 234,
+      "orientation": 1,
+      "_level": 100,
+      "members": [
+        {
+          "monster": 494,
+          "grade": 4
+        }
+      ]
+    },
+    {
+      "map": 192415754,
+      "group": -2000017,
+      "cell": 277,
+      "orientation": 3,
+      "_level": 200,
+      "members": [
+        {
+          "monster": 494,
+          "grade": 5
+        }
+      ]
+    },
+    {
+      "map": 122422272,
+      "group": -1016328,
+      "remove": true
+    },
+    {
+      "map": 122422272,
+      "group": -1016327,
+      "remove": true
+    },
+    {
+      "map": 122422272,
+      "group": -1016326,
+      "remove": true
+    },
+    {
+      "map": 175374336,
+      "group": -1027410,
+      "remove": true
+    },
+    {
+      "map": 175374336,
+      "group": -1027409,
+      "remove": true
+    },
+    {
+      "map": 175374336,
+      "group": -1027408,
+      "remove": true
+    },
+    {
+      "map": 175374336,
+      "group": -1027407,
+      "remove": true
+    },
+    {
+      "map": 175375360,
+      "group": -1027418,
+      "remove": true
+    },
+    {
+      "map": 175375360,
+      "group": -1027417,
+      "remove": true
+    },
+    {
+      "map": 175375360,
+      "group": -1027416,
+      "remove": true
+    },
+    {
+      "map": 175375360,
+      "group": -1027415,
+      "remove": true
+    },
+    {
+      "map": 175376384,
+      "group": -1027423,
+      "remove": true
+    },
+    {
+      "map": 175376384,
+      "group": -1027422,
+      "remove": true
+    },
+    {
+      "map": 175376384,
+      "group": -1027421,
+      "remove": true
+    },
+    {
+      "map": 175374338,
+      "group": -1027414,
+      "remove": true
+    },
+    {
+      "map": 175374338,
+      "group": -1027413,
+      "remove": true
+    },
+    {
+      "map": 175374338,
+      "group": -1027412,
+      "remove": true
+    },
+    {
+      "map": 175374338,
+      "group": -1027411,
+      "remove": true
+    },
+    {
+      "map": 175375362,
+      "group": -1027420,
+      "remove": true
+    },
+    {
+      "map": 175375362,
+      "group": -1027419,
+      "remove": true
+    },
+    {
+      "map": 183239183,
+      "group": -1028831,
+      "remove": true
+    },
+    {
+      "map": 183239183,
+      "group": -1028830,
+      "remove": true
+    },
+    {
+      "map": 183239183,
+      "group": -1028829,
+      "remove": true
+    },
+    {
+      "map": 183239183,
+      "group": -1028828,
+      "remove": true
+    },
+    {
+      "map": 183240207,
+      "group": -1028847,
+      "remove": true
+    },
+    {
+      "map": 183240207,
+      "group": -1028846,
+      "remove": true
+    },
+    {
+      "map": 183241231,
+      "group": -1028868,
+      "remove": true
+    },
+    {
+      "map": 183241231,
+      "group": -1028867,
+      "remove": true
+    },
+    {
+      "map": 183242255,
+      "group": -1028881,
+      "remove": true
+    },
+    {
+      "map": 183242255,
+      "group": -1028880,
+      "remove": true
+    },
+    {
+      "map": 175374336,
+      "group": -2000018,
+      "cell": 287,
+      "orientation": 7,
+      "members": [
+        {
+          "monster": 3578,
+          "grade": 0
+        }
+      ]
+    },
+    {
+      "map": 175375360,
+      "group": -2000019,
+      "cell": 244,
+      "orientation": 3,
+      "members": [
+        {
+          "monster": 3740,
+          "grade": 0
+        }
+      ]
+    },
+    {
+      "map": 175376384,
+      "group": -2000020,
+      "cell": 262,
+      "orientation": 7,
+      "members": [
+        {
+          "monster": 4045,
+          "grade": 0
+        }
+      ]
+    },
+    {
+      "map": 175374338,
+      "group": -2000021,
+      "cell": 290,
+      "orientation": 3,
+      "members": [
+        {
+          "monster": 4074,
+          "grade": 0
+        }
+      ]
+    },
+    {
+      "map": 175375362,
+      "group": -2000022,
+      "cell": 328,
+      "orientation": 7,
+      "members": [
+        {
+          "monster": 4614,
+          "grade": 0
+        }
+      ]
+    },
+    {
+      "map": 183239183,
+      "group": -2000023,
+      "cell": 271,
+      "orientation": 3,
+      "members": [
+        {
+          "monster": 4946,
+          "grade": 0
+        }
+      ]
+    },
+    {
+      "map": 183240207,
+      "group": -2000024,
+      "cell": 343,
+      "orientation": 1,
+      "members": [
+        {
+          "monster": 4974,
+          "grade": 0
+        }
+      ]
+    },
+    {
+      "map": 183241231,
+      "group": -2000025,
+      "cell": 144,
+      "orientation": 5,
+      "members": [
+        {
+          "monster": 5394,
+          "grade": 0
+        }
+      ]
+    },
+    {
+      "map": 183242255,
+      "group": -2000026,
+      "cell": 300,
+      "orientation": 1,
+      "members": [
+        {
+          "monster": 5388,
+          "grade": 0
+        }
+      ]
+    },
+    {
+      "map": 241437185,
+      "group": -1038716,
+      "remove": true
+    },
+    {
+      "map": 241437185,
+      "group": -1038717,
+      "remove": true
+    },
+    {
+      "map": 241438721,
+      "group": -1038718,
+      "remove": true
+    },
+    {
+      "map": 241438721,
+      "group": -1038719,
+      "remove": true
+    },
+    {
+      "map": 241438721,
+      "group": -1038720,
+      "remove": true
+    },
+    {
+      "map": 241438725,
+      "group": -1038721,
+      "remove": true
+    },
+    {
+      "map": 241438725,
+      "group": -1038722,
+      "remove": true
+    },
+    {
+      "map": 241438725,
+      "group": -1038723,
+      "remove": true
+    },
+    {
+      "map": 241439745,
+      "group": -1038724,
+      "remove": true
+    },
+    {
+      "map": 241439745,
+      "group": -1038725,
+      "remove": true
+    },
+    {
+      "map": 241439745,
+      "group": -1038726,
+      "remove": true
+    },
+    {
+      "map": 241439745,
+      "group": -1038727,
+      "remove": true
+    },
+    {
+      "map": 241439749,
+      "group": -1038728,
+      "remove": true
+    },
+    {
+      "map": 241439749,
+      "group": -1038729,
+      "remove": true
+    },
+    {
+      "map": 241439749,
+      "group": -1038730,
+      "remove": true
+    },
+    {
+      "map": 241440769,
+      "group": -1038731,
+      "remove": true
+    },
+    {
+      "map": 241440769,
+      "group": -1038732,
+      "remove": true
+    },
+    {
+      "map": 241440769,
+      "group": -1038733,
+      "remove": true
+    },
+    {
+      "map": 241440769,
+      "group": -1038734,
+      "remove": true
+    },
+    {
+      "map": 241440773,
+      "group": -1038735,
+      "remove": true
+    },
+    {
+      "map": 241440773,
+      "group": -1038736,
+      "remove": true
+    },
+    {
+      "map": 241440773,
+      "group": -1038737,
+      "remove": true
+    },
+    {
+      "map": 241441793,
+      "group": -1038738,
+      "remove": true
+    },
+    {
+      "map": 241441793,
+      "group": -1038739,
+      "remove": true
+    },
+    {
+      "map": 241441793,
+      "group": -1038740,
+      "remove": true
+    },
+    {
+      "map": 241441797,
+      "group": -1038741,
+      "remove": true
+    },
+    {
+      "map": 241441797,
+      "group": -1038742,
+      "remove": true
+    },
+    {
+      "map": 241441797,
+      "group": -1038743,
+      "remove": true
+    },
+    {
+      "map": 241438721,
+      "group": -2000027,
+      "cell": 327,
+      "orientation": 1,
+      "playerTurn": 6000,
+      "members": [
+        {
+          "monster": 2785,
+          "grade": 0
+        }
+      ]
+    },
+    {
+      "map": 241439745,
+      "group": -2000028,
+      "cell": 327,
+      "orientation": 3,
+      "members": [
+        {
+          "monster": 8017,
+          "grade": 0
+        },
+        {
+          "monster": 2781,
+          "grade": 0
+        }
+      ]
+    },
+    {
+      "map": 165154827,
+      "group": -2000029,
+      "cell": 300,
+      "orientation": 1,
+      "members": [
+        {
+          "monster": 4595,
+          "grade": 0
+        }
+      ]
+    },
+    {
+      "map": 165152782,
+      "group": -2000030,
+      "cell": 300,
+      "orientation": 1,
+      "members": [
+        {
+          "monster": 4596,
+          "grade": 0
+        }
+      ]
+    },
+    {
+      "map": 165153280,
+      "group": -2000031,
+      "cell": 300,
+      "orientation": 1,
+      "members": [
+        {
+          "monster": 4597,
+          "grade": 0
+        }
+      ]
+    },
+    {
+      "map": 34473476,
+      "group": -1002204,
+      "remove": true
+    },
+    {
+      "map": 34473476,
+      "group": -1002205,
+      "remove": true
+    },
+    {
+      "map": 34473476,
+      "group": -1002206,
+      "remove": true
+    },
+    {
+      "map": 34476296,
+      "group": -1002238,
+      "remove": true
+    },
+    {
+      "map": 34476296,
+      "group": -1002239,
+      "remove": true
+    },
+    {
+      "map": 34476296,
+      "group": -1002240,
+      "remove": true
+    },
+    {
+      "map": 34476296,
+      "group": -1002241,
+      "remove": true
+    },
+    {
+      "map": 34476294,
+      "group": -1002236,
+      "remove": true
+    },
+    {
+      "map": 34476294,
+      "group": -1002237,
+      "remove": true
+    },
+    {
+      "map": 166990848,
+      "group": -1024289,
+      "remove": true
+    },
+    {
+      "map": 166990848,
+      "group": -1024290,
+      "remove": true
+    },
+    {
+      "map": 166989826,
+      "group": -1024283,
+      "remove": true
+    },
+    {
+      "map": 166989826,
+      "group": -1024284,
+      "remove": true
+    },
+    {
+      "map": 166989826,
+      "group": -1024285,
+      "remove": true
+    },
+    {
+      "map": 219152644,
+      "group": -1036053,
+      "remove": true
+    },
+  {
+   "map": 209192706,
+   "group": -2177001,
+   "cell": 232,
+   "orientation": 3,
+   "members": [{"monster": 6365, "grade": 0}, {"monster": 6365, "grade": 0}, {"monster": 6365, "grade": 0}],
+   "why": "One of the six groups of insects round the secluded spot [22,-34] that «Questions existentielles» (2177, 16718) asks to clear (Dofus pour les noobs («Questions existentielles»)). INFERRED: the cells, the sizes and the mix of Moskito insistente / Araknawa insistente."
+  },
+  {
+   "map": 209192706,
+   "group": -2177002,
+   "cell": 258,
+   "orientation": 3,
+   "members": [{"monster": 6364, "grade": 0}, {"monster": 6365, "grade": 0}, {"monster": 6365, "grade": 0}],
+   "why": "One of the six groups of insects round the secluded spot [22,-34] that «Questions existentielles» (2177, 16718) asks to clear (Dofus pour les noobs («Questions existentielles»)). INFERRED: the cells, the sizes and the mix of Moskito insistente / Araknawa insistente."
+  },
+  {
+   "map": 209192706,
+   "group": -2177003,
+   "cell": 284,
+   "orientation": 3,
+   "members": [{"monster": 6365, "grade": 0}, {"monster": 6365, "grade": 0}, {"monster": 6365, "grade": 0}, {"monster": 6365, "grade": 0}],
+   "why": "One of the six groups of insects round the secluded spot [22,-34] that «Questions existentielles» (2177, 16718) asks to clear (Dofus pour les noobs («Questions existentielles»)). INFERRED: the cells, the sizes and the mix of Moskito insistente / Araknawa insistente."
+  },
+  {
+   "map": 209192706,
+   "group": -2177004,
+   "cell": 205,
+   "orientation": 3,
+   "members": [{"monster": 6364, "grade": 0}, {"monster": 6364, "grade": 0}, {"monster": 6365, "grade": 0}],
+   "why": "One of the six groups of insects round the secluded spot [22,-34] that «Questions existentielles» (2177, 16718) asks to clear (Dofus pour les noobs («Questions existentielles»)). INFERRED: the cells, the sizes and the mix of Moskito insistente / Araknawa insistente."
+  },
+  {
+   "map": 209192706,
+   "group": -2177005,
+   "cell": 301,
+   "orientation": 3,
+   "members": [{"monster": 6365, "grade": 0}, {"monster": 6365, "grade": 0}, {"monster": 6364, "grade": 0}],
+   "why": "One of the six groups of insects round the secluded spot [22,-34] that «Questions existentielles» (2177, 16718) asks to clear (Dofus pour les noobs («Questions existentielles»)). INFERRED: the cells, the sizes and the mix of Moskito insistente / Araknawa insistente."
+  },
+  {
+   "map": 209192706,
+   "group": -2177006,
+   "cell": 268,
+   "orientation": 3,
+   "members": [{"monster": 6364, "grade": 0}, {"monster": 6365, "grade": 0}, {"monster": 6365, "grade": 0}, {"monster": 6365, "grade": 0}],
+   "why": "One of the six groups of insects round the secluded spot [22,-34] that «Questions existentielles» (2177, 16718) asks to clear (Dofus pour les noobs («Questions existentielles»)). INFERRED: the cells, the sizes and the mix of Moskito insistente / Araknawa insistente."
+  },
+  {
+   "map": 140773376,
+   "group": -1018704,
+   "remove": true,
+   "why": "Vientre de la Ballena - Sala anexa (dungeon 84) is a crossing without monsters (Dofus pour les noobs, Vientre de la Ballena); the subarea roster seeded it two groups, one with the boss Protozorreur."
+  },
+  {
+   "map": 140773376,
+   "group": -1018705,
+   "remove": true,
+   "why": "Vientre de la Ballena - Sala anexa (dungeon 84) is a crossing without monsters (Dofus pour les noobs, Vientre de la Ballena); the subarea roster seeded it two groups, one with the boss Protozorreur."
+  },
+    {
+      "map": 98568707,
+      "group": -1012893,
+      "remove": true
+    },
+    {
+      "map": 98568707,
+      "group": -1012894,
+      "remove": true
+    },
+    {
+      "map": 98568705,
+      "group": -1012891,
+      "remove": true
+    },
+    {
+      "map": 98568705,
+      "group": -1012892,
+      "remove": true
+    },
+  {
+   "map": 129236995,
+   "group": -1486001,
+   "cell": 200,
+   "orientation": 3,
+   "members": [{"monster": 3671, "grade": 0}],
+   "why": "The Berserkoffre Affectueux of «Orichomania» (1486, 8361; Dofus pour les noobs («Orichomania»): «Combattez alors ce dernier», alone). INFERRED cell and grade."
+  },
+  {
+   "map": 169083906,
+   "group": -1733001,
+   "cell": 303,
+   "orientation": 3,
+   "members": [{"monster": 4477, "grade": 0}],
+   "why": "The agitated mantaze of [23,27] (1733, objective 11009, Dofus pour les noobs: En [23,27], affrontez la Mantaze). INFERRED cell and grade."
+  },
+  {
+   "map": 169082880,
+   "group": -1733002,
+   "cell": 329,
+   "orientation": 3,
+   "members": [{"monster": 4477, "grade": 0}],
+   "why": "The agitated mantaze of [22,26] (1733, objective 11012, drops the purple crystal). INFERRED cell and grade."
+  },
+  {
+   "map": 170132482,
+   "group": -1744001,
+   "cell": 303,
+   "orientation": 3,
+   "members": [{"monster": 4445, "grade": 0}],
+   "why": "The guardian of Leonora in the sanctuary (1744, 11105): fought after clicking the documents in the middle; INFERRED cell and grade."
+  },
+  {
+   "map": 191104000,
+   "group": -2064001,
+   "cell": 289,
+   "orientation": 3,
+   "members": [{"monster": 5768, "grade": 0}, {"monster": 5768, "grade": 0}, {"monster": 5769, "grade": 0}],
+   "why": "Time elementals of Astrub [4,-19] (2064, Dofus pour les noobs: groups of 2-3 at five places). Their composition is INFERRED; the quest loot sits on their own drop tables."
+  },
+  {
+   "map": 188745218,
+   "group": -2064002,
+   "cell": 289,
+   "orientation": 3,
+   "members": [{"monster": 5768, "grade": 0}, {"monster": 5768, "grade": 0}, {"monster": 5770, "grade": 0}],
+   "why": "Time elementals of Astrub [4,-20] (2064, Dofus pour les noobs: groups of 2-3 at five places). Their composition is INFERRED; the quest loot sits on their own drop tables."
+  },
+  {
+   "map": 188744706,
+   "group": -2064003,
+   "cell": 441,
+   "orientation": 3,
+   "members": [{"monster": 5769, "grade": 0}, {"monster": 5770, "grade": 0}, {"monster": 5770, "grade": 0}],
+   "why": "Time elementals of Astrub [3,-20] (2064, Dofus pour les noobs: groups of 2-3 at five places). Their composition is INFERRED; the quest loot sits on their own drop tables."
+  },
+  {
+   "map": 88081174,
+   "group": -2064004,
+   "cell": 261,
+   "orientation": 3,
+   "members": [{"monster": 5769, "grade": 0}, {"monster": 5770, "grade": 0}],
+   "why": "Time elementals of Amakna village [2,1] (2064, Dofus pour les noobs: groups of 2-3 at five places). Their composition is INFERRED; the quest loot sits on their own drop tables."
+  },
+  {
+   "map": 88081686,
+   "group": -2064005,
+   "cell": 260,
+   "orientation": 3,
+   "members": [{"monster": 5768, "grade": 0}, {"monster": 5769, "grade": 0}],
+   "why": "Time elementals of Amakna [3,1] (2064, Dofus pour les noobs: groups of 2-3 at five places). Their composition is INFERRED; the quest loot sits on their own drop tables."
+  },
+  {
+   "map": 131860993,
+   "group": -2499001,
+   "cell": 344,
+   "orientation": 3,
+   "members": [{"monster": 3686, "grade": 0}],
+   "why": "The Super Formidiablo (3686) in his lair at [2,-4] (1499, Dofus pour les noobs «Le phormidiable au corps»: «attaquez le Grand Phormidiable»). INFERRED cell and grade."
+  },
+  {"map": 173277698, "group": -1803001, "cell": 350, "orientation": 1, "members": [{"monster": 4675, "grade": 0}, {"monster": 4619, "grade": 0}, {"monster": 4616, "grade": 1}], "criterion": "Qa=1803&Qo>11752&Qo<11753&PO!18342", "why": "1803: Rad Max (4675) wanders the Dunes among the beasts (Dofus pour les noobs: on a map of the Dunes among the zone's monsters; Shool Suk sends the player to look for him in the desert). He carries the quest-monster flag, so the seeded dune groups that hold him are not drawn (MobSpawnManager.QuestOnly); this group brings him out for the quest on [14,-58], one of those seeded maps, one map north of Shool Suk. The companions (4619, 4616) are the dune's own monsters. INFERRED cell."},
+  {
+   "map": 64225280,
+   "group": -603001,
+   "cell": 330,
+   "orientation": 1,
+   "members": [{"monster": 2822, "grade": 0}],
+   "why": "Kordis (2822) on the secret map of the Petrified Forest at [-74,-67], fought for «¿Monstruo o planta?» (603, objective 4146); Dofus pour les noobs («Monstre aux plantes»: he is on the map, up to 8 players may fight). INFERRED cell and grade."
+  },
+{"map": 163315714, "group": -1699001, "cell": 312, "orientation": 3, "members": [{"monster": 4343, "grade": 0}], "criterion": "Qa=1699&Qo>10615&Qo<10616", "why": "1699: the guardian of the miausoleo (4343, «Guardián del miausoleo», level 160) that the player attacks on entering the unknown son's miausoleo [1,1] (Dofus pour les noobs «Sanctuaires de famille»: «Entrez dans le miausolée et attaquez le gardien»). Shown only between entering (10615) and beating it (10616). INFERRED cell."},
+    {
+      "map": 54535201,
+      "group": -615001,
+      "cell": 289,
+      "orientation": 1,
+      "members": [{"monster": 2911, "grade": 0}],
+      "criterion": "Qa=615&Qo>3726&Qo<3728",
+      "why": "La Bestia (2911) in the pen of Albert Pess's cellar, alone: «Il faut donc lancer le combat contre la Bête pour récupérer l'échantillon. Le combat peut se faire à plusieurs» (Dofus pour les noobs («Les monologues du vaccin»)); its blood 11204 drops under Qs=1139 in the monster's own table. Visible only while the last objective (3728) is pending. INFERRED cell."
+    },
+    {"map": 128974850, "group": -2497001, "cell": 327, "orientation": 3, "members": [{"monster": 3683, "grade": 0}], "criterion": "Qa=1497&Qo<8420", "why": "Quest 1497: the three poacher parties at [0,-4], [1,-3], [2,-4] from Dofus pour les noobs, La meilleure defense, c'est l'attaque. Counts and monsters from quest objectives; placement and grade inferred. Only active unfinished quest objectives see these groups."},
+    {"map": 128975876, "group": -2497002, "cell": 327, "orientation": 3, "members": [{"monster": 3684, "grade": 0}, {"monster": 3684, "grade": 0}, {"monster": 3684, "grade": 0}], "criterion": "Qa=1497&Qo<8421", "why": "Quest 1497: the three poacher parties at [0,-4], [1,-3], [2,-4] from Dofus pour les noobs, La meilleure defense, c'est l'attaque. Counts and monsters from quest objectives; placement and grade inferred. Only active unfinished quest objectives see these groups."},
+    {"map": 128976898, "group": -2497003, "cell": 327, "orientation": 3, "members": [{"monster": 3685, "grade": 0}, {"monster": 3685, "grade": 0}, {"monster": 3685, "grade": 0}, {"monster": 3685, "grade": 0}, {"monster": 3685, "grade": 0}], "criterion": "Qa=1497&Qo<8422", "why": "Quest 1497: the three poacher parties at [0,-4], [1,-3], [2,-4] from Dofus pour les noobs, La meilleure defense, c'est l'attaque. Counts and monsters from quest objectives; placement and grade inferred. Only active unfinished quest objectives see these groups."},
+    {"map": 175641857, "group": -1027471, "remove": true, "why": "Restoration from native Tabasma4763, native map geometry and the guide contract: defeat Tabasma at14,-75 to open the third-part door11,-74 until he respawns. The authored modular roster, grade0, cell312, respawn interval and landing cells are reconstructed and require native verification. One Tabasma plus ordinary pyramid monsters, no special win item, quest mark or synthetic reward. The generated DB group replaced here contained three Tabasma and was not a reliable encounter definition."},
+    {"map": 175641857, "group": -2183300, "cell": 312, "orientation": 1, "modular": true, "members": [{"monster": 4763, "grade": 0}, {"monster": 4741, "grade": 0}, {"monster": 4742, "grade": 0}, {"monster": 4740, "grade": 0}, {"monster": 4739, "grade": 0}, {"monster": 4741, "grade": 0}, {"monster": 4742, "grade": 0}, {"monster": 4740, "grade": 0}], "why": "Restoration from native Tabasma4763, native map geometry and the guide contract: defeat Tabasma at14,-75 to open the third-part door11,-74 until he respawns. The authored modular roster, grade0, cell312, respawn interval and landing cells are reconstructed and require native verification. One Tabasma plus ordinary pyramid monsters, no special win item, quest mark or synthetic reward. The generated DB group replaced here contained three Tabasma and was not a reliable encounter definition."}
+  ]
+}

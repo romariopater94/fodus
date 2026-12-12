@@ -1,0 +1,123 @@
+{
+  "_comment": [
+    "What a gathering gives besides its resource, while a quest asks for it (Managers/HarvestDrops).",
+    "The monsters' quest loot is in the client's data with its criterion; what the jobs hand over for a",
+    "quest is not, and the server decides it. A row: the resource gathered, the item given (count, 1 by",
+    "default) and the criterion it is given under, read as the monsters' loot is (Qo = objective in hand,",
+    "PO! = not carried, Po = area).",
+    "",
+    "«Crisis sanitaria» (1984): the five contaminated samples of objective 13820. The meat falls off a",
+    "pío (the client's own loot row); the other four come from the jobs, one of each."
+  ],
+  "drops": [
+    {"resource": 289, "item": 20828, "criterion": "Qa=2070&Qo<14919&PO!20828&PB=3", "why": "Reaping wheat in the Ingalsse field while the rare ear objective is pending awards one ear."},
+    {
+      "resource": 289,
+      "item": 19646,
+      "criterion": "Qo=13820&PO!19646&Po=18",
+      "why": "Muestra de cereal contaminado: wheat reaped in Astrub (area 18) while «Saca muestras contaminadas» is in hand, one only («en fauchant du Blé dans les Champs d'Astrub»)."
+    },
+    {
+      "resource": 421,
+      "item": 19647,
+      "criterion": "Qo=13820&PO!19647&Po=18",
+      "why": "Muestra de planta contaminada: a nettle picked in Astrub («en cueillant un Ortie dans la Forêt ou les Champs d'Astrub»)."
+    },
+    {
+      "resource": 303,
+      "item": 19648,
+      "criterion": "Qo=13820&PO!19648&Po=18",
+      "why": "Muestra de madera contaminada: an ash cut in Astrub («en coupant un Frêne dans la forêt d'Astrub»)."
+    },
+    {
+      "resource": 1782,
+      "item": 19650,
+      "criterion": "Qo=13820&PO!19650&Po=18",
+      "why": "Muestra de pescado contaminado: a gudgeon fished in Astrub («en pêchant du Goujon dans le Lac»)."
+    },
+    {
+      "resource": 593,
+      "item": 13153,
+      "criterion": "Qo=551&PO<13153,20",
+      "why": "Orquídea salvaje: «Vous en obtiendrez une pour chaque Orchidée Freyesque récoltée dans la zone du Territoire des Dragodindes Sauvages. Pour récolter ces plantes il faut être alchimiste niveau 80 minimum» (Dofus pour les noobs, «Des fleurs épineuses»), while Maskara's twenty are not all carried."
+    },
+  {
+   "resource": 17992,
+   "item": 21196,
+   "criterion": "Qa=2081&Qo=15028&PO<21196,20",
+   "why": "Anemona de sangre: one for every salikronia gathered in the depths of Cocuzko's lake while the twenty for Chaklaplok's well are not all carried (Dofus pour les noobs, «La Nuit-qui-rugit»: «s'obtiennent automatiquement pour chaque Salikrone ou Quisnoa coupé ou fauché»). Area not restricted: INFERRED."
+  },
+  {
+   "resource": 17993,
+   "item": 21196,
+   "criterion": "Qa=2081&Qo=15028&PO<21196,20",
+   "why": "Anemona de sangre: one for every quisnoa gathered in the depths of Cocuzko's lake while the twenty for Chaklaplok's well are not all carried (Dofus pour les noobs, «La Nuit-qui-rugit»: «s'obtiennent automatiquement pour chaque Salikrone ou Quisnoa coupé ou fauché»). Area not restricted: INFERRED."
+  },
+  {
+   "resource": 11109,
+   "item": 13107,
+   "criterion": "Qo=3656&PO<13107,15",
+   "why": "Frostizz frescos: «Frostizz frescos» (13xxx quest item) comes with each Frostizz (farmer) gathered while quest 530's objective 3656 is in hand, until 15 are carried (Dofus pour les noobs, «La bourgade»; the client's quest items have no other source). Area not restricted: INFERRED."
+  },
+  {
+   "resource": 11102,
+   "item": 13108,
+   "criterion": "Qo=3657&PO<13108,10",
+   "why": "Campanilla de invierno segada: «Campanilla de invierno segada» (13xxx quest item) comes with each winter bellflower (alchemist) gathered while quest 531's objective 3657 is in hand, until 10 are carried (Dofus pour les noobs, «La bourgade»; the client's quest items have no other source). Area not restricted: INFERRED."
+  },
+  {
+   "resource": 11106,
+   "item": 13109,
+   "criterion": "Qo=3658&PO<13109,10",
+   "why": "Inverluza fresca: «Inverluza fresca» (13xxx quest item) comes with each inverluza (fisher) gathered while quest 532's objective 3658 is in hand, until 10 are carried (Dofus pour les noobs, «La bourgade»; the client's quest items have no other source). Area not restricted: INFERRED."
+  },
+  {
+   "resource": 11110,
+   "item": 13110,
+   "criterion": "Qo=3659&PO<13110,10",
+   "why": "Obsidiana helada: «Obsidiana helada» (13xxx quest item) comes with each obsidian (miner) gathered while quest 533's objective 3659 is in hand, until 10 are carried (Dofus pour les noobs, «La bourgade»; the client's quest items have no other source). Area not restricted: INFERRED."
+  },
+  {
+   "resource": 11107,
+   "item": 13111,
+   "criterion": "Qo=3660&PO<13111,10",
+   "why": "Madera de álamo tembló recién talado: «Madera de álamo tembló recién talado» (13xxx quest item) comes with each poplar (lumberjack) gathered while quest 535's objective 3660 is in hand, until 10 are carried (Dofus pour les noobs, «La bourgade»; the client's quest items have no other source). Area not restricted: INFERRED."
+  },
+    {
+      "resource": 533,
+      "item": 13288,
+      "criterion": "Qo=5733&PO<13288,15&Po=0",
+      "why": "Wild Oats: one for every oat reaped in Amakna (Scaraleaves plain / Ingalsses' Fields) while 943's objective is in hand (DPLN 'Don't Give Up Your Reap Job': 'for each Oat you harvest in the Scaraleaf Plain or Ingalsses' Fields area'). Area = Amakna as a whole: INFERRED."
+    },
+    {
+      "resource": 476,
+      "item": 13290,
+      "criterion": "Qo=5734&PO<13290,15&Po=0",
+      "why": "Walnut Driftwood: one for every walnut cut in Amakna (forest / gelatin peninsula) while 944's objective is in hand (DPLN 'Don't Give Up Your Chop Job'). Area INFERRED as Amakna."
+    },
+    {
+      "resource": 442,
+      "item": 13289,
+      "criterion": "Qo=5735&PO<13289,10&Po=0",
+      "why": "Leaded Bronze: one for every bronze ore mined in Amakna while 945's objective is in hand (DPLN 'Don't Give Up Your Mine Job': 'each Bronze vein you mine in the Amakna mines')."
+    },
+    {
+      "resource": 395,
+      "item": 13292,
+      "criterion": "Qo=5736&PO<13292,15&Po=0",
+      "why": "Marine Clover: one for every five-leaf clover cut in Amakna (forest / bouftou corner) while 946's objective is in hand (DPLN 'Don't Give Up Your Pick Job')."
+    },
+    {
+      "resource": 1757,
+      "item": 13291,
+      "criterion": "Qo=5737&PO<13291,10&Po=5",
+      "why": "Forecasting Kralove: one for every crab fished on the Sufokia shore while 947's objective is in hand (DPLN 'Don't Give Up Your Fish Job': 'each Crab you fish in the Sufokia Shore or Gelid Peninsula area'). Crab = the fish 1757 (INFERRED)."
+    },
+    {
+      "resource": 1757,
+      "item": 13291,
+      "criterion": "Qo=5737&PO<13291,10&Po=0",
+      "why": "Same as the row above for the gelatin peninsula (Amakna area)."
+    }
+  ]
+}

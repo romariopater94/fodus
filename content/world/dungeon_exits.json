@@ -1,0 +1,732 @@
+{
+  "_comment": [
+    "Dungeons whose boss room leaves the winners in a room of its own before the way out: a room",
+    "with no fight, where an NPC offers to leave. Winning the boss room loads that room on its",
+    "cell instead of the catalogue's exit, and leaving goes out through the dungeon's own exit",
+    "(DungeonManager.WayOut) -- from the NPC's exit replies or the map panel's «Salir de la",
+    "mazmorra».",
+    "",
+    "  dungeon   the dungeon's id",
+    "  bossRoom  the room whose win leads here",
+    "  room      the post-boss room, not one of the dungeon's fight rooms",
+    "  cell      where the winners stand in it",
+    "  npc       the NPC that offers the way out there",
+    "  replies   his replies that leave; his others keep their own behaviour"
+  ],
+  "exits": [
+    {
+      "dungeon": 142,
+      "bossRoom": 224137216,
+      "room": 224137218,
+      "cell": 413,
+      "npc": 6807,
+      "replies": [69096, 72637],
+      "why": "The Sylvan Refuge: after Raccooper the winners are in his refuge's last room (224137218), where he gives up the fight («This fight ends here. I won't risk standing up to you any longer.») and «Leave the Sylvan Refuge.» leaves, as does the quest's «...and leave the Sylvan Refuge.». The room had no border, no interactive and no NPC who leads out. INFERRED cells."
+    },
+    {
+      "dungeon": 88,
+      "bossRoom": 146670592,
+      "room": 146538496,
+      "cell": 342,
+      "npc": 2767,
+      "replies": [23569, 23571, 23581, 23583],
+      "why": "Kickroach's Lair: after the boss the winners are in «Kickroach's Lair - Exit» (146538496), where Kickroach (2767) stands with the Magic Croquette (2771, giver of «Miniature Adventure», 1607, whose first objective is to talk to him there). The win went straight to Kerub's Attic and he was never met. His four «Leave Kickroach's Lair.» replies leave. INFERRED cell: open floor in front of him."
+    },
+    {
+      "dungeon": 115,
+      "bossRoom": 199495680,
+      "room": 199495682,
+      "cell": 398,
+      "npc": 4975,
+      "replies": [47164],
+      "why": "Kharnotaurus's Lair: after Kharnotaurus the winners are in «Kharnotaurus's Lair - Exit» (199495682), where the innkeeper of the door, Lee O'Summerly, takes them out («By my godfathers! What a mess you've made inside!», then «Leave Kharnotaurus's Lair.»). The room had no border, no interactive and no NPC. INFERRED cells."
+    },
+    {
+      "dungeon": 43,
+      "bossRoom": 218894336,
+      "room": 218894338,
+      "cell": 384,
+      "npc": 6614,
+      "replies": [66779, 66802, 66811],
+      "why": "The Moumousetrap: after the Black Rat the winners are in her last room, where she lets them out (her replies already lead to the entrance) and the militiawoman of «Fait comme un rat» stays with her. INFERRED cell: by the Black Rat (356)."
+    },
+    {
+      "dungeon": 42,
+      "bossRoom": 218632192,
+      "room": 218632194,
+      "cell": 272,
+      "npc": 6612,
+      "replies": [66726],
+      "why": "The White Rat's Pantry: after the White Rat the winners are in her last room, where she lets them out («Salir de la mazmorra») and D'Arratagnan waits for them. INFERRED cell: between the two."
+    },
+    {
+      "dungeon": 138,
+      "bossRoom": 221778432,
+      "room": 221778434,
+      "cell": 413,
+      "npc": 6673,
+      "replies": [67640, 67644, 73383],
+      "why": "The goblins' Akademia: after director Grunob the winners are in his office, where «De joyeux petits arbres» has them ask for Gob Ross's brush («Une fois le donjon terminé, parlez au Directeur Grunob», Dofus pour les noobs); «Abandonar la Akademia» leaves."
+    },
+    {
+      "dungeon": 92,
+      "bossRoom": 157290496,
+      "room": 157291520,
+      "cell": 384,
+      "npc": 160,
+      "replies": [26234, 495, 26398, 26403],
+      "why": "Moon's tree: after Moon the winners are at the top of his tree, where «Rendez-vous avec la lune» has them offer him the moon root («Une fois le combat terminé, offrez la racine lunaire de gisengoku au Moon», Dofus pour les noobs); «Abandonar el Árbol de Moon» leaves."
+    },
+    {
+      "dungeon": 91,
+      "bossRoom": 157028352,
+      "room": 157029376,
+      "cell": 454,
+      "npc": 3017,
+      "replies": [26235],
+      "why": "Le Chuko's ship: after Le Chuko the winners are in his cabin, where «Squelettes et amulettes» has them order him to give the amulet back («Avant de sortir du donjon, parlez au Chouque», Dofus pour les noobs); «Abandonar el navío de Le Chuko» leaves."
+    },
+    {
+      "dungeon": 90,
+      "bossRoom": 152834048,
+      "room": 152835072,
+      "cell": 382,
+      "npc": 2936,
+      "replies": [24994, 24997, 25000, 25001],
+      "why": "Kardorim's crypt (PR #75, 23 October 2026): the win in his room loads the post-boss room on cell 382; his four template replies «Quitter la crypte de Kardorim» (texts 555709-555712) leave; his quest and Milimilou replies do not."
+    },
+    {
+      "dungeon": 34,
+      "bossRoom": 163582464,
+      "room": 163583488,
+      "cell": 300,
+      "npc": 1387,
+      "replies": [8355, 8356],
+      "why": "The Haunted Mansion: after Boostache the winners are in the mansion's last room [-13,-41], which «Fantômes contre fantômes» asks to discover (4149), and the chafer host takes them out («reparlez au Gentil Organisateur Chafer pour sortir du donjon», Dofus pour les noobs); his two «Salir» replies leave."
+    },
+    {
+      "dungeon": 32,
+      "bossRoom": 64753664,
+      "room": 64754688,
+      "cell": 287,
+      "npc": 1404,
+      "replies": [8555],
+      "why": "The Kwakwa's nest: after the Kwakwa the winners are in the nest's exit room [-4,-7] («The Kwakwa's Nest - Exit»), which «L'Ascension» asks to discover (4329), and the Kwakerback host takes them out; his «Salir» leaves."
+    },
+    {
+      "dungeon": 27,
+      "bossRoom": 157552640,
+      "room": 157553664,
+      "cell": 241,
+      "npc": 1384,
+      "replies": [8307, 8308],
+      "why": "The Kanniboul village: after Kanniboul Ebil the winners are in the village's exit room [29,9] («Kanniball Village - Exit»), which «T'as les boules» asks to discover (4113), and the kanniboul host takes them out («reparlez au Gentil Organisateur pour sortir du donjon», Dofus pour les noobs); his two «Salir» replies leave."
+    },
+    {
+      "dungeon": 89,
+      "bossRoom": 149165056,
+      "room": 149166080,
+      "cell": 300,
+      "npc": 2846,
+      "replies": [24545, 24478],
+      "why": "The Lair of the Rac Queen: after Lasoberaña's fight the winners are in the lair's exit room [-6,-15], where «Arak-haï en pagaille» has her talk (9558); her «Abandonar la guarida de Lasoberaña» replies leave."
+    },
+    {
+      "dungeon": 9,
+      "bossRoom": 149688320,
+      "room": 149689344,
+      "cell": 300,
+      "npc": 1619,
+      "replies": [13466],
+      "why": "The Ancestral Domain: after the Ancestral Treechnid the winners are in the domain's exit room [-9,-14], where «Munster lève le mystère» questions him (9567), and Tronky Tranky takes them out; his «Salir del Territorio Ancestral» leaves."
+    },
+    {
+      "dungeon": 10,
+      "bossRoom": 149427200,
+      "room": 149428224,
+      "cell": 300,
+      "npc": 797,
+      "replies": [2932, 2929],
+      "why": "The Soft Oak Clearing: after the Soft Oak the winners are in the clearing's exit room [-14,-13], where «L'art de la langue de bois» questions him (9581), and Josefa Taplana takes them out; her «Salir del claro» leaves."
+    },
+    {
+      "dungeon": 25,
+      "bossRoom": 5242886,
+      "room": 5244422,
+      "cell": 401,
+      "npc": 941,
+      "replies": [3669],
+      "why": "The Grotto Hesque: after the Coralator Master the winners are in «Grotto Hesque - Exit» (5244422), where Tina Montini, the keeper, waits for them: her template's second line (4191) is «El pobre Coralador Magistral no habrá durado mucho... Te enseñaré la salida.» and «Salir de la Gruta Grut'Hesqua.» (3669) leaves. The win went straight to the entrance and the room was never seen. INFERRED cell: open floor two rows below her (373)."
+    },
+    {
+      "dungeon": 9001,
+      "bossRoom": 90180608,
+      "room": 90181632,
+      "cell": 412,
+      "npc": 932,
+      "replies": [29527],
+      "why": "The hidden laboratory's Exit room: «Vous voilà maintenant devant Jean Nauh» (Dofus pour les noobs) after the four fights; «Salir.» leaves (his «Aceptar y salir del laboratorio.» leaves through his tree, once it has done 969)."
+    },
+    {
+      "dungeon": 9002,
+      "bossRoom": 23070211,
+      "room": 23070467,
+      "cell": 300,
+      "npc": 934,
+      "replies": [],
+      "why": "The last map of the Floribund Clearing, where Juana Morros hides: «Une fois tous ces monstres tués vous trouvez sa femme» (Dofus pour les noobs); her «Acepto.» leaves through her tree, back to the doctor on the branches."
+    },
+    {
+      "dungeon": 35,
+      "bossRoom": 176951296,
+      "room": 176952320,
+      "cell": 330,
+      "npc": 1410,
+      "replies": [33057],
+      "why": "Brumen Tinctorias's laboratory: after Nelwynn (the fifth room) the winners are in the laboratory's own way out («LaboRATory - Exit», 176952320), where Tassa offers «Salir del laboratorio»; reaching it is «¿Dónde se ha ido la 7.ª compañía?»'s 4555. Cell 330: open floor in front of the workbench, two cells from Tassa."
+    },
+    {
+      "dungeon": 80,
+      "bossRoom": 132911104,
+      "room": 132912128,
+      "cell": 328,
+      "npc": 2436,
+      "replies": [21565],
+      "why": "Thor Pestruz's aviary: after the fifth room the winners are in the aviary's own way out («Cross Strich's Aviary - Exit», 132912128), where Orno Tóligo shows the stairs down. Cell 328: open floor of the pen, two cells from him."
+    },
+    {
+      "dungeon": 72,
+      "bossRoom": 118231040,
+      "room": 118232064,
+      "cell": 371,
+      "npc": 2174,
+      "replies": [19366, 19367],
+      "why": "Dramak's Theatre: after the Puppet Master (Auditorium 5) the winners are in the theatre's Exit room where Dramak stands, and «Ainsi font les petites marionnettes» has them talk to him before leaving («Une fois le donjon terminé, parlez à Dramak mais ne sortez pas tout de suite», Dofus pour les noobs); «Abandonar el Teatro de Dramak.» and «Abandonar el teatro con la sensación de haber cumplido con tu deber.» leave. INFERRED cell: two rows above Dramak's (399), on the stage's floor."
+    },
+    {
+      "dungeon": 74,
+      "bossRoom": 123212800,
+      "room": 123213824,
+      "cell": 342,
+      "npc": 2216,
+      "replies": [19750, 19753, 19992],
+      "why": "Sombra's Pyramid: after Sombra (Fifth Room) the winners are in the pyramid's Exit room where he stands beaten, and «L'armée des ombres» has them chain him there before leaving («Une fois que vous avez vaincu Ombre parlez lui et attachez le avec les chaînes au sol de la Pyramide», Dofus pour les noobs); his three «Salir de la Pirámide de Sombra.» leave. INFERRED cell: two rows below his (314)."
+    },
+    {
+      "dungeon": 73,
+      "bossRoom": 119277059,
+      "room": 119278083,
+      "cell": 370,
+      "npc": 2197,
+      "replies": [19605, 19601, 19596],
+      "why": "Merkator's Aquadome: after the Treasure Room the winners are in the Aquadome's Exit room where Merkator stands, and «Pollution, je dis non» (Dofus pour les noobs) has them talk to him there; «Salir del Acuadomo de Merkator.», «Encogerte de hombros y salir del Acuadomo.» and «Darle algunas réplicas sinceras e irte.» leave. INFERRED cell: open floor a row below Merkator's."
+    },
+    {
+      "dungeon": 52,
+      "bossRoom": 116392450,
+      "room": 116393474,
+      "cell": 326,
+      "npc": 137,
+      "replies": [18856, 18858],
+      "why": "The Wa Wabbit's castle: after the Wa Wabbit the winners are in the castle's Exit room («Castillo del Wey Wabbit - Salida»), where he sits beaten by his throne, and «Le château du Wa» has them talk to him there («Une fois le Wa Wabbit vaincu, parlez lui», Dofus pour les noobs); his two «Salir.» leave. Cell 326: the room's way in, across the carpet from him."
+    },
+    {
+      "dungeon": 17,
+      "bossRoom": 116657665,
+      "room": 116655619,
+      "cell": 282,
+      "npc": 148,
+      "replies": [18850, 18851],
+      "why": "The Wa Wabbit's burrow: after the Wa Wobot the winners are in the burrow's Exit room («Madriguera del Wey Wabbit - Salida»), where the guardian of the carrot dofus stands by its pedestal, and «L'œuf ou la cawotte ?» has them talk to him there («Il vous faut finir le Terrier du Wa Wabbit pour parler au Gawdien du Dofus», Dofus pour les noobs). «Apoderarte del dofus zanahowia y escaparte.» and «Irte sin buscar problemas.» leave by the dungeon's own exit. Cell 282: the room's way in."
+    },
+    {
+      "dungeon": 3,
+      "bossRoom": 159125512,
+      "room": 159124488,
+      "cell": 315,
+      "npc": 774,
+      "replies": [
+        78019
+      ],
+      "why": "Lord Crow's library: after the master the winners are in the antechamber next to his throne room, where Natacha waits for his guide in «Voler dans les plumes» («Avant de sortir, parlez à Natacha Manka qui vous demandera le guide», Dofus pour les noobs; 11395's map) and Virgil's «Salir de la biblioteca» leaves. INFERRED cell, an open walkable one."
+    },
+    {
+      "dungeon": 75,
+      "bossRoom": 125831683,
+      "room": 125832707,
+      "cell": 426,
+      "npc": 2294,
+      "replies": [
+        20656,
+        20676,
+        20677
+      ],
+      "why": "Kanígrula's cave: after the matriarch the winners are in the cave's exit room, where she stands beaten and «La risueña miaumiena» has them ask her for Pol («Une fois Kanigroula mise au tapis, celle-ci mécontente vous menace», Dofus pour les noobs, «Chachyène de vie»); her three «Salir de la Gruta de Kanígrula» leave. INFERRED cell, an open walkable one in front of her."
+    },
+    {
+      "dungeon": 4,
+      "bossRoom": 34473474,
+      "room": 34473476,
+      "cell": 357,
+      "npc": 783,
+      "replies": [
+        2835
+      ],
+      "why": "The Minotoror's labyrinth: after the Minotoror the winners are in the antechamber, where «Taures et détours» has them cast the spell at the stone throne («Rendez-vous dans l'antichambre et cliquez sur le trône de pierre», Dofus pour les noobs) and Lorkos congratulates them (3210); his «Salir» (2835) leaves. INFERRED cell, open floor before Lorkos (343)."
+    },
+    {
+      "dungeon": 11,
+      "bossRoom": 166989824,
+      "room": 166990848,
+      "cell": 315,
+      "npc": 1034,
+      "replies": [],
+      "why": "The Blop enclave: after the fourth room the players are in Bibiblop's hall, where he lets them choose the Royal Blop («Une fois la salle 4 terminée vous pouvez choisir la couleur du Blop Royal que vous souhaitez affronter en parlant à Bibiblop», Dofus pour les noobs); the map panel leaves. INFERRED cell, open floor near Bibiblop (343)."
+    },
+    {
+      "dungeon": 9003,
+      "bossRoom": 166988802,
+      "room": 166989826,
+      "cell": 255,
+      "npc": 1034,
+      "replies": [],
+      "why": "After the Blop Coco Real, the enclave's exit room, where Bibiblop takes the key holders into the Royal Rainbow Blop's lair («Une fois le boss vaincu, vous pouvez choisir de combattre le Blop Multicolore... ou de simplement sortir en parlant de nouveau à Bibiblop», Dofus pour les noobs); the map panel leaves. INFERRED cell, open floor near Bibiblop (227)."
+    },
+    {
+      "dungeon": 9004,
+      "bossRoom": 166985730,
+      "room": 166989826,
+      "cell": 255,
+      "npc": 1034,
+      "replies": [],
+      "why": "After the Blop Índigo Real, the enclave's exit room, where Bibiblop takes the key holders into the Royal Rainbow Blop's lair («Une fois le boss vaincu, vous pouvez choisir de combattre le Blop Multicolore... ou de simplement sortir en parlant de nouveau à Bibiblop», Dofus pour les noobs); the map panel leaves. INFERRED cell, open floor near Bibiblop (227)."
+    },
+    {
+      "dungeon": 9005,
+      "bossRoom": 166986754,
+      "room": 166989826,
+      "cell": 255,
+      "npc": 1034,
+      "replies": [],
+      "why": "After the Blop Guinda Real, the enclave's exit room, where Bibiblop takes the key holders into the Royal Rainbow Blop's lair («Une fois le boss vaincu, vous pouvez choisir de combattre le Blop Multicolore... ou de simplement sortir en parlant de nouveau à Bibiblop», Dofus pour les noobs); the map panel leaves. INFERRED cell, open floor near Bibiblop (227)."
+    },
+    {
+      "dungeon": 9006,
+      "bossRoom": 166987778,
+      "room": 166989826,
+      "cell": 255,
+      "npc": 1034,
+      "replies": [],
+      "why": "After the Blop Reineta Real, the enclave's exit room, where Bibiblop takes the key holders into the Royal Rainbow Blop's lair («Une fois le boss vaincu, vous pouvez choisir de combattre le Blop Multicolore... ou de simplement sortir en parlant de nouveau à Bibiblop», Dofus pour les noobs); the map panel leaves. INFERRED cell, open floor near Bibiblop (227)."
+    },
+    {
+      "dungeon": 81,
+      "bossRoom": 136578048,
+      "room": 136579072,
+      "cell": 372,
+      "npc": 2449,
+      "replies": [21896],
+      "why": "The Ring del Capitán Eskarlata: after the ring, the captain's dressing room (136579072, his statues at its door, where the client's quests find him), where «L'anneau de Tot» has you ask him a reward («ATTENTION : Ne sortez pas tout de suite à la fin du donjon», Dofus pour les noobs); «Salir del Ring del Capitán Eskarlata» leaves. INFERRED cell, on the carpet."
+    },
+    {
+      "dungeon": 54,
+      "bossRoom": 55053312,
+      "room": 55054336,
+      "cell": 440,
+      "npc": 1285,
+      "replies": [7712, 7713, 7714],
+      "why": "The Royal Mastogob's Greenhouse: after the Jalamut Real the winners are under the dome of its exit room («Royal Mastogob's Greenhouse - Exit»), where «Le pouvoir derrière le trône» has them talk to Gavroch (objective 8706 names this map), and Topordo Spesos, the host who let them in, takes them out: his three «Salir de la mazmorra» leave. No door is drawn in the room and the client shows no map panel exit there. INFERRED cell, before the round table."
+    },
+    {
+      "dungeon": 6,
+      "bossRoom": 72361984,
+      "room": 72363008,
+      "cell": 343,
+      "npc": 784,
+      "replies": [
+        2864
+      ],
+      "why": "The Dragon Pig's Den: after the Dragon Pig the winners are in its throne room, the den's exit (72363008, «Sala del trono del Dragocerdo», objective 9948), where «Dragones y chapuzonas» has them find the toothed key («Dans la salle de sortie, pensez à récupérer la Clef Dentée à gauche du Trône puis sortez», Dofus pour les noobs («Plongeon et dragon»)); the porco who keeps the den's doors (784) takes them out: «Me he fijado como luchabas...» (3231), «Salir.» (2864). INFERRED landing."
+    },
+    {
+      "dungeon": 36,
+      "bossRoom": 66589184,
+      "room": 66590208,
+      "cell": 297,
+      "npc": 795,
+      "replies": [8720],
+      "why": "The post-boss room of Nawidad's dungeon 36 (66590208): Héctor Nawidad is waiting there (the client's «Termina la mazmorra de Nawidad», objective 4566 of quest 705) and «Salir» (8720) takes the winners out. INFERRED landing cell; Dofus pour les noobs «Sapik épique et Colégram» / «Petit Papa Nowel» / «Vilain petit n'enfant»."
+    },
+    {
+      "dungeon": 37,
+      "bossRoom": 66850816,
+      "room": 66851840,
+      "cell": 297,
+      "npc": 795,
+      "replies": [8721],
+      "why": "The post-boss room of Nawidad's dungeon 37 (66851840): Héctor Nawidad is waiting there (the client's «Termina la mazmorra de Nawidad», objective 4568 of quest 706) and «Salir» (8721) takes the winners out. INFERRED landing cell; Dofus pour les noobs «Sapik épique et Colégram» / «Petit Papa Nowel» / «Vilain petit n'enfant»."
+    },
+    {
+      "dungeon": 38,
+      "bossRoom": 66326528,
+      "room": 66327552,
+      "cell": 297,
+      "npc": 795,
+      "replies": [8722],
+      "why": "The post-boss room of Nawidad's dungeon 38 (66327552): Héctor Nawidad is waiting there (the client's «Termina la mazmorra de Nawidad», objective 4570 of quest 707) and «Salir» (8722) takes the winners out. INFERRED landing cell; Dofus pour les noobs «Sapik épique et Colégram» / «Petit Papa Nowel» / «Vilain petit n'enfant»."
+    },
+    {
+      "dungeon": 59,
+      "bossRoom": 62919680,
+      "room": 62920704,
+      "cell": 297,
+      "npc": 1391,
+      "replies": [8451],
+      "why": "The post-boss room of the Cil's Den (dungeon 59): quest 624 «Canozzirujana» (Dofus pour les noobs, the Frigost dungeon quests) has an objective, 4257, that names this map (62920704) after the boss 2968; the client's line 8428 is the guardian's thanks and «Salir» (8451) takes the winners out. INFERRED landing cell."
+    },
+    {
+      "dungeon": 61,
+      "bossRoom": 62135816,
+      "room": 62136840,
+      "cell": 297,
+      "npc": 1394,
+      "replies": [8479],
+      "why": "The post-boss room of the Golosotes' Antechamber (dungeon 61): quest 626 «Allá arriba, en el pico helado...» (Dofus pour les noobs, the Frigost dungeon quests) has an objective, 4285, that names this map (62136840) after the boss 2864; the client line 8460 is the guardian thanks and «Salir de la Antecámara de los Golosotes» (8479) takes the winners out. INFERRED landing cell."
+    },
+    {
+      "dungeon": 55,
+      "bossRoom": 56102912,
+      "room": 56103936,
+      "cell": 297,
+      "npc": 1300,
+      "replies": [
+        7851,
+        7902
+      ],
+      "why": "The post-boss room of the Royal Morsagüino's Excavation (dungeon 55): after the boss 2848 the winners stand in map 56103936 [-64,-55], which the client names in objectives 4510 and 4529, and Waldos (1300) waits there (Dofus pour les noobs «Las joyas de la corona»: «reparlez à Waldos afin de quitter le donjon»). His line 7837 is the towel before leaving; «Salir de la Excavación de Morsagüino Real» (7851) and «Salir» (7902) take the winners out. INFERRED landing cell."
+    },
+    {
+      "dungeon": 58,
+      "bossRoom": 59514880,
+      "room": 59516928,
+      "cell": 356,
+      "npc": 1385,
+      "replies": [],
+      "why": "The Snowfoux Den (dungeon 58): after the Fourth Room the players stand in the transition room, where Givrihaltès (1385) lets them choose Tengu Snowfoux alone or Tengu and Fuji Snowfoux (dungeons 9007 and 9008): «Une fois que vous avez terminé la salle 4, vous arrivez dans une salle de transition où vous pouvez choisir entre affronter Tengu Givrefoux seul ou Tengu et Fuji Givrefoux ensemble» (Dofus pour les noobs). The map panel leaves. INFERRED: the Throne Room as that room, and the landing cell in its middle."
+    },
+    {
+      "dungeon": 9007,
+      "bossRoom": 205787160,
+      "room": 59518976,
+      "cell": 397,
+      "npc": 0,
+      "replies": [],
+      "why": "After Tengu Snowfoux alone (dungeon 9007) the winners stand in map 59518976 'Exit to the Petrified Forest', which objective 4144 of «Hace fresco, pero no importa» (623) names; Dofus pour les noobs: «a la fin du combat, cliquez sur l'un des trous présents dans la salle afin de sortir». The hole (element 458461, cell 288) leaves for the forest. Landing cell 397 is the hole's own landing from the Path room."
+    },
+    {
+      "dungeon": 9008,
+      "bossRoom": 205916168,
+      "room": 59518976,
+      "cell": 397,
+      "npc": 0,
+      "replies": [],
+      "why": "After Tengu and Fuji Snowfoux (dungeon 9008), the same Exit to the Petrified Forest as after Tengu alone (dungeon 9007): objective 4144 of «Hace fresco, pero no importa» (623) names it, and its hole (element 458461, cell 288) leaves for the forest."
+    },
+    {
+      "dungeon": 125,
+      "bossRoom": 208670720,
+      "room": 208670722,
+      "cell": 440,
+      "npc": 5606,
+      "replies": [53778, 53779, 53787],
+      "why": "The Bambusería de Kodámade: after Kodámade the winners are in her clearing (208670722), where «Más leña al fuego» has them hear her (Dofus pour les noobs («Sous le bois de sa colère»): «Une fois le combat terminé, parlez à Damadrya pour « En savoir plus sur elle »») and leave «pour partir à la poursuite de Kykori»; «Salir de la Bambusería.» (53778), «… para ir en busca de Kykori.» (53779) and «Darle las gracias y salir de la Bambusería.» (53787) leave. INFERRED cell."
+    },
+    {
+      "dungeon": 139,
+      "bossRoom": 220729857,
+      "room": 220729859,
+      "cell": 454,
+      "npc": 2217,
+      "replies": [
+        68025
+      ],
+      "why": "The post-boss room of the Tertre du long sommeil (dungeon 139): quest 2451 «Arrête-la si tu peux» has an objective, 18576, that names this map (220729859) after the boss (Hell Mina, 107): «Une fois le donjon terminé, parlez à Hell Mina» (Dofus pour les noobs, «Arrête-la si tu peux»); her last reply there (68025, «Te pido disculpas...») takes the winners out. INFERRED landing cell."
+    },
+    {
+      "dungeon": 77,
+      "bossRoom": 130286592,
+      "room": 130287616,
+      "cell": 426,
+      "npc": 2353,
+      "replies": [21430],
+      "why": "The Fábrica de Malefíscof (dungeon 77): after the machine room (130286592) the winners are in «Brutatax's Factory - Exit» (130287616), where «El maleficio del cofre» (1506) has them talk to Malefíscof: «Une fois le donjon terminé, parlez à Malléfisk avant de sortir» (Dofus pour les noobs, «Malladie»); objectives 8496-8498 name this map. Inès Karcel lets them out: «Parlez de nouveau à Inès Karcel pour sortir» (Dofus pour les noobs, «Fabrique de Malléfisk»), her «Salir.» (21430). The map panel offers no way out here: the client shows it only on a map of the dungeon's own (DungeonsDataRoot.GetDungeonByMapId, MapInfoUI.UpdateContextualOptions), and this room is none. INFERRED landing cell, on the emblem in front of Malefíscof."
+    },
+    {
+      "dungeon": 76,
+      "bossRoom": 129500160,
+      "room": 129500160,
+      "cell": 0,
+      "npc": 0,
+      "replies": [],
+      "why": "King Nidas's palace (dungeon 76) has a single room, and its winners stay in it: «Une fois le donjon terminé, ne sortez pas tout de suite, et parlez au Coffret précieux pour l'attaquer» (Dofus pour les noobs, «Casse en Enutrosor», quest 1908). The room is the dungeon's own map, so the map panel's «Salir de la mazmorra» is the way out. The room being the boss room, the winners keep the cell they fought from (FightHandler: no move when the room is the one they are in)."
+    },
+    {
+      "dungeon": 140,
+      "bossRoom": 223875072,
+      "room": 223875074,
+      "cell": 282,
+      "npc": 6946,
+      "replies": [
+        69743
+      ],
+      "why": "Native template reply 69743 says Leave the Chamber of Malefices. 73343 belongs to the Flovoraison collar handover and must not trigger the dungeon exit."
+    },
+    {
+      "dungeon": 141,
+      "bossRoom": 225185792,
+      "room": 225185794,
+      "cell": 398,
+      "npc": 6847,
+      "replies": [
+        69193
+      ],
+      "why": "The Bastión de los Martilloseco: after the boss the winners are in the «Salida» room, where Demena Decobre (6847) offers «Abandonar el bastión.»; the reply leaves the dungeon through its way out, the entrance map."
+    },
+    {
+      "dungeon": 30,
+      "bossRoom": 107227136,
+      "room": 107228160,
+      "cell": 282,
+      "npc": 755,
+      "replies": [2749, 2750, 2751, 2752, 56920, 63334],
+      "why": "Koolich Cavern: after Koolich the winners are in «Koolich Cavern - Exit» (107228160), where Koolich, beaten, lets them go: «Take the hat and leave.», «Take the boots and leave.», «Take the staff and leave.», «Take the bag and leave.», «Take a rain check and leave.» and «Take the ball of gobkool wool and leave.» all leave through the dungeon's way out. Seen in the client: «Take the boots and leave.» gave nothing and the boss win skipped the room. INFERRED cell."
+    },
+    {
+      "dungeon": 24,
+      "bossRoom": 98567683,
+      "room": 98568707,
+      "cell": 400,
+      "npc": 374,
+      "replies": [],
+      "why": "The Jellith Dimension: after the Fourth Room the winners are in the Fifth Room, where the four royals stand and send them on to the room their puddles open (Dofus pour les noobs, «Gelaxième Dimension»: «parlez à n'importe laquelle d'entre elles pour accéder à la salle du boss»; the royals' dialogues, content/npcs/dialogues.json); the map panel leaves. INFERRED cell, open floor below the royals (287, 289, 343, 345)."
+    },
+    {
+      "dungeon": 9009,
+      "bossRoom": 98566661,
+      "room": 98568705,
+      "cell": 300,
+      "npc": 0,
+      "replies": [],
+      "why": "After the Royal Blue Jelly, the Jellith Dimension's Exit room (98568705), whose magic door leads out: the royals' own «If bou bant to beave our bimension, use the bagic boor» (1590). The door is still a reserved interactive, so the map panel leaves for now. INFERRED cell, open floor beside the door (268)."
+    },
+    {
+      "dungeon": 9010,
+      "bossRoom": 98567685,
+      "room": 98568705,
+      "cell": 300,
+      "npc": 0,
+      "replies": [],
+      "why": "After the Royal Mint Jelly, the Jellith Dimension's Exit room (98568705), whose magic door leads out: the royals' own «If bou bant to beave our bimension, use the bagic boor» (1590). The door is still a reserved interactive, so the map panel leaves for now. INFERRED cell, open floor beside the door (268)."
+    },
+    {
+      "dungeon": 9011,
+      "bossRoom": 98568709,
+      "room": 98568705,
+      "cell": 300,
+      "npc": 0,
+      "replies": [],
+      "why": "After the Royal Strawberry Jelly, the Jellith Dimension's Exit room (98568705), whose magic door leads out: the royals' own «If bou bant to beave our bimension, use the bagic boor» (1590). The door is still a reserved interactive, so the map panel leaves for now. INFERRED cell, open floor beside the door (268)."
+    },
+    {
+      "dungeon": 9012,
+      "bossRoom": 98566663,
+      "room": 98568705,
+      "cell": 300,
+      "npc": 0,
+      "replies": [],
+      "why": "After the Royal Lemon Jelly, the Jellith Dimension's Exit room (98568705), whose magic door leads out: the royals' own «If bou bant to beave our bimension, use the bagic boor» (1590). The door is still a reserved interactive, so the map panel leaves for now. INFERRED cell, open floor beside the door (268)."
+    },
+    {
+      "dungeon": 9013,
+      "bossRoom": 98567687,
+      "room": 98568705,
+      "cell": 300,
+      "npc": 0,
+      "replies": [],
+      "why": "After the Royal Jellies, the Jellith Dimension's Exit room (98568705), whose magic door leads out: the royals' own «If bou bant to beave our bimension, use the bagic boor» (1590). The door is still a reserved interactive, so the map panel leaves for now. INFERRED cell, open floor beside the door (268)."
+    },
+    {
+      "dungeon": 47,
+      "bossRoom": 87033346,
+      "room": 87033346,
+      "cell": 400,
+      "npc": 6459,
+      "replies": [65567],
+      "why": "The Skeleton Dungeon: the winners stay in the Fifth Room, the boss room, where Chaferfu (6459) teaches «Invocation de Chaferfu»: «parler avec le Chaferfu présent dans la salle et de suivre ses instructions pour apprendre le sort» (JeuxOnline, «Donjon des Squelettes»). The win went straight to the exit (82314753) and he was never met. «Aceptar para salir de aquí.» (65567) leaves. INFERRED cell: open floor next to him (413)."
+    },
+    {
+      "dungeon": 131,
+      "bossRoom": 210243584,
+      "room": 210243586,
+      "cell": 300,
+      "npc": 5843,
+      "replies": [55519],
+      "why": "The Casa de los Espíritus: after the boss the winners stand in the last room with Kumijo, who does not mind having lost and talks (Dofus pour les noobs, «Une fois le donjon terminé, parlez à Koumiho»); «Salir de la Casa de los Espíritus.» (55519) leaves. INFERRED cell: open floor in the middle of the room."
+    },
+    {
+      "dungeon": 7,
+      "bossRoom": 198972416,
+      "room": 198972418,
+      "cell": 304,
+      "npc": 4655,
+      "replies": [39544],
+      "why": "Cocabulia's lair: after the boss the winners are in the fifth room's second map (198972418) where Cocabulia (4655) lies; Retroceder y asegurarte de que la sed de la espada ha sido saciada antes de abandonar el lugar (39544) leaves. Moja la espada con la sangre de Cocabulia (2036) is her other reply (39545). Dofus pour les noobs (Le forgeur de légende): ne sortez pas tout de suite du donjon... Parlez a la Crocabulia."
+    },
+    {
+      "dungeon": 97,
+      "bossRoom": 169873408,
+      "room": 169874432,
+      "cell": 425,
+      "npc": 3258,
+      "replies": [28923, 28559, 28933, 35185, 35191, 35195],
+      "why": "Captain Meno's Ship (dungeon 97): after the boss the winners are in «Capitán Meno - Salida» (169874432), where Captain Meno stands beside the ship's wheel (DPLN «Piège de crystal»: «Une fois le donjon terminé, parlez au Capitaine Meno avant de sortir», screenshot titled «Capitaine Meno - Sortie»; the client's own data puts quest 1735's objective 11037 and 1736's hand-over 11042 on this map). His «Leave the submarine» (28923), «Leave Captain Meno's Ship» (28559) and «Shrug your shoulders and leave the submarine» (28933) leave. Cell 425: where the character stands in that screenshot, measured against tools/dibujar_mapa.py; +-1 cell. 35185, 35191 and 35195 («Tomar nota de ello [...] y abandonar el submarino», «Darle las gracias y abandonar el submarino») leave after the 1912 talks."
+    },
+    {
+      "dungeon": 99,
+      "bossRoom": 169611264,
+      "room": 169612288,
+      "cell": 491,
+      "npc": 3257,
+      "replies": [28635, 28639],
+      "why": "Dientinea's Palace (dungeon 99): after Dientinea the winners are in her throne room (169612288, screenshot titled «Palais de Dantinéa - Sortie»), where she dictates her demands (1737, objective 11045). «Note down her demands and leave the palace.» (28635) and «Leave the palace.» (28639) leave. Cell 491: where the character stands in the DPLN «Reine de beauté» screenshot of that room, measured against tools/dibujar_mapa.py; +-1 cell."
+    },
+    {
+      "dungeon": 70,
+      "bossRoom": 109576707,
+      "room": 109577731,
+      "cell": 270,
+      "npc": 2028,
+      "replies": [17538, 17329, 17769, 35171, 35173, 35180, 35182],
+      "why": "Nileza's Laboratory (dungeon 70): after Nileza the winners are in «Laboratorio de Nileza - Salida» (109577731, the map's own name), where Nileza stands (DPLN «Une voix de crystal»: «Une fois dans la salle de sortie, parlez à Nileza»). His «Salir del laboratorio» (17538, 17329, 17769) and «Abandonar el laboratorio para ir a Sufokia» (35171, 35173, 35180, 35182) leave. Cell 270: the arrival cell the map gives."
+    },
+    {
+      "dungeon": 106,
+      "bossRoom": 182718464,
+      "room": 182719488,
+      "cell": 282,
+      "npc": 3963,
+      "replies": [33178, 33503, 33542, 33495],
+      "why": "Mansion of Kuatropatas (dungeon 106): after Anerice the winners are in the exit room (182719488, the map's own name 'Mansion de Kuatropatas - Salida'), where Anerice stands (Dofus pour les noobs, Le mort dans l'ame: 'Une fois dans la salle de sortie, parlez a Anerice la Shushess'). Her 'Abandonar la Mansion de Kuatropatas' (33178, 33503, 33542) and 'Hacer una reverencia y despedirte' (33495) leave. Cell 282: the arrival cell the map gives."
+    },
+  {"dungeon": 68, "bossRoom": 110363650, "room": 110364674, "cell": 300, "npc": 2045, "replies": [17331, 17390, 17480], "why": "Klim's Private Room (dungeon 68): after Klim the winners are in the exit room (110364674) where Klim stands (1309 objective 7169 goes to that map; 1338 talks to Klim there). His 17331/17390/17480 leave. Cell INFERRED."},
+  {"dungeon": 69, "bossRoom": 109840899, "room": 109841923, "cell": 300, "npc": 2040, "replies": [17330, 34334], "why": "Mizz Frizz's Cold Forge (dungeon 69): after Mizz Frizz the winners are in the exit room (109841923) where she stands (1309 objective 7171 goes to that map). Her 17330/34334 leave. Cell INFERRED."},
+  {"dungeon": 71, "bossRoom": 112203523, "room": 112204547, "cell": 300, "npc": 2008, "replies": [18021], "why": "Count Kontatras' dungeon (dungeon 71): after the Count the winners are in the tower-top map 112204547 (1310 objective 7514) where Dorleans stands (15329 «go back inside before catching a cold», reply 18021). INFERRED: the NPC and its cell."},
+  {"dungeon": 67, "bossRoom": 110101506, "room": 110102530, "cell": 358, "npc": 2046, "replies": [17332, 17485], "why": "Sylargh's Transporter (dungeon 67): after Sylargh the winners are in the exit room (110102530) where Sylargh stands (1915, 13178). His 17332/17485 leaves. Cell 358 INFERRED."},
+    {"dungeon": 109, "bossRoom": 187957512, "room": 187957516, "cell": 300, "npc": 4296, "replies": [], "why": "Solar tower: Dofus pour les noobs («Les coeurs livides») «monter les escaliers puis cliquer sur le cœur livide» before leaving; the quest names the room above the boss (187957516, «discover» 13729) where the livid heart is (13730). The win leads there, the god's room (187957518) is up the stairs, and the map panel's «Salir de la mazmorra» leaves from it. INFERRED: that the real game leaves the winners in the boss room with stairs; cell INFERRED."},
+    {"dungeon": 108, "bossRoom": 187437056, "room": 187439104, "cell": 300, "npc": 4292, "replies": [], "why": "Bethel tower: Dofus pour les noobs («Les coeurs livides») the same: room above the boss (187439104, 13734) with the livid heart (13735), Raval's room (187440128) up the stairs. INFERRED as in the Solar tower."},
+    {
+      "dungeon": 126,
+      "bossRoom": 208932864,
+      "room": 208932866,
+      "cell": 300,
+      "npc": 708,
+      "replies": [2578],
+      "why": "Taller de Tanukui San (dungeon 126): after the boss (6218, room 208932864) the winners are in 208932866 where Tanukui San stands (spawns.json). His 'Salir del Taller de Tanukui San' (2578) leaves through the dungeon's own way out. INFERRED cell 300: a walkable cell of the map; Dofus pour les noobs («Au nom de l'Art») only says to talk to him after the last fight."
+    },
+    {
+      "dungeon": 123,
+      "bossRoom": 208146432,
+      "room": 208146434,
+      "cell": 300,
+      "npc": 5619,
+      "replies": [53999],
+      "why": "Valle de la Dama del Agua (dungeon 123): after Nagate (6256, room 208146432) the winners are in 208146434 where Nagate, Kuatalo and the pandawito stand. Her 'Irte del valle' (53999) leaves through the dungeon's own way out. INFERRED cell 300: a walkable cell of the map; Dofus pour les noobs («La jetée des enfants perdus»)."
+    },
+  {
+   "dungeon": 79,
+   "bossRoom": 130548736,
+   "room": 130549760,
+   "cell": 344,
+   "npc": 2352,
+   "replies": [21220],
+   "why": "Perfósil's gallery: after the boss the winners stand in the gallery's exit room (130549760, «Exit»), where Dian Perfosé (1500's 8437) offers the way up (17955, 21220). INFERRED cell."
+  },
+  {
+   "dungeon": 82,
+   "bossRoom": 136840192,
+   "room": 136841216,
+   "cell": 282,
+   "npc": 2445,
+   "replies": [21897],
+   "why": "Toxoliat's cave: after the boss the winners stand in the cave's exit room (136841216, the quest 1547 map of objectives 8853-8854), where Stark Sytruper (2445) offers the way out («Salir de la Cueva de Toxoliat.», 21897) and, for the quest, the gastric fluid (22309). Dofus pour les noobs («L'art me ment»). INFERRED cell: a walkable cell of the map."
+  },
+  {
+   "dungeon": 83,
+   "bossRoom": 137102336,
+   "room": 137103360,
+   "cell": 437,
+   "npc": 2447,
+   "replies": [21895],
+   "why": "The Dark Court Throne: after the Queen of Thieves the winners climb the steps to the room above the throne (137103360, quest «La corte de los milagros»: «montez les marches», Dofus pour les noobs («La cour des miracles»)), where she stands (2447) and «Salir del Trono de la Corte Tenebrosa» (21895) leaves. INFERRED cell."
+  },
+
+    {
+      "dungeon": 124,
+      "bossRoom": 208408576,
+      "room": 208408578,
+      "cell": 300,
+      "npc": 5644,
+      "replies": [54837],
+      "why": "Fábrica de Fux Artificiales (dungeon 124): after Funoroshi (6249, room 208408576) the winners are in 208408578 where Funoroshi stands. His 'Abandonar la Fábrica de Fux Artificiales' (54837) leaves through the dungeon's own way out. INFERRED cell 300: a walkable cell; Dofus pour les noobs («Le festival de la lanterne»)."
+    },
+    {
+      "dungeon": 122,
+      "bossRoom": 207884288,
+      "room": 207884290,
+      "cell": 342,
+      "npc": 5632,
+      "replies": [53182],
+      "why": "Dojo del Viento (dungeon 122): after Hanshi (6212, room 207884288) the winners are in 207884290, the objective map of 16507/16508, where Hanshi stands. His «Salir del dojo» (53182) leaves through the dungeon's own way out. INFERRED cell 342: a walkable cell; Dofus pour les noobs («L'équilibre des forces»)."
+    },
+    {"dungeon": 164, "bossRoom": 236454912, "room": 236453888, "cell": 296, "npc": 7699, "replies": [79923], "why": "The Coto del Venerable: after the Sleeping Venerable's room the winners stand in the clearing where he sleeps (Dofus pour les noobs, «La proie des vérités» and «Devoir de réserve»: do not leave the dungeon, talk to the drowsy Venerable), with Arctalante's way out (79923, «Salir del Coto del Venerable.»). Cell INFERRED."},
+    {"dungeon": 165, "bossRoom": 236717056, "room": 236716546, "cell": 282, "npc": 7702, "replies": [79939, 80539], "why": "Altar de la Despedazadora: after the boss the winners stay at her altar (236716546), where she talks (Dofus pour les noobs, «Un hôte de marque»: «Une fois vaincue, ne sortez pas tout de suite et parlez à la Déchireuse»); leaving through her replies. INFERRED room and cell."},
+    {"dungeon": 85, "bossRoom": 143138823, "room": 143139847, "cell": 359, "npc": 0, "replies": [], "why": "Fraktal's Megalith: after the boss the winners stand in «Fraktal's Megalith - Exit» (143139847, the map the detector's own condition names), where 1593's stele (475972) is and from which the map panel's way out leaves. INFERRED cell: open floor."},
+    {"dungeon": 87, "bossRoom": 143393281, "room": 143394305, "cell": 370, "npc": 2659, "replies": [23382, 23383], "why": "The Eye of Vortex: after Vórtex the winners are in «Eye of Vortex - Exit» (143394305), where Vórtex (2659) stands (1601's objective 9222 is to discover this map). His «Abandonar el Ojo de Vórtex» replies leave. INFERRED cell: Vórtex's catalogue cell."},
+    {"dungeon": 86, "bossRoom": 143917569, "room": 143918593, "cell": 282, "npc": 2658, "replies": [23145, 23146], "why": "The Relojarium de XLII: after the boss the winners stay with XLII (2658) in a copy of the room (143918593, same layout, the next map id of the sub-area), who still talks to them («¿Crees que has ganado?», 19400; Dofus pour les noobs, «La Vie, l'Hormonde et le Reste»: «À la fin du donjon, demandez à XLII»). INFERRED room: the client holds no map with XLII on it; leaving uses 23145 and 23146."},
+    {"dungeon": 100, "bossRoom": 174330368, "room": 174331392, "cell": 300, "npc": 3646, "replies": [31197], "why": "Mastodon Cemetery: after the Mantiscore (4621) the winners are in 174331392 where Carl Os gives the samples (1805 objective 11777, map 174331392) and offers the way out. INFERRED cell."},
+  {"dungeon": 101, "bossRoom": 174070272, "room": 174071808, "cell": 312, "npc": 3515, "replies": [31578, 31589], "why": "El Piko's Cavern: after the boss the winners stand in the last room (174071808, same board as the boss room) where Laury Hion and then Scytus talk to them (1807); Scytus' leave replies 31578 («Irte y ver con el rabillo del ojo dónde desemboca el pasaje...») and 31589 lead out of the dungeon; the map panel's exit works too. INFERRED cell. Dofus pour les noobs («Le monde entier est un cactus»)"},
+  {
+   "dungeon": 8,
+   "bossRoom": 190318592,
+   "room": 190318594,
+   "cell": 316,
+   "npc": 780,
+   "replies": [15920],
+   "why": "The Famished Sunflower's Barn: after the boss the winners stand in «Famished Sunflower's Barn - Exit» (190318594), where Mawy (780) waits (her second dialog line 13770 thanks the character for the help) and «Salir.» (15920) leaves. The win went straight to the entrance and the exit room (objective 13796 of 2005) was never seen. INFERRED cell: next to her. Dofus pour les noobs («Le tour du monde»)."
+  },
+  {
+   "dungeon": 19,
+   "bossRoom": 193729536,
+   "room": 193730560,
+   "cell": 246,
+   "npc": 798,
+   "replies": [2946],
+   "why": "The Sandy Castle: after Mob the Sponge the winners stand in «Sandy Castle - Exit» (193730560), where Yglu (798) congratulates them (3290, 3291) and «Salir corriendo» (2946) leaves. The win went straight to the entrance and the exit room (objective 5525 of 896) was never seen. INFERRED cell: next to him. Dofus pour les noobs («Donjon en mousse»)."
+  },
+  {
+      "dungeon": 136,
+      "bossRoom": 220467200,
+      "room": 220468224,
+      "cell": 314,
+      "npc": 6382,
+      "replies": [
+        65837
+      ],
+      "why": "Native sixth map of Crimson Dawn and catalogue exit reply; boss victory leads to the post-boss room."
+    },
+  {"dungeon": 114, "bossRoom": 198709248, "room": 198709250, "cell": 315, "npc": 4999, "replies": [47353, 47356], "why": "Quest 2087 (Le sens du sacrifice): local 3.6.10.11 quest catalogue and native NPC/interactive IDs; walkthrough reference https://www.dofuspourlesnoobs.com/le-sens-du-sacrifice.html. Actor cells, dialogue edges and incorrect-ritual behavior inferred; pending native replay."},
+    {"dungeon": 104, "bossRoom": 179572736, "room": 179573760, "cell": 298, "npc": 3748, "replies": [32335], "why": "Quest 1854 native quest, NPC, monster, item and map catalogue; walkthrough https://www.dofuspourlesnoobs.com/la-valse-des-manuels.html. Exact pursuit timeout not published; two minutes inferred."},
+    {"dungeon": 102, "bossRoom": 175902208, "room": 175903232, "cell": 428, "npc": 3679, "replies": [31737], "why": "Quest1831: native quest2471/NPC/item/monster/map catalogue; route cross-checked against https://www.dofuspourlesnoobs.com/le-mystere-des-vers.html and https://dofus.jeuxonline.info/article/14282/quetes-saharach-deuxieme-partie. The initial monsters are Morsquale4730 and Masticroc4729. Dialogue edges and absent actor cells are inferred restorations requiring native replay. Native ally Sedierta4769 joins the solo transformed Gobball4746 fight. No objective or reward is directly granted by QA. Native map175903232 is named Wurmlords Passage - Exit, with native keeper question26443/reply31737. Player428 and keeper300 are inferred walkable cells."},
+    {"dungeon": 103, "bossRoom": 176164864, "room": 176165888, "cell": 328, "npc": 3685, "replies": [31747], "why": "Quest1833: native quest1833/step2473/reward5616, NPC messages/replies, item effects, maps and dungeon103 from the project catalogue; route checked against https://www.dofuspourlesnoobs.com/le-secret-de-la-pyramide.html. Dialogue edges and supplemental NPC/landing cells are reconstructed, not official captures. Native replay required; no played claim. Restores the native post-boss room before the existing guardian exit."}
+  ]
+}

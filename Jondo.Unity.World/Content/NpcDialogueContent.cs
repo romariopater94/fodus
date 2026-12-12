@@ -1,0 +1,1883 @@
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using System.Text.Encodings.Web;
+using System.Text.Json;
+
+namespace Jondo.Unity.World.Content
+{
+    /// <summary>One thing the player can say, and where saying it leads.</summary>
+    public sealed class DialogueChoice
+    {
+        /// <summary>The reply's id, out of the ones the NPC's template declares.</summary>
+        public long Reply { get => _reply; init => _reply = value; }
+        private long _reply;
+
+        /// <summary>The line it leads to. Zero ends the conversation, which is most of them.</summary>
+        public long Next { get => _next; init => _next = value; }
+        private long _next;
+
+        /// <summary>
+        /// This same choice as <paramref name="reply"/> leading to <paramref name="next"/>, with
+        /// everything else it says -- quest, conditions, gifts, teleports... -- carried over.
+        /// </summary>
+        /// <remarks>
+        /// For an editor that only moves replies around (the Studio's): building a new choice from
+        /// the two fields it edits dropped every other one when the tree was saved.
+        /// </remarks>
+        public DialogueChoice Leading(long reply, long next)
+        {
+            var copy = (DialogueChoice)MemberwiseClone();
+            copy._reply = reply;
+            copy._next = next;
+            return copy;
+        }
+
+        /// <summary>
+        /// The quest this reply belongs to, or zero when it belongs to no quest.
+        /// </summary>
+        /// <remarks>
+        /// Without this the server has no way to hide a reply that has no business being there, and
+        /// the result is what the fallback does today: Snori Nairb offers all thirty-nine of his
+        /// replies at once, including the ones that only make sense halfway through a quest nobody
+        /// has started.
+        ///
+        /// The rule the two fields express, in the order they are checked:
+        ///
+        ///   quest only        the quest has to be under way, or finished if <see cref="AfterQuest"/>
+        ///   quest and step    it has to be under way AND on that step
+        ///   neither           always offered
+        /// </remarks>
+        public int Quest { get; init; }
+
+        /// <summary>The step of that quest it belongs to. Zero means any step.</summary>
+        public int Step { get; init; }
+
+        /// <summary>
+        /// The quest this reply hands over, or zero.
+        /// </summary>
+        /// <remarks>
+        /// Separate from <see cref="Quest"/> and it has to be: <see cref="Quest"/> hides a reply
+        /// until the quest is under way, and this one is the reply that <em>puts</em> it under way,
+        /// so marking it the same would hide the only way of starting it.
+        ///
+        /// Before this the engine started a quest on any reply of the line the step names, which
+        /// meant "no thanks" handed it over too. The capture cannot say which reply is the yes —
+        /// the extra field Ankama's replies carry is on 184 of the 429 captured ones and almost
+        /// none are quest replies — so it is said here, where a person writing the tree knows.
+        /// </remarks>
+        public int StartsQuest { get => _startsQuest; init => _startsQuest = value; }
+        private int _startsQuest;
+
+        /// <summary>
+        /// Quests this reply hands over one of, drawn at random among those the character may take
+        /// now («startsQuestOneOf»); none when none of them is open to him.
+        /// </summary>
+        /// <remarks>
+        /// Darwin Chester's «Me presento voluntario» gives one of his five hunts (1294-1298), and
+        /// Dofus pour les noobs says the hunt is random («il vous confiera au hasard l'une des cinq
+        /// quêtes de chasse qu'il propose»). Each hunt's own criterion asks that none of the others
+        /// is under way, and the fifth also wants 1309 finished, so the draw is only among the ones
+        /// whose start condition holds: a fixed pick or a reply per hunt would be a substitute.
+        /// </remarks>
+        public IReadOnlyList<int> StartsQuestOneOf { get => _startsQuestOneOf; init => _startsQuestOneOf = value; }
+        private IReadOnlyList<int> _startsQuestOneOf = Array.Empty<int>();
+
+        /// <summary>Every quest this reply can hand over: <see cref="StartsQuest"/> and <see cref="StartsQuestOneOf"/>.</summary>
+        public IEnumerable<int> QuestsItStarts()
+        {
+            if (StartsQuest != 0) yield return StartsQuest;
+            foreach (int quest in StartsQuestOneOf.Distinct())
+                if (quest != 0 && quest != StartsQuest) yield return quest;
+        }
+
+        /// <summary>
+        /// The quest this reply hands over to a character: <see cref="StartsQuest"/> as written, or,
+        /// for a «startsQuestOneOf» reply, one drawn at random among the quests
+        /// <paramref name="mayTake"/> allows; zero when it allows none.
+        /// </summary>
+        public int DrawQuest(Func<int, bool> mayTake, Random? random = null)
+        {
+            if (StartsQuestOneOf.Count == 0) return StartsQuest;
+            var open = QuestsItStarts().Where(mayTake).ToList();
+            if (open.Count == 0) return 0;
+            return open[(random ?? Random.Shared).Next(open.Count)];
+        }
+
+        /// <summary>
+        /// This same choice handing over <paramref name="quest"/> alone, as a plain «startsQuest»:
+        /// the draw of a «startsQuestOneOf» reply settled once, so that everything after it (the
+        /// start, the companions sharing it, an objective it does) sees one quest.
+        /// </summary>
+        public DialogueChoice Drawn(int quest)
+        {
+            var copy = (DialogueChoice)MemberwiseClone();
+            copy._startsQuest = quest;
+            copy._startsQuestOneOf = Array.Empty<int>();
+            return copy;
+        }
+
+        /// <summary>True when the reply is for somebody who has already finished the quest.</summary>
+        public bool AfterQuest { get; init; }
+
+        /// <summary>The objective that has to have been met for the reply to be offered.</summary>
+        /// <remarks>
+        /// The step is not enough. A single-step quest with four objectives --«Matarratas» is one--
+        /// is always on that step, so conditioning by step distinguishes nothing and the innkeeper
+        /// offered «He neutralizado a la rata» from minute one, with the rat alive.
+        /// </remarks>
+        public int AfterObjective { get; init; }
+
+        /// <summary>
+        /// Objectives that all have to have been met: «Ya he visitado a varios habitantes del
+        /// pueblo» once the five visits of «Un pueblo sobre las nubes» are done, in any order.
+        /// </summary>
+        public IReadOnlyList<int> AfterObjectives { get; init; } = Array.Empty<int>();
+
+        /// <summary>
+        /// The objective that must still be to do for the reply to be offered: Ternette's
+        /// «Presentarte.» is said once, while 1632's visit to her is pending.
+        /// </summary>
+        public int BeforeObjective { get; init; }
+
+        /// <summary>
+        /// An objective and a number of minutes: the reply is offered once the objective is done
+        /// and that long has gone by. Trimpize's «¿Está listo el péndulo?» hands the pendulum over
+        /// three minutes after the materials.
+        /// </summary>
+        public IReadOnlyList<int> Waited { get; init; } = Array.Empty<int>();
+
+        /// <summary>
+        /// The other side of <see cref="Waited"/>: offered while the objective is done but the
+        /// minutes have not gone by yet («Bromeas, ¿no?... Dame unos minutos»).
+        /// </summary>
+        public IReadOnlyList<int> StillWaiting { get; init; } = Array.Empty<int>();
+
+        /// <summary>
+        /// A quest neither started nor finished for the reply to be offered: Ternette's «Estoy
+        /// impaciente por explorar la isla celeste» leads to 1639 only for whoever has not had it.
+        /// </summary>
+        public int BeforeQuest { get; init; }
+
+        /// <summary>
+        /// The city this reply swears the character to: 1 Bonta, 2 Brakmar, zero none.
+        /// </summary>
+        public int Swears { get; init; }
+
+        /// <summary>
+        /// Replies of the same group are one reply, picked at random each time the line is said:
+        /// Azar's four «Lanzar los dados sobre la mesa.» each lead to a different throw.
+        /// </summary>
+        public int RandomGroup { get; init; }
+
+        /// <summary>The interactive that has to have been used for the reply to be offered.</summary>
+        /// <remarks>
+        /// «He visto el anuncio que has puesto» cannot exist before having read the notice.
+        /// It is not an objective -- the quest has not started yet, this very reply starts it --
+        /// so the condition cannot come from the journal: it comes from having pressed the sign.
+        /// </remarks>
+        public int AfterElement { get; init; }
+
+        /// <summary>
+        /// A mark that must NOT be among the character's used elements yet for the reply to be
+        /// offered («beforeElement»): a heap of filings gives its handful once, the reply that takes
+        /// it leaving that very mark (<see cref="Marks"/>).
+        /// </summary>
+        public int BeforeElement { get; init; }
+
+        /// <summary>
+        /// A mark the reply notes among the character's used elements when chosen («marks»), for
+        /// another reply's <see cref="AfterElement"/> or <see cref="BeforeElement"/>. Negative, so it
+        /// never meets an element of a map.
+        /// </summary>
+        public int Marks { get; init; }
+
+        /// <summary>
+        /// A range of marks and a count («marksBelow»: lowest, highest, count): the reply is offered
+        /// while fewer than that many of the character's marks fall in the range. The bounty hunter
+        /// of Amakna's militia hands over a primaton for each criminal brought to justice, nine at
+        /// most: «Cuando hayas realizado bastantes arrestos, digamos nueve, me habrás convencido».
+        /// </summary>
+        public IReadOnlyList<int> MarksBelow { get; init; } = Array.Empty<int>();
+
+        /// <summary>
+        /// The other side of <see cref="MarksBelow"/> («marksReached»): offered once at least that
+        /// many of the character's marks fall in the range -- the hunter's «¡Estoy impresionado!».
+        /// </summary>
+        public IReadOnlyList<int> MarksReached { get; init; } = Array.Empty<int>();
+
+        /// <summary>Whether the character's marks let the reply through <see cref="MarksBelow"/> and <see cref="MarksReached"/>.</summary>
+        public bool MarksAllow(IReadOnlyCollection<int> used)
+        {
+            if (MarksBelow.Count == 3 && MarksIn(used, MarksBelow) >= MarksBelow[2]) return false;
+            if (MarksReached.Count == 3 && MarksIn(used, MarksReached) < MarksReached[2]) return false;
+            return true;
+        }
+
+        private static int MarksIn(IReadOnlyCollection<int> used, IReadOnlyList<int> range)
+        {
+            int low = Math.Min(range[0], range[1]), high = Math.Max(range[0], range[1]);
+            return used.Count(mark => mark >= low && mark <= high);
+        }
+
+        /// <summary>What this reply buys, and for how much. Zero when it buys nothing.</summary>
+        /// <remarks>
+        /// The price goes in the reply's text --«Ponme una limonada. Toma, 1 kama.»-- and
+        /// until now that was all: a sentence. Without this, pressing it neither gave the item nor charged,
+        /// and the quest that needs that lemonade could not be finished.
+        /// </remarks>
+        public int BuysItem { get; init; }
+        public int BuysCount { get; init; } = 1;
+
+        /// <summary>
+        /// The kamas the reply takes («buyPrice»). Without <see cref="BuysItem"/> it is a fee: Karon's
+        /// 4444 kamas to board his junk. Charged with the kamas update and «Has perdido N kamas.»;
+        /// short of it, nothing is taken and the reply leads to <see cref="RefusedNext"/>, or the
+        /// conversation closes.
+        /// </summary>
+        public long BuysPrice { get; init; }
+
+        /// <summary>The map this reply moves the player to, or zero when it moves nobody.</summary>
+        /// <remarks>
+        /// A reply is not always something said: Draconiros' "Join the dream crucible" ends the
+        /// conversation with a map change, and the capture shows it as a kld followed straight by
+        /// a jru. Without this the reply is offered, chosen, and does nothing at all - which is
+        /// the failure this project keeps meeting, the one that raises no error anywhere.
+        /// </remarks>
+        public long TeleportsTo { get; init; }
+
+        /// <summary>A passage key in interactives/teleports.json, owned by this dialogue's NPC on this map.</summary>
+        public int TeleportPassage { get; init; }
+
+        /// <summary>
+        /// The dungeon door this reply opens, «key» or «keyring», or empty: the reply goes in by
+        /// the dungeon's key or by the keyring, spent and checked as at any guardian's door
+        /// (DungeonHandler). For the replies the door cannot find by their wording -- Virgil's
+        /// «Enseñar las plumas, darle la llave y entrar.» in the first room of Lord Crow's library.
+        /// </summary>
+        public string Door { get; init; } = "";
+
+        /// <summary>The key door, <see cref="Door"/>.</summary>
+        public const string KeyDoor = "key";
+
+        /// <summary>The keyring door, <see cref="Door"/>.</summary>
+        public const string KeyringDoor = "keyring";
+
+        /// <summary>
+        /// The numbers this reply carries inside its own message, for the client to read into
+        /// its text. Empty for almost every reply.
+        /// </summary>
+        /// <remarks>
+        /// Measured on the Rey Gob of the Infinite Dreams, whose reply travels as
+        /// f2 { f1: 82314, f3 { f1: 4037 }, f3 { f1: 4035 } }. Without them the reply is still
+        /// offered, but with an empty hole where its number should be.
+        /// </remarks>
+        public IReadOnlyList<long> Parameters { get; init; } = Array.Empty<long>();
+
+        /// <summary>
+        /// The arguments each of <see cref="Parameters"/> carries, by position: what the client
+        /// draws beside the reply is an effect, and some name what they act on. The guided
+        /// tutorial's Ganymed offers «Recibir el equipo» with six 193 «Gana x#2 #3» and a 34
+        /// «Empieza una misión» whose f2 is the quest, 2511: f3 { f1: 34, f2: [2511] }. Written in
+        /// the file as an array, [34, 2511]; a bare number has none.
+        /// </summary>
+        public IReadOnlyList<IReadOnlyList<long>> ParameterArgs { get; init; } = Array.Empty<IReadOnlyList<long>>();
+
+        /// <summary>
+        /// What this reply does to the player's dream points, as a percentage. Zero for the
+        /// replies of everybody who is not inside a dream.
+        /// </summary>
+        /// <remarks>
+        /// The Rey Gob of the Infinite Dreams says it in his own words — "Multiplicar los puntos
+        /// de sueño por 1,5" — so it is 150 here. It is a percentage and not a factor because
+        /// there is no reason to carry a decimal through a JSON file for one NPC.
+        ///
+        /// He stands at a fountain, one in four, and is not the guide's Faveur Onirique: that is
+        /// a room of its own with its own NPC, see <see cref="DreamFavor"/>.
+        /// </remarks>
+        public int DreamPointsPercent { get; init; }
+
+        /// <summary>
+        /// True when this reply opens the dream favour of the room: the Dispensador de favores'
+        /// "Acepto el favor.", which ends the conversation on the favour's three choices.
+        /// </summary>
+        public bool DreamFavor { get; init; }
+
+        /// <summary>
+        /// True when the NPC spoken to goes from the map, for this character, as the conversation
+        /// closes («leaves»): a Tamiter larva of «La risueña miaumiena» caught. Its placement's
+        /// criterion is what keeps it gone afterwards -- the mark the reply leaves, «Ue!mark».
+        /// </summary>
+        public bool Leaves { get; init; }
+
+        /// <summary>
+        /// The emote this reply teaches, or zero («teachesEmote»): Shaca, backstage at Dramak's Theatre,
+        /// shows the character how to juggle (emote 29) as he follows her instructions.
+        /// </summary>
+        public int TeachesEmote { get; init; }
+
+        /// <summary>
+        /// True when the reply opens the NPC's shop as the conversation closes («shop»): Fifi de
+        /// Lificha's «Dar uma olhada no que ele tem a oferecer.» and Tokageko's «Resolver dar uma
+        /// olhada na loja desse mercenário.», measured on the official server (packet capture,
+        /// 2026-11-20): the dialogue closes, then the shop opens.
+        /// </summary>
+        public bool OpensShop { get; init; }
+
+        /// <summary>
+        /// The mutation item this reply gives, or zero: the Orbalantir de Meriana's «Pensar en Dark
+        /// Vlad y tocar las escamas.» takes the player to the epic fight and mutates him (15019).
+        /// </summary>
+        public int GivesMutation { get; init; }
+
+        /// <summary>True when the reply takes the player's mutation away: the Orbalantir's «Pensar en la casa de Meriana.».</summary>
+        public bool EndsMutation { get; init; }
+
+        /// <summary>
+        /// The alteration this reply puts on the player, or zero: Max Ymillán's «Supercaptura» (871)
+        /// for a medium soul stone, which lets the Crisol's cofrefuertes drop their souls.
+        /// </summary>
+        public int GivesAlteration { get; init; }
+
+        /// <summary>
+        /// The alterations this reply takes off the player: Goblasto collecting the four captured
+        /// Kabombz looks (758 to 761) of «Un problema de envergadura» (2520).
+        /// </summary>
+        public IReadOnlyList<int> TakesAlterations { get; init; } = Array.Empty<int>();
+
+        /// <summary>
+        /// The spell this reply teaches for good, or zero: the Sadida priestess's Nécronyx (9348) at
+        /// the end of «L'arme fatale», whose envoûtement "Retournez voir la prêtresse de Sadida [...]
+        /// pour le dissiper et apprendre l'envoûtement de façon définitive" (item 19395).
+        /// </summary>
+        public int TeachesSpell { get; init; }
+
+        /// <summary>
+        /// The phoenix's map when the reply kills the player into a soul, or zero: Warko Linch's brew
+        /// in «El cementerio primitivo», which leaves him in the primitive cemetery to find its phoenix
+        /// (Managers.Phantoms). Applied with the reply's map change.
+        /// </summary>
+        public long PhantomPhoenix { get; init; }
+
+        /// <summary>
+        /// True when the reply gets the character killed («dies»): the same death as a fight lost
+        /// against monsters (FightHandler.ApplyDefeat) -- the energy lost, half the life missing,
+        /// and back to the saved position. Karon le Trépasseur's «Insister pour avoir un rabais»
+        /// in «Jusqu'à leur dernier soupir»: "si vous marchandez il vous tue" (the guides).
+        /// </summary>
+        public bool Dies { get; init; }
+
+        /// <summary>
+        /// With <see cref="CompletesAll"/>: the reply hands over whatever of its objectives' items is
+        /// carried, and is offered as soon as one of them is -- Kaponor's «Toma, esto es lo que he
+        /// encontrado», the raft's materials brought one by one.
+        /// </summary>
+        public bool Partial { get; init; }
+
+        /// <summary>
+        /// A quest the reply ends at once, started if need be, with none of its rewards: siding with
+        /// the bworks against Gobatchef in «Les Gobelins de la Manufacture».
+        /// </summary>
+        public int Forfeits { get; init; }
+
+        /// <summary>Other items the reply hands over with <see cref="Gives"/>, one of each.</summary>
+        public IReadOnlyList<int> AlsoGives { get; init; } = Array.Empty<int>();
+
+        /// <summary>Kamas the reply pays: the mulou's for the goblin of «Titi Gobelait le magobelin».</summary>
+        public long GivesKamas { get; init; }
+
+        /// <summary>
+        /// An information message the reply prints in the chat as it is chosen («says»): the id of a
+        /// type-0 row of the client's InfoMessagesDataRoot. The orbalantir of Incarnam's militia shows
+        /// a vision when its three figures are turned in the wrong order (429-433, «Ultime
+        /// réminiscence»), and nothing in a conversation said anything in the chat before.
+        /// </summary>
+        public int Says { get; init; }
+
+        /// <summary>
+        /// Where the reply points the compass («compass»: x, y and the flag's type), or empty. Measured
+        /// on the official server (packet capture, 2026-11-21): Noh Vomundo's «Agradecer as informações e ir
+        /// embora.» (69204) and the travellers' Krosmoglob's «Apontar a bússola em direção à torre
+        /// mesmo assim.» (21485), effect 509 «Posiciona a bússola» on the line, answer with the flag at
+        /// [-3,10] and [-24,-22], type 4, and nothing else.
+        /// </summary>
+        public IReadOnlyList<int> Compass { get; init; } = Array.Empty<int>();
+
+        /// <summary>
+        /// Minutes the NPC refuses to talk after this reply, or zero: a wrong step at Gorco's
+        /// cauldron in «A la leche caliente, batir de repente» has him sulk («Moâ bouder, na !»),
+        /// and Dofus pour les noobs has to wait about ten minutes before talking to him again.
+        /// While it lasts the NPC opens on its tree's <see cref="NpcDialogue.SulkLine"/>.
+        /// </summary>
+        public int Sulks { get; init; }
+
+        /// <summary>
+        /// A condition on the character, in the client's criterion language, for the reply to be
+        /// offered: «PS=1» a woman, «PE=14» who knows the crossed-arms attitude, «Pw>1499» with that
+        /// many pods free -- the right answers to the guardian of the bridge of death, which are not
+        /// the same for everybody. Empty for none.
+        /// </summary>
+        public string Criterion { get; init; } = "";
+
+        /// <summary>
+        /// Stagings (hpm) the reply plays: the guided tutorial's 901 and 102 on «Ver cómo se
+        /// materializa un camino», the path to the next island (Managers.MapStagings).
+        /// </summary>
+        public IReadOnlyList<int> Stagings { get; init; } = Array.Empty<int>();
+
+        /// <summary>
+        /// Only offered to a character standing on one of these cells; empty for anywhere: the
+        /// wabbit guardian lets through only whoever has come past his gate.
+        /// </summary>
+        public IReadOnlyList<int> Cells { get; init; } = Array.Empty<int>();
+
+        /// <summary>True when the reply puts the player back where they came in from.</summary>
+        /// <remarks>
+        /// Separate from <see cref="TeleportsTo"/> because there is no map to write down: the
+        /// destination is wherever this particular player was standing before they went in. In the
+        /// capture Draconiros' "Leave the dream plane" answers with a jru to the Astrub inn, which
+        /// is not a property of the dream at all - it is where that player had been.
+        ///
+        /// One sample, so this is an inference rather than a measurement: a fixed destination
+        /// would fit the bytes just as well. It is the reading that makes the exit an exit for
+        /// everybody instead of only for someone who happened to start in that inn.
+        /// </remarks>
+        public bool ReturnsHome { get; init; }
+
+        /// <summary>
+        /// The conquest role this reply takes, or zero: Hal Ylanza's «Quiero ser explorador.» hands
+        /// over the role's certificate and goes on to his «¡Enhorabuena!».
+        /// </summary>
+        public int KothRole { get; init; }
+
+        /// <summary>
+        /// Where a <see cref="KothRole"/> reply leads when the role cannot be changed yet -- «Lo
+        /// siento, aún no estás listo para cambiar de rol. Vuelve a verme dentro de unos minutos.»
+        /// or where a trade or purchase leads when payment fails, or zero to end the conversation.
+        /// </summary>
+        public long RefusedNext { get; init; }
+
+        /// <summary>
+        /// The odds, in percent, that the reply goes on to its <see cref="Next"/> line, or zero for
+        /// always: the Kama Baraka's «Introducir 421 kamas y dar a la palanca.» wins now and then
+        /// and loses otherwise. Drawn once, when the next line is chosen.
+        /// </summary>
+        public int Chance { get; init; }
+
+        /// <summary>Where a <see cref="Chance"/> reply leads when the draw is lost («otherwise»).</summary>
+        public long OtherwiseNext { get; init; }
+
+        /// <summary>
+        /// The hand of the zolla's card game this reply plays, as stone, paper and scissors cards --
+        /// five in all -- or empty: «Jugar con 2 cartas piedra.» then «Jugar con 2 cartas hoja y 1
+        /// carta tijeras.». Kept for the next <see cref="Duel"/>.
+        /// </summary>
+        public IReadOnlyList<int> Hand { get; init; } = Array.Empty<int>();
+
+        /// <summary>
+        /// The reply turns the cards over («Volver las cartas.»): the NPC lays a hand of his own and
+        /// the round is the character's, on to <see cref="Next"/>, or his, on to
+        /// <see cref="OtherwiseNext"/>.
+        /// </summary>
+        public bool Duel { get; init; }
+
+        /// <summary>
+        /// The reply asks who has won the game («¿Quién ha ganado?»): with more rounds won than
+        /// lost, on to <see cref="Next"/>; otherwise on to <see cref="OtherwiseNext"/>. The game is
+        /// over then.
+        /// </summary>
+        public bool Verdict { get; init; }
+
+        /// <summary>
+        /// Items of which the reply hands over ONE, drawn at random («givesOneOf»): the Kama Baraka's
+        /// prize, a zurcarák's ball, a Kerubim potion or a wabbit's paw.
+        /// </summary>
+        public IReadOnlyList<int> GivesOneOf { get; init; } = Array.Empty<int>();
+
+        /// <summary>Additional dialogue fields available to server extensions and preserved by the editor.</summary>
+        public IReadOnlyDictionary<string, JsonElement> ExtensionFields { get; init; }
+            = System.Collections.ObjectModel.ReadOnlyDictionary<string, JsonElement>.Empty;
+
+        /// <summary>The item exchanged for an extension currency.</summary>
+        public int Trades { get; init; }
+        public int TradeCount { get; init; } = 1;
+
+        /// <summary>
+        /// An NPC of the map who comes in and opens his own conversation once this reply has
+        /// closed the window, or zero. Master Darmas's «Sobresaltarte al ver aparecer a Ganymed»:
+        /// kld, then jsn with Ganymed and his ioc and ios (the tutorial capture).
+        /// </summary>
+        public int ThenNpc { get; init; }
+
+        /// <summary>
+        /// The line <see cref="ThenNpc"/> opens on, instead of his own opening, or zero: the scene of
+        /// «Cuisine raffinée», where Ramy comes out of hiding to plead with chef Tonego and the chef
+        /// answers him, each taking the word where the other left it.
+        /// </summary>
+        public long ThenLine { get; init; }
+
+        /// <summary>
+        /// The conversation objective of <see cref="Quest"/> this reply does, or zero. «Matarratas»'
+        /// capture: Grobid's «He neutralizado a la rata.» carries effect 30 with objective 9771,
+        /// «go back and see Grobid», and the quest ends when it is chosen, not on hello. An
+        /// objective a reply does is not done on opening the conversation.
+        /// </summary>
+        public int Completes { get; init; }
+
+        /// <summary>
+        /// The objective whose trail («within» in the quest bindings) this reply starts over, or zero:
+        /// Ave Centura's new sheets of paper once the White Shadow's trail has gone cold, «It seems
+        /// you took too long» (25043) in «L'allégorie de la taverne».
+        /// </summary>
+        public int Rearms { get; init; }
+
+        /// <summary>
+        /// An NPC who comes into the map once <see cref="Completes"/> is done, or zero: Al Etsop
+        /// breaks off at «¿Qué pasa, Abel?» and Abel Hoz is there («Ça tombe à l'eau»). His own
+        /// placement holds the criterion that keeps him there afterwards.
+        /// </summary>
+        public int ShowsNpc { get; init; }
+
+        /// <summary>
+        /// Others who come in with <see cref="ShowsNpc"/> («alsoShows»): the flying and the swift
+        /// blades of «Cabeza de turco», drawn out together by Nibe Lula's diuretic.
+        /// </summary>
+        public IReadOnlyList<int> AlsoShows { get; init; } = Array.Empty<int>();
+
+        /// <summary>
+        /// Other NPCs of the map who go with the one spoken to as the window shuts («alsoLeaves»):
+        /// the divinutrof dummy of «Cofrología», which was Riberico all along, gone when the
+        /// sacurador is left alone. Their placements' criteria keep them gone afterwards.
+        /// </summary>
+        public IReadOnlyList<int> AlsoLeaves { get; init; } = Array.Empty<int>();
+
+        /// <summary>
+        /// NPC templates whose now-hidden placements leave immediately, before the next sentence
+        /// (hidesNpcs). Their own visibility criteria must already be false. Unlike alsoLeaves,
+        /// this does not wait for the conversation to close and removes every matching placement.
+        /// </summary>
+        public IReadOnlyList<int> HidesNpcs { get; init; } = Array.Empty<int>();
+
+        /// <summary>
+        /// More objectives of <see cref="Quest"/> this reply does, beside <see cref="Completes"/>:
+        /// Vey Gana's «Darle los ingredientes.» hands over the four slobbers, four objectives.
+        /// </summary>
+        public IReadOnlyList<int> CompletesAll { get; init; } = Array.Empty<int>();
+
+        /// <summary>
+        /// An item the NPC hands over with this reply, or zero; when the reply also does an
+        /// objective, only once it is done: Kotorra's jam for the five nettles.
+        /// </summary>
+        public int Gives { get; init; }
+
+        /// <summary>How many of <see cref="Gives"/>.</summary>
+        public int GivesCount { get; init; } = 1;
+
+        /// <summary>
+        /// The character's level the reply asks for, or zero: Archi's «Claro, cuenta conmigo.» from
+        /// level 10, the level «Eso va a costar un huevo» asks (PL>9).
+        /// </summary>
+        public int MinLevel { get; init; }
+
+        /// <summary>
+        /// The level under which the reply is offered, or zero: «Aún no me noto con fuerzas para una
+        /// misión así.», for whoever is not yet level 10.
+        /// </summary>
+        public int BelowLevel { get; init; }
+
+        /// <summary>
+        /// An item the reply hands to the NPC, or zero: offered only to whoever carries one, and
+        /// taken when chosen -- «Darle una cerveza a Acidrik.».
+        /// </summary>
+        public int Takes { get; init; }
+
+        /// <summary>
+        /// How many of <see cref="Takes"/>, or of each of <see cref="TakesAll"/>: the meadow's
+        /// mercenary asks for ten pieces of larva, the zolla of the old times keeps ten wooden cards
+        /// of each kind.
+        /// </summary>
+        public int TakesCount { get; init; } = 1;
+
+        /// <summary>
+        /// Items the reply hands to the NPC, one of each (or «takesCount»), all or none: Nibe Lula's five contaminated
+        /// samples. Without <see cref="RefusedNext"/> it is offered only to whoever carries them all;
+        /// with it, it is always offered and leads there when one is missing -- «Faltan una o más
+        /// muestras. Tráemelas todas a la vez.».
+        /// </summary>
+        public IReadOnlyList<int> TakesAll { get; init; } = Array.Empty<int>();
+
+        /// <summary>
+        /// An item the character must carry, <see cref="HoldsCount"/> of them, for the reply to be
+        /// offered, or zero. Nothing is taken: the objective the reply does hands them over --
+        /// Cindy Cato's fifteen boxes of knick-knacks.
+        /// </summary>
+        public int Holds { get; init; }
+
+        /// <summary>How many of <see cref="Holds"/>.</summary>
+        public int HoldsCount { get; init; } = 1;
+
+        /// <summary>Whether a character of that level is offered the reply.</summary>
+        public bool ForLevel(int level) => (MinLevel == 0 || level >= MinLevel) && (BelowLevel == 0 || level < BelowLevel);
+
+        /// <summary>Whether any reply of this tree does that objective.</summary>
+        internal bool Does(int objectiveId)
+            => objectiveId != 0 && (Completes == objectiveId || CompletesAll.Contains(objectiveId));
+
+        /// <summary>Every objective this reply does: <see cref="Completes"/> and <see cref="CompletesAll"/>.</summary>
+        public IEnumerable<int> Objectives()
+        {
+            if (Completes != 0) yield return Completes;
+            foreach (int objective in CompletesAll) yield return objective;
+        }
+
+        public bool Ends => Next == 0;
+
+        /// <summary>Whether this reply is offered to nobody in particular.</summary>
+        public bool Always => Quest == 0;
+
+        /// <summary>
+        /// Whether something besides its quest decides who is offered it: a criterion, a level, an
+        /// item to carry or hand over, a quest it starts or comes before, an interactive used.
+        /// </summary>
+        public bool Gated => Criterion.Length > 0 || MinLevel != 0 || BelowLevel != 0 || Holds != 0
+                             || Takes != 0 || TakesAll.Count > 0 || StartsQuest != 0 || StartsQuestOneOf.Count > 0
+                             || BeforeQuest != 0
+                             || AfterElement != 0 || BeforeElement != 0 || MarksBelow.Count > 0 || MarksReached.Count > 0;
+
+        public override string ToString()
+        {
+            string where = Ends ? "✕" : "→ " + Next;
+            if (Quest == 0) return $"{Reply} {where}";
+            return Step == 0
+                ? $"{Reply} {where} (quest {Quest})"
+                : $"{Reply} {where} (quest {Quest} step {Step})";
+        }
+    }
+
+    /// <summary>One thing the NPC says, and what can be said back.</summary>
+    public sealed class DialogueLine
+    {
+        public long Message { get; init; }
+
+        /// <summary>
+        /// True when the line names the character -- «¡Has trabajado muy bien, #1!» -- and the
+        /// name goes with it, as ios f3: Master Curro's 20681 in the tutorial capture.
+        /// </summary>
+        public bool NamesTheCharacter { get; init; }
+
+        /// <summary>
+        /// True when the line's #1 is the hours left until the daily quests come back
+        /// («untilDaily»): the dopeul masters' «Todos mis dopeuls están cansados por ahora, vuelve
+        /// dentro de #1 hora/s».
+        /// </summary>
+        public bool HoursToDailyReset { get; init; }
+
+        public IReadOnlyList<DialogueChoice> Choices { get => _choices; init => _choices = value; }
+        private IReadOnlyList<DialogueChoice> _choices = Array.Empty<DialogueChoice>();
+
+        /// <summary>This same line with <paramref name="choices"/>, its own flags carried over.</summary>
+        public DialogueLine WithChoices(IReadOnlyList<DialogueChoice> choices)
+        {
+            var copy = (DialogueLine)MemberwiseClone();
+            copy._choices = choices;
+            return copy;
+        }
+
+        public DialogueChoice? Choice(long reply)
+        {
+            foreach (var choice in Choices)
+            {
+                if (choice.Reply == reply) return choice;
+            }
+
+            return null;
+        }
+
+        /// <summary>
+        /// The choice a reply stands for when the line offers it twice (DialogueChoice.Always): the
+        /// first one this character is shown, else the first one.
+        /// </summary>
+        public DialogueChoice? Choice(long reply, Func<DialogueChoice, bool> shown)
+        {
+            DialogueChoice? first = null;
+            foreach (var choice in Choices)
+            {
+                if (choice.Reply != reply) continue;
+                if (shown(choice)) return choice;
+                first ??= choice;
+            }
+
+            return first;
+        }
+
+        /// <summary>
+        /// Whether one choice is offered to a character, his quests read through the callbacks:
+        /// the filter of <see cref="RepliesFor"/>, one choice at a time.
+        /// </summary>
+        /// <remarks>
+        /// The interactive is checked before anything else, because it holds the same for a reply
+        /// that belongs to a quest and for one that starts it -- and the one that starts it is
+        /// «Always» in the filter's eyes, so if this came later it would not be checked. Without
+        /// <paramref name="objectiveDone"/>, a reply tied to an objective is not offered, which is
+        /// the prudent side: better not to see it than to see it too early.
+        /// </remarks>
+        public static bool Shows(DialogueChoice choice, Func<int, bool> active, Func<int, bool> finished,
+                                 Func<int, int, bool> onStep, Func<int, int, bool>? objectiveDone = null,
+                                 Func<int, bool>? elementUsed = null)
+        {
+            if (choice.AfterElement != 0
+                && (elementUsed == null || !elementUsed(choice.AfterElement))) return false;
+            if (choice.BeforeElement != 0 && elementUsed != null && elementUsed(choice.BeforeElement)) return false;
+
+            if (choice.BeforeQuest != 0 && (active(choice.BeforeQuest) || finished(choice.BeforeQuest))) return false;
+
+            if (choice.Always) return true;
+
+            if (choice.AfterQuest) return finished(choice.Quest);
+
+            if (!active(choice.Quest)) return false;
+            if (choice.Step != 0 && !onStep(choice.Quest, choice.Step)) return false;
+            if (choice.BeforeObjective != 0 && objectiveDone != null && objectiveDone(choice.Quest, choice.BeforeObjective))
+                return false;
+            // What it does is done: Erty's «Darle la flor» kept coming back after the flower was his.
+            if (objectiveDone != null && choice.Completes != 0 && objectiveDone(choice.Quest, choice.Completes))
+                return false;
+            if (objectiveDone != null && choice.CompletesAll.Count > 0
+                && choice.CompletesAll.All(o => objectiveDone(choice.Quest, o)))
+                return false;
+            if (choice.AfterObjective != 0
+                && (objectiveDone == null || !objectiveDone(choice.Quest, choice.AfterObjective)))
+                return false;
+            if (choice.AfterObjectives.Count > 0
+                && (objectiveDone == null || choice.AfterObjectives.Any(o => !objectiveDone(choice.Quest, o))))
+                return false;
+
+            return true;
+        }
+
+        public long[] Replies()
+        {
+            var replies = new long[Choices.Count];
+            for (int i = 0; i < Choices.Count; i++) replies[i] = Choices[i].Reply;
+            return replies;
+        }
+
+        /// <summary>
+        /// The replies this particular character should be shown.
+        /// </summary>
+        /// <remarks>
+        /// The whole point of <see cref="DialogueChoice.Quest"/>. A reply that belongs to a quest
+        /// is not offered to somebody who has not started it, and one that belongs to a step is not
+        /// offered before that step is the one in hand — which is what stops a conversation from
+        /// showing every answer to every question at once.
+        ///
+        /// <paramref name="onStep"/> answers "is this quest on that step". It is a callback rather
+        /// than the quest log itself so that this file goes on knowing nothing about the server.
+        /// </remarks>
+        public long[] RepliesFor(Func<int, bool> active, Func<int, bool> finished,
+                                 Func<int, int, bool> onStep, Func<int, int, bool>? objectiveDone = null,
+                                 Func<int, bool>? elementUsed = null)
+        {
+            var replies = new List<long>(Choices.Count);
+            foreach (var choice in Choices)
+            {
+                // A reply a quest has its own way through comes first, and the rest of the world's
+                // after it: only one of the two is offered (see Choice(reply, shown)).
+                if (replies.Contains(choice.Reply)) continue;
+                if (Shows(choice, active, finished, onStep, objectiveDone, elementUsed)) replies.Add(choice.Reply);
+            }
+
+            // One of each random group, the dice of the line.
+            if (Choices.Any(c => c.RandomGroup != 0))
+            {
+                foreach (var group in Choices.Where(c => c.RandomGroup != 0 && replies.Contains(c.Reply))
+                                             .GroupBy(c => c.RandomGroup).ToList())
+                {
+                    var members = group.ToList();
+                    var kept = members[Random.Shared.Next(members.Count)];
+                    foreach (var other in members)
+                    {
+                        if (other != kept) replies.Remove(other.Reply);
+                    }
+                }
+            }
+
+            return replies.ToArray();
+        }
+
+        public override string ToString() => $"message {Message}, {Choices.Count} replies";
+    }
+
+    /// <summary>
+    /// A line an NPC opens with when the character stands somewhere particular in a quest: before
+    /// it, on a step of it, after it, or with one of its objectives done -- and per class, when
+    /// the line is the god of the character's class.
+    /// </summary>
+    /// <remarks>
+    /// One opening per NPC was not enough for any NPC a quest goes through. The guided tutorial's
+    /// Ganymed opens four ways in the capture of it -- 57134 to welcome, 57133 back from the first
+    /// fight, 57132 after the second, 60411 once the level is up -- and what decided which was the
+    /// character's quests, which is server knowledge. Read in order; the first that holds wins;
+    /// none, and the NPC's <see cref="NpcDialogue.Opening"/>.
+    /// </remarks>
+    public sealed class DialogueOpening
+    {
+        /// <summary>The line, for every class but those in <see cref="ByBreed"/>.</summary>
+        public long Message { get; init; }
+
+        /// <summary>The line for a class, by breed id: the Mysterious Voice presents each class's god.</summary>
+        public IReadOnlyDictionary<int, long> ByBreed { get; init; } = new Dictionary<int, long>();
+
+        /// <summary>Only while this quest is under way.</summary>
+        public int Quest { get; init; }
+
+        /// <summary>And on this step of it.</summary>
+        public int Step { get; init; }
+
+        /// <summary>And with this objective of it done.</summary>
+        public int Objective { get; init; }
+
+        /// <summary>And with this objective of it still to do: Curro welcomes before he is talked to.</summary>
+        public int Pending { get; init; }
+
+        /// <summary>Only to somebody who has neither started nor finished this quest.</summary>
+        public int Before { get; init; }
+
+        /// <summary>Only once this quest is finished.</summary>
+        public int After { get; init; }
+
+        /// <summary>
+        /// Only to somebody who may start this quest now, its criterion met: the prince of Wey's
+        /// «ya ewes suficientemente fuewte» for «Suite Woyale» (PL>49), his «vuélvete un poco más
+        /// fuewte» for anyone else after «Le Pwince Monseigneuw».
+        /// </summary>
+        public int CanStart { get; init; }
+
+        /// <summary>
+        /// Only to somebody carrying this item: valet Doz's «Oh, ¡una librea! ¡Gracias!» once Pako
+        /// Rábano has sewn it, his «no tengo librea adecuada» before.
+        /// </summary>
+        public int HoldsItem { get; init; }
+
+        /// <summary>
+        /// Only to a character who meets this criterion, in the client's language, or empty: the
+        /// recruiting captains of Bonta and Brakmar greet a neutral after the duel with the way to
+        /// the militia, and someone of either side otherwise.
+        /// </summary>
+        public string Criterion { get; init; } = "";
+
+        /// <summary>
+        /// Only to a character standing on one of these cells, or anywhere when empty: the wabbit
+        /// guardian greets whoever has come past his gate, and turns away whoever talks to him
+        /// from the other side.
+        /// </summary>
+        public IReadOnlyList<int> Cells { get; init; } = Array.Empty<int>();
+
+        /// <summary>
+        /// Only once the character has this element (or mark) among the used ones: the pandawa
+        /// warrior's ghost of «Examen de paso» stops challenging whoever has beaten him and only
+        /// wanders like a lost soul (its fight leaves the mark).
+        /// </summary>
+        public int AfterElement { get; init; }
+
+        /// <summary>The line for a character of this class.</summary>
+        public long MessageFor(int breed) => ByBreed.TryGetValue(breed, out long line) ? line : Message;
+
+        /// <summary>Whether it holds for a character, his quests read through the callbacks.</summary>
+        public bool Holds(Func<int, bool> active, Func<int, bool> finished, Func<int, int, bool> onStep,
+                          Func<int, int, bool> objectiveDone, Func<int, bool>? canStart = null,
+                          Func<int, bool>? carries = null, Func<string, bool>? meets = null, int cell = -1,
+                          Func<int, bool>? used = null)
+        {
+            if (Cells.Count > 0 && !Cells.Contains(cell)) return false;
+            if (AfterElement != 0 && (used == null || !used(AfterElement))) return false;
+            if (Criterion.Length > 0 && (meets == null || !meets(Criterion))) return false;
+            if (CanStart != 0 && (canStart == null || !canStart(CanStart))) return false;
+            if (HoldsItem != 0 && (carries == null || !carries(HoldsItem))) return false;
+            if (Before != 0 && (active(Before) || finished(Before))) return false;
+            if (After != 0 && !finished(After)) return false;
+            if (Quest != 0 && !active(Quest)) return false;
+            if (Step != 0 && !onStep(Quest, Step)) return false;
+            if (Objective != 0 && !objectiveDone(Quest, Objective)) return false;
+            if (Pending != 0 && objectiveDone(Quest, Pending)) return false;
+            return true;
+        }
+    }
+
+    /// <summary>
+    /// A line the NPC says without being clicked, the moment a step of a quest is done -- the
+    /// tutorial's voice presenting the class's god as soon as the first steps are taken (the
+    /// capture's idz 3226 is followed by the ioc and the ios, with no iov between).
+    /// </summary>
+    public sealed class DialoguePush
+    {
+        /// <summary>The step whose end opens it.</summary>
+        public int AfterStep { get; init; }
+
+        /// <summary>The line it opens on, per class as an opening can be.</summary>
+        public DialogueOpening Line { get; init; } = new DialogueOpening();
+
+        /// <summary>
+        /// Stagings (hpm) played before the line and after it: the tutorial's 912 and 302 around
+        /// the voice's presenting the god's statue.
+        /// </summary>
+        public IReadOnlyList<int> StagingsBefore { get; init; } = Array.Empty<int>();
+        public IReadOnlyList<int> Stagings { get; init; } = Array.Empty<int>();
+    }
+
+    /// <summary>A whole conversation with one NPC.</summary>
+    public sealed class NpcDialogue
+    {
+        /// <summary>The lines it opens with by quest, in order. See <see cref="DialogueOpening"/>.</summary>
+        public IReadOnlyList<DialogueOpening> Openings { get; init; } = Array.Empty<DialogueOpening>();
+
+        /// <summary>The lines it opens on by itself when a step ends. See <see cref="DialoguePush"/>.</summary>
+        public IReadOnlyList<DialoguePush> Pushes { get; init; } = Array.Empty<DialoguePush>();
+
+        /// <summary>
+        /// The line it says, with nothing to answer, while it sulks after a reply that
+        /// <see cref="DialogueChoice.Sulks"/>: Gorco's «¡Yo no hablar a ti!». Zero when it never sulks.
+        /// </summary>
+        public long SulkLine { get; init; }
+
+        /// <summary>
+        /// The line it opens with for this character: the first opening that holds, or else
+        /// <see cref="First"/>. A line it opens on that is not one of its lines comes back bare,
+        /// with no replies -- the client draws its Leave.
+        /// </summary>
+        public DialogueLine? OpeningFor(int breed, Func<int, bool> active, Func<int, bool> finished,
+                                        Func<int, int, bool> onStep, Func<int, int, bool> objectiveDone,
+                                        Func<int, bool>? canStart = null, Func<int, bool>? carries = null,
+                                        Func<string, bool>? meets = null, int cell = -1,
+                                        Func<int, bool>? used = null)
+        {
+            foreach (var opening in Openings)
+            {
+                if (!opening.Holds(active, finished, onStep, objectiveDone, canStart, carries, meets, cell, used)) continue;
+                long message = opening.MessageFor(breed);
+                if (message == 0) continue;
+                return Line(message) ?? new DialogueLine { Message = message };
+            }
+            return First();
+        }
+
+        public int NpcId { get; init; }
+
+        /// <summary>Which map this is for. Zero means wherever the NPC stands.</summary>
+        public long MapId { get; init; }
+
+        /// <summary>The line it opens with. Zero falls back to the template's.</summary>
+        public long Opening { get => _opening; init => _opening = value; }
+        private long _opening;
+
+        public IReadOnlyList<DialogueLine> Lines { get => _lines; init => _lines = value; }
+        private IReadOnlyList<DialogueLine> _lines = Array.Empty<DialogueLine>();
+
+        /// <summary>Why the tree is as it is («why»): the guide, capture or text it follows. Read by people only.</summary>
+        public string Why { get; init; } = "";
+
+        /// <summary>Written by hand («_byHand»), for the tools that write trees to leave alone. Read by people and tools only.</summary>
+        public bool ByHand { get; init; }
+
+        /// <summary>Where the tree was taken from («_source»). Read by people only.</summary>
+        public string SourceNote { get; init; } = "";
+
+        /// <summary>
+        /// This same tree opening on <paramref name="opening"/> with <paramref name="lines"/>: its
+        /// map, quest openings, pushes and notes carried over.
+        /// </summary>
+        public NpcDialogue WithLines(long opening, IReadOnlyList<DialogueLine> lines)
+        {
+            var copy = (NpcDialogue)MemberwiseClone();
+            copy._opening = opening;
+            copy._lines = lines;
+            return copy;
+        }
+
+        /// <summary>Whether a reply of this tree does that objective (<see cref="DialogueChoice.Completes"/>).</summary>
+        public bool HasReplyFor(int objectiveId)
+        {
+            foreach (var line in Lines)
+            {
+                foreach (var choice in line.Choices)
+                {
+                    if (choice.Does(objectiveId)) return true;
+                }
+            }
+            return false;
+        }
+
+        /// <summary>Whether a line of this tree offers that reply.</summary>
+        public bool Offers(long reply)
+        {
+            foreach (var line in Lines)
+            {
+                foreach (var choice in line.Choices)
+                {
+                    if (choice.Reply == reply) return true;
+                }
+            }
+            return false;
+        }
+
+        /// <summary>Whether a reply of this tree opens a dungeon door in its own words (<see cref="DialogueChoice.Door"/>).</summary>
+        public bool OpensADoor => Lines.Any(line => line.Choices.Any(choice => choice.Door.Length > 0));
+
+        public NpcDialogueKey Key => new NpcDialogueKey(NpcId, MapId);
+
+        public DialogueLine? Line(long message)
+        {
+            foreach (var line in Lines)
+            {
+                if (line.Message == message) return line;
+            }
+
+            return null;
+        }
+
+        /// <summary>The line it starts on, whether or not <see cref="Opening"/> was filled in.</summary>
+        public DialogueLine? First()
+            => Opening != 0 ? Line(Opening) : (Lines.Count > 0 ? Lines[0] : null);
+
+        public override string ToString()
+            => MapId == 0 ? $"npc {NpcId}" : $"npc {NpcId} on map {MapId}";
+    }
+
+    /// <summary>
+    /// Which conversation this is: one NPC, on one map, or on any of them.
+    /// </summary>
+    /// <remarks>
+    /// The map is in the key because the opening line is per map: the same character standing in
+    /// two places has no reason to say the same thing, and the real game does not make it. A
+    /// dialogue written with map 0 is the one used wherever nothing more specific was written,
+    /// which is what most NPCs will ever need.
+    /// </remarks>
+    public readonly struct NpcDialogueKey : IEquatable<NpcDialogueKey>
+    {
+        /// <summary>Map 0: this conversation goes wherever the NPC does.</summary>
+        public const long AnyMap = 0;
+
+        public NpcDialogueKey(int npcId, long mapId)
+        {
+            NpcId = npcId;
+            MapId = mapId;
+        }
+
+        public int NpcId { get; }
+
+        public long MapId { get; }
+
+        public bool IsForEveryMap => MapId == AnyMap;
+
+        public bool Equals(NpcDialogueKey other) => NpcId == other.NpcId && MapId == other.MapId;
+        public override bool Equals(object? obj) => obj is NpcDialogueKey other && Equals(other);
+        public override int GetHashCode() => HashCode.Combine(NpcId, MapId);
+        public override string ToString() => MapId == 0 ? NpcId.ToString() : $"{NpcId}@{MapId}";
+    }
+
+    /// <summary>
+    /// Which reply leads to which line: the one thing about an NPC the client has never held.
+    /// </summary>
+    /// <remarks>
+    /// This is the clearest case in the whole project for why the authored layer exists. The client
+    /// ships every line an NPC can say and every reply it can be given — 6,467 NPCs' worth — and
+    /// <b>nowhere does it say which goes with which</b>. That pairing has always lived on Ankama's
+    /// server, so it cannot be extracted, measured or inferred. It has to be decided.
+    ///
+    /// What it costs not to have it is visible in the game: Snori Nairb has three lines and
+    /// thirty-nine replies, and without a tree all thirty-nine are offered at once, under the first
+    /// line, in the order the client happened to list them.
+    ///
+    /// So there is exactly one layer here and it is the authored one. There is no measured layer to
+    /// merge underneath, because there is nothing to measure — and that is worth saying out loud
+    /// rather than leaving as an empty slot somebody fills in later with a guess.
+    /// </remarks>
+    public static class NpcDialogueContent
+    {
+        /// <summary>The authored file, relative to the content root.</summary>
+        public const string AuthoredFile = "npcs/dialogues.json";
+
+        /// <summary>A list of numbers on a JSON entry, or an empty one.</summary>
+        private static IReadOnlyList<long> Numbers(JsonElement element, string name)
+        {
+            if (!element.TryGetProperty(name, out var list) || list.ValueKind != JsonValueKind.Array)
+                return Array.Empty<long>();
+
+            var salen = new List<long>();
+            foreach (var item in list.EnumerateArray())
+            {
+                // TryGetInt64 throws on anything that is not a number, so the kind is asked first.
+                if (item.ValueKind == JsonValueKind.Number && item.TryGetInt64(out long valor)) salen.Add(valor);
+                else if (item.ValueKind == JsonValueKind.Array && item.GetArrayLength() > 0
+                         && item[0].ValueKind == JsonValueKind.Number && item[0].TryGetInt64(out long effect))
+                    salen.Add(effect);
+            }
+            return salen;
+        }
+
+        /// <summary>
+        /// The arguments of each entry of "params", by position: an entry written as an array,
+        /// [34, 2511], is the effect and then what it carries; a bare number carries nothing.
+        /// Empty when no entry carries anything, which is nearly always.
+        /// </summary>
+        private static IReadOnlyList<IReadOnlyList<long>> ParameterArguments(JsonElement element)
+        {
+            if (!element.TryGetProperty("params", out var list) || list.ValueKind != JsonValueKind.Array)
+                return Array.Empty<IReadOnlyList<long>>();
+
+            var args = new List<IReadOnlyList<long>>();
+            bool any = false;
+            foreach (var item in list.EnumerateArray())
+            {
+                var these = new List<long>();
+                if (item.ValueKind == JsonValueKind.Array)
+                {
+                    bool first = true;
+                    foreach (var part in item.EnumerateArray())
+                    {
+                        if (first) { first = false; continue; }
+                        if (part.ValueKind == JsonValueKind.Number && part.TryGetInt64(out long value)) these.Add(value);
+                    }
+                }
+                if (these.Count > 0) any = true;
+                args.Add(these);
+            }
+            return any ? args : Array.Empty<IReadOnlyList<long>>();
+        }
+
+        /// <summary>An opening, or a push's line: the message, per class, and the quest state it holds in.</summary>
+        private static DialogueOpening ReadOpening(JsonElement entry)
+        {
+            var byBreed = new Dictionary<int, long>();
+            if (entry.TryGetProperty("byBreed", out var breeds) && breeds.ValueKind == JsonValueKind.Object)
+            {
+                foreach (var breed in breeds.EnumerateObject())
+                {
+                    if (int.TryParse(breed.Name, out int id) && breed.Value.ValueKind == JsonValueKind.Number
+                        && breed.Value.TryGetInt64(out long line))
+                        byBreed[id] = line;
+                }
+            }
+
+            return new DialogueOpening
+            {
+                Message = Number(entry, "message"),
+                ByBreed = byBreed,
+                Quest = (int)Number(entry, "quest"),
+                Step = (int)Number(entry, "step"),
+                Objective = (int)Number(entry, "objective"),
+                Pending = (int)Number(entry, "pending"),
+                Before = (int)Number(entry, "before"),
+                After = (int)Number(entry, "after"),
+                CanStart = (int)Number(entry, "canStart"),
+                HoldsItem = (int)Number(entry, "holds"),
+                Criterion = entry.TryGetProperty("criterion", out var criterion) && criterion.ValueKind == JsonValueKind.String
+                            ? criterion.GetString() ?? "" : "",
+                Cells = Numbers(entry, "cells").Select(o => (int)o).ToArray(),
+                AfterElement = (int)Number(entry, "afterElement"),
+            };
+        }
+
+        private static DialogueOpening[] ReadOpenings(JsonElement entry)
+        {
+            if (!entry.TryGetProperty("openings", out var list) || list.ValueKind != JsonValueKind.Array)
+                return Array.Empty<DialogueOpening>();
+            var read = new List<DialogueOpening>();
+            foreach (var item in list.EnumerateArray()) read.Add(ReadOpening(item));
+            return read.ToArray();
+        }
+
+        private static DialoguePush[] ReadPushes(JsonElement entry)
+        {
+            if (!entry.TryGetProperty("pushes", out var list) || list.ValueKind != JsonValueKind.Array)
+                return Array.Empty<DialoguePush>();
+            var read = new List<DialoguePush>();
+            foreach (var item in list.EnumerateArray())
+            {
+                int step = (int)Number(item, "afterStep");
+                if (step == 0) continue;
+                read.Add(new DialoguePush
+                {
+                    AfterStep = step,
+                    Line = ReadOpening(item),
+                    StagingsBefore = Numbers(item, "stagingsBefore").Select(o => (int)o).ToArray(),
+                    Stagings = Numbers(item, "stagings").Select(o => (int)o).ToArray(),
+                });
+            }
+            return read.ToArray();
+        }
+
+        private static void WriteOpening(Utf8JsonWriter writer, DialogueOpening opening, int afterStep = 0,
+                                         IReadOnlyList<int>? stagingsBefore = null, IReadOnlyList<int>? stagings = null)
+        {
+            writer.WriteStartObject();
+            if (afterStep != 0) writer.WriteNumber("afterStep", afterStep);
+            if (opening.Message != 0) writer.WriteNumber("message", opening.Message);
+            if (opening.Before != 0) writer.WriteNumber("before", opening.Before);
+            if (opening.Quest != 0) writer.WriteNumber("quest", opening.Quest);
+            if (opening.Step != 0) writer.WriteNumber("step", opening.Step);
+            if (opening.Objective != 0) writer.WriteNumber("objective", opening.Objective);
+            if (opening.Pending != 0) writer.WriteNumber("pending", opening.Pending);
+            if (opening.After != 0) writer.WriteNumber("after", opening.After);
+            if (opening.CanStart != 0) writer.WriteNumber("canStart", opening.CanStart);
+            if (opening.HoldsItem != 0) writer.WriteNumber("holds", opening.HoldsItem);
+            if (opening.Criterion.Length > 0) writer.WriteString("criterion", opening.Criterion);
+            WriteIds(writer, "cells", opening.Cells);
+            if (opening.AfterElement != 0) writer.WriteNumber("afterElement", opening.AfterElement);
+            if (opening.ByBreed.Count > 0)
+            {
+                writer.WriteStartObject("byBreed");
+                var breeds = new List<int>(opening.ByBreed.Keys);
+                breeds.Sort();
+                foreach (int breed in breeds) writer.WriteNumber(breed.ToString(), opening.ByBreed[breed]);
+                writer.WriteEndObject();
+            }
+            WriteIds(writer, "stagingsBefore", stagingsBefore);
+            WriteIds(writer, "stagings", stagings);
+            writer.WriteEndObject();
+        }
+
+        private static void WriteIds(Utf8JsonWriter writer, string name, IReadOnlyList<int>? ids)
+        {
+            if (ids == null || ids.Count == 0) return;
+            writer.WriteStartArray(name);
+            foreach (int id in ids) writer.WriteNumberValue(id);
+            writer.WriteEndArray();
+        }
+
+        public static ContentStore<NpcDialogueKey, NpcDialogue> Load(string? authoredPath,
+                                                                     Action<string>? report = null)
+        {
+            var store = new ContentStore<NpcDialogueKey, NpcDialogue>();
+            if (string.IsNullOrEmpty(authoredPath) || !File.Exists(authoredPath)) return store;
+
+            var from = Origin.Authored(Path.GetFileName(authoredPath));
+            try
+            {
+                using var doc = JsonDocument.Parse(File.ReadAllText(authoredPath));
+                if (!doc.RootElement.TryGetProperty("dialogues", out var list)) return store;
+
+                foreach (var entry in list.EnumerateArray())
+                {
+                    int npcId = (int)Number(entry, "npc");
+                    if (npcId == 0) continue;
+
+                    long mapId = Number(entry, "map");
+                    var key = new NpcDialogueKey(npcId, mapId);
+
+                    if (entry.TryGetProperty("remove", out var gone) && gone.ValueKind == JsonValueKind.True)
+                    {
+                        store.Erase(key, from);
+                        continue;
+                    }
+
+                    store.Put(key, new NpcDialogue
+                    {
+                        NpcId = npcId,
+                        MapId = mapId,
+                        Opening = Number(entry, "opening"),
+                        Openings = ReadOpenings(entry),
+                        Pushes = ReadPushes(entry),
+                        SulkLine = Number(entry, "sulkLine"),
+                        Lines = ReadLines(entry, report, npcId),
+                        Why = Text(entry, "why"),
+                        ByHand = entry.TryGetProperty("_byHand", out var byHand) && byHand.ValueKind == JsonValueKind.True,
+                        SourceNote = Text(entry, "_source"),
+                    }, from);
+                }
+            }
+            catch (Exception ex)
+            {
+                report?.Invoke($"[Content] {Path.GetFileName(authoredPath)} is unreadable: {ex.Message}");
+            }
+
+            return store;
+        }
+
+        private static DialogueLine[] ReadLines(JsonElement entry, Action<string>? report, int npcId)
+        {
+            if (!entry.TryGetProperty("lines", out var lines) || lines.ValueKind != JsonValueKind.Array)
+            {
+                return Array.Empty<DialogueLine>();
+            }
+
+            var read = new List<DialogueLine>();
+            foreach (var line in lines.EnumerateArray())
+            {
+                long message = Number(line, "message");
+                if (message == 0)
+                {
+                    report?.Invoke($"[Content] npc {npcId} has a dialogue line with no message; skipped.");
+                    continue;
+                }
+
+                var choices = new List<DialogueChoice>();
+                if (line.TryGetProperty("choices", out var list) && list.ValueKind == JsonValueKind.Array)
+                {
+                    foreach (var choice in list.EnumerateArray())
+                    {
+                        long reply = Number(choice, "reply");
+                        if (reply == 0) continue;
+                        choices.Add(new DialogueChoice
+                        {
+                            Reply = reply,
+                            Next = Number(choice, "next"),
+                            Quest = (int)Number(choice, "quest"),
+                            Step = (int)Number(choice, "step"),
+                            StartsQuest = (int)Number(choice, "startsQuest"),
+                            StartsQuestOneOf = Numbers(choice, "startsQuestOneOf").Select(o => (int)o).ToArray(),
+                            AfterObjective = (int)Number(choice, "afterObjective"),
+                            AfterObjectives = Numbers(choice, "afterObjectives").Select(o => (int)o).ToArray(),
+                            BeforeObjective = (int)Number(choice, "beforeObjective"),
+                            Waited = Numbers(choice, "waited").Select(o => (int)o).ToArray(),
+                            StillWaiting = Numbers(choice, "stillWaiting").Select(o => (int)o).ToArray(),
+                            BeforeQuest = (int)Number(choice, "beforeQuest"),
+                            Swears = (int)Number(choice, "swears"),
+                            RandomGroup = (int)Number(choice, "random"),
+                            AfterElement = (int)Number(choice, "afterElement"),
+                            BeforeElement = (int)Number(choice, "beforeElement"),
+                            Marks = (int)Number(choice, "marks"),
+                            MarksBelow = Numbers(choice, "marksBelow").Select(o => (int)o).ToArray(),
+                            MarksReached = Numbers(choice, "marksReached").Select(o => (int)o).ToArray(),
+                            BuysItem = (int)Number(choice, "buyItem"),
+                            BuysCount = (int)Math.Max(1, Number(choice, "buyCount")),
+                            BuysPrice = Number(choice, "buyPrice"),
+                            TeleportsTo = Number(choice, "teleport"),
+                            TeleportPassage = (int)Number(choice, "passage"),
+                            Door = choice.TryGetProperty("door", out var door) && door.ValueKind == JsonValueKind.String
+                                   ? door.GetString() ?? "" : "",
+                            Parameters = Numbers(choice, "params"),
+                            ParameterArgs = ParameterArguments(choice),
+                            DreamPointsPercent = (int)Number(choice, "dreamPointsPercent"),
+                            DreamFavor = choice.TryGetProperty("dreamFavor", out var favor)
+                                         && favor.ValueKind == JsonValueKind.True,
+                            Leaves = choice.TryGetProperty("leaves", out var leaves)
+                                     && leaves.ValueKind == JsonValueKind.True,
+                            TeachesEmote = (int)Number(choice, "teachesEmote"),
+                            OpensShop = choice.TryGetProperty("shop", out var shop)
+                                        && shop.ValueKind == JsonValueKind.True,
+                            ReturnsHome = choice.TryGetProperty("teleportBack", out var back)
+                                          && back.ValueKind == JsonValueKind.True,
+                            AfterQuest = choice.TryGetProperty("afterQuest", out var after)
+                                         && after.ValueKind == JsonValueKind.True,
+                            KothRole = (int)Number(choice, "kothRole"),
+                            RefusedNext = Number(choice, "refused"),
+                            Chance = (int)Number(choice, "chance"),
+                            OtherwiseNext = Number(choice, "otherwise"),
+                            Hand = Numbers(choice, "hand").Select(o => (int)o).ToArray(),
+                            Duel = choice.TryGetProperty("duel", out var duel) && duel.ValueKind == JsonValueKind.True,
+                            Verdict = choice.TryGetProperty("verdict", out var verdict) && verdict.ValueKind == JsonValueKind.True,
+                            GivesOneOf = Numbers(choice, "givesOneOf").Select(o => (int)o).ToArray(),
+                            ExtensionFields = ReadChoiceExtensions(choice),
+                            Trades = (int)Number(choice, "trade"),
+                            TradeCount = (int)Math.Max(1, Number(choice, "tradeCount")),
+                            GivesMutation = (int)Number(choice, "mutation"),
+                            GivesAlteration = (int)Number(choice, "givesAlteration"),
+                            TakesAlterations = Numbers(choice, "takesAlterations").Select(o => (int)o).ToArray(),
+                            TeachesSpell = (int)Number(choice, "teaches"),
+                            ThenNpc = (int)Number(choice, "thenNpc"),
+                            ThenLine = Number(choice, "thenLine"),
+                            Completes = (int)Number(choice, "completes"),
+                            Rearms = (int)Number(choice, "rearms"),
+                            ShowsNpc = (int)Number(choice, "showsNpc"),
+                            AlsoShows = Numbers(choice, "alsoShows").Select(o => (int)o).ToArray(),
+                            AlsoLeaves = Numbers(choice, "alsoLeaves").Select(o => (int)o).ToArray(),
+                            HidesNpcs = Numbers(choice, "hidesNpcs").Select(o => (int)o).ToArray(),
+                            CompletesAll = Numbers(choice, "completesAll").Select(o => (int)o).ToArray(),
+                            Gives = (int)Number(choice, "gives"),
+                            MinLevel = (int)Number(choice, "minLevel"),
+                            BelowLevel = (int)Number(choice, "belowLevel"),
+                            Takes = (int)Number(choice, "takes"),
+                            TakesCount = Math.Max(1, (int)Number(choice, "takesCount")),
+                            TakesAll = Numbers(choice, "takesAll").Select(o => (int)o).ToArray(),
+                            Holds = (int)Number(choice, "holds"),
+                            HoldsCount = Math.Max(1, (int)Number(choice, "holdsCount")),
+                            GivesCount = Math.Max(1, (int)Number(choice, "givesCount")),
+                            EndsMutation = choice.TryGetProperty("endsMutation", out var ends)
+                                           && ends.ValueKind == JsonValueKind.True,
+                            PhantomPhoenix = Number(choice, "phantom"),
+                            Dies = choice.TryGetProperty("dies", out var dies) && dies.ValueKind == JsonValueKind.True,
+                            Partial = choice.TryGetProperty("partial", out var partial)
+                                      && partial.ValueKind == JsonValueKind.True,
+                            Forfeits = (int)Number(choice, "forfeits"),
+                            AlsoGives = Numbers(choice, "alsoGives").Select(o => (int)o).ToArray(),
+                            GivesKamas = Number(choice, "givesKamas"),
+                            Says = (int)Number(choice, "says"),
+                            Compass = Numbers(choice, "compass").Select(o => (int)o).ToArray(),
+                            Sulks = (int)Number(choice, "sulks"),
+                            Criterion = choice.TryGetProperty("criterion", out var crit) && crit.ValueKind == JsonValueKind.String
+                                        ? crit.GetString() ?? "" : "",
+                            Stagings = Numbers(choice, "stagings").Select(o => (int)o).ToArray(),
+                            Cells = Numbers(choice, "cells").Select(o => (int)o).ToArray(),
+                        });
+                    }
+                }
+
+                read.Add(new DialogueLine
+                {
+                    Message = message,
+                    Choices = choices.ToArray(),
+                    NamesTheCharacter = line.TryGetProperty("names", out var names) && names.ValueKind == JsonValueKind.True,
+                    HoursToDailyReset = line.TryGetProperty("untilDaily", out var daily) && daily.ValueKind == JsonValueKind.True,
+                });
+            }
+
+            return read.ToArray();
+        }
+
+        /// <summary>
+        /// The conversation for this NPC here: the one written for this map, or the one written for
+        /// all of them, or nothing.
+        /// </summary>
+        public static NpcDialogue? For(ContentStore<NpcDialogueKey, NpcDialogue> store, int npcId, long mapId)
+        {
+            if (store.TryGet(new NpcDialogueKey(npcId, mapId), out var here)) return here.Value;
+            return store.TryGet(new NpcDialogueKey(npcId, NpcDialogueKey.AnyMap), out var anywhere)
+                ? anywhere.Value
+                : null;
+        }
+
+        /// <summary>
+        /// Writes the authored file back out, in a fixed order and through a temporary file.
+        /// </summary>
+        /// <remarks>
+        /// Same reasoning as every other authored file: the order is fixed so that changing one
+        /// line gives a one-line diff, and the write goes through a temporary file so that closing
+        /// the editor mid-save cannot leave half a JSON file where the server will look for one.
+        /// </remarks>
+        public static void Save(string path, IEnumerable<NpcDialogue> dialogues,
+                                IEnumerable<string>? comment = null)
+        {
+            var ordered = new List<NpcDialogue>(dialogues);
+            ordered.Sort((a, b) =>
+            {
+                int byNpc = a.NpcId.CompareTo(b.NpcId);
+                return byNpc != 0 ? byNpc : a.MapId.CompareTo(b.MapId);
+            });
+
+            using var buffer = new MemoryStream();
+            using (var writer = new Utf8JsonWriter(buffer, new JsonWriterOptions
+            {
+                Indented = true,
+                Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping,
+            }))
+            {
+                writer.WriteStartObject();
+
+                writer.WritePropertyName("_comment");
+                writer.WriteStartArray();
+                foreach (string line in comment ?? CommentOf(path) ?? DefaultComment) writer.WriteStringValue(line);
+                writer.WriteEndArray();
+
+                writer.WritePropertyName("dialogues");
+                writer.WriteStartArray();
+                foreach (var dialogue in ordered)
+                {
+                    writer.WriteStartObject();
+                    writer.WriteNumber("npc", dialogue.NpcId);
+                    writer.WriteNumber("map", dialogue.MapId);
+                    if (dialogue.Opening != 0) writer.WriteNumber("opening", dialogue.Opening);
+                    if (dialogue.ByHand) writer.WriteBoolean("_byHand", true);
+                    if (dialogue.SulkLine != 0) writer.WriteNumber("sulkLine", dialogue.SulkLine);
+                    if (dialogue.SourceNote.Length > 0) writer.WriteString("_source", dialogue.SourceNote);
+                    if (dialogue.Openings.Count > 0)
+                    {
+                        writer.WriteStartArray("openings");
+                        foreach (var opening in dialogue.Openings) WriteOpening(writer, opening);
+                        writer.WriteEndArray();
+                    }
+                    if (dialogue.Pushes.Count > 0)
+                    {
+                        writer.WriteStartArray("pushes");
+                        foreach (var push in dialogue.Pushes) WriteOpening(writer, push.Line, push.AfterStep, push.StagingsBefore, push.Stagings);
+                        writer.WriteEndArray();
+                    }
+
+                    writer.WritePropertyName("lines");
+                    writer.WriteStartArray();
+                    foreach (var line in dialogue.Lines)
+                    {
+                        writer.WriteStartObject();
+                        writer.WriteNumber("message", line.Message);
+                        if (line.NamesTheCharacter) writer.WriteBoolean("names", true);
+                        if (line.HoursToDailyReset) writer.WriteBoolean("untilDaily", true);
+
+                        writer.WritePropertyName("choices");
+                        writer.WriteStartArray();
+                        foreach (var choice in line.Choices)
+                        {
+                            writer.WriteStartObject();
+                            writer.WriteNumber("reply", choice.Reply);
+                            if (!choice.Ends) writer.WriteNumber("next", choice.Next);
+                            if (choice.Quest != 0) writer.WriteNumber("quest", choice.Quest);
+                            if (choice.Step != 0) writer.WriteNumber("step", choice.Step);
+                            if (choice.StartsQuest != 0) writer.WriteNumber("startsQuest", choice.StartsQuest);
+                            if (choice.StartsQuestOneOf.Count > 0)
+                            {
+                                writer.WriteStartArray("startsQuestOneOf");
+                                foreach (int q in choice.StartsQuestOneOf) writer.WriteNumberValue(q);
+                                writer.WriteEndArray();
+                            }
+                            if (choice.AfterQuest) writer.WriteBoolean("afterQuest", true);
+                            if (choice.AfterObjective != 0)
+                                writer.WriteNumber("afterObjective", choice.AfterObjective);
+                            if (choice.AfterObjectives.Count > 0)
+                            {
+                                writer.WriteStartArray("afterObjectives");
+                                foreach (int o in choice.AfterObjectives) writer.WriteNumberValue(o);
+                                writer.WriteEndArray();
+                            }
+                            if (choice.BeforeObjective != 0)
+                                writer.WriteNumber("beforeObjective", choice.BeforeObjective);
+                            if (choice.Waited.Count > 0)
+                            {
+                                writer.WriteStartArray("waited");
+                                foreach (int o in choice.Waited) writer.WriteNumberValue(o);
+                                writer.WriteEndArray();
+                            }
+                            if (choice.StillWaiting.Count > 0)
+                            {
+                                writer.WriteStartArray("stillWaiting");
+                                foreach (int o in choice.StillWaiting) writer.WriteNumberValue(o);
+                                writer.WriteEndArray();
+                            }
+                            if (choice.BeforeQuest != 0)
+                                writer.WriteNumber("beforeQuest", choice.BeforeQuest);
+                            if (choice.Swears != 0)
+                                writer.WriteNumber("swears", choice.Swears);
+                            if (choice.RandomGroup != 0)
+                                writer.WriteNumber("random", choice.RandomGroup);
+                            if (choice.AfterElement != 0)
+                                writer.WriteNumber("afterElement", choice.AfterElement);
+                            if (choice.BeforeElement != 0)
+                                writer.WriteNumber("beforeElement", choice.BeforeElement);
+                            if (choice.Marks != 0)
+                                writer.WriteNumber("marks", choice.Marks);
+                            foreach (var (key, range) in new[] { ("marksBelow", choice.MarksBelow), ("marksReached", choice.MarksReached) })
+                            {
+                                if (range.Count == 0) continue;
+                                writer.WriteStartArray(key);
+                                foreach (int value in range) writer.WriteNumberValue(value);
+                                writer.WriteEndArray();
+                            }
+                            if (choice.BuysItem != 0)
+                            {
+                                writer.WriteNumber("buyItem", choice.BuysItem);
+                                if (choice.BuysCount != 1) writer.WriteNumber("buyCount", choice.BuysCount);
+                                if (choice.BuysPrice != 0) writer.WriteNumber("buyPrice", choice.BuysPrice);
+                            }
+                            else if (choice.BuysPrice != 0)
+                                writer.WriteNumber("buyPrice", choice.BuysPrice);
+                            if (choice.TeleportsTo != 0)
+                                writer.WriteNumber("teleport", choice.TeleportsTo);
+                            if (choice.TeleportPassage != 0)
+                                writer.WriteNumber("passage", choice.TeleportPassage);
+                            if (choice.DreamPointsPercent != 0)
+                                writer.WriteNumber("dreamPointsPercent", choice.DreamPointsPercent);
+                            if (choice.DreamFavor) writer.WriteBoolean("dreamFavor", true);
+                            if (choice.Leaves) writer.WriteBoolean("leaves", true);
+                            if (choice.TeachesEmote != 0) writer.WriteNumber("teachesEmote", choice.TeachesEmote);
+                            if (choice.OpensShop) writer.WriteBoolean("shop", true);
+                            if (choice.Parameters.Count > 0)
+                            {
+                                writer.WriteStartArray("params");
+                                for (int i = 0; i < choice.Parameters.Count; i++)
+                                {
+                                    var args = i < choice.ParameterArgs.Count ? choice.ParameterArgs[i] : null;
+                                    if (args == null || args.Count == 0)
+                                    {
+                                        writer.WriteNumberValue(choice.Parameters[i]);
+                                        continue;
+                                    }
+                                    writer.WriteStartArray();
+                                    writer.WriteNumberValue(choice.Parameters[i]);
+                                    foreach (long arg in args) writer.WriteNumberValue(arg);
+                                    writer.WriteEndArray();
+                                }
+                                writer.WriteEndArray();
+                            }
+                            if (choice.ReturnsHome) writer.WriteBoolean("teleportBack", true);
+                            if (choice.KothRole != 0) writer.WriteNumber("kothRole", choice.KothRole);
+                            if (choice.RefusedNext != 0) writer.WriteNumber("refused", choice.RefusedNext);
+                            if (choice.Chance != 0) writer.WriteNumber("chance", choice.Chance);
+                            if (choice.OtherwiseNext != 0) writer.WriteNumber("otherwise", choice.OtherwiseNext);
+                            if (choice.Hand.Count > 0)
+                            {
+                                writer.WriteStartArray("hand");
+                                foreach (int o in choice.Hand) writer.WriteNumberValue(o);
+                                writer.WriteEndArray();
+                            }
+                            if (choice.Duel) writer.WriteBoolean("duel", true);
+                            if (choice.Verdict) writer.WriteBoolean("verdict", true);
+                            if (choice.GivesOneOf.Count > 0)
+                            {
+                                writer.WriteStartArray("givesOneOf");
+                                foreach (int o in choice.GivesOneOf) writer.WriteNumberValue(o);
+                                writer.WriteEndArray();
+                            }
+                            foreach (var field in choice.ExtensionFields.OrderBy(field => field.Key, StringComparer.Ordinal))
+                                if (!KnownChoiceFields.Contains(field.Key))
+                                {
+                                    writer.WritePropertyName(field.Key);
+                                    field.Value.WriteTo(writer);
+                                }
+                            if (choice.Trades != 0)
+                            {
+                                writer.WriteNumber("trade", choice.Trades);
+                                if (choice.TradeCount != 1) writer.WriteNumber("tradeCount", choice.TradeCount);
+                            }
+                            if (choice.GivesMutation != 0) writer.WriteNumber("mutation", choice.GivesMutation);
+                            if (choice.GivesAlteration != 0) writer.WriteNumber("givesAlteration", choice.GivesAlteration);
+                            if (choice.TakesAlterations.Count > 0)
+                            {
+                                writer.WriteStartArray("takesAlterations");
+                                foreach (int alteration in choice.TakesAlterations) writer.WriteNumberValue(alteration);
+                                writer.WriteEndArray();
+                            }
+                            if (choice.TeachesSpell != 0) writer.WriteNumber("teaches", choice.TeachesSpell);
+                            if (choice.ThenNpc != 0) writer.WriteNumber("thenNpc", choice.ThenNpc);
+                            if (choice.ThenLine != 0) writer.WriteNumber("thenLine", choice.ThenLine);
+                            if (choice.Completes != 0) writer.WriteNumber("completes", choice.Completes);
+                            if (choice.ShowsNpc != 0) writer.WriteNumber("showsNpc", choice.ShowsNpc);
+                            if (choice.Rearms != 0) writer.WriteNumber("rearms", choice.Rearms);
+                            if (choice.AlsoShows.Count > 0)
+                            {
+                                writer.WriteStartArray("alsoShows");
+                                foreach (int npc in choice.AlsoShows) writer.WriteNumberValue(npc);
+                                writer.WriteEndArray();
+                            }
+                            if (choice.AlsoLeaves.Count > 0)
+                            {
+                                writer.WriteStartArray("alsoLeaves");
+                                foreach (int npc in choice.AlsoLeaves) writer.WriteNumberValue(npc);
+                                writer.WriteEndArray();
+                            }
+                            if (choice.HidesNpcs.Count > 0)
+                            {
+                                writer.WriteStartArray("hidesNpcs");
+                                foreach (int npc in choice.HidesNpcs) writer.WriteNumberValue(npc);
+                                writer.WriteEndArray();
+                            }
+                            if (choice.CompletesAll.Count > 0)
+                            {
+                                writer.WriteStartArray("completesAll");
+                                foreach (int o in choice.CompletesAll) writer.WriteNumberValue(o);
+                                writer.WriteEndArray();
+                            }
+                            if (choice.Gives != 0) writer.WriteNumber("gives", choice.Gives);
+                            if (choice.MinLevel != 0) writer.WriteNumber("minLevel", choice.MinLevel);
+                            if (choice.BelowLevel != 0) writer.WriteNumber("belowLevel", choice.BelowLevel);
+                            if (choice.Takes != 0) writer.WriteNumber("takes", choice.Takes);
+                            if ((choice.Takes != 0 || choice.TakesAll.Count > 0) && choice.TakesCount != 1) writer.WriteNumber("takesCount", choice.TakesCount);
+                            if (choice.TakesAll.Count > 0)
+                            {
+                                writer.WriteStartArray("takesAll");
+                                foreach (int o in choice.TakesAll) writer.WriteNumberValue(o);
+                                writer.WriteEndArray();
+                            }
+                            if (choice.Holds != 0) writer.WriteNumber("holds", choice.Holds);
+                            if (choice.Holds != 0 && choice.HoldsCount != 1) writer.WriteNumber("holdsCount", choice.HoldsCount);
+                            if (choice.Gives != 0 && choice.GivesCount != 1) writer.WriteNumber("givesCount", choice.GivesCount);
+                            if (choice.EndsMutation) writer.WriteBoolean("endsMutation", true);
+                            if (choice.PhantomPhoenix != 0) writer.WriteNumber("phantom", choice.PhantomPhoenix);
+                            if (choice.Dies) writer.WriteBoolean("dies", true);
+                            if (choice.Partial) writer.WriteBoolean("partial", true);
+                            if (choice.Forfeits != 0) writer.WriteNumber("forfeits", choice.Forfeits);
+                            if (choice.AlsoGives.Count > 0)
+                            {
+                                writer.WriteStartArray("alsoGives");
+                                foreach (int o in choice.AlsoGives) writer.WriteNumberValue(o);
+                                writer.WriteEndArray();
+                            }
+                            if (choice.GivesKamas != 0) writer.WriteNumber("givesKamas", choice.GivesKamas);
+                            if (choice.Says != 0) writer.WriteNumber("says", choice.Says);
+                            if (choice.Compass.Count > 0)
+                            {
+                                writer.WriteStartArray("compass");
+                                foreach (int c in choice.Compass) writer.WriteNumberValue(c);
+                                writer.WriteEndArray();
+                            }
+                            if (choice.Sulks != 0) writer.WriteNumber("sulks", choice.Sulks);
+                            if (choice.Criterion.Length > 0) writer.WriteString("criterion", choice.Criterion);
+                            if (choice.Door.Length > 0) writer.WriteString("door", choice.Door);
+                            WriteIds(writer, "stagings", choice.Stagings);
+                            WriteIds(writer, "cells", choice.Cells);
+                            writer.WriteEndObject();
+                        }
+
+                        writer.WriteEndArray();
+                        writer.WriteEndObject();
+                    }
+
+                    writer.WriteEndArray();
+                    if (dialogue.Why.Length > 0) writer.WriteString("why", dialogue.Why);
+                    writer.WriteEndObject();
+                }
+
+                writer.WriteEndArray();
+                writer.WriteEndObject();
+            }
+
+            string? folder = Path.GetDirectoryName(path);
+            if (!string.IsNullOrEmpty(folder)) Directory.CreateDirectory(folder);
+
+            string temporary = path + ".writing";
+            File.WriteAllBytes(temporary, buffer.ToArray());
+            File.Move(temporary, path, overwrite: true);
+        }
+
+        /// <summary>
+        /// What is wrong with a dialogue, in words, before it is saved.
+        /// </summary>
+        /// <remarks>
+        /// Checked rather than trusted because the failure is silent and remote: a reply pointing at
+        /// a line that is not there leaves the player looking at a window with no way out, on
+        /// somebody else's machine, days later. Cheap to check here, expensive to find there.
+        /// </remarks>
+        public static List<string> Complaints(NpcDialogue dialogue)
+        {
+            var wrong = new List<string>();
+            var known = new HashSet<long>();
+
+            foreach (var line in dialogue.Lines)
+            {
+                if (!known.Add(line.Message))
+                {
+                    wrong.Add($"message {line.Message} is written twice; only the first would be used.");
+                }
+            }
+
+            if (dialogue.Opening != 0 && !known.Contains(dialogue.Opening))
+            {
+                wrong.Add($"it opens on message {dialogue.Opening}, which is not one of its lines.");
+            }
+
+            foreach (var line in dialogue.Lines)
+            {
+                // A line with no replies used to be a complaint, and it is not one any more. The
+                // client draws its own "Leave" when the list is empty and that button does not
+                // answer back — but the X does, with kla, and the server did not use to handle it.
+                // It does now, so a line with nothing to say back is a dead end the player can
+                // still walk out of.
+
+                // The same reply twice under one line is a mistake, unless the earlier one belongs to
+                // a quest: then it is that quest's way through the line, and the later one is the
+                // rest of the world's (Tek Abir's «Aquí tienes los 40 kamas.» buys the beer anybody
+                // asks for, and Bajofrente's own while «La cerveza compartida» wants it). Or unless
+                // the earlier one is offered only to some: the guardian of the bridge of death's
+                // right answers depend on the character's sex, attitudes and pods, and the same
+                // words lead on for one and into the fight for another.
+                var seen = new Dictionary<long, DialogueChoice>();
+                foreach (var choice in line.Choices)
+                {
+                    if (seen.TryGetValue(choice.Reply, out var earlier) && earlier.Always && !earlier.Gated)
+                    {
+                        wrong.Add($"message {line.Message} offers reply {choice.Reply} twice.");
+                    }
+                    seen[choice.Reply] = choice;
+
+                    if (!choice.Ends && !known.Contains(choice.Next))
+                    {
+                        wrong.Add($"reply {choice.Reply} leads to message {choice.Next}, which is " +
+                                  "not one of its lines.");
+                    }
+
+                    if (choice.RefusedNext != 0 && !known.Contains(choice.RefusedNext))
+                    {
+                        wrong.Add($"reply {choice.Reply} is refused onto message {choice.RefusedNext}, which is " +
+                                  "not one of its lines.");
+                    }
+
+                    if (choice.OtherwiseNext != 0 && !known.Contains(choice.OtherwiseNext))
+                    {
+                        wrong.Add($"reply {choice.Reply} loses its draw onto message {choice.OtherwiseNext}, which is " +
+                                  "not one of its lines.");
+                    }
+
+                    if (choice.Door.Length > 0 && choice.Door != DialogueChoice.KeyDoor && choice.Door != DialogueChoice.KeyringDoor)
+                    {
+                        wrong.Add($"reply {choice.Reply} opens door «{choice.Door}», which is neither " +
+                                  $"«{DialogueChoice.KeyDoor}» nor «{DialogueChoice.KeyringDoor}».");
+                    }
+                }
+            }
+
+            return wrong;
+        }
+
+        private static readonly HashSet<string> KnownChoiceFields = new(StringComparer.Ordinal)
+        {
+            "afterElement", "afterObjective", "afterObjectives", "afterQuest", "alsoGives", "alsoLeaves",
+            "alsoShows", "beforeElement", "beforeObjective", "beforeQuest", "belowLevel", "buyCount",
+            "buyItem", "buyPrice", "cells", "chance", "compass", "completes", "completesAll", "criterion", "dies", "door",
+            "dreamFavor", "dreamPointsPercent", "duel", "endsMutation", "forfeits", "gives", "givesAlteration",
+            "givesCount", "givesKamas", "givesOneOf", "hand", "hidesNpcs", "holds", "holdsCount", "kothRole", "leaves", "marks",
+            "marksBelow", "marksReached", "minLevel", "mutation", "next", "otherwise", "params", "partial",
+            "passage", "phantom", "quest", "random", "rearms", "refused", "reply", "says", "shop", "showsNpc", "stagings",
+            "startsQuest", "startsQuestOneOf", "step", "stillWaiting", "sulks", "swears", "takes", "takesAll", "takesAlterations", "takesCount", "teaches",
+            "teachesEmote", "teleport", "teleportBack", "thenLine", "thenNpc", "trade", "tradeCount", "verdict",
+            "waited"
+        };
+
+        private static IReadOnlyDictionary<string, JsonElement> ReadChoiceExtensions(JsonElement choice)
+        {
+            Dictionary<string, JsonElement>? fields = null;
+            foreach (var field in choice.EnumerateObject())
+                if (!KnownChoiceFields.Contains(field.Name))
+                    (fields ??= new(StringComparer.Ordinal))[field.Name] = field.Value.Clone();
+            return fields == null ? System.Collections.ObjectModel.ReadOnlyDictionary<string, JsonElement>.Empty : fields;
+        }
+
+        private static long Number(JsonElement element, string name)
+            => element.TryGetProperty(name, out var value) && value.ValueKind == JsonValueKind.Number
+               && value.TryGetInt64(out long number) ? number : 0;
+
+        /// <summary>
+        /// The «_comment» the file at <paramref name="path"/> already has, or null. A save without
+        /// a comment of its own keeps it: the Studio's put the short default over the long one.
+        /// </summary>
+        private static IReadOnlyList<string>? CommentOf(string path)
+        {
+            try
+            {
+                if (!File.Exists(path)) return null;
+                using var doc = JsonDocument.Parse(File.ReadAllText(path));
+                if (!doc.RootElement.TryGetProperty("_comment", out var lines) || lines.ValueKind != JsonValueKind.Array)
+                    return null;
+                var read = new List<string>();
+                foreach (var line in lines.EnumerateArray())
+                    if (line.ValueKind == JsonValueKind.String) read.Add(line.GetString() ?? "");
+                return read.Count > 0 ? read : null;
+            }
+            catch (Exception)
+            {
+                return null;
+            }
+        }
+
+        private static string Text(JsonElement element, string name)
+            => element.TryGetProperty(name, out var value) && value.ValueKind == JsonValueKind.String
+               ? value.GetString() ?? "" : "";
+
+        private static readonly string[] DefaultComment =
+        {
+            "Which reply leads to which line. The one thing about an NPC the client has never held.",
+            "",
+            "The client ships every line an NPC can say and every reply it can be given, and",
+            "nowhere does it say which goes with which - measured across all 6,467 of them. That",
+            "pairing has always lived on Ankama's server, so it cannot be extracted or measured.",
+            "It has to be decided, and this is where the decision goes.",
+            "",
+            "  npc      the NPC's id",
+            "  map      0 for wherever it stands; a map id to say something different there",
+            "  opening  which line it starts on; the first one when left out",
+            "  lines    one per thing it says, each with what can be said back",
+            "  next     the line that reply leads to; left out, the conversation ends",
+            "",
+            "Every line needs at least one reply. With an empty list the client draws its own",
+            "Leave button, and that button never answers back: the window stays up and there is no",
+            "way out but reconnecting.",
+        };
+    }
+}

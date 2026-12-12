@@ -1,0 +1,51 @@
+{
+  "_comment": [
+    "The dungeons of the divine dimensions: one room, its boss fought in waves (Managers/DimensionDungeons.cs).",
+    "The rules are the same for all of them, after Dofus pour les noobs' pages of these dungeons; the",
+    "Osavora ones, written for Dofus 3, state them most fully. Five waves, the next one every five turns",
+    "(turns 1, 6, 11, 16 and 21) or at once when nobody is left in front. Each wave has as many monsters",
+    "as there are fighters, and the first is led by the boss. Every monster that comes in is invulnerable",
+    "until the end of its first turn, and from the second wave on it comes with a quarter less life.",
+    "INFERRED: the state that makes them invulnerable (56, the client's own «Invulnerable»), the size of",
+    "a wave for fewer than four people (the modular dungeons' four), and who comes in the later waves",
+    "(drawn from the boss room's own monsters, as its group is). «beside»: the monsters a dungeon's boss",
+    "starts the fight with, once, right after him in the room's group, and never in the later waves."
+  ],
+  "waves": 5,
+  "everyTurns": 5,
+  "arrivalState": 56,
+  "lifePercentFromSecondWave": 75,
+  "dungeons": [
+    { "dungeon": 76, "name": "Palacio del Rey Nidas", "dimension": "Enutrosor", "beside": [3649],
+      "why": "King Nidas starts beside his Bobolsa Enemiga (3649): Dofus pour les noobs has her next to the boss at the start, change sides once she falls and bring her Cadeau empoisonné, and the boss's Mi Tesoro (4494) only aims at her (F3649,F3650). Her subarea (825) does not list her, so the room's group never had her. Her own behaviour (her grade's starting spell, Bolsazo 4484) casts Cambio de Campo on her death, which brings her back as the Bobolsa Aliada (3650) on the other side. She comes with the boss's wave, once, and never in the later ones." },
+    { "dungeon": 77, "name": "Fábrica de Maleféscof", "dimension": "Enutrosor" },
+    { "dungeon": 79, "name": "Galería de Perfósil", "dimension": "Enutrosor" },
+    { "dungeon": 81, "name": "Ring del Capitán Eskarlata", "dimension": "Srambad" },
+    { "dungeon": 82, "name": "Cueva de Toxoliat", "dimension": "Srambad" },
+    { "dungeon": 83, "name": "Trono de la Corte Tenebrosa", "dimension": "Srambad" },
+    { "dungeon": 85, "name": "Megalito de Fraktal", "dimension": "Xelorium" },
+    { "dungeon": 86, "name": "Relojarium de XLII", "dimension": "Xelorium" },
+    { "dungeon": 87, "name": "Ojo de Vórtex", "dimension": "Xelorium" },
+    { "dungeon": 93, "name": "Miausoleo de Piojoporojo", "dimension": "Ecaflipus" },
+    { "dungeon": 94, "name": "Plataforma de Ush", "dimension": "Ecaflipus" },
+    { "dungeon": 95, "name": "Reto de Miauvizor", "dimension": "Ecaflipus" },
+    { "dungeon": 163, "name": "Puesto de Control del Bzupervibzor", "dimension": "Osavora" },
+    { "dungeon": 164, "name": "Coto del Venerable", "dimension": "Osavora" },
+    { "dungeon": 165, "name": "Altar de la Despedazadora", "dimension": "Osavora", "beside": [8041],
+      "why": "Dofus pour les noobs (Autel de la Dechireuse): at the start of the fight an Altar de la Caza is summoned, invulnerable with 100 000 life; its only spell Repercusion copies every spell the monsters cast and replays it on the nearest entity, and with the season reaction it is what removes the boss's invulnerability. Spells 30936 and 30901 mask on F8041." },
+    { "dungeon": 133, "name": "Memoria de Orukam", "dimension": "Dragon", "beside": [6468, 6471, 6470],
+      "lifePercentFromSecondWave": 100,
+      "waves": [
+        { "turns": 4, "monsters": [6469, 6469, 6468, 6471] },
+        { "turns": 5, "monsters": [6469, 6470, 6467, 6467] }
+      ],
+      "why": "Dofus pour les noobs («Mémoire d'Orukam»): not one of the Twelve's, but in the Dragon's dimension, so it is fought like theirs with only three waves, in a single fight. It writes them out for four people: King Imagami with Imorok, Imafugo and Imetsu (6468, 6471, 6470: «beside»); then Imiyama, Imiyama, Imorok and Imafugo in 4 turns; then Imiyama, Imetsu, Imushin and Imushin in 5 more. One more monster per fighter past four (modular), drawn here from the wave's own. Newcomers are invulnerable for their first turn; the page gives no life cut for the later waves (every monster has a 13 500 life bonus instead), so they come whole." },
+    { "dungeon": 134, "name": "Recuerdo de Imagiro", "dimension": "Dragon", "beside": [6477, 6474, 6476],
+      "lifePercentFromSecondWave": 100,
+      "waves": [
+        { "turns": 4, "monsters": [6477, 6475, 6475, 6474] },
+        { "turns": 5, "monsters": [6476, 6473, 6473, 6475] }
+      ],
+      "why": "Dofus pour les noobs («Souvenir d'Imagiro»): like the Memoria de Orukam, a single fight of three waves in the Dragon's dimension. For four people: Queen Amirukam with Fugokam, Rokoram and Tsunam (6477, 6474, 6476: «beside»); then Fugokam, Mabram, Mabram and Rokoram in 4 turns; then Tsunam, Shinlam, Shinlam and Mabram in 5 more. One more monster per fighter past four, drawn from the wave's own. Every monster has a 13 500 life bonus instead of a life cut, so the later waves come whole." }
+  ]
+}

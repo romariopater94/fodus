@@ -1,0 +1,250 @@
+{
+  "_comentario": [
+    "Vendedores de Jondo: juntar los que Ankama parte por tramos de nivel en uno solo por",
+    "categoria, y ponerles un nombre limpio.",
+    "",
+    "El catalogo de torneos de Ankama trae «Sombreros 1 - 49», «Sombreros 50 - 99»... cinco",
+    "vendedores para lo mismo, todos en fila en el mapa 88212759, el del zaap del pueblo de",
+    "Amakna. Aqui se dice cual se queda, que otros se le echan encima y como se llama.",
+    "",
+    "   clave      el vendedor que SE QUEDA. Conserva su casilla y su tienda.",
+    "   'nombre'   como se llamara en la pantalla del jugador. Lo aplica JondoFix.",
+    "   'nameId'   su clave de texto, la que JondoFix sustituye. Sale de NpcTemplates.NameId.",
+    "   'absorbe'  los que desaparecen. Su catalogo pasa al que se queda y dejan de sembrarse.",
+    "",
+    "EL LIMITE: el kbd que manda el catalogo NO esta paginado. El mayor que Ankama manda en las",
+    "305 capturas son 444 entradas y 26.902 bytes, y sabemos que 444 funciona porque el vendedor",
+    "de sombreros de apariencia tiene justo esos. Por eso las armas van en DOS: juntas serian 683",
+    "objetos, un 54 % mas que nada medido. Partidas quedan en 355 y 333, las dos por debajo.",
+    "",
+    "Este fichero lo lee el servidor Y el mod del cliente, para que el nombre y el catalogo no se",
+    "puedan descuadrar. Si no esta, no se junta nada y todo queda como lo dejo Ankama."
+  ],
+  "vendedores": {
+    "5548": {
+      "nombre": "Sombreros",
+      "nameId": 835835,
+      "absorbe": [
+        5541,
+        5534,
+        5527,
+        5516
+      ]
+    },
+    "5546": {
+      "nombre": "Capas",
+      "nameId": 835833,
+      "absorbe": [
+        5539,
+        5532,
+        5525,
+        5514
+      ]
+    },
+    "5545": {
+      "nombre": "Botas",
+      "nameId": 835832,
+      "absorbe": [
+        5538,
+        5531,
+        5524,
+        5513
+      ]
+    },
+    "5547": {
+      "nombre": "Cinturones",
+      "nameId": 835834,
+      "absorbe": [
+        5540,
+        5533,
+        5526,
+        5515
+      ]
+    },
+    "5543": {
+      "nombre": "Amuletos",
+      "nameId": 835830,
+      "absorbe": [
+        5536,
+        5529,
+        5522,
+        5511
+      ]
+    },
+    "5544": {
+      "nombre": "Anillos",
+      "nameId": 1085882,
+      "absorbe": [
+        5537,
+        5530,
+        5523,
+        5512
+      ]
+    },
+    "5520": {
+      "nombre": "Trofeos",
+      "nameId": 835802,
+      "absorbe": [
+        5519,
+        5518
+      ]
+    },
+    "5542": {
+      "nombre": "Armas 1 - 99",
+      "nameId": 835829,
+      "absorbe": [
+        5535
+      ]
+    },
+    "5528": {
+      "nombre": "Armas 100 - 200",
+      "nameId": 835810,
+      "absorbe": [
+        5521,
+        5510
+      ]
+    }
+  },
+  "_comentario_colocacion": [
+    "Where each vendor stands on map 88212759, the Amakna village zaap's.",
+    "",
+    "Three blocks, each a zigzag over two map rows with a vendor every 86 px across: the equipment",
+    "along the north edge (rows 7 and 9); the mounts and pets across the south square (rows 27 and",
+    "29); the looks, the trophies and the pile of kamas in front of them (rows 31 and 33). The",
+    "longest names go at the ends of their rows, where no other name runs into them.",
+    "",
+    "The grid before stood them three a row, two rows apart, on cells of the same column, so on",
+    "screen every column was a stack of three, one behind the other, and the tree of the north",
+    "square hid Sombreros and Cinturones whole. Each cell here is checked against the map's own",
+    "drawing: what the client draws in front of an NPC there covers at most 13 % of him (Armas 1 -",
+    "99 at the edge of a crown, 10 %; Arreos at the foot of the tree on the right, 13 %), and two",
+    "vendors overlap only by the 19 px of a head over the feet of the one four rows behind.",
+    "",
+    "Ankama does not put NPCs side by side either: over 396 NPCs of 202 maps of the captures only 16",
+    "of 512 pairs on one map are neighbours (3.1 %). Here no two are: the nearest are two cells",
+    "apart.",
+    "",
+    "ORIENTATION is not free: the real game uses only 1 and 3 (94.9 % between the two) and splits",
+    "them by column, 1 in columns 0-6 and 3 in columns 7-13. Kept.",
+    "",
+    "All 23 cells are walkable, none repeats, none is an interactive's (the well on 272, the zaap on",
+    "196) and none is next to the map's two groups of Pios, on 312 and 344."
+  ],
+  "colocacion": {
+    "5548": {
+      "casilla": 100,
+      "orientacion": 1,
+      "_quien": "Sombreros"
+    },
+    "5543": {
+      "casilla": 102,
+      "orientacion": 1,
+      "_quien": "Amuletos"
+    },
+    "5547": {
+      "casilla": 104,
+      "orientacion": 1,
+      "_quien": "Cinturones"
+    },
+    "5517": {
+      "casilla": 106,
+      "orientacion": 3,
+      "_quien": "Escudos"
+    },
+    "5528": {
+      "casilla": 108,
+      "orientacion": 3,
+      "_quien": "Armas 100 - 200"
+    },
+    "5546": {
+      "casilla": 129,
+      "orientacion": 1,
+      "_quien": "Capas"
+    },
+    "5544": {
+      "casilla": 131,
+      "orientacion": 1,
+      "_quien": "Anillos"
+    },
+    "5545": {
+      "casilla": 133,
+      "orientacion": 3,
+      "_quien": "Botas"
+    },
+    "5542": {
+      "casilla": 135,
+      "orientacion": 3,
+      "_quien": "Armas 1 - 99"
+    },
+    "7377": {
+      "casilla": 382,
+      "orientacion": 1,
+      "_quien": "Calado Peul"
+    },
+    "7378": {
+      "casilla": 384,
+      "orientacion": 1,
+      "_quien": "Ada Babbage"
+    },
+    "5550": {
+      "casilla": 386,
+      "orientacion": 3,
+      "_quien": "Alain Bombardas"
+    },
+    "7374": {
+      "casilla": 411,
+      "orientacion": 1,
+      "_quien": "Gustavo Hifel"
+    },
+    "5551": {
+      "casilla": 413,
+      "orientacion": 3,
+      "_quien": "Stiff Yob"
+    },
+    "5549": {
+      "casilla": 415,
+      "orientacion": 3,
+      "_quien": "Ruben Paket Hado"
+    },
+    "7565": {
+      "casilla": 438,
+      "orientacion": 1,
+      "_quien": "Yaimes Kooc"
+    },
+    "7563": {
+      "casilla": 440,
+      "orientacion": 1,
+      "_quien": "Ness Ogal"
+    },
+    "5520": {
+      "casilla": 442,
+      "orientacion": 3,
+      "_quien": "Trofeos"
+    },
+    "7566": {
+      "casilla": 444,
+      "orientacion": 3,
+      "_quien": "Krisadam"
+    },
+    "7562": {
+      "casilla": 465,
+      "orientacion": 1,
+      "_quien": "Roukairol de Nairouze"
+    },
+    "7564": {
+      "casilla": 467,
+      "orientacion": 1,
+      "_quien": "Mago Llanes"
+    },
+    "7574": {
+      "casilla": 469,
+      "orientacion": 3,
+      "_quien": "Stayfun Bonnawa"
+    },
+    "7025": {
+      "casilla": 471,
+      "orientacion": 3,
+      "_quien": "Monton de kamas"
+    }
+  }
+}

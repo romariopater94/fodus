@@ -1,0 +1,220 @@
+{
+  "_": [
+    "Where a character lands on crossing a border into a map, where a capture has measured it.",
+    "",
+    "The server mirrors the cell the character left from across the border, which holds between",
+    "maps that really touch. Where they do not, the landing is written here and wins.",
+    "",
+    "  { \"map\": 241438721, \"cell\": 84, \"orientation\": 1, \"measured\": \"...\" }",
+    "",
+    "THE GUIDED TUTORIAL. Its rooms are islands: walking off the right edge of one loads the next",
+    "(the client asks for the id beside it, 241437697, and the real server answers 241438721), and",
+    "the capture of the whole tutorial puts the character on cell 84 facing 1 in every room it",
+    "crosses into, its jss each time.",
+    "",
+    "«from» names the map the character comes from, for a room entered from both sides; without",
+    "it the arrival holds for whatever arrival the others do not name, teleports included.",
+    "",
+    "THE CELESTIAL TEMPLE. Its three rooms are islands too, joined corner to corner: the",
+    "Dofusarium's right edge is its bottom-right corner (cells 419-503), the next room's left",
+    "edge its top-left corner (56-112) and its right edge its bottom-right (447-503), the exit",
+    "room's left edge its top-left (56-112) -- the mapChangeData of the client's cells. Mirrored",
+    "across, the cell left from lands in the middle of the next room or off its floor. Walking",
+    "in, the tutorial's cell 84 facing 1, the middle of the left edge; walking back, the middle",
+    "of the right edge facing 5."
+  ],
+  "arrivals": [
+    {
+      "map": 241438721,
+      "cell": 84,
+      "orientation": 1,
+      "measured": "the tutorial capture, the jss after jru 241438721"
+    },
+    {
+      "map": 241439745,
+      "cell": 84,
+      "orientation": 1,
+      "measured": "the tutorial capture, the jss after jru 241439745"
+    },
+    {
+      "map": 241440769,
+      "cell": 84,
+      "orientation": 1,
+      "measured": "the tutorial capture, the jss after jru 241440769"
+    },
+    {
+      "map": 241441793,
+      "cell": 84,
+      "orientation": 1,
+      "measured": "the tutorial capture, the jss after jru 241441793"
+    },
+    {
+      "map": 241443329,
+      "cell": 127,
+      "orientation": 1,
+      "measured": "the tutorial capture, the jss after Ganymed's «Seguir a Ganymed» (jru 241443329)"
+    },
+    {
+      "map": 241444353,
+      "from": 241443329,
+      "cell": 84,
+      "orientation": 1,
+      "measured": "inferred from the client's border cells: walking in from the Dofusarium: the middle of its top-left edge (56-112), as the tutorial's rooms"
+    },
+    {
+      "map": 241445377,
+      "from": 241444353,
+      "cell": 84,
+      "orientation": 1,
+      "measured": "inferred from the client's border cells: walking in from the middle room: the middle of its top-left edge (56-112)"
+    },
+    {
+      "map": 241444353,
+      "from": 241445377,
+      "cell": 475,
+      "orientation": 5,
+      "measured": "inferred from the client's border cells: walking back from the room of the exit: the middle of its bottom-right edge (447-503)"
+    },
+    {
+      "map": 241443329,
+      "from": 241444353,
+      "cell": 461,
+      "orientation": 5,
+      "measured": "inferred from the client's border cells: walking back from the middle room: the middle of the Dofusarium's bottom-right edge (419-503)"
+    },
+    {
+      "map": 154010883,
+      "from": 241445377,
+      "cell": 370,
+      "orientation": 1,
+      "measured": "the client's map reference 10: the foot of the Celestial Temple's steps in Incarnam, out of the temple by its gates or by Andrée Inkarnay"
+    },
+    {
+      "map": 192677892,
+      "from": 190582274,
+      "cell": 410,
+      "orientation": 7,
+      "measured": "inferred: Krashtes' portal into the Unknown Dimension, on the island's open ground south of the tent"
+    },
+    {
+      "map": 190582274,
+      "from": 192677892,
+      "cell": 330,
+      "orientation": 7,
+      "measured": "inferred: back through the portal, before Maytesé's house beside agent Krashtes"
+    },
+    {
+      "map": 220987396,
+      "from": 221249538,
+      "cell": 231,
+      "orientation": 3,
+      "measured": "inferred: walking down the Elm Clearing's stairs (its bottom border, cells 536-550) lands at the foot of the tumulus stairs, not mirrored onto the top edge of [-5,17]"
+    },
+    {
+      "map": 183241227,
+      "from": 183239179,
+      "cell": 472,
+      "orientation": 5,
+      "measured": "inferred: up the pandawa temple's second stairs (the lower map's left border, cells 28-112) to their head on the terrace, beside the way down (520014, cell 444), not mirrored onto the terrace's top-right corner (cell 219); Dofus pour les noobs («Examen de passage»): «Montez les escaliers deux fois (attention la seconde fois il faut aller sur la gauche ...)»"
+    },
+    {
+      "map": 185074176,
+      "from": 185075200,
+      "cell": 138,
+      "orientation": 3,
+      "measured": "inferred: back down from the Last Sigh Bridge's left end (its border cells 448-532) to the top of the Gates of Onekros' walkway, not mirrored onto the Gates' right edge, which nothing walks on"
+    },
+    {
+      "map": 185076224,
+      "from": 185075200,
+      "cell": 478,
+      "orientation": 1,
+      "measured": "inferred: off the Last Sigh Bridge's right end (its border cells 83-167) onto the bridge's end in the Citadel Entrance, bottom-left; mirrored, it would land on the entrance's upper walkway"
+    },
+    {
+      "map": 185075200,
+      "from": 185076224,
+      "cell": 152,
+      "orientation": 5,
+      "measured": "inferred: back from the Citadel Entrance's bottom-left (its border cells 476-532) onto the Last Sigh Bridge's right end"
+    },
+    {
+      "map": 185077248,
+      "from": 185078272,
+      "cell": 291,
+      "orientation": 5,
+      "measured": "inferred: down from the Hall of Judgment (its border cell 549) to the foot of the waiting room's stairs (511218, cell 292), not mirrored onto the waiting room's top edge"
+    },
+    {
+      "map": 129763328,
+      "from": 131858948,
+      "cell": 285,
+      "orientation": 1,
+      "measured": "inferred: out of the Cofredía's first room (its right and bottom borders, cells 475-558) to beside Anciago (299) by the rails; mirrored, the landing was 487, hidden inside the giant chest"
+    },
+    {
+      "map": 60032000,
+      "from": 232259584,
+      "cell": 221,
+      "orientation": 3,
+      "measured": "inferred: out of the left border of the ruins' first room (232259584, cells 504-532) to the doorway it was entered by (element 534891 on 208); mirrored, the landing was the right edge of [-82,-73], all cliff and snow wall"
+    },
+    {
+      "map": 232259584,
+      "from": 232260608,
+      "cell": 263,
+      "orientation": 5,
+      "measured": "inferred: out of the left border of the ceremony room (232260608, cells 448-532) to the cave mouth of the first room it was entered by (element 535119 on 237); mirrored, the landing was the room's right edge, all rock"
+    },
+    {
+      "map": 62921728,
+      "cell": 452,
+      "orientation": 1,
+      "measured": "inferred: the haunted temple of «El último de nosotros» (2486) is an island with no border, reached only by Kroa (62920704 and the Antro del Cil's door); on 452 at the foot of the ruined steps, beside Cornelia and Kroa"
+    },
+    {
+      "map": 66060293,
+      "from": 68420097,
+      "cell": 132,
+      "orientation": 3,
+      "measured": "inferred: Hector Kwismas's boat from the Madrestam port lands on Kwismas Island's shore [-34,-83] in front of him (118), on open snow"
+    },
+    {
+      "map": 68420097,
+      "from": 66060293,
+      "cell": 289,
+      "orientation": 1,
+      "measured": "inferred: back from Kwismas Island, the boat lands at the Madrestam port [8,-6] on the quay beside Hector's spot (275)"
+    },
+    {
+      "map": 203689218,
+      "from": 203688196,
+      "cell": 70,
+      "measured": "the movement capture of the Sanctuary of Last Hope: crossing the right border of Martalo's room (walk ending on 419) loads the library, and the next walk starts on 70"
+    },
+    {
+      "map": 212600325,
+      "from": 212599811,
+      "cell": 246,
+      "measured": "Bonta: south from [-32,-56] to [-32,-55], verified in game."
+    },
+    {
+      "map": 216663046,
+      "from": 216530950,
+      "cell": 333,
+      "orientation": 4,
+      "measured": "Inferred from native QA, 2026-12-06: crossing west from the mechanism room mirrored to 489, nearest fallback 487 landed inside the disconnected southeast cage. Cell 333 is on the main walkable component, connected to the east walkway. Not an official packet capture."
+    },
+    {
+      "map": 216530950,
+      "from": 216663046,
+      "cell": 465,
+      "orientation": 0,
+      "measured": "Inferred from native QA: eastbound mirroring produced cell 154, then fallback 201 in a disconnected seven-cell cage. Cell 465 is on the main walkway beside the western entrance and connects to the stair and mechanism. Not an official packet capture."
+    }
+  ],
+  "recoveries": [
+    {"map": 216663046, "cells": [473, 487], "cell": 333, "why": "Known disconnected cage reached by the old mirrored arrival; recover saved visitors on this map without changing map, quest progress or any active jail sentence."},
+    {"map": 216530950, "cells": [201, 202, 215, 216, 229, 230, 243], "cell": 465, "why": "The eastbound mirrored landing entered the disconnected seven-cell cage. Recover saved visitors on the same map only; actual prisoners remain excluded."}
+  ]
+}

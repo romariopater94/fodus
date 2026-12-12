@@ -1,0 +1,183 @@
+{
+  "_": [
+    "Start conditions the catalogue leaves out and the game has. A criterion here replaces the",
+    "catalogue's, in the client's own syntax (Qf=<quest> finished, & and |).",
+    "",
+    "objectives: the condition an objective holds for; one that does not is out of the character's step.",
+    "«Consejo de clase» (2009) lists every class master: each is its class's, PG=<class>, by the maps «Aquí",
+    "huele a gas» (1960) gives each class in its own criterion, (Qf=<class quest>&PG=<class>&Pm=<map>)."
+  ],
+  "criteria": [
+    {
+      "quest": 1632,
+      "criterion": "Qf=1631",
+      "why": "«Un pueblo sobre las nubes» is handed over at the village gate, past the end of the celestial temple; the catalogue says BT=1, and Dofus pour les noobs gives «Réponses à tout» as the quest to have done first."
+    },
+    {
+      "quest": 1446,
+      "criterion": "(Qa=1445|Qc=1445)&Qa!1447&Qa!1448&Qa!1449&Qa!1450&Qa!1451&Qa!1452&Qa!1453&Qa!1454&Qa!1455",
+      "why": "The catalogue's «Qc=1445» read as «finished» would never let the first formation start: «L'école fantastique» and «Formation des … années» (Dofus pour les noobs) has it taken while «L'école fantastique» is in hand («Pour continuer cette quête, il vous faut maintenant… effectué l'un des quêtes ci-dessous»), and Skalo offers another category the same week once it is done."
+    },
+    {
+      "quest": 1447,
+      "criterion": "(Qa=1445|Qc=1445)&Qa!1446&Qa!1448&Qa!1449&Qa!1450&Qa!1451&Qa!1452&Qa!1453&Qa!1454&Qa!1455",
+      "why": "The catalogue's «Qc=1445» read as «finished» would never let the first formation start: «L'école fantastique» and «Formation des … années» (Dofus pour les noobs) has it taken while «L'école fantastique» is in hand («Pour continuer cette quête, il vous faut maintenant… effectué l'un des quêtes ci-dessous»), and Skalo offers another category the same week once it is done."
+    },
+    {
+      "quest": 1448,
+      "criterion": "(Qa=1445|Qc=1445)&Qa!1446&Qa!1447&Qa!1449&Qa!1450&Qa!1451&Qa!1452&Qa!1453&Qa!1454&Qa!1455",
+      "why": "The catalogue's «Qc=1445» read as «finished» would never let the first formation start: «L'école fantastique» and «Formation des … années» (Dofus pour les noobs) has it taken while «L'école fantastique» is in hand («Pour continuer cette quête, il vous faut maintenant… effectué l'un des quêtes ci-dessous»), and Skalo offers another category the same week once it is done."
+    },
+    {
+      "quest": 1449,
+      "criterion": "(Qa=1445|Qc=1445)&Qa!1446&Qa!1447&Qa!1448&Qa!1450&Qa!1451&Qa!1452&Qa!1453&Qa!1454&Qa!1455",
+      "why": "The catalogue's «Qc=1445» read as «finished» would never let the first formation start: «L'école fantastique» and «Formation des … années» (Dofus pour les noobs) has it taken while «L'école fantastique» is in hand («Pour continuer cette quête, il vous faut maintenant… effectué l'un des quêtes ci-dessous»), and Skalo offers another category the same week once it is done."
+    },
+    {
+      "quest": 1450,
+      "criterion": "(Qa=1445|Qc=1445)&Qa!1446&Qa!1447&Qa!1448&Qa!1449&Qa!1451&Qa!1452&Qa!1453&Qa!1454&Qa!1455",
+      "why": "The catalogue's «Qc=1445» read as «finished» would never let the first formation start: «L'école fantastique» and «Formation des … années» (Dofus pour les noobs) has it taken while «L'école fantastique» is in hand («Pour continuer cette quête, il vous faut maintenant… effectué l'un des quêtes ci-dessous»), and Skalo offers another category the same week once it is done."
+    },
+    {
+      "quest": 1451,
+      "criterion": "(Qa=1445|Qc=1445)&Qa!1446&Qa!1447&Qa!1448&Qa!1449&Qa!1450&Qa!1452&Qa!1453&Qa!1454&Qa!1455",
+      "why": "The catalogue's «Qc=1445» read as «finished» would never let the first formation start: «L'école fantastique» and «Formation des … années» (Dofus pour les noobs) has it taken while «L'école fantastique» is in hand («Pour continuer cette quête, il vous faut maintenant… effectué l'un des quêtes ci-dessous»), and Skalo offers another category the same week once it is done."
+    },
+    {
+      "quest": 1452,
+      "criterion": "(Qa=1445|Qc=1445)&Qa!1446&Qa!1447&Qa!1448&Qa!1449&Qa!1450&Qa!1451&Qa!1453&Qa!1454&Qa!1455",
+      "why": "The catalogue's «Qc=1445» read as «finished» would never let the first formation start: «L'école fantastique» and «Formation des … années» (Dofus pour les noobs) has it taken while «L'école fantastique» is in hand («Pour continuer cette quête, il vous faut maintenant… effectué l'un des quêtes ci-dessous»), and Skalo offers another category the same week once it is done."
+    },
+    {
+      "quest": 1453,
+      "criterion": "(Qa=1445|Qc=1445)&Qa!1446&Qa!1447&Qa!1448&Qa!1449&Qa!1450&Qa!1451&Qa!1452&Qa!1454&Qa!1455",
+      "why": "The catalogue's «Qc=1445» read as «finished» would never let the first formation start: «L'école fantastique» and «Formation des … années» (Dofus pour les noobs) has it taken while «L'école fantastique» is in hand («Pour continuer cette quête, il vous faut maintenant… effectué l'un des quêtes ci-dessous»), and Skalo offers another category the same week once it is done."
+    },
+    {
+      "quest": 1454,
+      "criterion": "(Qa=1445|Qc=1445)&Qa!1446&Qa!1447&Qa!1448&Qa!1449&Qa!1450&Qa!1451&Qa!1452&Qa!1453&Qa!1455",
+      "why": "The catalogue's «Qc=1445» read as «finished» would never let the first formation start: «L'école fantastique» and «Formation des … années» (Dofus pour les noobs) has it taken while «L'école fantastique» is in hand («Pour continuer cette quête, il vous faut maintenant… effectué l'un des quêtes ci-dessous»), and Skalo offers another category the same week once it is done."
+    },
+    {
+      "quest": 1455,
+      "criterion": "(Qa=1445|Qc=1445)&Qa!1446&Qa!1447&Qa!1448&Qa!1449&Qa!1450&Qa!1451&Qa!1452&Qa!1453&Qa!1454",
+      "why": "The catalogue's «Qc=1445» read as «finished» would never let the first formation start: «L'école fantastique» and «Formation des … années» (Dofus pour les noobs) has it taken while «L'école fantastique» is in hand («Pour continuer cette quête, il vous faut maintenant… effectué l'un des quêtes ci-dessous»), and Skalo offers another category the same week once it is done."
+    },
+    {"quest": 311, "criterion": "Ps=2&(Qa=310|Qf=310)&Qa!312&Qf!312", "why": "'Are Orders Orders?' follows 'Priority to the Documents' (Dofus pour les noobs); the catalogue's Pa=65 would fail once 310 has raised the level to 66."},
+    {"quest": 312, "criterion": "Ps=2&Qf=310&Qa!311&Qf!311", "why": "'They Call Me Snail' follows 'Priority to the Documents' when the spy has gone (Dofus pour les noobs); the catalogue's Pa=65 would fail once 310 has raised the level to 66."},
+    {"quest": 313, "criterion": "Ps=2&Qf=310&(Qf=311|Qf=312)&Qa!313&Qf!313", "why": "'Counter-Spy' follows 'Are Orders Orders?' or 'They Call Me Snail' (Dofus pour les noobs); the catalogue's Pa=66 can fail after the earlier steps raise the level."},
+    {"quest": 377, "criterion": "Ps=2&PL>29&Qf=376", "why": "'Lash' (Alignment 3, Dofus pour les noobs) is gated by the order it follows, 'The Professional'; the catalogue's Pa=2 is the rank at that step and fails once later steps raised it (the harness character had them done)."},
+    {"quest": 378, "criterion": "Ps=2&PL>29&Qf=377", "why": "'The Demented Dentist' (Alignment 4, Dofus pour les noobs) is gated by the order it follows, 'Un coup de fouet'; the catalogue's Pa=3 is the rank at that step and fails once later steps raised it (same as 377)."}
+  ],
+  "objectives": [
+    {"objective": 14811, "criterion": "PL<110"},
+    {"objective": 14812, "criterion": "PL>109&PL<180"},
+    {"objective": 14813, "criterion": "PL>179"},
+    {"objective": 14900, "criterion": "PL<110"},
+    {"objective": 14901, "criterion": "PL>109&PL<180"},
+    {"objective": 14902, "criterion": "PL>179"},
+    {
+      "objective": 13880,
+      "criterion": "PG=1"
+    },
+    {
+      "objective": 13881,
+      "criterion": "PG=2"
+    },
+    {
+      "objective": 13882,
+      "criterion": "PG=3"
+    },
+    {
+      "objective": 13883,
+      "criterion": "PG=4"
+    },
+    {
+      "objective": 13884,
+      "criterion": "PG=5"
+    },
+    {
+      "objective": 13885,
+      "criterion": "PG=6"
+    },
+    {
+      "objective": 13886,
+      "criterion": "PG=7"
+    },
+    {
+      "objective": 13887,
+      "criterion": "PG=8"
+    },
+    {
+      "objective": 13888,
+      "criterion": "PG=9"
+    },
+    {
+      "objective": 13889,
+      "criterion": "PG=10"
+    },
+    {
+      "objective": 13890,
+      "criterion": "PG=11"
+    },
+    {
+      "objective": 13891,
+      "criterion": "PG=12"
+    },
+    {
+      "objective": 13892,
+      "criterion": "PG=13"
+    },
+    {
+      "objective": 13893,
+      "criterion": "PG=14"
+    },
+    {
+      "objective": 13894,
+      "criterion": "PG=15"
+    },
+    {
+      "objective": 13895,
+      "criterion": "PG=16"
+    },
+    {
+      "objective": 13896,
+      "criterion": "PG=17"
+    },
+    {
+      "objective": 13897,
+      "criterion": "PG=18"
+    },
+    {
+      "objective": 18751,
+      "criterion": "PG=20"
+    },
+    {
+      "objective": 5688,
+      "criterion": "Qf=934",
+      "why": "937 «Los cristales son rocas» is one quest with two clans' hand-ins: Franklin Gon's (5688) is for whoever joined Kohrog (934), Elmo Ostaza's (5689) for whoever joined Lantamai (935). Dofus pour les noobs «Cristal Rasha»."
+    },
+    {
+      "objective": 5689,
+      "criterion": "Qf=935"
+    },
+    {
+      "objective": 5655,
+      "criterion": "Qf=934",
+      "why": "927 «Casca a los saurios (para aficionados)»: «go and see Franklin Gon» (5655) is for whoever joined Kohrog (934) and «go and see Elmo Ostaza» (5656) for whoever joined Lantamai (935): one clan chief each."
+    },
+    {
+      "objective": 5656,
+      "criterion": "Qf=935"
+    },
+    {
+      "objective": 8622,
+      "criterion": "Qf=934",
+      "why": "931 «Cuidado con los cascasaurios novatos»: the blood samples go to Franklin Gon (8622) for whoever joined Kohrog (934) and to Elmo Ostaza (8623) for whoever joined Lantamai (935)."
+    },
+    {
+      "objective": 8623,
+      "criterion": "Qf=935"
+    }
+  ]
+}

@@ -1,0 +1,197 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Threading.Tasks;
+using Jondo.Unity.Protocol;
+using Jondo.Unity.Protocol.Game;
+using Jondo.Unity.Server.Managers;
+using Jondo.Unity.Server.Network;
+
+namespace Jondo.Unity.Server.Handlers
+{
+    /// <summary>
+    /// The artisans' directory: who crafts what, for how much, and where they are.
+    /// </summary>
+    /// <remarks>
+    /// ─── Measured in four captures (Oficios/) ──────────────────────────────────────────────
+    ///
+    ///   settings  C irl { f1 { f3: job, f4: free, f5: minimum level } }, one per job when the
+    ///             jobs window opens and one per change
+    ///             S isd { f1 (repeated) { f3: job, f4: free, f5: minimum level } }, every job, every time
+    ///   listing   C kef { f2: [job] }   S iro { f1 { f1: job, f2: listed } }. The same request
+    ///             lists the farmer in one capture and takes him off in another: a toggle
+    ///   the book  C iwo                 S iwn, kfj { f2: [the workshop's jobs] }
+    ///             (the farmers' book [28], the magi's the six magus jobs)
+    ///   a job     C isr { f2: job }     S isf { f1 (repeated) entry }, then isv as artisans come
+    ///             and go and isq { f1: who, f2: job } when one leaves the list
+    ///   close     C kla                 S khd { f3: 11 }
+    ///
+    /// Each entry identifies the job and its artisan. Only connected characters appear,
+    /// the one asking included: "verme" in the capture that lists itself and then looks.
+    ///
+    /// The settings a character never touched are the ones the capture's untouched jobs show:
+    /// free, and a minimum level of 1.
+    /// </remarks>
+    public static class ArtisanHandler
+    {
+        /// <summary>One job's settings as an artisan.</summary>
+        public readonly record struct Setting(int MinLevel, bool Free, bool Listed);
+
+        public static readonly Setting Default = new Setting(1, true, false);
+
+        /// <summary>
+        /// The jobs the directory knows: the base one, and every job with a recipe, a resource or a
+        /// magus table. That leaves out exactly the two the real isd leaves out, Pergamago (75) and
+        /// Bestiólogo (78), whose skills have none of the three -- and keeps the six magi, whose
+        /// skills have no recipe but are smithmagic.
+        /// </summary>
+        public static IReadOnlyList<int> Jobs()
+            => ProfessionMessages.SupportedDirectoryJobs(JobManager.All, SkillManager.ForJob,
+                skill => RecipeManager.ForSkill(skill).Count);
+
+        /// <summary>Whether a job is one that can be practised: base, or a skill that gathers, crafts or mages.</summary>
+        internal static bool IsPractised(int jobId, IEnumerable<SkillDefinition> skills, Func<int, int> recipesOf)
+            => jobId == WorkshopHandler.BaseJob
+               || skills.Any(s => s.IsGathering || s.IsForgemagus || recipesOf(s.Id) > 0);
+
+        public static Setting SettingOf(SessionState state, int job)
+            => state.CrafterSettings.TryGetValue(job, out var setting) ? setting : Default;
+
+        // ─── Settings ───────────────────────────────────────────────────────────────────────
+
+        /// <summary>isd: every job's settings.</summary>
+        internal static JobCrafterDirectorySettingsEvent Settings(SessionState state, IEnumerable<int> jobs)
+            => new(jobs.Select(job =>
+            {
+                var setting = SettingOf(state, job);
+                return new JobCrafterDirectorySettings(job, setting.Free,
+                    job == WorkshopHandler.BaseJob ? 0 : setting.MinLevel);
+            }).ToArray());
+
+        /// <summary>Legacy settings payload for the directory's existing request handler.</summary>
+        public static byte[] BuildSettings(SessionState state, IEnumerable<int>? jobs = null)
+        {
+            var isd = Pb.New();
+            foreach (var setting in Settings(state, jobs ?? Jobs()).Settings)
+            {
+                isd.Msg(1, Pb.New().Var(3, setting.JobId).VarIfNotZero(4, setting.Free ? 1 : 0)
+                    .VarIfNotZero(5, setting.MinLevel));
+            }
+            return isd.Build();
+        }
+
+        /// <summary>irl: one job's settings changed.</summary>
+        public static async Task SettingsAsync(GameSession session, JobCrafterDirectorySettings? setting)
+        {
+            var state = session.State;
+            if (setting != null && setting.JobId != 0 && JobManager.TryGet(setting.JobId, out _))
+            {
+                int job = setting.JobId;
+                var before = SettingOf(state, job);
+                var now = before with { MinLevel = Math.Clamp(setting.MinLevel, 0, 200), Free = setting.Free };
+                if (now != before)
+                {
+                    state.CrafterSettings[job] = now;
+                    DatabaseManager.SaveCrafterSetting(state.CharacterId, job, now);
+                    if (now.Listed) await AnnounceAsync(session, job, listed: true);
+                }
+            }
+            await session.SendAsync(Settings(state, Jobs()));
+        }
+
+        // ─── Listing ────────────────────────────────────────────────────────────────────────
+
+        /// <summary>iro: whether each of these jobs is in the public list.</summary>
+        public static byte[] BuildListing(IEnumerable<(int Job, bool Listed)> jobs)
+        {
+            var iro = Pb.New();
+            foreach (var (job, listed) in jobs) iro.Msg(1, Pb.New().Var(1, job).VarIfNotZero(2, listed ? 1 : 0));
+            return iro.Build();
+        }
+
+        /// <summary>kef: in or out of the public list, job by job.</summary>
+        public static async Task ToggleListingAsync(GameSession me, IReadOnlyList<int> jobs)
+        {
+            var toggled = new List<JobBookSubscription>();
+            foreach (int job in jobs)
+            {
+                if (!JobManager.TryGet(job, out _)) continue;
+                var now = SettingOf(me.State, job) with { Listed = !SettingOf(me.State, job).Listed };
+                me.State.CrafterSettings[job] = now;
+                DatabaseManager.SaveCrafterSetting(me.CharacterId, job, now);
+                toggled.Add(new(job, now.Listed));
+            }
+            if (toggled.Count == 0) return;
+
+            await me.SendAsync(new JobBookSubscriptionEvent(toggled));
+            foreach (var (job, listed) in toggled) await AnnounceAsync(me, job, listed);
+            Console.WriteLine($"[Artisans] {me.State.CharacterName}: " +
+                               string.Join(", ", toggled.Select(t => $"job {t.JobId} {(t.Subscribed ? "listed" : "off the list")}")) + ".");
+        }
+
+        /// <summary>
+        /// Tells whoever has this job's list open: isv when the artisan is (still) in it, isq when
+        /// they left it.
+        /// </summary>
+        internal static async Task AnnounceAsync(GameSession artisan, int job, bool listed)
+        {
+            GameEvent message = listed
+                ? new JobCrafterDirectoryEntryUpdateEvent(Entry(artisan, job))
+                : new JobCrafterDirectoryEntryRemoveEvent(artisan.CharacterId);
+            foreach (var reader in SessionRegistry.InWorld().Where(s => s.State.DirectoryJob == job))
+                await reader.SendAsync(message);
+        }
+
+        /// <summary>An artisan leaves the game: gone from every list someone is reading.</summary>
+        public static async Task LeftAsync(GameSession artisan)
+        {
+            foreach (var (job, setting) in artisan.State.CrafterSettings.ToList())
+            {
+                if (!setting.Listed) continue;
+                var removed = new JobCrafterDirectoryEntryRemoveEvent(artisan.CharacterId);
+                foreach (var reader in SessionRegistry.InWorld().Where(s => s.State.DirectoryJob == job && s != artisan))
+                    await reader.SendAsync(removed);
+            }
+        }
+
+        // ─── The book and the list ──────────────────────────────────────────────────────────
+
+        /// <summary>The book of a workshop: its window, with the workshop's jobs.</summary>
+        public static async Task OpenBookAsync(GameSession session, int elementId, int skillId)
+        {
+            var state = session.State;
+            var jobs = Workshops.BookJobsOn(state.MapId);
+            state.Workshop = new WorkshopHandler.Bench { ElementId = elementId, SkillId = skillId, Book = true };
+            await session.SendAsync(InteractiveUseMessages.Started(session, elementId, skillId));
+            await session.SendAsync(new JobCrafterDirectoryOpenEvent(jobs));
+            Console.WriteLine($"[Artisans] Book {elementId} opened: jobs {string.Join(", ", jobs)}.");
+        }
+
+        /// <summary>kfj: the book's window, with the workshop's jobs packed in f2.</summary>
+        public static byte[] BuildBook(IEnumerable<int> jobs) => Pb.New().Packed(2, jobs.Select(j => (long)j)).Build();
+
+        /// <summary>isr: one job's artisans.</summary>
+        internal static async Task ListAsync(GameSession reader, int job)
+        {
+            if (job <= 0) return;
+
+            reader.State.DirectoryJob = job;
+            var entries = SessionRegistry.InWorld().Where(s => SettingOf(s.State, job).Listed)
+                .Select(s => Entry(s, job)).ToArray();
+            await reader.SendAsync(new JobCrafterDirectoryListEvent(entries));
+            Console.WriteLine($"[Artisans] Job {job}: {entries.Length} artisan(s) listed.");
+        }
+
+        /// <summary>One artisan of the list: the job as they practise it, and who and where they are.</summary>
+        internal static JobCrafterDirectoryEntry Entry(GameSession artisan, int job)
+        {
+            var state = artisan.State;
+            var s = SettingOf(state, job);
+            return new(new(job, s.MinLevel, s.Free, state.JobLevel(job)),
+                new(new(CharacterStatusStatus.Available, ""), state.CharacterName, state.Breed, state.CharacterId,
+                    CanCraftLegendary: false, // The character's quest-line unlock is not tracked yet.
+                    ShowCoordinates: false, Coordinates: new(state.MapId, 0, 0, 0), Gender: SocialStatusMessages.Gender(state.Sex)));
+        }
+
+    }
+}

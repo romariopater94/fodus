@@ -1,0 +1,576 @@
+{
+  "_comment": [
+    "Floor passages: a cell that moves whoever stops on it to another map. For the maps that",
+    "need a way out and have no element to hang a passage off -- the client only lets a",
+    "player click what its own map data has (see teleports.json). Nothing is declared to the",
+    "client, so the cell looks like any other: put one only where the map's drawing already",
+    "says \"a way out\".",
+    "",
+    "  { \"map\", \"cell\", \"toMap\", \"toCell\" }",
+    "",
+    "A cell that already has an element's passage keeps that one. Several passages that each ask",
+    "for a «criterion» can share a cell: the first that holds leads, these before the graph's. This is a file of its own",
+    "and not a list in teleports.json because Jondo Studio's passage editor rewrites that",
+    "file whole, with only the passages it knows.",
+    "",
+    "THE GM PRISON'S DUNGEON, 105120002, has no element at all. The cage hanging from its",
+    "rope, at the right of the big room, stands on cell 333: stepping into it lifts you to",
+    "the island, 105119744, on 342 in front of its chest. The rest of the round is in",
+    "teleports.json.",
+    "",
+    "«removed» lists the cells whose passage from the 2.73 world graph is left out:",
+    "",
+    "  { \"map\", \"cell\", \"why\" }",
+    "",
+    "The graph is Dofus 2's, and where a place was rebuilt since its old stairs still fire",
+    "under the new one."
+  ],
+  "removed": [
+    {
+      "map": 130023937,
+      "cell": 493,
+      "why": "Travelers' Tower, Prisión: the cell its teleporter is used from. Dofus 2's way down to 130155009 moved whoever went to use it there, and the teleporter's choice arrived on the wrong map."
+    },
+    {
+      "map": 130155009,
+      "cell": 493,
+      "why": "Travelers' Tower: Dofus 2's way back up to the Prisión, on the same cell as its teleporter's."
+    },
+    {
+      "map": 130023937,
+      "cell": 486,
+      "why": "Travelers' Tower, Prisión: Dofus 2's stairs to the Sala de información, a room its teleporters join in Dofus 3."
+    },
+    {
+      "map": 130025987,
+      "cell": 228,
+      "why": "Travelers' Tower, Sala de información: Dofus 2's stairs to the Prisión, a room its teleporters join in Dofus 3."
+    }
+  ],
+  "passages": [
+    {
+      "map": 54658069,
+      "cell": 423,
+      "toMap": 54176556,
+      "toCell": 260,
+      "why": "Frigost village [-85,-44], Fifi de Lificha's room, the room door 538592 opens on (measured: it lands on 424): its way back out. Its two doorway elements (538584, 538585, gfx 3507), next to the landing cell, lead nowhere, and the room has no other way out. INFERRED cells; landing on 260, next to door 538592's cell 246, as Fifi de Lificha's room of Astrub lands next to its own."
+    },
+    {
+      "map": 54658069,
+      "cell": 437,
+      "toMap": 54176556,
+      "toCell": 260,
+      "why": "As 423: the room's other doorway cell."
+    },
+    {
+      "map": 207625216,
+      "cell": 414,
+      "toMap": 206307332,
+      "toCell": 259,
+      "why": "Pandala village [19,-27], Fifi de Lificha's room, the room door 538730 opens on (measured: it lands on 400): its way back out. Its two doorway elements (538713, 538714, gfx 3507), next to the landing cell, lead nowhere, and the room has no other way out. INFERRED cells; landing on 259, next to door 538730's cell 244, as Fifi de Lificha's room of Astrub lands next to its own."
+    },
+    {
+      "map": 207625216,
+      "cell": 401,
+      "toMap": 206307332,
+      "toCell": 259,
+      "why": "As 414: the room's other doorway cell."
+    },
+    {
+      "map": 207627264,
+      "cell": 386,
+      "toMap": 206307332,
+      "toCell": 164,
+      "why": "Pandala village [19,-27], the room next door, the room door 538731 opens on (measured: it lands on 358): its way back out. Its two doorway elements (538718, 538719, gfx 3507), next to the landing cell, lead nowhere, and the room has no other way out. INFERRED cells; landing on 164, next to door 538731's cell 150, as Fifi de Lificha's room of Astrub lands next to its own."
+    },
+    {
+      "map": 207627264,
+      "cell": 373,
+      "toMap": 206307332,
+      "toCell": 164,
+      "why": "As 386: the room's other doorway cell."
+    },
+    {
+      "map": 91752961,
+      "cell": 430,
+      "toMap": 95422466,
+      "toCell": 218,
+      "why": "Sufokia [12,24], Ripata's tavern, the room door 472525 opens on (measured: it lands on 415): its way back out. Its two doorway elements (505909, 505910, gfx 36293), next to the landing cell, lead nowhere, and the room has no other way out. INFERRED cells; landing on 218, next to door 472525's cell 204, as Fifi de Lificha's room of Astrub lands next to its own."
+    },
+    {
+      "map": 91752961,
+      "cell": 443,
+      "toMap": 95422466,
+      "toCell": 218,
+      "why": "As 430: the room's other doorway cell."
+    },
+    {
+      "map": 203685888,
+      "cell": 221,
+      "toMap": 203687170,
+      "toCell": 469,
+      "why": "Sanctuary of Last Hope of the Eliocalypse, first room: its walkway ends under the stone arch at the top right (221), the way on; the map has no border cells and the next room, 203687170, is its right neighbour in MapScrolls. Dofus pour les noobs («Rêves translucides»): «Allez sur la droite deux fois». INFERRED landing cell, next to the stepping stones the second room is entered by."
+    },
+    {
+      "map": 203687170,
+      "cell": 482,
+      "toMap": 203685888,
+      "toCell": 235,
+      "why": "Sanctuary of Last Hope of the Eliocalypse, second room: the stepping stones at the bottom left (482) lead back to the first room, 203685888, its left neighbour in MapScrolls; the way on is element 517922. INFERRED landing cell, next to the first room's arch."
+    },
+    {
+      "map": 106959872,
+      "cell": 357,
+      "toMap": 106959874,
+      "toCell": 280,
+      "why": "Crackler's Rocky Peaks, Sixth Room: a cell of the invisible bridge's left line, which drops to the Plateau below (Dofus pour les noobs, «Pitons Rocheux des Craqueleurs»: walk the middle line «sinon vous tomberez»; the 2.73 graph drops from cell 359 to the same map). INFERRED: the outer lines as the cells that drop, the landing cell."
+    },
+    {
+      "map": 106959872,
+      "cell": 344,
+      "toMap": 106959874,
+      "toCell": 280,
+      "why": "Crackler's Rocky Peaks, Sixth Room: a cell of the invisible bridge's left line, which drops to the Plateau below (Dofus pour les noobs, «Pitons Rocheux des Craqueleurs»: walk the middle line «sinon vous tomberez»; the 2.73 graph drops from cell 359 to the same map). INFERRED: the outer lines as the cells that drop, the landing cell."
+    },
+    {
+      "map": 106959872,
+      "cell": 330,
+      "toMap": 106959874,
+      "toCell": 280,
+      "why": "Crackler's Rocky Peaks, Sixth Room: a cell of the invisible bridge's left line, which drops to the Plateau below (Dofus pour les noobs, «Pitons Rocheux des Craqueleurs»: walk the middle line «sinon vous tomberez»; the 2.73 graph drops from cell 359 to the same map). INFERRED: the outer lines as the cells that drop, the landing cell."
+    },
+    {
+      "map": 106959872,
+      "cell": 317,
+      "toMap": 106959874,
+      "toCell": 280,
+      "why": "Crackler's Rocky Peaks, Sixth Room: a cell of the invisible bridge's left line, which drops to the Plateau below (Dofus pour les noobs, «Pitons Rocheux des Craqueleurs»: walk the middle line «sinon vous tomberez»; the 2.73 graph drops from cell 359 to the same map). INFERRED: the outer lines as the cells that drop, the landing cell."
+    },
+    {
+      "map": 106959872,
+      "cell": 303,
+      "toMap": 106959874,
+      "toCell": 280,
+      "why": "Crackler's Rocky Peaks, Sixth Room: a cell of the invisible bridge's left line, which drops to the Plateau below (Dofus pour les noobs, «Pitons Rocheux des Craqueleurs»: walk the middle line «sinon vous tomberez»; the 2.73 graph drops from cell 359 to the same map). INFERRED: the outer lines as the cells that drop, the landing cell."
+    },
+    {
+      "map": 106959872,
+      "cell": 290,
+      "toMap": 106959874,
+      "toCell": 280,
+      "why": "Crackler's Rocky Peaks, Sixth Room: a cell of the invisible bridge's left line, which drops to the Plateau below (Dofus pour les noobs, «Pitons Rocheux des Craqueleurs»: walk the middle line «sinon vous tomberez»; the 2.73 graph drops from cell 359 to the same map). INFERRED: the outer lines as the cells that drop, the landing cell."
+    },
+    {
+      "map": 106959872,
+      "cell": 276,
+      "toMap": 106959874,
+      "toCell": 280,
+      "why": "Crackler's Rocky Peaks, Sixth Room: a cell of the invisible bridge's left line, which drops to the Plateau below (Dofus pour les noobs, «Pitons Rocheux des Craqueleurs»: walk the middle line «sinon vous tomberez»; the 2.73 graph drops from cell 359 to the same map). INFERRED: the outer lines as the cells that drop, the landing cell."
+    },
+    {
+      "map": 106959872,
+      "cell": 346,
+      "toMap": 106959874,
+      "toCell": 280,
+      "why": "Crackler's Rocky Peaks, Sixth Room: a cell of the invisible bridge's right line, which drops to the Plateau below (Dofus pour les noobs, «Pitons Rocheux des Craqueleurs»: walk the middle line «sinon vous tomberez»; the 2.73 graph drops from cell 359 to the same map). INFERRED: the outer lines as the cells that drop, the landing cell."
+    },
+    {
+      "map": 106959872,
+      "cell": 332,
+      "toMap": 106959874,
+      "toCell": 280,
+      "why": "Crackler's Rocky Peaks, Sixth Room: a cell of the invisible bridge's right line, which drops to the Plateau below (Dofus pour les noobs, «Pitons Rocheux des Craqueleurs»: walk the middle line «sinon vous tomberez»; the 2.73 graph drops from cell 359 to the same map). INFERRED: the outer lines as the cells that drop, the landing cell."
+    },
+    {
+      "map": 106959872,
+      "cell": 319,
+      "toMap": 106959874,
+      "toCell": 280,
+      "why": "Crackler's Rocky Peaks, Sixth Room: a cell of the invisible bridge's right line, which drops to the Plateau below (Dofus pour les noobs, «Pitons Rocheux des Craqueleurs»: walk the middle line «sinon vous tomberez»; the 2.73 graph drops from cell 359 to the same map). INFERRED: the outer lines as the cells that drop, the landing cell."
+    },
+    {
+      "map": 118228992,
+      "cell": 299,
+      "toMap": 118229250,
+      "toCell": 473,
+      "why": "Dramak's Theatre, third room: the arch at the back of the stage (482983), walkable once its five levers are pulled in order (messages.json), into Backstage 1 beside its own way back (cell 487)."
+    },
+    {
+      "map": 118229250,
+      "cell": 487,
+      "toMap": 118228992,
+      "toCell": 314,
+      "why": "Backstage 1 back to the third room of Dramak's Theatre: the 2.73 graph's passage, with its landing moved from 299, the arch, which is not floor until its levers are pulled, to 314, the floor cell in front of it."
+    },
+    {
+      "map": 105120002,
+      "cell": 333,
+      "toMap": 105119744,
+      "toCell": 342
+    },
+    {
+      "map": 188484108,
+      "cell": 188,
+      "toMap": 188482060,
+      "toCell": 410,
+      "criterion": "Qa=718&Qo>4680&Qo<4673",
+      "why": "Dyna Mine [10,-19], «Attention à la Bête !»: the slab before the trap's gallery opens its grille once the six baits are laid (4680), and the character hides in the trap room until the creature is down (4673); Dofus pour les noobs: «placez votre personnage sur la dalle pour ouvrir la grille et entrez dans la pièce»."
+    },
+    {
+      "map": 188484108,
+      "cell": 188,
+      "toMap": 188482058,
+      "toCell": 410,
+      "criterion": "Qa=718&Qo>4673&Qo<4671",
+      "why": "Dyna Mine [10,-19], «Attention à la Bête !»: the slab before the trap's gallery opens its grille once the six baits are laid (4680), after the creature has been defeated; Dofus pour les noobs: «placez votre personnage sur la dalle pour ouvrir la grille et entrez dans la pièce»."
+    },
+    {
+      "map": 188484108,
+      "cell": 188,
+      "toMap": 188482056,
+      "toCell": 410,
+      "criterion": "Qa=718&Qo>4671",
+      "why": "Dyna Mine [10,-19], «Attention à la Bête !»: the slab before the trap's gallery opens its grille once the six baits are laid (4680), after visiting Jykel's cave; Dofus pour les noobs: «placez votre personnage sur la dalle pour ouvrir la grille et entrez dans la pièce»."
+    },
+    {
+      "map": 156762113,
+      "cell": 284,
+      "toMap": 157811712,
+      "toCell": 415,
+      "why": "Isle of Moon, Tortuga beach [35,5]: the hole in the wrecked ship's hull (cells 255, 269), which Kar Ybe complains everybody takes for a door; the sand below it (284) lets in. The client has no element there and its graph no passage."
+    },
+    {
+      "map": 156501762,
+      "cell": 273,
+      "toMap": 157812736,
+      "toCell": 431,
+      "why": "Isle of Moon, path of skulls [32,4]: the wreck's doorway under the hanging frame (244, 258); «Entrez dans l'épave de bateau» (Dofus pour les noobs, «Sur les traces des Moonies»). No element outside and no passage in the client's graph."
+    },
+    {
+      "map": 171443713,
+      "cell": 327,
+      "toMap": 178522112,
+      "toCell": 456,
+      "criterion": "Qa=527&Qo>3625&Qo<3627",
+      "why": "The luminous vault of the Gúltar family in the cemetery of the Tortured [-14,36] (Dofus pour les noobs: «placer sur la cellule de gauche juste devant le caveau lumineux»), on Bonta's side of «No dejes que tus hijos vaguen»: down to the crypt where Cabotina's spirit waits, from Hata's report until the family is calmed. Brakmar's side keeps the 2.73 graph's passage on the same cell, to the vault of the remains. INFERRED landing: 456, the crypt's floor by its way up."
+    },
+    {
+      "map": 171443713,
+      "cell": 327,
+      "toMap": 178523136,
+      "toCell": 456,
+      "criterion": "Qa=527&Qo>3627&Qo<3628",
+      "why": "The same vault once the family is calmed, for whoever left before Cabotina gave the collar: the crypt at peace. INFERRED landing: 456."
+    },
+    {
+      "map": 178522112,
+      "cell": 484,
+      "toMap": 171443713,
+      "toCell": 314,
+      "why": "The way up out of the Gúltar crypt: its floor opens at the bottom, between cells 469 and 484, and no element is drawn there. Lands on 314 of the cemetery, where the vault of the remains lets one out too."
+    },
+    {
+      "map": 178523136,
+      "cell": 484,
+      "toMap": 171443713,
+      "toCell": 314,
+      "why": "The way up out of the crypt at peace, the same opening as 178522112's."
+    },
+    {
+      "map": 54165815,
+      "cell": 199,
+      "toMap": 55836672,
+      "toCell": 478,
+      "why": "Down the frozen lake's crane [-64,-55]: «Dans les profondeurs du lac gelé, parlez à Waldos» (Dofus pour les noobs, «Les joyeux de la couronne»), «Descendez comme pour aller dans le donjon» («Ejército de las sombras» (L'armée des ombres, Dofus pour les noobs)). The planks' end under the crane (cell 199: the last cell the client lets the character walk to; 184 is not reachable), the only way the surface's drawing gives down; no element is drawn on it and the 2.73 graph has no transition into the depths (55836672, 55837184 and 55837696 only lead to one another). Lands at the foot of the depths' winch. INFERRED cells."
+    },
+    {
+      "map": 55836672,
+      "cell": 450,
+      "toMap": 54165815,
+      "toCell": 212,
+      "why": "Back up the crane from the depths, by the winch on their left edge (the 2.73 graph brings the mine under the same crane up from its cell 448). Lands on the planks next to the way down. INFERRED cells."
+    },
+    {
+      "map": 55836672,
+      "cell": 487,
+      "toMap": 55837184,
+      "toCell": 464,
+      "why": "The depths' right edge into the cave where Reltux's bag lies: the 2.73 graph's walk from 55836672 to 55837184 leaves on cell 503 (moved to 487, the nearest cell the quest tracker does not cover on the client's screen), and the client's own map data draws no arrow there. Lands by the cave's left wall. INFERRED landing."
+    },
+    {
+      "map": 55837184,
+      "cell": 490,
+      "toMap": 55836672,
+      "toCell": 487,
+      "why": "And back: the graph's walk from 55837184 to 55836672 leaves on cell 490, the cave's left edge. Lands by the depths' right edge. INFERRED landing."
+    },
+    {
+      "map": 220987396,
+      "cell": 204,
+      "toMap": 221249538,
+      "toCell": 535,
+      "why": "Dark Vlad's maze [-5,17]: the stone stairs up the tumulus to the Elm Clearing (221249538), the clearing of «Ver a Dark Vlad y morir... o no» and «Letalina». Dofus pour les noobs: «vous rendre au centre de celui-ci dans la clairière du Dark Vlad en [-5,17] en montant les escaliers vers la clairière». The client's map gives the stairs no border; INFERRED cells: 204, the walkable foot of the stairs, and 535, the top of the clearing's own stairs down (536, 549 and 550 are its bottom border back to [-5,17])."
+    },
+    {
+      "map": 220987396,
+      "cell": 218,
+      "toMap": 221249538,
+      "toCell": 535,
+      "why": "Dark Vlad's maze [-5,17]: the stone stairs up the tumulus to the Elm Clearing (221249538), the clearing of «Ver a Dark Vlad y morir... o no» and «Letalina». Dofus pour les noobs: «vous rendre au centre de celui-ci dans la clairière du Dark Vlad en [-5,17] en montant les escaliers vers la clairière». The client's map gives the stairs no border; INFERRED cells: 218, the walkable foot of the stairs, and 535, the top of the clearing's own stairs down (536, 549 and 550 are its bottom border back to [-5,17])."
+    },
+    {
+      "map": 122684929,
+      "cell": 391,
+      "toMap": 122685953,
+      "toCell": 114,
+      "why": "The dragon's tail on Incarnam (122684929), down its stairs to Dark Vlad's island (122685953), «Destinación final» (1471). The client marks the stairs' foot, 391 and 405, with an arrow, its sign of a way out (the 2.73 world graph's cell transition is on 391, and lands on 85, an arrow cell itself). Landing on 114, one step below the island's top step."
+    },
+    {
+      "map": 122684929,
+      "cell": 405,
+      "toMap": 122685953,
+      "toCell": 114,
+      "why": "As 391: the stairs' foot down to Dark Vlad's island."
+    },
+    {
+      "map": 122685953,
+      "cell": 71,
+      "toMap": 122684929,
+      "toCell": 361,
+      "why": "As 85: the island's top step up to the dragon's tail."
+    },
+    {
+      "map": 122685953,
+      "cell": 85,
+      "toMap": 122684929,
+      "toCell": 361,
+      "why": "And back up: the island's top step, 71, 85, 98 and 112, carries the client's arrow (the graph's transition is on 85, landing on 391, the tail's own arrow cell). Landing on 361, the top of the tail's stairs, where the server puts whoever arrives (377, lower down, is not among the cells it counts walkable)."
+    },
+    {
+      "map": 122685953,
+      "cell": 98,
+      "toMap": 122684929,
+      "toCell": 361,
+      "why": "As 85: the island's top step up to the dragon's tail."
+    },
+    {
+      "map": 122685953,
+      "cell": 112,
+      "toMap": 122684929,
+      "toCell": 361,
+      "why": "As 85: the island's top step up to the dragon's tail."
+    },
+    {
+      "map": 152849,
+      "cell": 176,
+      "toMap": 34476296,
+      "toCell": 289,
+      "why": "The Minotoror's island [-42,-17]: the cave in the ruin is the labyrinth's way in («L'entrée se trouve sur l'Île du Minotoror en [-42,-17]», Dofus pour les noobs), and neither the 2.73 graph nor the client's elements hold a passage there. Stepping on 176, the floor before the cave's mouth, leads into the Entrance, the room of the phoenix, its grate (456366) and lever (456367); landing on 289, two steps from its arch."
+    },
+    {
+      "map": 34476296,
+      "cell": 263,
+      "toMap": 152849,
+      "toCell": 204,
+      "why": "And back: the arch in the Entrance's right wall, 263 its only walkable cell, out to the island before the cave (204, beside 176)."
+    },
+    {
+      "map": 137366528,
+      "cell": 374,
+      "toMap": 137367552,
+      "toCell": 158,
+      "why": "The Torturer's tavern [5,2] of Sramvil (137367552) had no way in: nothing joins it to the street before it (137366528), and neither map hangs a door element. Its door is the street's arch under the mug sign, up the steps; 359 and 374, the two top cells of those steps under the arch, lead down into the tavern, a cellar whose way in is the walkable corridor running up to its back wall (103-215). «El anillo de Tot» asks you to find it («Encuentra la entrada de la Taberna del Torturador»). INFERRED landing, inside that corridor."
+    },
+    {
+      "map": 137366528,
+      "cell": 359,
+      "toMap": 137367552,
+      "toCell": 158,
+      "why": "The other top cell of the tavern's steps (see 374): a click on the doorway itself stops the character here."
+    },
+    {
+      "map": 137367552,
+      "cell": 103,
+      "toMap": 137366528,
+      "toCell": 403,
+      "why": "And out of the tavern: the top of its back corridor, at the wall, leads up to the street, landing at the foot of the arch's steps (403). INFERRED."
+    },
+    {
+      "map": 154142211,
+      "cell": 146,
+      "toMap": 149428224,
+      "toCell": 131,
+      "why": "Out of the disenchanted thicket: the top of its path, under the light, leads back behind the big tree of the Soft Oak Clearing's exit room, landing by the way in (490835, cell 117). The client's map draws no element there. INFERRED cells."
+    },
+    {
+      "map": 72352768,
+      "cell": 305,
+      "toMap": 72353792,
+      "toCell": 280,
+      "why": "The Dragon Pig's Den, Second Room: its round door on the right wall (element 472890, cell 306, which is not walked on) leads to the Third Room; the 2.73 graph has the passages of the other empty rooms and not this one. Two cells before the door, 305 and 320. INFERRED arrival, the graph's own for the den's rooms."
+    },
+    {
+      "map": 72352768,
+      "cell": 320,
+      "toMap": 72353792,
+      "toCell": 280,
+      "why": "The Dragon Pig's Den, Second Room: the other cell before its round door (see 305)."
+    },
+    {
+      "map": 72354816,
+      "cell": 403,
+      "toMap": 72355840,
+      "toCell": 280,
+      "why": "The Dragon Pig's Den, Fourth Room: the way on under its right arch, where the client's map has element 460371 on the floor, leads to the Fifth Room; the 2.73 graph does not have it. INFERRED arrival, the graph's own for the den's rooms."
+    },
+    {
+      "map": 72356864,
+      "cell": 472,
+      "toMap": 72357888,
+      "toCell": 280,
+      "why": "The Dragon Pig's Den, Sixth Room: the graph's passage sits on cell 488, which the client never walks to (a click there stops on 472), so the way on is the last cell a player reaches before the door. INFERRED arrival, the graph's own for the den's rooms."
+    },
+    {
+      "map": 72358146,
+      "cell": 473,
+      "toMap": 72358912,
+      "toCell": 280,
+      "why": "The Dragon Pig's Den, Eighth Room: the graph's passage on cell 474 cannot be walked to; 473, beside it, can. INFERRED arrival, the graph's own for the den's rooms."
+    },
+    {
+      "map": 72359170,
+      "cell": 473,
+      "toMap": 72359936,
+      "toCell": 280,
+      "why": "The Dragon Pig's Den, Tenth Room: a click on the graph's cell 487 stops on 473, so the way on is there. INFERRED arrival, the graph's own for the den's rooms."
+    },
+    {
+      "map": 72360960,
+      "cell": 487,
+      "toMap": 72361984,
+      "toCell": 280,
+      "why": "The Dragon Pig's Den, Twelfth Room: the graph's cell 501 is not walkable; 487 is the walkable cell next to it. INFERRED cell and arrival."
+    },
+    {
+      "map": 156500992,
+      "cell": 183,
+      "toMap": 157810688,
+      "toCell": 282,
+      "why": "Behind the totem of [31,6] into the dark clearing, as the 2.73 graph has it, but arriving on 282: the graph's 280 is no walkable cell of the clearing."
+    },
+    {
+      "map": 157810688,
+      "cell": 240,
+      "toMap": 156500992,
+      "toCell": 198,
+      "why": "The dark clearing's way back to the totem of [31,6]: the 2.73 graph only has the way in, and the clearing has no other exit."
+    },
+    {
+      "map": 221251588,
+      "cell": 380,
+      "toMap": 220988932,
+      "toCell": 317,
+      "why": "The way out of the Black Tree (221251588): the cave's bright opening at the left of the room's drawing, on cell 380 (the map has no border to walk out of and no element for it), leading back in front of the trunk, [-2,17], cell 290. Dofus pour les noobs, «La campagne hallucinée»: «Trae de vuelta al rebaño» needs the character out of the tree and back at the Coin des Bouftous [2,12]. INFERRED cells. Landing on 317, two steps from the trunk: 290 itself is a sectarian's cell while 2453 is in hand, and 289, 275 and 304 hold the other three."
+    },
+    {
+      "map": 156499969,
+      "cell": 226,
+      "toMap": 183242242,
+      "toCell": 486,
+      "why": "Behind the tree at the left of [29,7], into the Moon servant's grave of «Examen de paso» (1906, 13038): Dofus pour les noobs, «Il faut aller en [29,7]. Cliquez derrière l'arbre à gauche de la map. Puis cliquez sur la motte de terre devant la tombe». The grave's way out (511038, a map-change mark on 527) lands on 226 by the trunk, and nothing measured leads in, so the cell it lands on is the way in. INFERRED landing, by the way out."
+    },
+    {
+      "map": 195300364,
+      "cell": 490,
+      "toMap": 185076224,
+      "toCell": 403,
+      "why": "Externam, the Citadel Vestibule [15,14] (subarea 894): the Citadel Entrance's right border leads in (the client's scroll), and the vestibule has no border cell and no element to leave by. Its leftmost floor cell, at the lit opening one comes in by, takes you back to the Entrance's right border (403, by its border cells)."
+    },
+    {
+      "map": 150211588,
+      "cell": 259,
+      "toMap": 150209536,
+      "toCell": 243,
+      "criterion": "Qa=2486&Qo<18915",
+      "why": "The top hole of the mine's last room (150211588), the one Kroa stands before, drops into Cornelia's prison (150209536) while 2486 is in hand and she is not yet free: the 2.73 graph's passage with its landing moved from 280, off the room's floor, to 243 at the top of it. Dofus pour les noobs («Les derniers d'entre nous»): «Puis le trou en haut (celui devant lequel se trouve Kroa)». INFERRED cell."
+    },
+    {
+      "map": 131859972,
+      "cell": 254,
+      "toMap": 131860996,
+      "toCell": 352,
+      "why": "The suns of the second room's left-hand arch (elements 505631-505633, graphic 3507) into the third room: the 2.73 graph's passage, with its landing moved from 280, off the third room's floor, to 352, the nearest floor cell at its left-hand gate."
+    },
+    {
+      "map": 131859972,
+      "cell": 240,
+      "toMap": 131860996,
+      "toCell": 352,
+      "why": "The same arch's other walkable sun (505631) as the 254 one above."
+    },
+    {"map": 179307521, "cell": 235, "toMap": 180094978, "toCell": 345, "why": "«Empruntez le passage secret à droite de la cascade» (1911, 13104) (Dofus pour les noobs, «Le bonheur est dans le spray»): the secret passage by the waterfall of [-65,29] to Lady Urikoíris's room; the client has no element for it, so it is a floor passage. The cells are INFERRED, and the guide's condition (the achievement «La chasse aux chasseurs» done) is not a criterion the engine knows, so the passage is open."},
+  {
+   "map": 184287494,
+   "cell": 338,
+   "toMap": 184287492,
+   "toCell": 134,
+   "why": "Temple of the Magmatic Steps, top floor: the way down to the middle floor (Dofus pour les noobs («La guerre des Marches»): «montez les marches» up, so back down). No element for it in the client; the cell is INFERRED (the lower left of the floor, beside where the stairs arrive)."
+  },
+    { "map": 187695104, "cell": 310, "toMap": 187695106, "toCell": 326,
+      "why": "Cave top floor of [-10,-30]: the way back down to the first floor (no element in the client; the cell is INFERRED, beside the arrival)." },
+    { "map": 187957518, "cell": 188, "toMap": 187957516, "toCell": 297,
+      "why": "Solar tower, the god's room: the way back down to the room of the livid heart (no element for it in the client; the cell is INFERRED), so the dungeon's exit stays reachable from the first room above the boss." },
+  {"map": 209453064, "cell": 484, "toMap": 207095297, "toCell": 398, "why": "Way out of the Peki's cave back to the skull mouth (no element in the client's map data; the cell, at the cave's lower edge beside the arrival, is INFERRED). Cima Maldita (2180 16915-16916). Dofus pour les noobs («Requiem pour un Yokai»): the skull cave of [39,-46]. The client's objective names map 209453064 (Cursed Summit [39,-46], indoor, subarea 955): that is the cave; 209458186 is the 'Dream of the Dead' [37,-47] of 16919-16921."},
+  {
+   "map": 203689218,
+   "cell": 57,
+   "toMap": 203688196,
+   "toCell": 251,
+   "why": "Sanctuary of Last Hope, library: the way back to Martalo's room (Dofus pour les noobs («Rêves translucides»): «retournez à gauche et parlez de nouveau à Martalo»). Measured in the movement capture of the Sanctuary of Last Hope: the walk ends on cell 57 and the server loads 203688196 with no jqk, the character on 251 (where its next walk starts)."
+  },
+    {
+      "map": 144965632,
+      "cell": 170,
+      "toMap": 145228291,
+      "toCell": 343,
+      "criterion": "Qa=1585",
+      "why": "Chemins d'hier [3,6]: the foot of the waterfall (cells 142-170 of the drawing) hides the secret passage to Henual's cave (Dofus pour les noobs, De fil en aiguille: take the secret passage behind the waterfall). The waterfall has no interactive element in the client map. INFERRED: the cell (the one right under the fall) and the landing cell 343, Henual's cell. Only while quest 1585 is under way."
+    },
+    {
+      "map": 145228291,
+      "cell": 478,
+      "toMap": 144965632,
+      "toCell": 184,
+      "why": "Cave of the past [3,6]: the open lower-left edge of the cave leads back out to Chemins d'hier [3,6], below the waterfall. INFERRED cells (no neighbour links in the client data)."
+    },
+    {
+      "map": 145229315,
+      "cell": 478,
+      "toMap": 144965632,
+      "toCell": 184,
+      "why": "Closed-tear twin of the cave of the past [3,6]: same way back out as 145228291. INFERRED cells."
+    },
+    {
+      "map": 192675846,
+      "cell": 410,
+      "toMap": 191105028,
+      "toCell": 177,
+      "why": "Astrub [5,-17], the room door 537304 opens on (it lands on 397): its way back to the street. The 2.73 graph's way out, 414, leads to the street's cell 201 -- the door of Fifi de Lificha's room in Dofus 3 -- and a player going out stopped on 410, under 397 at the left, again and again; the room's other door only leads to Piuta Rosa's room and back. INFERRED cell; landing on 177, under door 537304's cell 163, as Fifi's room lands on 215 under its door's 201."
+    },
+  {
+   "map": 203688196,
+   "cell": 419,
+   "toMap": 203689218,
+   "toCell": 70,
+   "why": "Sanctuary of Last Hope, Martalo's room: the right border (cell 419) leads to the library (Dofus pour les noobs («Rêves translucides»): «Allez sur la droite»). Measured in the movement capture: the walk ends on 419 and the library loads with the next walk starting on 70. In the live client a walk onto 419 sends no border request (no jqk), so the border is also a floor passage."
+  },
+    {
+      "map": 168165888,
+      "cell": 483,
+      "toMap": 168165888,
+      "toCell": 261,
+      "why": "«Et l'emmental ?» (676,Dofus pour les noobs (Et l'emmental ?)): «Cellule de sortie»: the lower ledge's exit cell leads back up to the red cell 261. INFERRED: the cell (two to the right of the X cell 481 in the guide's screenshot) and the landing."
+    },
+    {"map": 173279233, "cell": 191, "toMap": 173934080, "toCell": 260, "criterion": "Qa=1818&Qo>12004&Qo<12008", "why": "Quest 1818: native 3.6.10.11 quest/NPC/item/monster/map catalogue and https://www.dofuspourlesnoobs.com/terres-mortes.html. Dialogue edges and conditional companion cells reconstructed; native replay required. Esteban fight advances on either outcome. Native reward5599 is five Cactana scrolls. No played counter is changed. Guide107_orig.png shows a floor entrance behind grass, not an interactive. Cell191 inferred from reverse native509526; landing260 is a native walkable cell near that stair. Native replay must confirm the visible entrance."}
+  ]
+}

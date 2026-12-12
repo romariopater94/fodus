@@ -1,0 +1,253 @@
+using System;
+using System.Linq;
+using System.Threading.Tasks;
+using Jondo.Unity.Protocol.Game;
+using Jondo.Unity.Protocol.Game.Wire;
+using Jondo.Unity.Server;
+using Jondo.Unity.Server.Handlers;
+using Jondo.Unity.Server.Managers;
+using Jondo.Unity.Server.Network;
+using Microsoft.Data.Sqlite;
+using Xunit;
+
+namespace Jondo.Unity.Tests.Economy
+{
+    [Collection("MapManager")]
+    public class GatheringTests
+    {
+        private const long Character = 8_810_100_090, Map = 30670857;
+        private const int Element = 495388, ResourceItem = 312; // iron
+
+        private static Resources.Resource LoadResource()
+        {
+            Interactives.Initialize();
+            Resources.Initialize();
+            InteractiveRegistry.Initialize();
+            Assert.True(Resources.TryGet(Map, Element, out var r));
+            Assert.Equal(ResourceItem, r.ItemId);
+            return r;
+        }
+
+        private static Task Click(ClientPipe pipe) => pipe.DispatchAsync(new InteractiveUseRequest(Interactives.SkillInstanceOf(Element), Element, null),
+            new GameEntryService(pipe.Session, new GameEntryBackend()));
+
+        private static void SetXp(ClientPipe pipe, int job, long xp) =>
+            pipe.Session.State.Jobs[job] = new() { JobId = job, Experience = xp };
+
+        private static async Task State(ClientPipe pipe, Resources.Resource r, ResourceState state)
+        {
+            Assert.Equal(new StatedElement(Element, r.Cell, (int)state, false), (await pipe.NextEvent<StatedElementUpdatedEvent>()).StatedElement);
+            var declaration = (await pipe.NextEvent<InteractiveElementUpdatedEvent>()).InteractiveElement!;
+            Assert.Equal(Element, declaration.ElementId);
+            Assert.Empty(declaration.EnabledSkills);
+            Assert.Equal(new InteractiveElementSkill(r.SkillId, Interactives.SkillInstanceOf(Element), null), Assert.Single(declaration.DisabledSkills));
+        }
+
+        private static async Task Started(ClientPipe pipe, Resources.Resource r)
+        {
+            await State(pipe, r, ResourceState.Busy);
+            Assert.Equal(new InteractiveUsedEvent(false, Element, Resources.GatherTenths, r.SkillId, pipe.Session.CharacterId),
+                await pipe.NextEvent<InteractiveUsedEvent>());
+        }
+
+        [Theory]
+        [InlineData(0, -1)]
+        [InlineData(7, 7)]
+        [InlineData(7, 2)]
+        [InlineData(7, -1)]
+        public async Task Harvested_resources_survive_a_workshop_inventory_refresh(int stored, int cached)
+        {
+            var resource = LoadResource();
+            Forget();
+            await using var pipe = await ClientPipe.OpenAsync(8_810_000_091, Character, Map, "Gatherer");
+            SetXp(pipe, resource.JobId, Server.Managers.JobExperience.Floor(10)); // enough room for the daily XP bonus
+            using var context = SessionContext.Push(pipe.Session);
+            try
+            {
+                // An unrelated equipped item must survive the refresh, including its effects.
+                var worn = DatabaseManager.AddItemToInventory(Character, 2478, 1);
+                worn.Position = 0;
+                worn.RawEffects = "[[118,5,0,0]]";
+                DatabaseManager.SaveInventoryItem(Character, worn);
+                Equipment.Add(worn.Uid, worn.ItemId, 1, 0, worn.RawEffects);
+
+                long resourceUid = 0;
+                if (stored > 0)
+                {
+                    var existing = DatabaseManager.AddItemToInventory(Character, ResourceItem, stored);
+                    resourceUid = existing.Uid;
+                    if (cached >= 0)
+                        Equipment.Add(existing.Uid, ResourceItem, cached, Equipment.Bag, null);
+                }
+                pipe.Session.State.SetInventory(DatabaseManager.LoadInventory(Character));
+
+                await Click(pipe);
+                await Started(pipe, resource);
+                Assert.Equal(InteractiveUseMessages.Ended(Element), await pipe.NextEvent<InteractiveUseEndedEvent>());
+                var delta = stored == 0 ? (await pipe.NextEvent<ObjectAddedEvent>()).Object.Item.Quantity
+                                       : (await pipe.NextEvent<ObjectQuantityEvent>()).Object.Quantity - stored;
+                Assert.True(delta > 0);
+                await pipe.NextEvent<InventoryWeightEvent>();
+                Assert.Equal(new ObtainedItemEvent(ResourceItem, delta), await pipe.NextEvent<ObtainedItemEvent>());
+                var xp = Assert.Single((await pipe.NextEvent<JobExperiencesUpdateEvent>()).Experiences);
+                Assert.Equal(resource.JobId, xp.JobId);
+                await State(pipe, resource, ResourceState.Depleted);
+
+                var saved = Assert.Single(DatabaseManager.LoadInventory(Character), i => i.ItemId == ResourceItem);
+                Assert.Equal(stored + delta, saved.Quantity);
+                if (stored > 0) Assert.Equal(resourceUid, saved.Uid);
+                Assert.Equal(saved.Quantity, Equipment.ByUid(saved.Uid)!.Quantity);
+                Assert.Equal(saved.Quantity, pipe.Session.State.GetInventoryItem(saved.Uid)!.Quantity);
+
+                await WorkshopHandler.InventoryAsync(pipe.Session);
+                var frame = new GameCodec().Decode(await Jondo.Protocol.NetworkMessage.ReadFrameAsync(pipe.FromServer)
+                    .WaitAsync(TimeSpan.FromSeconds(10)));
+                var inventory = Assert.IsType<InventoryContentEvent>(frame.Content);
+                var resourceItem = Assert.Single(inventory.Objects, item => item.Item.Gid == ResourceItem);
+                Assert.Equal(saved.Quantity, resourceItem.Item.Quantity);
+                Assert.Equal(saved.Uid, resourceItem.Item.Uid);
+                Assert.Equal(Equipment.Bag, resourceItem.Position);
+                Assert.Equal(2, inventory.Objects.Count);
+                var equipped = Assert.Single(inventory.Objects, item => item.Position == 0);
+                Assert.Equal(worn.Uid, equipped.Item.Uid);
+                Assert.Equal(new ObjectEffect(118, new ObjectEffectCaseValueInt(5)), Assert.Single(equipped.Item.Effects));
+                Assert.Null(frame.Uid);
+                Assert.Equal(0, Equipment.ByUid(worn.Uid)!.Position);
+                Assert.Equal(5, Assert.Single(Equipment.ByUid(worn.Uid)!.Effects).Value);
+#if !JONDO_MODERN_PROTOCOL
+                await pipe.NextEvent<TagStoragesRefreshEvent>();
+#endif
+
+                // Updating this character's views must not populate another session's bag.
+                using (SessionContext.Push(GameSession.SinSocket())) Assert.Empty(Equipment.All);
+            }
+            finally
+            {
+                Forget();
+            }
+        }
+
+        [Fact]
+        public async Task Leaving_and_returning_releases_the_node_without_awarding_or_cancelling_its_next_owner()
+        {
+            var r = LoadResource();
+            const long other = Character + 1;
+            Forget();
+            Forget(other);
+            await using var a = await ClientPipe.OpenAsync(Character, Character, Map);
+            await using var b = await ClientPipe.OpenAsync(other, other, Map);
+            SetXp(a, r.JobId, Server.Managers.JobExperience.Floor(10));
+            SetXp(b, r.JobId, Server.Managers.JobExperience.Floor(10));
+            try
+            {
+                await Click(a);
+                await Started(a, r);
+                await State(b, r, ResourceState.Busy); // b stands on the map: it sees a at it
+                await Click(b); // already held; no gesture or credit
+                Assert.Null(b.Session.State.Harvest);
+                a.Session.State.MapId++;
+                a.Session.State.MapId = Map;
+                Assert.Equal(ResourceState.Full, Resources.StateOf(Map, Element));
+                await Click(b);
+                await Started(b, r);
+                await State(a, r, ResourceState.Busy); // and a, back on the map, sees b at it
+                await Click(a); // old timer is still outstanding
+                await b.NextEvent<InteractiveUseEndedEvent>();
+                var item = (await b.NextEvent<ObjectAddedEvent>()).Object.Item;
+                await b.NextEvent<InventoryWeightEvent>();
+                Assert.Equal(new ObtainedItemEvent(ResourceItem, item.Quantity), await b.NextEvent<ObtainedItemEvent>());
+                var xp = Assert.Single((await b.NextEvent<JobExperiencesUpdateEvent>()).Experiences);
+                await State(b, r, ResourceState.Depleted);
+                await State(a, r, ResourceState.Depleted); // taken for a too
+                await Click(a); // still depleted
+                await a.Quiet();
+                Assert.Empty(DatabaseManager.LoadInventory(Character));
+                Assert.Empty(DatabaseManager.LoadJobExperience(Character));
+                Assert.Equal(item.Quantity, Assert.Single(DatabaseManager.LoadInventory(other)).Quantity);
+                Assert.Equal(xp.JobXp, DatabaseManager.LoadJobExperience(other)[r.JobId]);
+            }
+            finally { Forget(); Forget(other); }
+        }
+
+        [Fact]
+        public async Task Harvest_crossing_a_level_threshold_uses_only_a_supported_settlement()
+        {
+            var r = LoadResource();
+            Forget();
+            await using var pipe = await ClientPipe.OpenAsync(Character, Character, Map);
+            SetXp(pipe, r.JobId, 19);
+            try
+            {
+                await Click(pipe);
+                await Started(pipe, r);
+                await pipe.NextEvent<InteractiveUseEndedEvent>();
+                await pipe.NextEvent<ObjectAddedEvent>();
+                await pipe.NextEvent<InventoryWeightEvent>();
+                await pipe.NextEvent<ObtainedItemEvent>();
+                var up = await pipe.NextEvent<JobLevelUpEvent>();
+                Assert.Equal(r.JobId, up.Job!.JobId);
+                var xp = Assert.Single((await pipe.NextEvent<JobExperiencesUpdateEvent>()).Experiences);
+                Assert.True(xp.JobLevel >= 2);
+                Assert.Equal(xp.JobLevel, up.NewLevel);
+                Assert.Equal(xp.JobXp, DatabaseManager.LoadJobExperience(Character)[r.JobId]);
+                await State(pipe, r, ResourceState.Depleted);
+            }
+            finally { Forget(); }
+        }
+
+        [Fact]
+        public async Task Tutorial_wheat_validates_the_harvest_objective_and_leaves_the_step_open()
+        {
+            const long map = 241440769, id = Character + 5;
+            const int element = 541424, quest = 1629, objective = 9657;
+            LoadResource();
+            Server.Managers.Quests.Load();
+            Forget(id);
+            await using var pipe = await ClientPipe.OpenAsync(id, id, map);
+            using var scope = SessionContext.Push(pipe.Session);
+            Server.Managers.Quests.LoadFrom(id);
+            var step = Server.Managers.Quests.Book!.Objective(objective)!.StepId;
+            var run = Server.Managers.Quests.Log!.Restore(quest, step, null, false);
+            Assert.True(Resources.TryGet(map, element, out var wheat));
+            SetXp(pipe, wheat.JobId, Server.Managers.JobExperience.Floor(10));
+            try
+            {
+                await pipe.DispatchAsync(new InteractiveUseRequest(Interactives.SkillInstanceOf(element), element, null), new(pipe.Session, new GameEntryBackend()));
+                await pipe.NextEvent<StagingEvent>(); // tutorial camera on the wheat
+                await pipe.NextEvent<StatedElementUpdatedEvent>();
+                await pipe.NextEvent<InteractiveElementUpdatedEvent>();
+                await pipe.NextEvent<InteractiveUsedEvent>();
+                await pipe.NextEvent<InteractiveUseEndedEvent>();
+                await pipe.NextEvent<ObjectAddedEvent>();
+                await pipe.NextEvent<InventoryWeightEvent>();
+                await pipe.NextEvent<ObtainedItemEvent>();
+                await pipe.NextEvent<JobExperiencesUpdateEvent>();
+                await pipe.NextEvent<StatedElementUpdatedEvent>();
+                await pipe.NextEvent<InteractiveElementUpdatedEvent>();
+                await pipe.NextEvent<TextInformationEvent>();
+                Assert.Equal(new QuestObjectiveValidatedEvent(quest, objective), await pipe.NextEvent<QuestObjectiveValidatedEvent>());
+                Assert.Contains(objective, run.Done);
+                Assert.Equal(step, run.StepId);
+            }
+            finally
+            {
+                using var turn = await pipe.Session.EnterTurnAsync();
+                pipe.Session.State.CancelHarvest();
+                Forget(id);
+            }
+        }
+
+        private static void Forget(long character = Character)
+        {
+            using var connection = new SqliteConnection(DatabaseManager.WorldConnectionString);
+            connection.Open();
+            using var command = connection.CreateCommand();
+            command.CommandText = "DELETE FROM CharacterItems WHERE CharacterId = $id; " +
+                                  "DELETE FROM CharacterJobs WHERE CharacterId = $id; " +
+                                  "DELETE FROM CharacterQuests WHERE CharacterId = $id; " +
+                                  "DELETE FROM CharacterElements WHERE CharacterId = $id;";
+            command.Parameters.AddWithValue("$id", character);
+            command.ExecuteNonQuery();
+        }
+    }
+}

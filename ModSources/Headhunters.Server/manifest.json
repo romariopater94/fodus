@@ -1,0 +1,60 @@
+{
+  "id": "headhunters",
+  "version": "1.0.0",
+  "serverApiVersion": 2,
+  "serverAssembly": "Headhunters.Server.dll",
+  "clientAsset": "Headhunters.dll",
+  "settings": {
+    "name": "Headhunters",
+    "title": {
+      "es": "Cazacabezas",
+      "en": "Headhunters",
+      "fr": "Chasseurs de têtes"
+    },
+    "fields": [
+      {
+        "key": "Enabled",
+        "default": false,
+        "legacyKey": "HeadHunters",
+        "label": {
+          "es": "Órdenes de caza",
+          "en": "Hunt orders",
+          "fr": "Ordres de traque"
+        },
+        "hint": {
+          "es": "Órdenes de caza contra la otra ciudad (F7).",
+          "en": "Hunt orders on the other city (F7).",
+          "fr": "Des ordres de traque contre l’autre cité (F7)."
+        }
+      },
+      {
+        "key": "HuntWindowMinutes",
+        "default": 15,
+        "legacyKey": "HeadHuntWindowMinutes",
+        "minimum": 1,
+        "maximum": 120,
+        "step": 5,
+        "unit": "min",
+        "label": {
+          "es": "Minutos de una caza",
+          "en": "Minutes of a hunt",
+          "fr": "Minutes d’une traque"
+        }
+      },
+      {
+        "key": "RestMinutes",
+        "default": 30,
+        "legacyKey": "HeadHuntRestMinutes",
+        "minimum": 0,
+        "maximum": 600,
+        "step": 5,
+        "unit": "min",
+        "label": {
+          "es": "Minutos de descanso entre cazas",
+          "en": "Minutes of respite between hunts",
+          "fr": "Minutes de répit entre traques"
+        }
+      }
+    ]
+  }
+}

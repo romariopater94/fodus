@@ -1,0 +1,45 @@
+{
+  "_comment": [
+    "The monsters a yearly event brings out in the wild, read by Managers/EventGuests.cs.",
+    "",
+    "While its event runs (SeasonalEvents.IsOn, which the server's Events page can hold open or",
+    "shut) and the Events page leaves the event monsters on, each group on a map being loaded is",
+    "judged once: with the page's chance it takes one guest. When the event closes, the group",
+    "gets its own member back. Dungeon rooms, groups in a fight and composed groups are left alone.",
+    "The world's own groups name these monsters too (the subareas' lists do): while their event is",
+    "shut, or the event monsters are off, each gives way to a member of its group (or its ordinary",
+    "self, or a monster of the map's zone) and comes back when the event opens.",
+    "",
+    "  replace: monster -> event monster. A group holding one of these has that member replaced:",
+    "           a Gobball by an Al Howin Gobball.",
+    "  area:    and joins: one member of any group in that area becomes one of these.",
+    "",
+    "The guest takes the grade whose level is nearest the member it replaces."
+  ],
+  "events": [
+    {
+      "event": 967,
+      "replace": {
+        "36": 793, "101": 793, "3332": 793, "3330": 793, "134": 793, "149": 793,
+        "971": 793, "972": 793, "973": 793,
+        "98": 794, "111": 794, "796": 794, "3333": 794
+      },
+      "why": "Al Howin: the Gobballs and Gobblies wear pumpkin masks (Al Howin Gobball, 793) and so do the Tofus (Al Howin Tofu, 794), the event's own monsters in the client's data."
+    },
+    {
+      "event": 982,
+      "replace": {
+        "36": 1232, "101": 1232, "3332": 1232, "3330": 1232, "134": 1232, "149": 1232,
+        "971": 1232, "972": 1232, "973": 1232
+      },
+      "why": "Sain Ballotin: the Chocrosis Gobball (1232) is the event's Gobball, on the same subarea lists as the Al Howin one (5 and 30) and in the world's own groups, so without this row it roamed all year."
+    },
+    {
+      "event": 90001,
+      "area": 48,
+      "joins": [2819, 3117, 3118, 3119],
+      "why": "Kwismas: the Kwismas Minotoball (2819) and the Kwismas Dragoturkeys (3117, 3118, 3119) roam Frigost (area 48) among its own monsters while the server's Kwismas event runs."
+    },
+    {"event": 945, "area": 12, "joins": [5731, 5732, 5733, 5734, 5735, 5736, 5737, 5738, 5739, 5740, 5741, 5742, 5743, 5744, 5745, 5746, 5747, 5748], "why": "Pazcuak: the Pazcuak eggs (5731-5748, the client's own monsters of the event) wander among the groups of area 12 while the server's Pazcuak event runs (Dofus pour les noobs 'Fleaster Egg Hunt': the eggs appear in the monster groups of almost every zone). INFERRED area: one zone stands for them."}
+  ]
+}

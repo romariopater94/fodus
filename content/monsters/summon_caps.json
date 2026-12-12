@@ -1,0 +1,28 @@
+{
+  "_comment": [
+    "How many summons a monster controls at once (Managers.MonsterSummonCaps). A monster has no summon",
+    "capacity in the client's data, so without a row here it summons as often as its spells let it.",
+    "Each row is a guide's word, quoted in its why.",
+    "",
+    "  monster   the monster template",
+    "  cap       the summon capacity it has, counted as a player's: each summon takes its summonCost"
+  ],
+  "caps": [
+    {
+      "monster": 289, "cap": 1,
+      "why": "Master Cuerbok's Invocación de Cuerbok (629, once a turn): «Invoque un Corbac. Il ne peut y avoir qu'un seul Corbac invoqué sur le terrain [...] Si ce Corbac est éliminé, il peut en réinvoquer un directement au tour suivant» (Dofus pour les noobs, «Bibliothèque du Maître Corbac»). The crow (281) costs 1."
+    },
+    {
+      "monster": 1159, "cap": 6,
+      "why": "The Grand Ugah's Héchame un Amanita (1265, once a turn from his second): «Invoque aléatoirement un des monstres de la zone. Il peut y avoir jusqu'à 6 invocations» (Dofus pour les noobs, «Temple du Grand Ougah»). His six summonable monsters (1153-1158) cost 1 each."
+    },
+    {
+      "monster": 97, "cap": 2,
+      "why": "The Wo Wabbit summons a Tiwabbit Kiafin (331), a Tiwabbit (328, from his second turn) and a Black Tiwabbit (329, from his third), «limité à 2 invocations maximum» (Dofus pour les noobs, «Château du Wa Wabbit»). The three (72, 96, 68) cost 1 each."
+    },
+    {
+      "monster": 5270, "cap": 1,
+      "why": "The Bear-Man of Woodcutters in Distress (2000): «Instinct meurtrier : Invoque un Ours Meurtrier» (Dofus pour les noobs, «Bucherons en detresse»), a single bear. Uncapped it summoned one every other turn, the swarm killed Artand before his 4-turn strip could be cast again, and the Bear-Man stayed invulnerable."
+    }
+  ]
+}

@@ -1,0 +1,1266 @@
+{
+  "_comment": [
+    "Mini-dungeons the catalogue (datos/dungeons.json) does not have: the ones a quest NPC takes you",
+    "into. Same fields; the rooms are kept in the order written and the last one is the boss room",
+    "(DungeonManager.Dungeon.Authored). Ids above the catalogue's (it ends at 205).",
+    "",
+    "Or a catalogue dungeon Ankama remade after the catalogue's rooms were written, under the",
+    "catalogue's own id, which this entry replaces whole. «door»: 1 keeps a guardian at the entrance",
+    "who takes the key or the keyring (DungeonHandler), where a mini-dungeon's NPC lets you in by his",
+    "own tree. «quarry»: room -> the monsters its fight brings besides the boss, as the quests'",
+    "objectives put theirs (DungeonManager.Dungeon.WrittenQuarry). «roster»: room -> who its group is",
+    "made of, in the place of its subarea's monsters (DungeonManager.Dungeon.WrittenRoster).",
+    "«empty»: the rooms only walked through, with nobody in them; the door at their far side leads",
+    "on (DungeonManager.Dungeon.EmptyRooms). «alone»: room -> the monsters fought there, all of them",
+    "and nobody else (DungeonManager.Dungeon.AloneRooms). «lingering»: the rooms not to stay in, the",
+    "curse that warns whoever comes in and the curses earned by the seconds spent there (LingeringRooms)."
+  ],
+  "60": {
+    "name": "Cavernas de Tejossus",
+    "minLevel": 180,
+    "optimalLevel": 190,
+    "difficulty": 1,
+    "entrance": 54164293,
+    "exit": 54164807,
+    "rooms": [61865984, 61998084, 61998082, 61998338, 61998340, 61867008, 61868032, 61868034, 61868036],
+    "empty": [61865984, 61867008, 61868032, 61868034],
+    "hub": {
+      "room": 61865984,
+      "rooms": { "61998084": 338, "61998082": 297, "61998338": 216, "61998340": 176 },
+      "then": 61867008
+    },
+    "bosses": [2986, 2992],
+    "keyring": 1,
+    "required": [[11180, 1]],
+    "achievements": [30, 543, 6228, 759],
+    "autoGroup": 1,
+    "door": 1,
+    "roster": {
+      "61998084": [2966, 2884, 2885, 2886],
+      "61998082": [2884],
+      "61998338": [2883],
+      "61998340": [2965]
+    },
+    "why": "Kolosso's Caverns as the game has them. Dofus pour les noobs, «Cavernes du Kolosso»: «vous pouvez effectuer les 4 première salle dans l'ordre que vous voulez, il vous faut réunir les 4 reliques», then «parlez au Professeur Xa pour entrer et traversez les 3 salles vides». The first room is the lobby: its four doors (content/interactives/teleports.json) lead to the Icy, Venomous, Bestial and Pyrotechnic rooms, whose floor passages lead back to it, and a win in each lands next to its door. The Blérices' room has the Blérice, Blérom, Wolvero and Croleur; the other three are mostly Bléroms, Blérauves and Fleuros. The win in the last of the four takes the place of the relics and Professor Xa, who has no spawn in the client: it leads into the Second Room, and the Second, Third and Fourth are walked through by their floor passages to the Kolosso in the Fifth. The catalogue walked First -> Second -> Third -> Fourth -> Fifth with a fight in each and never the four element rooms."
+  },
+  "3": {
+    "name": "Biblioteca del Maestro Cuerbok",
+    "minLevel": 100,
+    "optimalLevel": 110,
+    "difficulty": 3,
+    "entrance": 159121408,
+    "exit": 158334976,
+    "rooms": [
+      159121666,
+      159125512
+    ],
+    "bosses": [
+      289
+    ],
+    "keyring": 1,
+    "required": [
+      [
+        7926,
+        1
+      ]
+    ],
+    "autoGroup": 1,
+    "door": 1,
+    "quarry": {
+      "159121666": [
+        4572
+      ]
+    },
+    "roster": {
+      "159121666": [
+        4578,
+        4579,
+        4580
+      ],
+      "159125512": [
+        823,
+        824,
+        825
+      ]
+    },
+    "why": "Lord Crow's library as Ankama remade it on 21 January 2025 (Dofus pour les noobs, «Bibliothèque du Maître Corbac»): one walks its sixteen rooms freely (content/interactives/teleports.json), beats its three unique monsters for their feathers (content/fights/win_alterations.json), and Virgil, in the First Room [-15,-61], «Montrer les plumes, et utiliser le trousseau de clefs», lets the holder of the three in with the key or the keyring: «une salle avec le Capsaalocke et la salle du Maître Corbac». The catalogue's three rooms are kept: the throne room (159125512) is the boss's, where «Voler dans les plumes» (1775) has him beaten (11394), and its antechamber (159124488) is where Natacha waits after it (11395), the room after the boss (content/world/dungeon_exits.json). INFERRED: Capsálocke's room is the remaining one, the Library Annexe (159121666), since no objective names his map (11392). Who each of the two rooms is made of: «chaque monstre a un nom différent s'il accompagne le Capsaloocke ou le Maître Corbac [...] Les monstres qui accompagnent le Maître Corbac sont les mêmes que ceux que vous devez trouver dans la Bibliothèque»; the client's subarea 211 lists both sets together, Capsálocke's being the Bebesangres, the Jefe cuerbok and the Cuerbok adiestrado (4578-4580, of subarea 211 alone) and the Master's the library's three unique monsters (823-825)."
+  },
+  "6": {
+    "name": "Antro del Dragocerdo",
+    "minLevel": 90,
+    "optimalLevel": 100,
+    "difficulty": 2,
+    "entrance": 72221696,
+    "exit": 72221696,
+    "rooms": [
+      72351744,
+      72352768,
+      72353792,
+      72354816,
+      72355840,
+      72356864,
+      72357888,
+      72358146,
+      72358912,
+      72359170,
+      72359936,
+      72360960,
+      72361984
+    ],
+    "empty": [72351744, 72352768, 72354816, 72356864, 72358146, 72359170, 72360960],
+    "bosses": [
+      113
+    ],
+    "keyring": 1,
+    "required": [
+      [
+        7511,
+        1
+      ],
+      [
+        8320,
+        1
+      ]
+    ],
+    "autoGroup": 0,
+    "door": 1,
+    "roster": {
+      "72353792": [603, 3304],
+      "72355840": [603, 3304, 601],
+      "72357888": [603, 3304, 601],
+      "72358912": [603, 3304, 601, 600],
+      "72361984": [603, 3304, 601, 600]
+    },
+    "alone": {
+      "72359936": [3137]
+    },
+    "lingering": {
+      "rooms": [72351744, 72352768],
+      "warning": 13284,
+      "steps": [
+        { "seconds": 60, "item": 13282 },
+        { "seconds": 120, "item": 13283 }
+      ]
+    },
+    "why": "The den's thirteen rooms in the order their names give (First to Thirteenth Room), its fights in every other one: Dofus pour les noobs, «Antre du Dragon Cochon»: the first two are crossed quickly, «sinon vous obtiendrez une malédiction assez gênante : Gaz Méphitique»; the third brings Cerdos de Farle and Cerdos serranos (603, 3304), the fifth adds the Don dórgano (601), the seventh is the same, the ninth adds the Don dessangre (600); the fourth, sixth, eighth, tenth and twelfth are empty («Rien de spécial dans cette salle continuez jusque la prochaine»); the eleventh is the mini-boss, the Marranórgola (3137) alone -- its side of the map has one starting cell --, and the thirteenth the Dragocerdo. The catalogue put a group in every room, the Marranórgola in the first. The doors of the empty rooms are the 2.73 graph's floor passages, and content/interactives/floor_passages.json for the second and fourth. INFERRED: the boss's companions, the rooms' grades. The first two rooms are not to be lingered in: whoever comes in carries «Efluvios nauseabundos» (13284, «Si respiras mucho tiempo los gases de esta sala, sufrirás las consecuencias»), which goes when he reaches the third; still in them, it turns into «Gas mefistofélico» (13282) and then «Gas mefistofélico potente» (13283), four fights each -- INFERRED times, 60 and 120 seconds. The porco of the entrance (784) keeps the door."
+  },
+  "18": {
+    "name": "Picos Rocosos de los Crujidores",
+    "minLevel": 60,
+    "optimalLevel": 70,
+    "difficulty": 3,
+    "entrance": 185861634,
+    "exit": 185861634,
+    "rooms": [106954752, 106955776, 106956800, 106957824, 106958848, 106959872, 106959874, 106957826, 106957828, 106960896],
+    "empty": [106959872, 106957826, 106957828],
+    "hub": {
+      "room": 106959872,
+      "rooms": { "106959874": 372 },
+      "then": 106959872,
+      "thenCell": 372
+    },
+    "bosses": [669],
+    "keyring": 1,
+    "required": [[7927, 1]],
+    "achievements": [41, 506, 690, 6168, 691],
+    "lobby": 1,
+    "autoGroup": 1,
+    "door": 1,
+    "why": "Crackler's Rocky Peaks in the order Dofus pour les noobs walks it («Pitons Rocheux des Craqueleurs»): fights in Salle 1 to 5 (First to Fifth Room), then «traverser un pont invisible» of three lines, walked on the middle one cell by cell or «vous tomberez»; whoever falls finds a monster below and fighting it «remonter» him to try the bridge again; then the boss. The Sixth Room (106959872, the guide's picture of the bridge is titled «Sixième salle») is that bridge, with nobody in it: its stairs on the far plateau (element 480373, cell 251) climb to the Seventh Room, the boss's (669). The bridge's outer lines drop to the Plateau below (106959874: the 2.73 graph's floor passage on cell 359, and content/interactives/floor_passages.json for the others), whose win brings the party back up to the bridge's foot, cell 372 under the middle line («hub»: the Sixth Room is its lobby and its «then»). 106957826 and 106957828 are the walkway under the Fourth Room's wooden bridge: the 2.73 graph's floor passage on its cell 179 leads down, 106957826's ladder (480371) back up; the guide's route never crosses them, and they are kept empty so that the base's generated groups, some with the boss in them, do not stand there. The catalogue chained a fight in the Sixth Room straight to the boss and put the Plateau and the walkway after him. INFERRED: who stands on the Plateau (the guide names no monster: it keeps a group of the dungeon's own), the landing cells, and which bridge cells drop (the two outer lines; the guide only says the middle one holds)."
+  },
+  "13": {
+    "name": "Mazmorra de los Bworks",
+    "minLevel": 40,
+    "optimalLevel": 50,
+    "difficulty": 2,
+    "entrance": 104862211,
+    "exit": 104862211,
+    "rooms": [104595969, 104596993, 104598017, 104599041, 104599043, 104595971, 104596995],
+    "empty": [104599041],
+    "hub": {
+      "room": 104599041,
+      "rooms": { "104599043": 312 },
+      "then": 104599041,
+      "thenCell": 312
+    },
+    "alone": { "104599043": [791] },
+    "roster": {
+      "104595969": [53, 74, 876],
+      "104596993": [53, 74, 876],
+      "104598017": [53, 74, 876],
+      "104595971": [53, 74, 876],
+      "104596995": [53, 74, 876]
+    },
+    "bosses": [792],
+    "keyring": 1,
+    "required": [[8135, 1]],
+    "achievements": [38, 668, 495, 6158, 669, 6015],
+    "lobby": 1,
+    "autoGroup": 1,
+    "door": 1,
+    "why": "The Bwork Dungeon as Dofus pour les noobs walks it («Donjon des Bworks»): «Après la salle 3», a transition room, «la salle du cachot», with a pit in its floor; «en cliquant sur la porte» one goes on to the next room, and whoever falls into the pit climbs back by «l'échelle pour remonter». The maps name them: 104599041 is «Donjon des Bworks - Cachot» (Solitary Confinement), the transition room, empty; its round door (element 477758, cell 302, content/interactives/teleports.json) leads to the Fourth Room. The grille in its middle drops to 104599043, «Cachot de Kreuvète» (Swimp Confinement), by the 2.73 graph's floor passage on cell 372; its ladder (477755) climbs back to the Cachot. The guide puts a Tamed Trool (791) and Kreuvète the Bwork (2680, levels 200 to 220) in the pit, says «il n'est pas nécessaire de les combattre», and Kreuvète only while the Bwork invasion of the Crackler Mountains is on, which this server never runs (WorldEvents): the pit holds the Trool alone, and a win there lands back at the Cachot like the ladder («hub»). The rooms' monsters are the Bwork, Bwork Mage and Bwork Archer with the Bworkette in the Fifth Room (JeuxOnline's dungeon sheet; the Unity guides count three monsters and the boss): the subarea also lists the Trool and Kreuvète, who stood in every room. The catalogue walked the five rooms straight and put both cells after the boss, where nothing led. INFERRED: the landing cells (312 in the Cachot, where a win in the Third Room lands; 326 in the Fourth Room), and that the pit's Trool fights alone."
+  },
+  "48": {
+    "name": "Mazmorra de los Tofus",
+    "minLevel": 30,
+    "optimalLevel": 40,
+    "difficulty": 2,
+    "entrance": 96338944,
+    "exit": 88082705,
+    "rooms": [96338946, 96206850, 96206852, 96206848, 96207874, 96208898, 96209922],
+    "empty": [96206850, 96206852],
+    "bosses": [800],
+    "keyring": 1,
+    "required": [[7918, 1]],
+    "achievements": [50, 662, 492, 663, 6155, 5980],
+    "lobby": 1,
+    "autoGroup": 1,
+    "door": 1,
+    "why": "The Tofu House as Dofus pour les noobs walks it («Donjon des Tofus»): room 2 holds no group to fight, only holes to keep out of; whoever falls in lands in the cellar and climbs back by the ladder. The client agrees: the Second Room (96206850) and its arena (96207882) flag one placement cell per team, where every fought room of the house flags ten, so it was never drawn for a fight; the 2.73 world graph's floor passage on its cell 371 drops to 96206852, «Tofu House - Basement», whose only element is a ladder (472840, cell 244, gfx 12311, the climbing ladder of other maps); the Second Room's only element is the gated door in its right-hand wall (472875, cell 248), which leads on to the Third Room (content/interactives/teleports.json). Both are walked through, so both are empty: the base's groups there were the subarea's, not the client's. The catalogue's other fields are the catalogue's; the cellar stands after the Second Room so that the boss room stays last. NOT DONE: the Tofus that wander the Second Room without fighting, and any hole but the graph's one."
+  },
+  "50": {
+    "name": "Tofullinero Real",
+    "minLevel": 110,
+    "optimalLevel": 120,
+    "difficulty": 2,
+    "entrance": 96338944,
+    "exit": 10231814,
+    "rooms": [96338948, 96338950, 96206854, 96207876, 96207878, 96208902, 96209926],
+    "empty": [96206854, 96207876],
+    "next": {"96206854": 96207878},
+    "bosses": [382],
+    "keyring": 1,
+    "required": [[8142, 1]],
+    "achievements": [73, 525, 6191, 723, 722, 5968],
+    "lobby": 1,
+    "autoGroup": 1,
+    "door": 1,
+    "why": "The Royal Tofu House as Dofus pour les noobs walks it («Donjon du Tofulailler Royal», room 3): «Pas d'obligation d'affronter des monstres pour cette salle, il vous suffit de traverser en évitant les trous et les monstres sur le passage qui agressent.» The client agrees: the Third Room (96206854) and its arena (96207884) flag one placement cell per team (372 and 284), where every fought room of the house flags ten or eleven, so it was never drawn for a fight; the 2.73 world graph's floor passage on its cell 357 drops to 96207876, the Cellar, whose only element is a ladder (472842, cell 244, gfx 12311) that climbs back; the Third Room's only element is the gated door (472876, cell 241) that leads on to the Fourth Room (content/interactives/teleports.json). Both are walked through, so both are empty: the base's groups there were the subarea's (its rows even put the boss 382 in rooms 3 and 4), not the client's. Every other field is the catalogue's own, as the server built it before this entry; only the Cellar moved to stand after the Third Room so that the boss room 96209926 stays last, and «next» keeps the Third Room leading to the Fourth. NOT DONE: the aggressive monsters on the way across, and any hole but the graph's one."
+  },
+  "9001": {
+    "name": "Laboratorio Secreto",
+    "minLevel": 0,
+    "entrance": 159236,
+    "exit": 159236,
+    "rooms": [
+      90177536,
+      90178560,
+      90179584,
+      90180608
+    ],
+    "why": "Doctor Niet's hidden laboratory under the grassy plains [-55,4] (subarea 473): «Le fils caché» (237) of Dofus pour les noobs, «4 x combats», First to Fourth Room, then the Exit room where his son Juan hides."
+  },
+  "9002": {
+    "name": "Claro floribundo",
+    "minLevel": 0,
+    "entrance": 25691144,
+    "exit": 25691144,
+    "rooms": [
+      23068672,
+      23068675,
+      23068931,
+      23068934,
+      23070208,
+      23070211
+    ],
+    "why": "The Floribund Clearing (subarea 462, «Clairière de Floribonde» [-53,13]) where Doctor Morros takes you after his wife: «La femme perdue» (238) of Dofus pour les noobs, «téléporté dans un mini-donjon infesté de mobs», «6 x combats», every screenshot of them on «Île d'Otomaï (La clairière de Floribonde) -53,13», then «vous trouvez sa femme» there too; the quest's own text sends you to find her in the Dark Jungle. Its seven maps share [-53,13] and have no border, interactive or graph edge: rooms reached only by being sent. INFERRED order: the six fights by map id, Juana in the last."
+  },
+  "4": {
+    "name": "Centro del Laberinto del Minotauroro",
+    "minLevel": 110,
+    "optimalLevel": 120,
+    "difficulty": 2,
+    "entrance": 34473220,
+    "exit": 34476296,
+    "rooms": [
+      34473474
+    ],
+    "bosses": [
+      121
+    ],
+    "keyring": 1,
+    "required": [
+      [
+        7924,
+        1
+      ]
+    ],
+    "autoGroup": 0,
+    "door": 1,
+    "roster": {
+      "34473474": [
+        668,
+        829,
+        830,
+        831,
+        832
+      ]
+    },
+    "why": "The Minotoror's room behind Lorkos, in the labyrinth's centre (34473220): «Taures et détours» (Dofus pour les noobs) goes in with the key and the two relics and beats the Minotoror (8663), then casts the spell at the antechamber's stone throne (8664). The catalogue counts the antechamber (34473476) as a fight room; it is the room after the boss (content/world/dungeon_exits.json), the Minotot's door, the throne and the Minotot are there. Lorkos takes the relics by his written replies (takesAll), so «required» keeps the key alone: the door spends the first of its items the character holds. Who the room is made of: subarea 210's monsters without the two bosses and its level 1 extra (3740). INFERRED exit: the Entrance (34476296), where the arch leads back to the island; the catalogue's 34476294 is a copy of it with no way out."
+  },
+  "53": {
+    "name": "Sala del Minotot",
+    "minLevel": 150,
+    "optimalLevel": 160,
+    "difficulty": 2,
+    "entrance": 34473476,
+    "exit": 34476296,
+    "rooms": [
+      34472450
+    ],
+    "bosses": [
+      827
+    ],
+    "keyring": 1,
+    "required": [
+      [
+        8307,
+        1
+      ]
+    ],
+    "autoGroup": 0,
+    "door": 1,
+    "roster": {
+      "34472450": [
+        668,
+        829,
+        830,
+        831,
+        832
+      ]
+    },
+    "why": "The Minotot's room behind Lorkos in the antechamber: «tendrás que traerme la llave de su sala» (3211), the key of the Minotot's room (8307) or the keyring. The catalogue also lists the Minotoror's key and relics, and the door spends the first of them the character holds; they open the room before. Its group is the Minotot with the same family as the Minotoror's, not the Minotoror himself. INFERRED exit, as dungeon 4's."
+  },
+  "11": {
+    "name": "Enclave de los Blops",
+    "minLevel": 50,
+    "optimalLevel": 60,
+    "difficulty": 1,
+    "entrance": 166985728,
+    "exit": 166985728,
+    "rooms": [
+      166986752,
+      166987776,
+      166988800,
+      166989824
+    ],
+    "bosses": [],
+    "keyring": 1,
+    "required": [
+      [
+        9248,
+        1
+      ]
+    ],
+    "autoGroup": 0,
+    "door": 1,
+    "roster": {
+      "166986752": [273, 274, 275, 276, 1181, 1182, 1183],
+      "166987776": [273, 274, 275, 276, 1181, 1182, 1183],
+      "166988800": [273, 274, 275, 276, 1181, 1182, 1183],
+      "166989824": [273, 274, 275, 276, 1181, 1182, 1183]
+    },
+    "why": "The enclave's four fight rooms (Sala 1 to 4), whose last leads to Bibiblop's hall (dungeon_exits.json), where each Royal Blop's room is chosen (dungeons 9003 to 9006): Dofus pour les noobs, «Clos des Blops»: «Après la quatrième salle, vous pouvez choisir le Boss que vous voulez affronter parmi les 4 Blops Royaux. Une fois le Blop Royal choisi vaincu, vous pouvez décider de combattre le Blop Multicolore ou de quitter le donjon». The catalogue chained its ten rooms by their names, with the hall, the exit room and the four Royal rooms after the fourth, and no Royal Blop in any of them. Its rooms are the subarea's blops without the Royal ones. Bibiblop keeps the door at the entrance (5402)."
+  },
+  "49": {
+    "name": "Antro del Blop Multicolor Real",
+    "minLevel": 110,
+    "optimalLevel": 120,
+    "difficulty": 3,
+    "entrance": 166989826,
+    "exit": 166985728,
+    "rooms": [
+      166990850
+    ],
+    "bosses": [
+      1188,
+      1184,
+      1185,
+      1186,
+      1187
+    ],
+    "bossAlone": 1,
+    "keyring": 1,
+    "required": [
+      [
+        9254,
+        1
+      ]
+    ],
+    "autoGroup": 0,
+    "door": 1,
+    "why": "The Royal Rainbow Blop's lair, entered from the enclave's exit room: «Pour rentrer dans ce donjon il faut au préalable être dans la salle de sortie du donjon Clos des Blops... Enfin, parlez à Bibiblop pour entrer» (Dofus pour les noobs, «Antre du Blop Multicolore Royal»), whose 5410 offers it to whoever holds its key (9254) or the keyring; the Royal Rainbow Blop «sera accompagné des 4 Blops Royaux». Its five are all bosses and come whole to whoever comes in, alone or not («le Blop Multicolore qui sera accompagné des 4 Blops Royaux», «Clos des Blops»): drawn from a roster of the four, the group came with two Indigo and two Coco and, alone, without the Reinette. The catalogue gave it the enclave's entrance, where the enclave's own door was always the one opened, and listed the enclave's key with its own, either of which the door spends."
+  },
+  "9003": {
+    "name": "Sala del Blop Coco Real",
+    "minLevel": 50,
+    "optimalLevel": 60,
+    "difficulty": 1,
+    "entrance": 166990848,
+    "exit": 166985728,
+    "rooms": [
+      166988802
+    ],
+    "bosses": [
+      1184
+    ],
+    "keyring": 0,
+    "required": [],
+    "autoGroup": 0,
+    "roster": {
+      "166988802": [
+        273,
+        274,
+        275,
+        276
+      ]
+    },
+    "why": "The Blop Coco Real's room of the Blop enclave, chosen at Bibiblop in the hall (dungeon 11): Dofus pour les noobs, «Clos des Blops»: «Après la quatrième salle, vous pouvez choisir le Boss que vous voulez affronter parmi les 4 Blops Royaux. Une fois le Blop Royal choisi vaincu, vous pouvez décider de combattre le Blop Multicolore ou de quitter le donjon»; with the classic blops («Les Blops classiques de leur côté...»). Its win leads to the exit room (dungeon_exits.json)."
+  },
+  "9004": {
+    "name": "Sala del Blop Índigo Real",
+    "minLevel": 50,
+    "optimalLevel": 60,
+    "difficulty": 1,
+    "entrance": 166990848,
+    "exit": 166985728,
+    "rooms": [
+      166985730
+    ],
+    "bosses": [
+      1186
+    ],
+    "keyring": 0,
+    "required": [],
+    "autoGroup": 0,
+    "roster": {
+      "166985730": [
+        273,
+        274,
+        275,
+        276
+      ]
+    },
+    "why": "The Blop Índigo Real's room of the Blop enclave, chosen at Bibiblop in the hall (dungeon 11): Dofus pour les noobs, «Clos des Blops»: «Après la quatrième salle, vous pouvez choisir le Boss que vous voulez affronter parmi les 4 Blops Royaux. Une fois le Blop Royal choisi vaincu, vous pouvez décider de combattre le Blop Multicolore ou de quitter le donjon»; with the classic blops («Les Blops classiques de leur côté...»). Its win leads to the exit room (dungeon_exits.json)."
+  },
+  "9005": {
+    "name": "Sala del Blop Guinda Real",
+    "minLevel": 50,
+    "optimalLevel": 60,
+    "difficulty": 1,
+    "entrance": 166990848,
+    "exit": 166985728,
+    "rooms": [
+      166986754
+    ],
+    "bosses": [
+      1185
+    ],
+    "keyring": 0,
+    "required": [],
+    "autoGroup": 0,
+    "roster": {
+      "166986754": [
+        273,
+        274,
+        275,
+        276
+      ]
+    },
+    "why": "The Blop Guinda Real's room of the Blop enclave, chosen at Bibiblop in the hall (dungeon 11): Dofus pour les noobs, «Clos des Blops»: «Après la quatrième salle, vous pouvez choisir le Boss que vous voulez affronter parmi les 4 Blops Royaux. Une fois le Blop Royal choisi vaincu, vous pouvez décider de combattre le Blop Multicolore ou de quitter le donjon»; with the classic blops («Les Blops classiques de leur côté...»). Its win leads to the exit room (dungeon_exits.json)."
+  },
+  "9006": {
+    "name": "Sala del Blop Reineta Real",
+    "minLevel": 50,
+    "optimalLevel": 60,
+    "difficulty": 1,
+    "entrance": 166990848,
+    "exit": 166985728,
+    "rooms": [
+      166987778
+    ],
+    "bosses": [
+      1187
+    ],
+    "keyring": 0,
+    "required": [],
+    "autoGroup": 0,
+    "roster": {
+      "166987778": [
+        273,
+        274,
+        275,
+        276
+      ]
+    },
+    "why": "The Blop Reineta Real's room of the Blop enclave, chosen at Bibiblop in the hall (dungeon 11): Dofus pour les noobs, «Clos des Blops»: «Après la quatrième salle, vous pouvez choisir le Boss que vous voulez affronter parmi les 4 Blops Royaux. Une fois le Blop Royal choisi vaincu, vous pouvez décider de combattre le Blop Multicolore ou de quitter le donjon»; with the classic blops («Les Blops classiques de leur côté...»). Its win leads to the exit room (dungeon_exits.json)."
+  },
+  "68": {
+    "name": "Sala Privada de Klim",
+    "minLevel": 190,
+    "optimalLevel": 200,
+    "difficulty": 1,
+    "entrance": 108925717,
+    "exit": 108925717,
+    "rooms": [
+      110362624,
+      110363648,
+      110364672,
+      110365696,
+      110362626,
+      110363650
+    ],
+    "empty": [
+      110365696
+    ],
+    "bosses": [
+      3384
+    ],
+    "keyring": 1,
+    "required": [
+      [
+        14045,
+        1
+      ]
+    ],
+    "autoGroup": 1,
+    "door": 1,
+    "why": "Klime's private room in the order its maps name it: First, Second and Third Room, the Annex, the Fourth Room and Klime's own. The catalogue's partial names put the Annex after the Fourth Room and gave it a fight. Dofus pour les noobs, «Salons privés de Klime»: «Entre la salle 3 et la salle 4, vous arrivez dans une salle annexe sans monstres. Il sera nécessaire de trouver un passage secret pour pouvoir accéder à la salle 4 : Activez simplement le chandelier le plus proche» (content/interactives/teleports.json)."
+  },
+  "133": {
+    "name": "Memoria de Orukam",
+    "minLevel": 190,
+    "optimalLevel": 200,
+    "difficulty": 4,
+    "entrance": 210633732,
+    "exit": 211552256,
+    "rooms": [
+      211550208,
+      211551232
+    ],
+    "empty": [211550208],
+    "bosses": [
+      6472
+    ],
+    "keyring": 0,
+    "required": [
+      [
+        23950,
+        1
+      ]
+    ],
+    "achievements": [
+      3083,
+      3084,
+      6259,
+      3086,
+      3085
+    ],
+    "lobby": 1,
+    "autoGroup": 1,
+    "door": 1,
+    "roster": {
+      "211551232": [
+        6468,
+        6471,
+        6470,
+        6469,
+        6467
+      ]
+    },
+    "why": "One fight, in three waves, on The Rock (Dofus pour les noobs, «Mémoire d'Orukam»: «un unique combat de 3 vagues»). The catalogue also lists The Voyage (211550208) as a room after it, so the keeper sent people there first and the boss room was not the last: its fight was a plain one of eight. The room's group is the waves' own monsters: King Imagami, then Imorok, Imafugo and Imetsu, as the first wave is written, and Imiyama and Imushin for more people."
+  },
+  "134": {
+    "name": "Recuerdo de Imagiro",
+    "minLevel": 190,
+    "optimalLevel": 200,
+    "difficulty": 4,
+    "entrance": 210765572,
+    "exit": 211814400,
+    "rooms": [
+      211812352,
+      211813376
+    ],
+    "empty": [211812352],
+    "bosses": [
+      6478
+    ],
+    "keyring": 0,
+    "required": [
+      [
+        23951,
+        1
+      ]
+    ],
+    "achievements": [
+      3090,
+      3091,
+      6260,
+      3093,
+      3092,
+      6020
+    ],
+    "lobby": 1,
+    "autoGroup": 1,
+    "door": 1,
+    "roster": {
+      "211813376": [
+        6477,
+        6474,
+        6476,
+        6475,
+        6473
+      ]
+    },
+    "why": "One fight, in three waves (Dofus pour les noobs, «Souvenir d'Imagiro»: a single room, as in every dungeon of the divine dimensions). The catalogue lists a second map (211812352) that is the dimension's travel point, as The Voyage is for the Memoria de Orukam, so the keeper sent people there first and the fight was split in two. The boss room is the one where the quest asks for Queen Amirukam; its group is the waves' own monsters: the Queen, then Fugokam, Rokoram and Tsunam, as the first wave is written, and Mabram and Shinlam for more people."
+  },
+  "140": {
+    "name": "Cámara de los Maleficios",
+    "minLevel": 190,
+    "optimalLevel": 200,
+    "difficulty": 4,
+    "entrance": 224660233,
+    "exit": 224660233,
+    "rooms": [
+      223870976,
+      223872000,
+      223873024,
+      223874048,
+      223875072
+    ],
+    "bosses": [
+      7210
+    ],
+    "keyring": 1,
+    "required": [
+      [
+        27404,
+        1
+      ]
+    ],
+    "achievements": [
+      5809,
+      5810,
+      6263,
+      5812,
+      5811,
+      6005
+    ],
+    "lobby": 1,
+    "autoGroup": 1,
+    "door": 1,
+    "why": "The catalogue's exit is the dungeon's own post-boss room (223875074, «Salida»), so leaving it led back into it and no one got out. The room after the boss is in content/world/dungeon_exits.json; the way out is the entrance map. INFERRED: the outside map, the catalogue naming no other."
+  },
+  "141": {
+    "name": "Bastión de los Martilloseco",
+    "minLevel": 180,
+    "optimalLevel": 190,
+    "difficulty": 5,
+    "entrance": 225313792,
+    "exit": 225313792,
+    "rooms": [
+      225181696,
+      225182720,
+      225183744,
+      225184768,
+      225185792
+    ],
+    "bosses": [
+      7219
+    ],
+    "keyring": 1,
+    "required": [
+      [
+        27440,
+        1
+      ]
+    ],
+    "achievements": [
+      5821,
+      5825,
+      5822,
+      6233,
+      5823,
+      6004
+    ],
+    "lobby": 1,
+    "autoGroup": 1,
+    "door": 1,
+    "why": "The catalogue's exit is the dungeon's own post-boss room (225185794, «Salida»), so leaving it led back into it and no one got out. The room after the boss is in content/world/dungeon_exits.json; the way out is the entrance map. INFERRED: the outside map, the catalogue naming no other."
+  },
+  "42": {
+    "name": "Despensa de la Rata Blanca",
+    "minLevel": 100,
+    "optimalLevel": 110,
+    "difficulty": 1,
+    "entrance": 216402698,
+    "exit": 216402698,
+    "rooms": [
+      218628096,
+      218629120,
+      218630144,
+      218631168,
+      218632192
+    ],
+    "bosses": [
+      940
+    ],
+    "keyring": 1,
+    "required": [
+      [
+        8439,
+        1
+      ]
+    ],
+    "achievements": [
+      5188,
+      5191,
+      5190,
+      6186,
+      5189
+    ],
+    "lobby": 1,
+    "autoGroup": 1,
+    "door": 1,
+    "why": "The catalogue's exit is the dungeon's own post-boss room (218632194, the White Rat's last room), so «Salir de la mazmorra» led back into it. The room after the boss is in content/world/dungeon_exits.json, where the White Rat lets the winners out; the way out is the entrance map she takes them to."
+  },
+  "43": {
+    "name": "Raratonera de la Rata Negra",
+    "minLevel": 100,
+    "optimalLevel": 110,
+    "difficulty": 2,
+    "entrance": 216927751,
+    "exit": 216927751,
+    "rooms": [
+      218890240,
+      218891264,
+      218892288,
+      218893312,
+      218894336
+    ],
+    "bosses": [
+      939
+    ],
+    "keyring": 1,
+    "required": [
+      [
+        8438,
+        1
+      ]
+    ],
+    "achievements": [
+      5194,
+      5197,
+      5196,
+      6187,
+      5195,
+      5982
+    ],
+    "lobby": 1,
+    "autoGroup": 1,
+    "door": 1,
+    "why": "The catalogue's exit is the dungeon's own post-boss room (218894338, the Black Rat's last room), so «Salir de la mazmorra» led back into it. The room after the boss is in content/world/dungeon_exits.json, where the Black Rat lets the winners out; the way out is the entrance map she takes them to."
+  },
+  "115": {
+    "name": "Guarida de Karnozor",
+    "minLevel": 90,
+    "optimalLevel": 100,
+    "difficulty": 2,
+    "entrance": 84411905,
+    "exit": 84411905,
+    "rooms": [
+      199491584,
+      199492608,
+      199493632,
+      199494656,
+      199495680
+    ],
+    "bosses": [
+      5819
+    ],
+    "keyring": 1,
+    "required": [
+      [
+        21249,
+        1
+      ]
+    ],
+    "achievements": [
+      2115,
+      2118,
+      6181,
+      2116,
+      2117
+    ],
+    "lobby": 1,
+    "autoGroup": 1,
+    "door": 1,
+    "why": "The catalogue's exit is the dungeon's own post-boss room (199495682, «Kharnotaurus's Lair - Exit»), which has no border, no interactive and no NPC, so the winners were shut in. The room after the boss is in content/world/dungeon_exits.json, where Lee O'Summerly offers «Leave Kharnotaurus's Lair.»; the way out is the entrance map, where he keeps the door. INFERRED: the outside map, the catalogue naming no other."
+  },
+  "142": {
+    "name": "Refugio Silvestre",
+    "minLevel": 40,
+    "optimalLevel": 50,
+    "difficulty": 2,
+    "entrance": 223350028,
+    "exit": 223350028,
+    "rooms": [
+      224133120,
+      224134144,
+      224135168,
+      224136192,
+      224137216
+    ],
+    "bosses": [
+      7197
+    ],
+    "keyring": 1,
+    "required": [
+      [
+        27374,
+        1
+      ]
+    ],
+    "achievements": [
+      5911,
+      6163,
+      5912,
+      5914,
+      5913,
+      6022
+    ],
+    "lobby": 1,
+    "autoGroup": 1,
+    "door": 1,
+    "why": "The catalogue's exit is the dungeon's own post-boss room (224137218), which has no border, no interactive and no NPC who leads out, so the winners were shut in. The room after the boss is in content/world/dungeon_exits.json, where Raccooper offers «Leave the Sylvan Refuge.»; the way out is the entrance map. INFERRED: the outside map, the catalogue naming no other."
+  },
+  "58": {
+    "name": "Guarida de los Gélifux",
+    "minLevel": 160,
+    "optimalLevel": 170,
+    "difficulty": 2,
+    "entrance": 59510784,
+    "exit": 60031488,
+    "rooms": [
+      59511808,
+      59512832,
+      59513856,
+      59514880
+    ],
+    "bosses": [],
+    "keyring": 1,
+    "required": [
+      [
+        11178,
+        1
+      ]
+    ],
+    "achievements": [
+      31,
+      748,
+      538,
+      6218,
+      749,
+      134,
+      544,
+      6219,
+      761,
+      760,
+      5983
+    ],
+    "lobby": 1,
+    "autoGroup": 0,
+    "door": 1,
+    "roster": {
+      "59511808": [
+        2888,
+        2889,
+        2890,
+        2891,
+        2982
+      ],
+      "59512832": [
+        2888,
+        2889,
+        2890,
+        2891,
+        2982
+      ],
+      "59513856": [
+        2888,
+        2889,
+        2890,
+        2891,
+        2982
+      ],
+      "59514880": [
+        2888,
+        2889,
+        2890,
+        2891,
+        2982
+      ]
+    },
+    "why": "The Snowfoux Den as the game has it: its four fight rooms (First to Fourth Room), whose last leads to the transition room where Givrihaltès (1385) offers the two boss fights (dungeons 9007 and 9008, dungeon_exits.json). Dofus pour les noobs, «Tanière Givrefoux»: «Une fois que vous avez terminé la salle 4, vous arrivez dans une salle de transition où vous pouvez choisir entre affronter Tengu Givrefoux seul ou Tengu et Fuji Givrefoux ensemble». The catalogue chained eleven rooms, the Path and the Exit to the Petrified Forest first, and the boss fight always brought Tengu, Fuji, Yomi and Kami together. The rooms are the den's Maho, Soryo, Yokai, Yomi and Kami Snowfoux. The guardian keeps the door at the entrance (key 11178 or the keyring). INFERRED: the Throne Room (59516928) as the transition room, the old boss room the two new Snowfoux Den maps replaced."
+  },
+  "21": {
+    "name": "Mazmorra de los Herreros",
+    "minLevel": 40,
+    "optimalLevel": 50,
+    "difficulty": 2,
+    "entrance": 88086786,
+    "exit": 88086786,
+    "rooms": [87294465, 87295489, 87296513, 87297537, 87294467, 87295491, 87294469, 87295493, 87296517, 87297541, 87294471, 87296515],
+    "empty": [87294465, 87297537, 87294469, 87296517, 87297541],
+    "next": { "87295491": 87296515 },
+    "bosses": [252],
+    "keyring": 1,
+    "required": [[1569, 1]],
+    "achievements": [43, 496, 671, 6159, 670, 6008],
+    "lobby": 1,
+    "autoGroup": 1,
+    "door": 1,
+    "why": "The Blacksmith Dungeon is branched (Dofus pour les noobs, «Donjon des Forgerons»): the keeper sets you down in the Entrance, an empty room whose door (element 505079, cell 262) opens on the First Room; First and Second Room are fights; the Third Room is an empty crossroads whose two doors are the 2.73 world graph's (cell 221 to the Fourth Room, cell 174 to the Sixth). The short way fights the Fourth and Fifth Room and then the boss in the Last Room. The long way walks the Sixth Room (empty, ore) to the Seventh (fight) and the Eighth (empty, ore), whose doors lead to the Emote Room (cell 178, the stele of the «Saluer» attitude, with a door back on 355) and to the Ninth Room (cell 404, fight), whose win opens on the Last Room. Fights only where the client has a fight board for the room (First, Second, Fourth, Fifth, Seventh, Ninth, Last). The catalogue fields are the catalogue's; the rooms are written in the client's numbers, so the Fifth Room's win is written to open on the Last Room («next»)."
+  },
+  "9007": {
+    "name": "Tengu Snowfoux's Room",
+    "minLevel": 160,
+    "optimalLevel": 170,
+    "difficulty": 2,
+    "entrance": 59516928,
+    "exit": 60031488,
+    "rooms": [
+      205787160
+    ],
+    "bosses": [
+      2967
+    ],
+    "keyring": 0,
+    "required": [],
+    "autoGroup": 0,
+    "alone": {
+      "205787160": [
+        2967,
+        2982,
+        2891,
+        2888
+      ]
+    },
+    "why": "Tengu Snowfoux fought on his own, chosen at Givrihaltès in the Snowfoux Den's transition room (dungeon 58): Dofus pour les noobs, «Tanière Givrefoux»: «Une fois que vous avez terminé la salle 4, vous arrivez dans une salle de transition où vous pouvez choisir entre affronter Tengu Givrefoux seul ou Tengu et Fuji Givrefoux ensemble». The Yomi and the Yokai are there from the start (their weapon hit and push lift his invulnerability), and the Kami with them: «Fuji remplace la Kami Givrefoux dans le combat» in the other fight. The larger of the two Snowfoux Den maps: «La map de Tengu et Fuji Givrefoux est beaucoup plus petite que celle du Tengu solo». Its win leads to the Exit to the Petrified Forest (dungeon_exits.json)."
+  },
+  "9008": {
+    "name": "Tengu and Fuji Snowfoux's Room",
+    "minLevel": 160,
+    "optimalLevel": 170,
+    "difficulty": 2,
+    "entrance": 59516928,
+    "exit": 60031488,
+    "rooms": [
+      205916168
+    ],
+    "bosses": [
+      2967,
+      3234
+    ],
+    "keyring": 0,
+    "required": [],
+    "autoGroup": 0,
+    "alone": {
+      "205916168": [
+        2967,
+        3234,
+        2891,
+        2888
+      ]
+    },
+    "why": "Tengu and Fuji Snowfoux together, chosen at Givrihaltès in the Snowfoux Den's transition room (dungeon 58): Dofus pour les noobs, «Tanière Givrefoux»: «Une fois que vous avez terminé la salle 4, vous arrivez dans une salle de transition où vous pouvez choisir entre affronter Tengu Givrefoux seul ou Tengu et Fuji Givrefoux ensemble»; «Fuji remplace la Kami Givrefoux dans le combat», on «La map de Tengu et Fuji Givrefoux [...] beaucoup plus petite que celle du Tengu solo», the smaller of the two Snowfoux Den maps. Fuji is 3234, the boss the catalogue lists for the dungeon. Its win leads to the Exit to the Petrified Forest (dungeon_exits.json)."
+  },
+  "30": {
+    "name": "Cueva del Trankitronko",
+    "minLevel": 90,
+    "optimalLevel": 100,
+    "difficulty": 3,
+    "entrance": 139784,
+    "exit": 139265,
+    "rooms": [
+      107216896,
+      107217920,
+      107218944,
+      107219968,
+      107220992,
+      107222016,
+      107223040,
+      107224064,
+      107225088,
+      107226112,
+      107227136
+    ],
+    "bosses": [
+      670
+    ],
+    "bossAlone": 1,
+    "keyring": 1,
+    "required": [
+      [
+        7908,
+        1
+      ]
+    ],
+    "achievements": [
+      29,
+      511,
+      701,
+      700,
+      6179
+    ],
+    "autoGroup": 1,
+    "door": 1,
+    "why": "Koolich Cavern in the order its corridors walk: the First and Second Room, then Koolich's Lair through the Second Room's right-hand corridor (its First to Sixth Room, where the Boufcouls are), out of its Sixth Room into the Cavern's Third Room, and the Fourth and Fifth, Koolich's own. The catalogue's names gave two First Rooms and the Lair was never reached; the Exit is the post-boss room (dungeon_exits.json), not a fight. Koolich is fought alone, with only the Gobballs he summons (Dofus pour les noobs, «Caverne du Koulosse»): the koalaks of his subarea were standing beside him."
+  },
+  "15": {
+    "name": "Guarida del Maxilubo",
+    "minLevel": 90,
+    "optimalLevel": 100,
+    "difficulty": 4,
+    "entrance": 171706891,
+    "exit": 171706891,
+    "rooms": [
+      155713536,
+      155714560,
+      155715584,
+      155716608,
+      155716610,
+      155717632,
+      155718656
+    ],
+    "bosses": [
+      232
+    ],
+    "keyring": 1,
+    "required": [
+      [
+        8156,
+        1
+      ]
+    ],
+    "achievements": [
+      39,
+      512,
+      703,
+      702,
+      6180,
+      6023
+    ],
+    "autoGroup": 1,
+    "door": 1,
+    "why": "Moowolf Lair in the order its rooms are numbered: First to Fourth Room, Fourth Room II, Fifth, and the Moowolf in the Sixth. Two maps share the ordinal four and the Exit has none, so the names gave no order and the catalogue's list stood, starting in the Third Room; the Exit is no fight room and a win over the Moowolf leaves by the entrance."
+  },
+  "24": {
+    "name": "La Gelexta Dimensión",
+    "minLevel": 50,
+    "optimalLevel": 60,
+    "difficulty": 2,
+    "entrance": 88084997,
+    "exit": 88084997,
+    "rooms": [
+      98566657,
+      98567681,
+      98566659,
+      98567683
+    ],
+    "bosses": [],
+    "keyring": 0,
+    "required": [
+      [
+        996,
+        1
+      ]
+    ],
+    "autoGroup": 0,
+    "colours": {
+      "royals": {
+        "55": 98566661,
+        "56": 98567685,
+        "57": 98568709,
+        "429": 98566663
+      },
+      "all": 98567687
+    },
+    "why": "The Jellith Dimension in the order a run takes it: the First to Fourth Room, then the Fifth Room, the hall where the four royals stand (dungeon_exits.json), then the royal room the puddles open (dungeons 9009 to 9013), then the Exit room. The catalogue listed the royal rooms and the exit first, so a royal win ended the run and the Fifth Room held four royals. Dofus pour les noobs, «Gelaxième Dimension»: «Dans chaque salle du donjon, il y a 4 groupes. Chaque groupe est composé de manière différente afin qu'il y ait un type de gelée majoritaire dans chacun des groupes»; «Une fois le combat terminé, vous obtiendrez en inventaire une flaque de gelée de la couleur de la gelée majoritaire»; after the fourth room the royals wait, «parlez à n'importe laquelle d'entre elles pour accéder à la salle du boss»; «Pour affronter les 4 Gelées Royales en même temps, il faudra avoir une flaque de chaque couleur de Gelée». The way in is the Multygely, «il suffit de consommer un Multygely pour être téléporté dans le donjon», and «il n'y a donc pas de sauvegarde dans ce donjon»: no door. 'colours' maps each jelly (Blueberry 55, Mint 56, Strawberry 57, Lemon 429) to its royal's room and 'all' to the Royal Jellies' room (DungeonPuddles). INFERRED: how each group mixes its colours (MobSpawnManager.ColourRoster), that the highest puddle count opens its royal and a tie opens each tied one, and that the Fifth Room is the hall."
+  },
+  "9009": {
+    "name": "The Jellith Dimension - Royal Blue Jelly",
+    "minLevel": 50,
+    "optimalLevel": 60,
+    "difficulty": 2,
+    "entrance": 98568707,
+    "exit": 88084997,
+    "rooms": [
+      98566661
+    ],
+    "bosses": [
+      58
+    ],
+    "keyring": 0,
+    "required": [],
+    "autoGroup": 0,
+    "roster": {
+      "98566661": [
+        55
+      ]
+    },
+    "why": "A royal room of the Jellith Dimension (dungeon 24), reached from the Fifth Room's royals when the puddles open it: Dofus pour les noobs, «Gelaxième Dimension»: «parlez à n'importe laquelle d'entre elles pour accéder à la salle du boss». Its fight is the Royal Blueberry Jelly (58) with Blueberry Jellies (55); «Chaque Gelée Royale invoque une Gelée au tour 1». Its win leads to the Exit room (dungeon_exits.json), a defeat back to the dimension's way in. INFERRED: the jellies beside the royal."
+  },
+  "9010": {
+    "name": "The Jellith Dimension - Royal Mint Jelly",
+    "minLevel": 50,
+    "optimalLevel": 60,
+    "difficulty": 2,
+    "entrance": 98568707,
+    "exit": 88084997,
+    "rooms": [
+      98567685
+    ],
+    "bosses": [
+      85
+    ],
+    "keyring": 0,
+    "required": [],
+    "autoGroup": 0,
+    "roster": {
+      "98567685": [
+        56
+      ]
+    },
+    "why": "A royal room of the Jellith Dimension (dungeon 24), reached from the Fifth Room's royals when the puddles open it: Dofus pour les noobs, «Gelaxième Dimension»: «parlez à n'importe laquelle d'entre elles pour accéder à la salle du boss». Its fight is the Royal Mint Jelly (85) with Mint Jellies (56); «Chaque Gelée Royale invoque une Gelée au tour 1». Its win leads to the Exit room (dungeon_exits.json), a defeat back to the dimension's way in. INFERRED: the jellies beside the royal."
+  },
+  "9011": {
+    "name": "The Jellith Dimension - Royal Strawberry Jelly",
+    "minLevel": 50,
+    "optimalLevel": 60,
+    "difficulty": 2,
+    "entrance": 98568707,
+    "exit": 88084997,
+    "rooms": [
+      98568709
+    ],
+    "bosses": [
+      86
+    ],
+    "keyring": 0,
+    "required": [],
+    "autoGroup": 0,
+    "roster": {
+      "98568709": [
+        57
+      ]
+    },
+    "why": "A royal room of the Jellith Dimension (dungeon 24), reached from the Fifth Room's royals when the puddles open it: Dofus pour les noobs, «Gelaxième Dimension»: «parlez à n'importe laquelle d'entre elles pour accéder à la salle du boss». Its fight is the Royal Strawberry Jelly (86) with Strawberry Jellies (57); «Chaque Gelée Royale invoque une Gelée au tour 1». Its win leads to the Exit room (dungeon_exits.json), a defeat back to the dimension's way in. INFERRED: the jellies beside the royal."
+  },
+  "9012": {
+    "name": "The Jellith Dimension - Royal Lemon Jelly",
+    "minLevel": 50,
+    "optimalLevel": 60,
+    "difficulty": 2,
+    "entrance": 98568707,
+    "exit": 88084997,
+    "rooms": [
+      98566663
+    ],
+    "bosses": [
+      430
+    ],
+    "keyring": 0,
+    "required": [],
+    "autoGroup": 0,
+    "roster": {
+      "98566663": [
+        429
+      ]
+    },
+    "why": "A royal room of the Jellith Dimension (dungeon 24), reached from the Fifth Room's royals when the puddles open it: Dofus pour les noobs, «Gelaxième Dimension»: «parlez à n'importe laquelle d'entre elles pour accéder à la salle du boss». Its fight is the Royal Lemon Jelly (430) with Lemon Jellies (429); «Chaque Gelée Royale invoque une Gelée au tour 1». Its win leads to the Exit room (dungeon_exits.json), a defeat back to the dimension's way in. INFERRED: the jellies beside the royal."
+  },
+  "9013": {
+    "name": "The Jellith Dimension - Royal Jellies",
+    "minLevel": 50,
+    "optimalLevel": 60,
+    "difficulty": 2,
+    "entrance": 98568707,
+    "exit": 88084997,
+    "rooms": [
+      98567687
+    ],
+    "bosses": [
+      58,
+      430,
+      86,
+      85
+    ],
+    "keyring": 0,
+    "required": [],
+    "autoGroup": 0,
+    "roster": {
+      "98567687": [
+        55,
+        56,
+        57,
+        429
+      ]
+    },
+    "why": "A royal room of the Jellith Dimension (dungeon 24), reached from the Fifth Room's royals when the puddles open it: Dofus pour les noobs, «Gelaxième Dimension»: «parlez à n'importe laquelle d'entre elles pour accéder à la salle du boss»; «Pour affronter les 4 Gelées Royales en même temps, il faudra avoir une flaque de chaque couleur de Gelée». Its fight is the four royals together with jellies of the four colours; «Chaque Gelée Royale invoque une Gelée au tour 1». Its win leads to the Exit room (dungeon_exits.json), a defeat back to the dimension's way in. INFERRED: the jellies beside the royal."
+  },
+  "9014": {
+    "name": "The Rebel Spirit's Wreck",
+    "minLevel": 120,
+    "optimalLevel": 150,
+    "difficulty": 2,
+    "entrance": 54162771,
+    "exit": 54162771,
+    "rooms": [
+      59244544,
+      59245568
+    ],
+    "bosses": [
+      2918
+    ],
+    "keyring": 0,
+    "required": [],
+    "autoGroup": 0,
+    "alone": {
+      "59244544": [
+        2920,
+        2920,
+        2920,
+        2920,
+        2920,
+        2920
+      ],
+      "59245568": [
+        2918,
+        2921,
+        2921,
+        2921,
+        2921
+      ]
+    },
+    "why": "The rebel spirit's mini-dungeon of «Prefiere morir en el mar» (592): Dofus pour les noobs («Prefiere morir en el mar»): Guzmán turns the player into a pirate ghost; room 1 six Espirates, room 2 (boss) four cannonball spirits and the rebel spirit, 300 HP, rooted, 100% neutral resistance. Fought alone, all of them and nobody else."
+  },
+  "9015": {
+    "name": "Caverne de Cire Momore",
+    "minLevel": 0,
+    "optimalLevel": 200,
+    "entrance": 227281156,
+    "exit": 227281156,
+    "rooms": [
+      227280130
+    ],
+    "bosses": [
+      7222
+    ],
+    "bossAlone": 1,
+    "keyring": 0,
+    "required": [],
+    "autoGroup": 0,
+    "why": "Use the existing cavern room for the Cire Momore encounter and return to the exterior after victory. Verified in the native client with one player."
+  }
+}

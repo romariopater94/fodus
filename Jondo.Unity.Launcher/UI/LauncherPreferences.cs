@@ -1,0 +1,314 @@
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Text;
+
+namespace Jondo.Unity.Launcher.UI
+{
+    /// <summary>
+    /// What the launcher remembers from one time to the next.
+    ///
+    /// It lives in <c>%APPDATA%\Jondo\lanzador.cfg</c>, outside the emulator's folder on purpose:
+    /// they are the user's preferences, not the emulator's data, and that way they neither dirty the directory nor
+    /// go to the repository. The format is <c>key=value</c>, one per line, so it can be opened and
+    /// fixed by hand if something goes wrong.
+    ///
+    ///   idioma=es|en|fr     the launcher's language, and the game's while idiomaJuego is empty
+    ///   idiomaJuego=de|...  the language the game starts in; empty means the launcher's
+    ///   cliente=C:\...\Dofus.exe   where the client is, if it is not where it is supposed to be
+    ///   servidor=host-or-ip  the remote server; empty means this same machine
+    ///   web=https://...      the website one logs in on; empty means there is none yet
+    ///   cuentas=...          the stored accounts, ENCRYPTED (see SecretStore)
+    ///   packHd=0|1           start the client with --hdReady when the HD pack is installed
+    ///   pack4k=0|1           start the client with --4kReady when the 4K pack is installed
+    /// </summary>
+    internal static class LauncherPreferences
+    {
+        private const string ClaveIdioma = "idioma";
+        private const string ClaveWeb = "web";
+        private const string ClaveCliente = "cliente";
+        private const string ClaveCuentas = "cuentas";
+        private static readonly object WriteLock = new();
+
+        internal sealed class SavedAccount
+        {
+            public long AccountId { get; set; }
+            public string Login { get; set; } = "";
+            public string Nickname { get; set; } = "";
+            public string Token { get; set; } = "";
+            public bool Selected { get; set; }
+
+            /// <summary>The website's refresh token, when one logged in that way.</summary>
+            /// <remarks>
+            /// Empty while logging in with username and password, which is what is done today. It exists
+            /// already so that the day there is a website the stored format does not have to change and
+            /// throw out of the launcher everyone who had remembered accounts.
+            /// </remarks>
+            public string RefreshToken { get; set; } = "";
+
+            /// <summary>When the access token expires, in Unix seconds. Zero if not known.</summary>
+            public long ExpiresAtUnix { get; set; }
+        }
+
+        public static string Path => ClientInstallation.PreferencesFile;
+
+        public static string ClientConfigDirectory
+        {
+            get => Leer().GetValueOrDefault("clientConfig", System.IO.Path.Combine(
+                UserDirectories.Data, "Jondo", "client-config"));
+            set => Escribir("clientConfig", value);
+        }
+
+        public static bool NativeClientModsEnabled
+        {
+            get => Leer().GetValueOrDefault("nativeClientMods", "1") == "1";
+            set => Escribir("nativeClientMods", value ? "1" : "0");
+        }
+
+        private static Dictionary<string, string> Leer()
+        {
+            var valores = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+            try
+            {
+                if (!File.Exists(Path)) return valores;
+                foreach (string linea in File.ReadAllLines(Path))
+                {
+                    int igual = linea.IndexOf('=');
+                    if (igual <= 0) continue;
+                    valores[linea.Substring(0, igual).Trim()] = linea.Substring(igual + 1).Trim();
+                }
+            }
+            catch { }
+            return valores;
+        }
+
+        private static void Escribir(string clave, string valor)
+        {
+            lock (WriteLock)
+            {
+                try
+                {
+                    var valores = Leer();
+                    valores[clave] = valor;
+
+                    string? carpeta = System.IO.Path.GetDirectoryName(Path);
+                    if (!string.IsNullOrEmpty(carpeta) && !Directory.Exists(carpeta)) Directory.CreateDirectory(carpeta);
+
+                    var lineas = new List<string>();
+                    foreach (var par in valores) lineas.Add(par.Key + "=" + par.Value);
+                    string pending = Path + "." + Guid.NewGuid().ToString("N") + ".tmp";
+                    try
+                    {
+                        File.WriteAllLines(pending, lineas);
+                        File.Move(pending, Path, overwrite: true);
+                    }
+                    finally { File.Delete(pending); }
+                }
+                catch { }
+            }
+        }
+
+        // ─── Language ───────────────────────────────────────────────────────────
+
+        public static Language Language
+        {
+            get => Leer().TryGetValue(ClaveIdioma, out string? v) ? LauncherTexts.Parse(v) : DelSistema();
+            set => Escribir(ClaveIdioma, LauncherTexts.Code(value));
+        }
+
+        /// <summary>
+        /// The first time, before anyone has chosen: the system's language when the launcher speaks
+        /// it, so the installer greets a Brazilian in Portuguese; Spanish otherwise, as always.
+        /// </summary>
+        private static Language DelSistema()
+        {
+            string sistema = System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName;
+            return LauncherTexts.Parse(sistema);
+        }
+
+        // ─── The game's language ────────────────────────────────────────────────
+        //
+        // Apart from the launcher's: the client brings more languages than the launcher has. Empty
+        // is "the same as the launcher", which is what there was before this existed, and it keeps
+        // following the launcher when that one changes. See GameLanguages.
+
+        private const string ClaveIdiomaJuego = "idiomaJuego";
+
+        /// <summary>The pack code chosen for the game, or empty to follow the launcher's language.</summary>
+        public static string GameLanguage
+        {
+            get
+            {
+                string codigo = Leer().TryGetValue(ClaveIdiomaJuego, out string? v) ? v.Trim().ToLowerInvariant() : "";
+                return GameLanguages.EsCodigo(codigo) ? codigo : "";
+            }
+            set => Escribir(ClaveIdiomaJuego, value ?? "");
+        }
+
+        // ─── Where the client is ────────────────────────────────────────────────
+
+        /// <summary>Save the chosen executable; ClientInstallation owns validation and discovery.</summary>
+        public static void SetClientExecutable(string executable) => Escribir(ClaveCliente, executable ?? "");
+
+        /// <summary>What is stored as is, whether it exists or not. To be able to warn that it is no longer there.</summary>
+        public static string ClientExecutableRaw
+            => Leer().TryGetValue(ClaveCliente, out string? v) ? v : "";
+
+        // ─── Where the server is ───────────────────────────────────────────────
+        //
+        // By default, this same machine: the case of playing locally, which is the usual one. The other
+        // option is to write an address —that of a friend's computer over Hamachi, or that of a
+        // VPS— and then the launcher starts no server: it connects to whatever is there.
+
+        private const string ClaveServidor = "servidor";
+
+        /// <summary>The server's address. Empty or "127.0.0.1" means right here.</summary>
+        public static string ServerHost
+        {
+            get
+            {
+                string donde = Leer().TryGetValue(ClaveServidor, out string? v) ? v.Trim() : "";
+                return donde.Length == 0 ? Contract.LocalIp : donde;
+            }
+            set => Escribir(ClaveServidor, (value ?? "").Trim());
+        }
+
+        public static string TrustedModManifest(string host)
+            => Leer().GetValueOrDefault(ModTrustKey(host), "");
+
+        public static void TrustModManifest(string host, string fingerprint)
+            => Escribir(ModTrustKey(host), fingerprint);
+
+        private static string ModTrustKey(string host)
+            => "modTrust." + Convert.ToHexString(Encoding.UTF8.GetBytes(host.Trim().ToLowerInvariant()));
+
+        /// <summary>
+        /// The texts in the language the launcher has set.
+        ///
+        /// It lives here and not in LauncherTexts because the catalogue is shared by the launcher and the
+        /// server, and each remembers its language on its own: they can be on different machines
+        /// and belong to different people.
+        /// </summary>
+        public static LauncherTexts Textos => LauncherTexts.Get(Language);
+
+        /// <summary>Whether the server is this machine's, which is what decides whether it can be started.</summary>
+        public static bool ServerIsLocal => IsThisMachine(ServerHost);
+
+        /// <summary>Whether an address is this machine: empty (the default), 127.0.0.1 or localhost.</summary>
+        public static bool IsThisMachine(string host)
+        {
+            string donde = (host ?? "").Trim();
+            return donde.Length == 0 || donde == Contract.LocalIp || donde.Equals("localhost", StringComparison.OrdinalIgnoreCase);
+        }
+
+        // ─── Texture packs ─────────────────────────────────────────────────────
+        //
+        // Whether the player wants each pack offered to the client. Wanting it is not enough: the
+        // flag is only passed while the pack is installed and verified for the client's version,
+        // see Packs.TexturePackService.LaunchFlags.
+
+        private const string KeyPackHd = "packHd";
+        private const string KeyPack4k = "pack4k";
+
+        public static bool PackHd
+        {
+            get => Leer().TryGetValue(KeyPackHd, out string? v) && v.Trim() == "1";
+            set => Escribir(KeyPackHd, value ? "1" : "0");
+        }
+
+        public static bool Pack4k
+        {
+            get => Leer().TryGetValue(KeyPack4k, out string? v) && v.Trim() == "1";
+            set => Escribir(KeyPack4k, value ? "1" : "0");
+        }
+
+        // ─── Where one logs in ─────────────────────────────────────────────────
+
+        /// <summary>The website where one signs in. Empty while it does not exist.</summary>
+        /// <remarks>
+        /// As soon as it has a value, the launcher stops asking for the password in its own window and
+        /// opens the browser: see <see cref="Security.OAuthFlow"/>. It is a preference and not a
+        /// constant to be able to point to a test website without recompiling.
+        /// </remarks>
+        public static string WebSite
+        {
+            get => Leer().TryGetValue(ClaveWeb, out string? v) ? v.Trim() : "";
+            set => Escribir(ClaveWeb, (value ?? "").Trim());
+        }
+
+        /// <summary>Whether there is already a website to log in against.</summary>
+        /// <remarks>
+        /// https is required, except on loopback to be able to test against a local website. Sending
+        /// people to type their password over http would be worse than the text box this is here
+        /// to replace.
+        /// </remarks>
+        public static bool HasWebSite
+        {
+            get
+            {
+                string donde = WebSite;
+                return donde.Length > 0
+                       && Uri.TryCreate(donde, UriKind.Absolute, out var uri)
+                       && (uri.Scheme == Uri.UriSchemeHttps || uri.IsLoopback);
+            }
+        }
+
+        // ─── The multi-account team ────────────────────────────────────────────
+
+        /// <summary>How many accounts are remembered at most.</summary>
+        /// <remarks>
+        /// Eight, which is the multi-account launcher's cap. It was written by hand in four places of
+        /// this same file; with a constant one of the four cannot be left behind.
+        /// </remarks>
+        public const int MaxAccounts = 8;
+
+        public static List<SavedAccount> LoadAccounts()
+        {
+            try
+            {
+                if (!Leer().TryGetValue(ClaveCuentas, out string? guardado) ||
+                    string.IsNullOrWhiteSpace(guardado)) return new List<SavedAccount>();
+
+                // The previous version's was plain Base64 —that is, nothing— and it is still read
+                // once so as not to throw out of the launcher whoever already had it. As soon as it is saved,
+                // it comes back encrypted.
+                bool sinCifrar = Security.SecretStore.LooksUnprotected(guardado);
+                string json = Security.SecretStore.Unprotect(guardado);
+                if (json.Length == 0) return new List<SavedAccount>();
+
+                var validas = (System.Text.Json.JsonSerializer.Deserialize<List<SavedAccount>>(json)
+                               ?? new List<SavedAccount>())
+                    .FindAll(a => a.AccountId > 0 && !string.IsNullOrWhiteSpace(a.Token));
+                if (validas.Count > MaxAccounts) validas.RemoveRange(MaxAccounts, validas.Count - MaxAccounts);
+
+                if (sinCifrar && validas.Count > 0)
+                {
+                    SaveAccounts(validas);
+                    Console.WriteLine("[Launcher] The saved accounts were unencrypted; " +
+                                      "they have been saved again encrypted.");
+                }
+
+                return validas;
+            }
+            catch { return new List<SavedAccount>(); }
+        }
+
+        public static void SaveAccounts(IEnumerable<SavedAccount> accounts)
+        {
+            var seguras = new List<SavedAccount>();
+            foreach (var account in accounts)
+            {
+                if (seguras.Count == MaxAccounts) break;
+                if (account.AccountId <= 0 || string.IsNullOrWhiteSpace(account.Token)) continue;
+                seguras.Add(account);
+            }
+
+            string json = System.Text.Json.JsonSerializer.Serialize(seguras);
+
+            // If it could not be encrypted, Protect returns empty and here whatever was there is erased. It is not
+            // stored in the clear: it is better to ask for the session again than to leave credentials
+            // readable in the player's profile.
+            Escribir(ClaveCuentas, Security.SecretStore.Protect(json));
+        }
+    }
+}

@@ -1,0 +1,866 @@
+{
+ "why": "Pandala's ink and paper realms: no packet capture entered them, so their gatherables are placed here. Drawing 6176 is the Ink Snapper fishing spot (type 365, skill 389), 6174 the Liquid Crystal (362, 392), 6173 the Paper Tulip (364, 393) and 6175 the Bendable Crystal (363, 391): DofusDB's harvest maps list each resource on exactly the realm maps that carry its drawing. Elements on cell 559 are off the board and left out.",
+ "gatherables": [
+  {
+   "map": 210501632,
+   "element": 520818,
+   "type": 362,
+   "skill": 392
+  },
+  {
+   "map": 210501632,
+   "element": 520819,
+   "type": 362,
+   "skill": 392
+  },
+  {
+   "map": 210501632,
+   "element": 520820,
+   "type": 362,
+   "skill": 392
+  },
+  {
+   "map": 210501633,
+   "element": 520822,
+   "type": 365,
+   "skill": 389
+  },
+  {
+   "map": 210501633,
+   "element": 520823,
+   "type": 365,
+   "skill": 389
+  },
+  {
+   "map": 210501633,
+   "element": 520824,
+   "type": 362,
+   "skill": 392
+  },
+  {
+   "map": 210501634,
+   "element": 520827,
+   "type": 365,
+   "skill": 389
+  },
+  {
+   "map": 210501634,
+   "element": 520838,
+   "type": 362,
+   "skill": 392
+  },
+  {
+   "map": 210501635,
+   "element": 520832,
+   "type": 365,
+   "skill": 389
+  },
+  {
+   "map": 210501635,
+   "element": 520873,
+   "type": 365,
+   "skill": 389
+  },
+  {
+   "map": 210502144,
+   "element": 520820,
+   "type": 362,
+   "skill": 392
+  },
+  {
+   "map": 210502145,
+   "element": 520821,
+   "type": 362,
+   "skill": 392
+  },
+  {
+   "map": 210502147,
+   "element": 520828,
+   "type": 365,
+   "skill": 389
+  },
+  {
+   "map": 210502147,
+   "element": 520829,
+   "type": 362,
+   "skill": 392
+  },
+  {
+   "map": 210502147,
+   "element": 520830,
+   "type": 365,
+   "skill": 389
+  },
+  {
+   "map": 210502148,
+   "element": 520840,
+   "type": 365,
+   "skill": 389
+  },
+  {
+   "map": 210633216,
+   "element": 520818,
+   "type": 362,
+   "skill": 392
+  },
+  {
+   "map": 210633217,
+   "element": 520822,
+   "type": 365,
+   "skill": 389
+  },
+  {
+   "map": 210633217,
+   "element": 520823,
+   "type": 365,
+   "skill": 389
+  },
+  {
+   "map": 210633217,
+   "element": 520824,
+   "type": 362,
+   "skill": 392
+  },
+  {
+   "map": 210633218,
+   "element": 520825,
+   "type": 362,
+   "skill": 392
+  },
+  {
+   "map": 210633218,
+   "element": 520827,
+   "type": 365,
+   "skill": 389
+  },
+  {
+   "map": 210633218,
+   "element": 520838,
+   "type": 362,
+   "skill": 392
+  },
+  {
+   "map": 210633218,
+   "element": 520869,
+   "type": 365,
+   "skill": 389
+  },
+  {
+   "map": 210633219,
+   "element": 520832,
+   "type": 365,
+   "skill": 389
+  },
+  {
+   "map": 210633219,
+   "element": 520833,
+   "type": 365,
+   "skill": 389
+  },
+  {
+   "map": 210633219,
+   "element": 520870,
+   "type": 365,
+   "skill": 389
+  },
+  {
+   "map": 210633219,
+   "element": 520871,
+   "type": 365,
+   "skill": 389
+  },
+  {
+   "map": 210633220,
+   "element": 520839,
+   "type": 362,
+   "skill": 392
+  },
+  {
+   "map": 210633730,
+   "element": 520825,
+   "type": 362,
+   "skill": 392
+  },
+  {
+   "map": 210633731,
+   "element": 520836,
+   "type": 365,
+   "skill": 389
+  },
+  {
+   "map": 210633731,
+   "element": 520870,
+   "type": 365,
+   "skill": 389
+  },
+  {
+   "map": 210633731,
+   "element": 520871,
+   "type": 365,
+   "skill": 389
+  },
+  {
+   "map": 210633731,
+   "element": 520872,
+   "type": 365,
+   "skill": 389
+  },
+  {
+   "map": 210633732,
+   "element": 520839,
+   "type": 362,
+   "skill": 392
+  },
+  {
+   "map": 210633733,
+   "element": 520844,
+   "type": 365,
+   "skill": 389
+  },
+  {
+   "map": 210633733,
+   "element": 520845,
+   "type": 365,
+   "skill": 389
+  },
+  {
+   "map": 210633733,
+   "element": 520874,
+   "type": 365,
+   "skill": 389
+  },
+  {
+   "map": 210633733,
+   "element": 520875,
+   "type": 365,
+   "skill": 389
+  },
+  {
+   "map": 210633734,
+   "element": 520847,
+   "type": 362,
+   "skill": 392
+  },
+  {
+   "map": 210633735,
+   "element": 520849,
+   "type": 362,
+   "skill": 392
+  },
+  {
+   "map": 210633735,
+   "element": 520850,
+   "type": 365,
+   "skill": 389
+  },
+  {
+   "map": 210633735,
+   "element": 520876,
+   "type": 365,
+   "skill": 389
+  },
+  {
+   "map": 210633736,
+   "element": 520852,
+   "type": 362,
+   "skill": 392
+  },
+  {
+   "map": 210634243,
+   "element": 520836,
+   "type": 365,
+   "skill": 389
+  },
+  {
+   "map": 210634243,
+   "element": 520872,
+   "type": 365,
+   "skill": 389
+  },
+  {
+   "map": 210634244,
+   "element": 520841,
+   "type": 362,
+   "skill": 392
+  },
+  {
+   "map": 210634245,
+   "element": 520842,
+   "type": 362,
+   "skill": 392
+  },
+  {
+   "map": 210634245,
+   "element": 520844,
+   "type": 365,
+   "skill": 389
+  },
+  {
+   "map": 210634245,
+   "element": 520874,
+   "type": 365,
+   "skill": 389
+  },
+  {
+   "map": 210634246,
+   "element": 520848,
+   "type": 362,
+   "skill": 392
+  },
+  {
+   "map": 210763776,
+   "element": 520811,
+   "type": 364,
+   "skill": 393
+  },
+  {
+   "map": 210763776,
+   "element": 520812,
+   "type": 363,
+   "skill": 391
+  },
+  {
+   "map": 210764033,
+   "element": 520808,
+   "type": 364,
+   "skill": 393
+  },
+  {
+   "map": 210764033,
+   "element": 520809,
+   "type": 364,
+   "skill": 393
+  },
+  {
+   "map": 210764033,
+   "element": 520810,
+   "type": 363,
+   "skill": 391
+  },
+  {
+   "map": 210764034,
+   "element": 520802,
+   "type": 364,
+   "skill": 393
+  },
+  {
+   "map": 210764035,
+   "element": 520801,
+   "type": 363,
+   "skill": 391
+  },
+  {
+   "map": 210764036,
+   "element": 520791,
+   "type": 363,
+   "skill": 391
+  },
+  {
+   "map": 210764288,
+   "element": 520812,
+   "type": 363,
+   "skill": 391
+  },
+  {
+   "map": 210764288,
+   "element": 520813,
+   "type": 364,
+   "skill": 393
+  },
+  {
+   "map": 210764288,
+   "element": 520814,
+   "type": 364,
+   "skill": 393
+  },
+  {
+   "map": 210764545,
+   "element": 520807,
+   "type": 364,
+   "skill": 393
+  },
+  {
+   "map": 210764545,
+   "element": 520808,
+   "type": 364,
+   "skill": 393
+  },
+  {
+   "map": 210764545,
+   "element": 520809,
+   "type": 364,
+   "skill": 393
+  },
+  {
+   "map": 210764546,
+   "element": 520802,
+   "type": 364,
+   "skill": 393
+  },
+  {
+   "map": 210764546,
+   "element": 520803,
+   "type": 363,
+   "skill": 391
+  },
+  {
+   "map": 210764547,
+   "element": 520799,
+   "type": 363,
+   "skill": 391
+  },
+  {
+   "map": 210764547,
+   "element": 520801,
+   "type": 363,
+   "skill": 391
+  },
+  {
+   "map": 210764800,
+   "element": 520813,
+   "type": 364,
+   "skill": 393
+  },
+  {
+   "map": 210764800,
+   "element": 520814,
+   "type": 364,
+   "skill": 393
+  },
+  {
+   "map": 210764800,
+   "element": 520815,
+   "type": 363,
+   "skill": 391
+  },
+  {
+   "map": 210764800,
+   "element": 520816,
+   "type": 364,
+   "skill": 393
+  },
+  {
+   "map": 210764800,
+   "element": 520817,
+   "type": 363,
+   "skill": 391
+  },
+  {
+   "map": 210765057,
+   "element": 520806,
+   "type": 364,
+   "skill": 393
+  },
+  {
+   "map": 210765057,
+   "element": 520807,
+   "type": 364,
+   "skill": 393
+  },
+  {
+   "map": 210765058,
+   "element": 520803,
+   "type": 363,
+   "skill": 391
+  },
+  {
+   "map": 210765058,
+   "element": 520804,
+   "type": 364,
+   "skill": 393
+  },
+  {
+   "map": 210765059,
+   "element": 520798,
+   "type": 364,
+   "skill": 393
+  },
+  {
+   "map": 210765060,
+   "element": 520792,
+   "type": 363,
+   "skill": 391
+  },
+  {
+   "map": 210765570,
+   "element": 520804,
+   "type": 364,
+   "skill": 393
+  },
+  {
+   "map": 210765570,
+   "element": 520805,
+   "type": 363,
+   "skill": 391
+  },
+  {
+   "map": 210765571,
+   "element": 520797,
+   "type": 363,
+   "skill": 391
+  },
+  {
+   "map": 210765571,
+   "element": 520798,
+   "type": 364,
+   "skill": 393
+  },
+  {
+   "map": 210765572,
+   "element": 520792,
+   "type": 363,
+   "skill": 391
+  },
+  {
+   "map": 210765572,
+   "element": 520793,
+   "type": 364,
+   "skill": 393
+  },
+  {
+   "map": 210765572,
+   "element": 520794,
+   "type": 363,
+   "skill": 391
+  },
+  {
+   "map": 210765573,
+   "element": 520789,
+   "type": 364,
+   "skill": 393
+  },
+  {
+   "map": 210765574,
+   "element": 520786,
+   "type": 363,
+   "skill": 391
+  },
+  {
+   "map": 210765574,
+   "element": 520787,
+   "type": 364,
+   "skill": 393
+  },
+  {
+   "map": 210765574,
+   "element": 520788,
+   "type": 364,
+   "skill": 393
+  },
+  {
+   "map": 210765575,
+   "element": 520784,
+   "type": 363,
+   "skill": 391
+  },
+  {
+   "map": 210765575,
+   "element": 520785,
+   "type": 364,
+   "skill": 393
+  },
+  {
+   "map": 210765576,
+   "element": 520783,
+   "type": 363,
+   "skill": 391
+  },
+  {
+   "map": 210766083,
+   "element": 520796,
+   "type": 364,
+   "skill": 393
+  },
+  {
+   "map": 210766084,
+   "element": 520794,
+   "type": 363,
+   "skill": 391
+  },
+  {
+   "map": 210766084,
+   "element": 520795,
+   "type": 364,
+   "skill": 393
+  },
+  {
+   "map": 210766085,
+   "element": 520789,
+   "type": 364,
+   "skill": 393
+  },
+  {
+   "map": 210766085,
+   "element": 520790,
+   "type": 364,
+   "skill": 393
+  },
+  {
+   "map": 210766086,
+   "element": 520787,
+   "type": 364,
+   "skill": 393
+  },
+  {
+   "map": 210766086,
+   "element": 520788,
+   "type": 364,
+   "skill": 393
+  },
+    {"map": 88081920, "element": 473856, "type": 136, "skill": 215},
+    {"map": 88081920, "element": 473857, "type": 136, "skill": 215},
+    {"map": 88081921, "element": 473843, "type": 136, "skill": 215},
+    {"map": 88081921, "element": 473844, "type": 136, "skill": 215},
+    {"map": 88081922, "element": 473854, "type": 136, "skill": 215},
+    {"map": 88081922, "element": 473855, "type": 136, "skill": 215},
+    {"map": 88082432, "element": 473856, "type": 136, "skill": 215},
+    {"map": 88082432, "element": 473874, "type": 136, "skill": 215},
+    {"map": 88082432, "element": 473875, "type": 136, "skill": 215},
+    {"map": 88082432, "element": 473876, "type": 136, "skill": 215},
+    {"map": 88082435, "element": 473847, "type": 136, "skill": 215},
+    {"map": 88082435, "element": 473848, "type": 136, "skill": 215},
+    {"map": 88082435, "element": 473869, "type": 136, "skill": 215},
+    {"map": 88082435, "element": 473870, "type": 136, "skill": 215},
+    {"map": 88082436, "element": 473890, "type": 136, "skill": 215},
+    {"map": 88082436, "element": 473891, "type": 136, "skill": 215},
+    {"map": 88082436, "element": 473892, "type": 136, "skill": 215},
+    {"map": 88082944, "element": 473840, "type": 136, "skill": 215},
+    {"map": 88082944, "element": 473841, "type": 136, "skill": 215},
+    {"map": 88082944, "element": 473842, "type": 136, "skill": 215},
+    {"map": 88082944, "element": 473874, "type": 136, "skill": 215},
+    {"map": 88082944, "element": 473876, "type": 136, "skill": 215},
+    {"map": 88082944, "element": 473883, "type": 136, "skill": 215},
+    {"map": 88082944, "element": 473885, "type": 136, "skill": 215},
+    {"map": 88082949, "element": 473836, "type": 136, "skill": 215},
+    {"map": 88082949, "element": 473852, "type": 136, "skill": 215},
+    {"map": 88082949, "element": 473867, "type": 136, "skill": 215},
+    {"map": 88082949, "element": 473868, "type": 136, "skill": 215},
+    {"map": 88083201, "element": 473882, "type": 136, "skill": 215},
+    {"map": 88083456, "element": 473841, "type": 136, "skill": 215},
+    {"map": 88083456, "element": 473842, "type": 136, "skill": 215},
+    {"map": 88083456, "element": 473883, "type": 136, "skill": 215},
+    {"map": 88083456, "element": 473884, "type": 136, "skill": 215},
+    {"map": 88083456, "element": 473885, "type": 136, "skill": 215},
+    {"map": 88083461, "element": 473852, "type": 136, "skill": 215},
+    {"map": 88083461, "element": 473853, "type": 136, "skill": 215},
+    {"map": 88083461, "element": 473868, "type": 136, "skill": 215},
+    {"map": 88083713, "element": 473871, "type": 136, "skill": 215},
+    {"map": 88083713, "element": 473880, "type": 136, "skill": 215},
+    {"map": 88083713, "element": 473881, "type": 136, "skill": 215},
+    {"map": 88083713, "element": 473882, "type": 136, "skill": 215},
+    {"map": 88084225, "element": 473641, "type": 136, "skill": 215},
+    {"map": 88084225, "element": 473866, "type": 136, "skill": 215},
+    {"map": 88084225, "element": 473871, "type": 136, "skill": 215},
+    {"map": 88084225, "element": 473872, "type": 136, "skill": 215},
+    {"map": 88084226, "element": 473830, "type": 136, "skill": 215},
+    {"map": 88084226, "element": 473831, "type": 136, "skill": 215},
+    {"map": 88084226, "element": 473832, "type": 136, "skill": 215},
+    {"map": 88084226, "element": 473866, "type": 136, "skill": 215},
+    {"map": 88084226, "element": 473886, "type": 136, "skill": 215},
+    {"map": 88084737, "element": 473641, "type": 136, "skill": 215},
+    {"map": 88084737, "element": 473837, "type": 136, "skill": 215},
+    {"map": 88084737, "element": 473838, "type": 136, "skill": 215},
+    {"map": 88084737, "element": 473866, "type": 136, "skill": 215},
+    {"map": 88084737, "element": 473893, "type": 136, "skill": 215},
+    {"map": 88085249, "element": 473837, "type": 136, "skill": 215},
+    {"map": 88085249, "element": 473838, "type": 136, "skill": 215},
+    {"map": 88085249, "element": 473889, "type": 136, "skill": 215},
+    {"map": 88085249, "element": 473893, "type": 136, "skill": 215},
+    {"map": 88085249, "element": 473894, "type": 136, "skill": 215},
+    {"map": 88085761, "element": 473864, "type": 136, "skill": 215},
+    {"map": 88085761, "element": 473865, "type": 136, "skill": 215},
+    {"map": 88085761, "element": 473887, "type": 136, "skill": 215},
+    {"map": 88085761, "element": 473888, "type": 136, "skill": 215},
+    {"map": 88085761, "element": 473889, "type": 136, "skill": 215},
+    {"map": 88085761, "element": 473894, "type": 136, "skill": 215},
+    {"map": 88086273, "element": 473833, "type": 136, "skill": 215},
+    {"map": 88086273, "element": 473863, "type": 136, "skill": 215},
+    {"map": 88086273, "element": 473864, "type": 136, "skill": 215},
+    {"map": 88086273, "element": 473865, "type": 136, "skill": 215},
+    {"map": 88086273, "element": 473887, "type": 136, "skill": 215},
+    {"map": 88086785, "element": 473833, "type": 136, "skill": 215},
+    {"map": 88086785, "element": 473834, "type": 136, "skill": 215},
+    {"map": 88086785, "element": 473863, "type": 136, "skill": 215},
+    {"map": 88087297, "element": 473834, "type": 136, "skill": 215},
+    {"map": 88087297, "element": 473845, "type": 136, "skill": 215},
+    {"map": 88087297, "element": 473846, "type": 136, "skill": 215},
+    {"map": 57016843, "element": 458230, "type": 135, "skill": 192},
+    {"map": 57016843, "element": 458231, "type": 135, "skill": 192},
+    {"map": 57017865, "element": 458219, "type": 135, "skill": 192},
+    {"map": 57017865, "element": 458220, "type": 135, "skill": 192},
+    {"map": 56886787, "element": 457914, "type": 135, "skill": 192},
+    {"map": 57016839, "element": 458118, "type": 135, "skill": 192},
+    {"map": 56886793, "element": 470193, "type": 135, "skill": 192},
+    {"map": 56886793, "element": 470194, "type": 135, "skill": 192},
+    {"map": 56885763, "element": 457920, "type": 135, "skill": 192},
+    {"map": 56885763, "element": 457921, "type": 135, "skill": 192},
+    {"map": 57017861, "element": 470085, "type": 135, "skill": 192},
+    {"map": 57017861, "element": 470086, "type": 135, "skill": 192},
+    {"map": 57017861, "element": 470087, "type": 135, "skill": 192},
+    {"map": 56886791, "element": 458222, "type": 135, "skill": 192},
+    {"map": 56885771, "element": 469849, "type": 135, "skill": 192},
+    {"map": 56885771, "element": 469853, "type": 135, "skill": 192},
+    {"map": 57017867, "element": 458234, "type": 135, "skill": 192},
+    {"map": 57017867, "element": 469839, "type": 135, "skill": 192},
+    {"map": 57016841, "element": 458224, "type": 135, "skill": 192},
+    {"map": 57016841, "element": 469832, "type": 135, "skill": 192},
+    {"map": 57016835, "element": 457911, "type": 135, "skill": 192},
+    {"map": 56885769, "element": 458236, "type": 135, "skill": 192},
+    {"map": 56885769, "element": 469834, "type": 135, "skill": 192},
+    {"map": 57017863, "element": 458106, "type": 135, "skill": 192},
+    {"map": 57017863, "element": 458238, "type": 135, "skill": 192},
+    {"map": 57016837, "element": 457907, "type": 135, "skill": 192},
+    {"map": 57016837, "element": 469847, "type": 135, "skill": 192},
+    {"map": 196870146, "element": 517413, "type": 343, "skill": 371},
+    {"map": 196870146, "element": 517414, "type": 343, "skill": 371},
+    {"map": 196870154, "element": 517135, "type": 343, "skill": 371},
+    {"map": 196870154, "element": 517236, "type": 343, "skill": 371},
+    {"map": 197004294, "element": 535052, "type": 343, "skill": 371},
+    {"map": 196870156, "element": 517138, "type": 343, "skill": 371},
+    {"map": 196870156, "element": 517144, "type": 343, "skill": 371},
+    {"map": 197004290, "element": 535050, "type": 343, "skill": 371},
+    {"map": 196871168, "element": 517125, "type": 343, "skill": 371},
+    {"map": 196871176, "element": 517133, "type": 343, "skill": 371},
+    {"map": 196871176, "element": 517235, "type": 343, "skill": 371},
+    {"map": 196871172, "element": 517128, "type": 343, "skill": 371},
+    {"map": 196871172, "element": 517233, "type": 343, "skill": 371},
+    {"map": 196871178, "element": 517137, "type": 343, "skill": 371},
+    {"map": 196871178, "element": 517143, "type": 343, "skill": 371},
+    {"map": 197004292, "element": 535051, "type": 343, "skill": 371},
+    {"map": 197004296, "element": 535049, "type": 343, "skill": 371},
+    {"map": 196870150, "element": 517131, "type": 343, "skill": 371},
+    {"map": 196870150, "element": 517234, "type": 343, "skill": 371},
+    {"map": 197004288, "element": 535047, "type": 343, "skill": 371},
+    {"map": 196870144, "element": 517124, "type": 343, "skill": 371},
+    {"map": 196871170, "element": 517126, "type": 343, "skill": 371},
+    {"map": 196871170, "element": 517415, "type": 343, "skill": 371},
+    {"map": 197002246, "element": 517130, "type": 343, "skill": 371},
+    {"map": 197002246, "element": 517145, "type": 343, "skill": 371},
+    {"map": 196870148, "element": 517129, "type": 343, "skill": 371},
+    {"map": 196870148, "element": 517140, "type": 343, "skill": 371},
+    {"map": 196870152, "element": 517134, "type": 343, "skill": 371},
+    {"map": 196870152, "element": 517142, "type": 343, "skill": 371},
+    {"map": 196871174, "element": 517132, "type": 343, "skill": 371},
+    {"map": 196871174, "element": 517141, "type": 343, "skill": 371},
+    {
+      "map": 223085059,
+      "element": 529453,
+      "type": 400,
+      "skill": 410
+    },
+    {
+      "map": 223085064,
+      "element": 529466,
+      "type": 400,
+      "skill": 410
+    },
+    {
+      "map": 223085064,
+      "element": 529467,
+      "type": 400,
+      "skill": 410
+    },
+    {
+      "map": 223085313,
+      "element": 529459,
+      "type": 400,
+      "skill": 410
+    },
+    {
+      "map": 223085313,
+      "element": 529460,
+      "type": 400,
+      "skill": 410
+    },
+    {
+      "map": 223086086,
+      "element": 529462,
+      "type": 400,
+      "skill": 410
+    },
+    {
+      "map": 223086090,
+      "element": 529471,
+      "type": 400,
+      "skill": 410
+    },
+    {
+      "map": 223086090,
+      "element": 529472,
+      "type": 400,
+      "skill": 410
+    },
+    {
+      "map": 223086337,
+      "element": 529461,
+      "type": 400,
+      "skill": 410
+    },
+    {
+      "map": 223086337,
+      "element": 529515,
+      "type": 400,
+      "skill": 410
+    },
+    {
+      "map": 223087112,
+      "element": 529468,
+      "type": 400,
+      "skill": 410
+    },
+    {
+      "map": 223087112,
+      "element": 529469,
+      "type": 400,
+      "skill": 410
+    },
+    {
+      "map": 223087114,
+      "element": 529470,
+      "type": 400,
+      "skill": 410
+    },
+    {
+      "map": 223216129,
+      "element": 529456,
+      "type": 400,
+      "skill": 410
+    },
+    {
+      "map": 223216129,
+      "element": 529457,
+      "type": 400,
+      "skill": 410
+    },
+    {
+      "map": 223216131,
+      "element": 529454,
+      "type": 400,
+      "skill": 410
+    },
+    {
+      "map": 223216131,
+      "element": 529455,
+      "type": 400,
+      "skill": 410
+    },
+    {
+      "map": 223216134,
+      "element": 529463,
+      "type": 400,
+      "skill": 410
+    },
+    {
+      "map": 223216136,
+      "element": 529464,
+      "type": 400,
+      "skill": 410
+    },
+    {
+      "map": 223216136,
+      "element": 529465,
+      "type": 400,
+      "skill": 410
+    }
+ ]
+}

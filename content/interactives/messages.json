@@ -1,0 +1,1714 @@
+{
+  "_comment": [
+    "Interactives that only say something in the chat when pressed (Managers/InteractiveMessages.cs).",
+    "Measured on the official server: the element in use, then an information message (type 0)",
+    "with its id; toMap/toCell, a map change after it; opens, another element of the map opened",
+    "and the cells it stood in the way of freed. A quest that has the element among its",
+    "objectives takes the click first; this is what it does otherwise.",
+    "gives: items put in the bag (each only while none is carried), when criterion (an item",
+    "criterion, ItemCriteria) holds; refused otherwise, as a passage's criterion is.",
+    "Source: official server packet captures, 2026-11-17 to 11-21."
+  ],
+  "messages": [
+    {"map": 180486657, "element": 510413, "message": 0, "respawnSeconds": 600, "gives": [{"item": 18850, "count": 1, "upTo": 8}], "criterion": "((Qa=1863&Qo>12406)|(Qa=1864&Qo<12424))&PO<18850,8", "what": "1863 Agrypnite resource, native map 180486657 prop 510413, graphic 58375. Ordinary"},
+    {"map": 180355589, "element": 510416, "message": 0, "respawnSeconds": 600, "gives": [{"item": 18850, "count": 1, "upTo": 8}], "criterion": "((Qa=1863&Qo>12406)|(Qa=1864&Qo<12424))&PO<18850,8", "what": "1863 Agrypnite resource, native map 180355589 prop 510416, graphic 58375. Ordinary"},
+    {"map": 180356100, "element": 510417, "message": 0, "respawnSeconds": 600, "gives": [{"item": 18850, "count": 1, "upTo": 8}], "criterion": "((Qa=1863&Qo>12406)|(Qa=1864&Qo<12424))&PO<18850,8", "what": "1863 Agrypnite resource, native map 180356100 prop 510417, graphic 58375. Ordinary"},
+    {"map": 180356101, "element": 510416, "message": 0, "respawnSeconds": 600, "gives": [{"item": 18850, "count": 1, "upTo": 8}], "criterion": "((Qa=1863&Qo>12406)|(Qa=1864&Qo<12424))&PO<18850,8", "what": "1863 Agrypnite resource, native map 180356101 prop 510416, graphic 58375. Ordinary"},
+    {"map": 180356608, "element": 510411, "message": 0, "respawnSeconds": 600, "gives": [{"item": 18850, "count": 1, "upTo": 8}], "criterion": "((Qa=1863&Qo>12406)|(Qa=1864&Qo<12424))&PO<18850,8", "what": "1863 Agrypnite resource, native map 180356608 prop 510411, graphic 58375. Ordinary"},
+    {"map": 180356612, "element": 510417, "message": 0, "respawnSeconds": 600, "gives": [{"item": 18850, "count": 1, "upTo": 8}], "criterion": "((Qa=1863&Qo>12406)|(Qa=1864&Qo<12424))&PO<18850,8", "what": "1863 Agrypnite resource, native map 180356612 prop 510417, graphic 58375. Ordinary"},
+    {"map": 180357120, "element": 510411, "message": 0, "respawnSeconds": 600, "gives": [{"item": 18850, "count": 1, "upTo": 8}], "criterion": "((Qa=1863&Qo>12406)|(Qa=1864&Qo<12424))&PO<18850,8", "what": "1863 Agrypnite resource, native map 180357120 prop 510411, graphic 58375. Ordinary"},
+    {"map": 180355075, "element": 510415, "message": 0, "respawnSeconds": 600, "gives": [{"item": 18851, "count": 1, "upTo": 2}], "criterion": "Qa=1863&Qo>12406&PO<18851,2", "what": "Toasted"},
+    {"map": 180355587, "element": 510415, "message": 0, "respawnSeconds": 600, "gives": [{"item": 18851, "count": 1, "upTo": 2}], "criterion": "Qa=1863&Qo>12406&PO<18851,2", "what": "Toasted"},
+    {"map": 180356610, "element": 510410, "message": 0, "respawnSeconds": 600, "gives": [{"item": 18851, "count": 1, "upTo": 2}], "criterion": "Qa=1863&Qo>12406&PO<18851,2", "what": "Toasted"},
+    {"map": 180357120, "element": 510426, "message": 0, "gives": [{"item": 18840, "count": 1}], "criterion": "PL>159&Qa!1863&Qf!1863&PO!18843", "what": "1863 Champallucination DPLN: first mushroom [-9,29], distinct element 510426 on outdoor fungal map. Native fungus collection before cooking; inspected client geometry, inferred specific prop."},
+    {"map": 181145600, "element": 510424, "message": 0, "gives": [{"item": 18841, "count": 1}], "criterion": "PL>159&Qa!1863&Qf!1863&PO!18843", "what": "1863: second fungus from cavern [-10,29], element 510424, the map's single interactive. Native item18841."},
+    {"map": 181142536, "element": 510425, "message": 0, "gives": [{"item": 18842, "count": 1}], "criterion": "PL>159&Qa!1863&Qf!1863&PO!18843", "what": "1863: third fungus from cavern [-13,33], element 510425, single interactive. Native item18842."},
+    {"map": 180356612, "element": 510427, "message": 0, "gives": [{"item": 18843, "count": 1}], "takes": [{"item": 18840, "count": 1}, {"item": 18841, "count": 1}, {"item": 18842, "count": 1}], "criterion": "PL>159&Qa!1863&Qf!1863&PO=18840&PO=18841&PO=18842&PO!18843", "what": "1863: last mushroom cooking station in outdoor fungus domain [-10,33], unique element 510427 (gfx58444). Makes true stew18843 only by consuming all three distinct fungi. Official DPLN order."},
+    {"map": 211295234, "element": 520706, "message": 0, "criterion": "Qo>16982&Qo<16984", "what": "Quest 2200 (DPLN, De la mano): the brewing machine of the brewery (graphic 303539, cell 339). Pressed, it needs the missing part (23734); the quest objective 16983 takes the click first. Listed so the client lets the type -1 element be pressed."},
+    {"map": 211295234, "element": 520707, "message": 0, "criterion": "Qo>16983&Qo<16985", "what": "Quest 2200 (DPLN, De la mano): the pipe behind the machine (graphic of cell 283); objective 16984 takes the click first. INFERRED element."},
+    {"map": 129762304, "element": 485092, "message": 0, "gives": [{"item": 15335, "count": 1}], "criterion": "Qa!1516&Qf!1516", "what": "Quest 1516 (DPLN, Laissé en plan): the plan on the ground of Retraite des Eternels [-9,-5] (element 485092, graphic 40477, cell 204) hands the Mapa antiguo de Anutropia (15335), whose effect 34 starts «El mapa de la verdad» when used. Not to a character on or past the quest."},
+    {"map": 205260289, "element": 519617, "message": 0, "gives": [{"item": 23481, "count": 2}], "criterion": "Qo>16437&Qo<16440", "what": "Quest 2152 (DPLN, Au nom de l'Art): the big pebble column at the center of Tierradala [25,-25] hands 2 x Rock Dust (23481) while the balm is the objective in hand (16438). INFERRED element (graphic 66405, the central type -1 element)."},
+    {
+      "map": 190840834,
+      "element": 515589,
+      "message": 601,
+      "what": "Gobalo's tomb (a quest objective too: the quest first)"
+    },
+    {
+      "map": 190841858,
+      "element": 515588,
+      "message": 435,
+      "what": "Snuffles' tomb (a quest objective too: the quest first)"
+    },
+    {
+      "map": 190972421,
+      "element": 515587,
+      "message": 436,
+      "what": "Álgata's tombstone"
+    },
+    {
+      "map": 190842884,
+      "element": 518049,
+      "message": 1162,
+      "what": "Vírgula's tomb"
+    },
+    {
+      "map": 190842369,
+      "element": 516692,
+      "message": 1019,
+      "what": "Flore's tomb (a quest objective too: the quest first)"
+    },
+    {
+      "map": 188743687,
+      "element": 540439,
+      "message": 131,
+      "what": "Hector's tomb"
+    },
+    {
+      "map": 192417794,
+      "element": 537425,
+      "message": 128,
+      "params": [
+        "name"
+      ],
+      "what": "the mirror"
+    },
+    {
+      "map": 192417794,
+      "element": 537424,
+      "message": 128,
+      "params": [
+        "name"
+      ],
+      "what": "the mirror"
+    },
+    {
+      "map": 103547392,
+      "element": 479317,
+      "message": 387,
+      "what": "«rolando de rir»"
+    },
+    {
+      "map": 103547392,
+      "element": 479315,
+      "message": 388,
+      "what": "the statue of Ecaflip"
+    },
+    {
+      "map": 103548416,
+      "element": 478449,
+      "message": 385,
+      "toMap": 191102980,
+      "toCell": 373,
+      "what": "the infernal hourglass: back in time, out in the street"
+    },
+    {
+      "map": 192415750,
+      "element": 515346,
+      "message": 348,
+      "what": "in the bank: «pegar esse item me parece uma má ideia»"
+    },
+    {
+      "map": 190841346,
+      "element": 515588,
+      "message": 435,
+      "what": "Snuffles' tomb, from the next map"
+    },
+    {
+      "map": 190841346,
+      "element": 515589,
+      "message": 601,
+      "what": "Gobalo's tomb, from the next map"
+    },
+    {
+      "map": 190842372,
+      "element": 518049,
+      "message": 1162,
+      "what": "Vírgula's tomb, from the next map"
+    },
+    {
+      "map": 190842881,
+      "element": 516692,
+      "message": 1019,
+      "what": "Flore's tomb, from the next map"
+    },
+    {
+      "map": 95685123,
+      "element": 471205,
+      "message": 128,
+      "params": [
+        "name"
+      ],
+      "what": "a mirror of Amakna castle"
+    },
+    {
+      "map": 95684099,
+      "element": 474012,
+      "message": 128,
+      "params": [
+        "name"
+      ],
+      "what": "a mirror of Amakna castle"
+    },
+    {
+      "map": 95686147,
+      "element": 474005,
+      "message": 128,
+      "params": [
+        "name"
+      ],
+      "what": "a mirror of Amakna castle"
+    },
+    {
+      "map": 99357704,
+      "element": 474772,
+      "message": 128,
+      "params": [
+        "name"
+      ],
+      "what": "a mirror, Amakna village"
+    },
+    {
+      "map": 95684099,
+      "element": 473700,
+      "message": 120,
+      "params": [
+        "hour",
+        "minute"
+      ],
+      "what": "a clock of Amakna castle: «O relógio indica 13:02.»"
+    },
+    {
+      "map": 183763982,
+      "element": 511638,
+      "message": 120,
+      "params": [
+        "hour",
+        "minute"
+      ],
+      "what": "the Xelor temple's clock: «O relógio indica 14:48.»",
+      "cases": [
+        {
+          "criterion": "(Qa=2488&Qo>18956&Qo>18957&Qo>18958&Qo>18959&Qo>18960&Qo>18961&Qo>18962&Qo>18963&Qo>18964&Qo>18965&Qo>18966&Qo<18968&Ue!-2488090&PO=28688&PO=28689&PO=28690&PO=28691&PO=28692&PO=28693&PO=28694&PO=28695&PO=28696&PO=28697&PO=28698&PO=28699)|(Qa=2488&Qo>18956&Qo>18957&Qo>18958&Qo>18959&Qo>18960&Qo>18961&Qo>18962&Qo>18963&Qo>18964&Qo>18965&Qo>18966&Qo<18968&Ue=-2488090)",
+          "toMap": 204211202,
+          "toCell": 300
+        }
+      ]
+    },
+    {
+      "map": 99091975,
+      "element": 474248,
+      "message": 120,
+      "params": [
+        "hour",
+        "minute"
+      ],
+      "what": "a clock, Amakna village: «O relógio indica 15:07.»"
+    },
+    {
+      "map": 88084738,
+      "element": 466627,
+      "message": 133,
+      "what": "«PIU PIU»"
+    },
+    {
+      "map": 99096071,
+      "element": 509495,
+      "message": 736,
+      "what": "«CUI CUI»"
+    },
+    {
+      "map": 82313216,
+      "element": 463822,
+      "message": 230,
+      "what": "a tombstone: «O Omar me matou.»"
+    },
+    {
+      "map": 82313985,
+      "element": 463824,
+      "message": 215,
+      "what": "RatDog's tombstone"
+    },
+    {
+      "map": 82313985,
+      "element": 463825,
+      "message": 214,
+      "what": "Lichen's tombstone"
+    },
+    {
+      "map": 214696970,
+      "element": 523800,
+      "message": 128,
+      "params": [
+        "name"
+      ],
+      "what": "pressed on the official server: message 128"
+    },
+    {
+      "map": 214696970,
+      "element": 523801,
+      "message": 128,
+      "params": [
+        "name"
+      ],
+      "what": "pressed on the official server: message 128"
+    },
+    {
+      "map": 215876610,
+      "element": 522300,
+      "message": 195,
+      "what": "pressed on the official server: message 195"
+    },
+    {
+      "map": 217057290,
+      "element": 521740,
+      "message": 120,
+      "params": [
+        "hour",
+        "minute"
+      ],
+      "what": "pressed on the official server: message 120"
+    },
+    {
+      "map": 217058314,
+      "element": 521739,
+      "message": 128,
+      "params": [
+        "name"
+      ],
+      "what": "pressed on the official server: message 128"
+    },
+    {
+      "map": 217063428,
+      "element": 523802,
+      "message": 128,
+      "params": [
+        "name"
+      ],
+      "what": "pressed on the official server: message 128"
+    },
+    {
+      "map": 217063428,
+      "element": 523803,
+      "message": 128,
+      "params": [
+        "name"
+      ],
+      "what": "pressed on the official server: message 128"
+    },
+    {
+      "map": 192675846,
+      "element": 515291,
+      "message": 0,
+      "opens": 515292,
+      "opensCell": 274,
+      "opensState": 1,
+      "frees": [274],
+      "what": "the lever of the secret passage to Piuta Rosa's room"
+    },
+    {
+      "map": 95685123,
+      "element": 471368,
+      "message": 0,
+      "opens": 471367,
+      "opensCell": 291,
+      "opensState": 1,
+      "frees": [277],
+      "closesAfter": 10,
+      "what": "Amakna castle's piano: opens the hidden door to 95686147 for ten seconds"
+    },
+    {
+      "map": 99090955,
+      "element": 474854,
+      "message": 0,
+      "opens": 474909,
+      "opensCell": 271,
+      "opensState": 1,
+      "frees": [298, 313, 312, 326],
+      "blocks": [272, 244, 258, 259],
+      "what": "the lever of 99090955: swings the way across to the door 474855"
+    },
+    {
+      "map": 215744516,
+      "element": 539075,
+      "message": 0,
+      "opens": 523289,
+      "opensCell": 401,
+      "opensState": 1,
+      "frees": [402, 388],
+      "what": "the object of 215744516 in Brakmar that opens 523289 and frees its way"
+    },
+    {
+      "map": 95685123,
+      "element": 471406,
+      "message": 0,
+      "skill": 179,
+      "what": "Amakna castle's lever «Acionar»: offered on the official server; pressed three times, it answered nothing else"
+    },
+    {
+      "map": 99091979,
+      "element": 474861,
+      "message": 0,
+      "skill": 179,
+      "what": "the lever «Acionar» of 99091979, the first tile room of quest 1585 (DPLN, De fil en aiguille): a plate gate's lever (content/maps/gates.json, PlateGates.PulledAsync). It opens the door 474910 only while five characters stand on the slabs in the barrels' shape; this row only declares the element and its skill."
+    },
+    {
+      "map": 118228992,
+      "element": 482974,
+      "message": 0,
+      "skill": 179,
+      "order": 1,
+      "what": "Dramak's Theatre, third room: lever 1 of 5 (red, left of the middle, cell 397) of the row that opens the arch backstage."
+    },
+    {
+      "map": 118228992,
+      "element": 482973,
+      "message": 0,
+      "skill": 179,
+      "order": 2,
+      "what": "Dramak's Theatre, third room: lever 2 of 5 (purple, far left, cell 451) of the row that opens the arch backstage."
+    },
+    {
+      "map": 118228992,
+      "element": 482976,
+      "message": 0,
+      "skill": 179,
+      "order": 3,
+      "what": "Dramak's Theatre, third room: lever 3 of 5 (orange, top right, cell 289) of the row that opens the arch backstage."
+    },
+    {
+      "map": 118228992,
+      "element": 482975,
+      "message": 0,
+      "skill": 179,
+      "order": 4,
+      "what": "Dramak's Theatre, third room: lever 4 of 5 (yellow, in the middle, cell 329) of the row that opens the arch backstage."
+    },
+    {
+      "map": 118228992,
+      "element": 482977,
+      "message": 0,
+      "skill": 179,
+      "order": 5,
+      "opens": 482983,
+      "opensCell": 299,
+      "opensState": 1,
+      "frees": [299],
+      "what": "Dramak's Theatre, third room: lever 5 of 5 (green, bottom right, cell 458). Pulled last after the other four in order it opens the arch at the back of the stage, 482983 on cell 299, whose floor leads backstage (floor_passages.json). Dofus pour les noobs, «Théâtre de Dramak»: red, purple, orange, yellow, green. The arch's open state is not measured; 1 as the other levers'."
+    },
+    {
+      "map": 157553664,
+      "element": 528873,
+      "message": 0,
+      "gives": [
+        { "item": 27416, "count": 1 }
+      ],
+      "criterion": "PT!24015&PT!24016",
+      "what": "Kanniball Village - Exit [29,9]: the urn at the back of the room, left of the throne (cell 191, graphic 34898), hands the Kannibubble Scroll (27416), which teaches the common spell Kannibubble (24015). Dofus pour les noobs, «Village Kanniboul»: «Il faut commencer par vaincre le Boss», then «cliquer sur l'urne au fond de la map à gauche du Trône»; the scroll is bound to the character. The winners only reach this room past Kanniball Andchain, so the boss is beaten by being here. The criterion is the scroll's own (PT!24015&PT!24016): not to a character who already knows the spell, and not a second one while one is carried. Neither the urn's skill nor whether a run gives more than one scroll is measured: «Usar» 184 as the other urns and statues here."
+    },
+    {"map": 187304450, "element": 511766, "cases": [{"criterion": "PO=19476", "lacks": ["watched", "padlock"], "message": 867, "mark": "padlock"}, {"lacks": "padlock", "message": 866, "mark": "watched", "for": 120}], "what": "Quest 1934: the cell's padlock (gfx 62305). With the lockpick it opens without a sound (867) and stays open; without it the chains rattle and the guardian comes back to watch (866, two minutes). Order from the guide."},
+    {"map": 187304450, "element": 511708, "cases": [{"needs": "watched", "message": 862}, {"needs": "padlock", "toMap": 187303426, "toCell": 199}], "what": "Quest 1934: the cell's grille. Once the padlock is open it leads out (to 187303426, by the box 511759 at 198; arrival 199 the walkable cell beside it); while the guardian watches, 862. Locked, nothing."},
+    {"map": 187304450, "element": 511767, "cases": [{"message": [869, 868], "mark": "watched", "for": 120}], "what": "Quest 1934: the cell's bell (gfx 3313): «¡DING, DING!», then the guardian comes and stays to watch (868)."},
+    {"map": 187304450, "element": 511771, "message": 870, "what": "Quest 1934 cell: the potatoes (gfx 46566)."},
+    {"map": 187304450, "element": 511768, "message": 871, "what": "Quest 1934 cell: the latrine (gfx 59453)."},
+    {"map": 187304450, "element": 511769, "message": 873, "what": "Quest 1934 cell: the empty plate (gfx 59456)."},
+    {"map": 187304450, "element": 511770, "message": 874, "what": "Quest 1934 cell: the bowl of stale water (gfx 32871)."},
+    {"map": 187304450, "element": 511772, "message": 875, "what": "Quest 1934 cell: the skeleton by the view of the sea of clouds (gfx 54643)."},
+    {"map": 187171330, "element": 511773, "message": 876, "what": "Quest 1934 islets: the caught prisoner's skeleton (gfx 58703)."},
+    {"map": 187303426, "element": 511759, "cases": [{"criterion": "PO=19437", "gives": [{"item": 19472}]}, {"message": 861, "toMap": 187304450, "toCell": 300}], "what": "Quest 1934: the creaking box past the cell (gfx 40690). Oiled (oil can 19437) it gives Venin dilué 19472; otherwise it creaks, the guardian is alerted, back to the cell (861)."},
+    {"map": 187302402, "element": 511757, "cases": [{"criterion": "PO=19437", "gives": [{"item": 19473}]}, {"message": 861, "toMap": 187304450, "toCell": 300}], "what": "Quest 1934: the creaking box of the three-door room (gfx 40690): Pincée de fourberie 19473 once oiled; 861 otherwise."},
+    {"map": 187171330, "element": 511764, "cases": [{"criterion": "PO=19437", "gives": [{"item": 19474}]}, {"message": 861, "toMap": 187304450, "toCell": 300}], "what": "Quest 1934: the creaking box by the upper-left islet (gfx 40690): Eau de Nivunikonu 19474 once oiled; 861 otherwise."},
+    {"map": 187171330, "element": 511758, "cases": [{"gives": [{"item": 19437}]}], "what": "Quest 1934: the oil flask on the crate of the last islet (gfx 15911): the oil can 19437 that opens the creaking boxes."},
+    {"map": 187171330, "element": 511763, "cases": [{"message": 865, "toMap": 187304450, "toCell": 300}], "what": "Quest 1934: the mulou trap of the islets (gfx 57489): 865, the guardian takes you to the cell."},
+    {"map": 187303426, "element": 511753, "cases": [{"gives": [{"item": 19471}]}], "what": "Quest 1934: the chest on the platform past the last islet's door (gfx 16867): Venimeuse's key 19471."},
+    {"map": 187172354, "element": 511762, "cases": [{"mark": "recipe"}], "what": "Quest 1934: the alchemy book (gfx 60806): the volatile espionage potion's recipe, remembered."},
+    {"map": 187172354, "element": 511754, "cases": [{"criterion": "PO=19470", "message": 859}, {"needs": "recipe", "criterion": "PO=19472&PO=19473&PO=19474", "takes": [{"item": 19472}, {"item": 19473}, {"item": 19474}], "gives": [{"item": 19470}]}, {"message": 858}], "what": "Quest 1934: the toxins' alembic (gfx 53713). Already holding the potion, 859; with the recipe read and the three ingredients it brews the volatile espionage potion 19470; otherwise 858."},
+    {"map": 187172354, "element": 511885, "cases": [{"criterion": "PO=19471&PO=19430", "toMap": 187173378, "toCell": 548}, {"criterion": "PO=19471", "message": 857}, {"message": 856}], "what": "Quest 1934: the scrolls room's back door (gfx 62497, a DB door to 187173378 c548). Venimeuse's key 19471 opens it, but only someone unseen goes in: the volatile espionage potion 19470 gives the invisibility 19430 (look 884). Key without it, 857 «no entres si no estás seguro de pasar desapercibido»; no key, 856 «cerrada con llave»."},
+    {
+      "map": 87818755,
+      "element": 467764,
+      "message": 127,
+      "params": [
+        "14",
+        "53"
+      ],
+      "what": "pressed on the official server: lof 127"
+    },
+    {
+      "map": 99091973,
+      "element": 474229,
+      "message": 120,
+      "params": [
+        "hour",
+        "minute"
+      ],
+      "what": "pressed on the official server: lof 120"
+    },
+    {
+      "map": 171442176,
+      "element": 511363,
+      "message": 842,
+      "what": "pressed on the official server: lof 842"
+    },
+    {
+      "map": 171442179,
+      "element": 511358,
+      "message": 844,
+      "what": "pressed on the official server: lof 844"
+    },
+    {
+      "map": 171442688,
+      "element": 511359,
+      "message": 839,
+      "what": "pressed on the official server: lof 839"
+    },
+    {
+      "map": 171443712,
+      "element": 511360,
+      "message": 841,
+      "what": "pressed on the official server: lof 841"
+    },
+    {
+      "map": 171444224,
+      "element": 511361,
+      "message": 843,
+      "what": "pressed on the official server: lof 843"
+    },
+    {
+      "map": 171444741,
+      "element": 511365,
+      "message": 845,
+      "what": "pressed on the official server: lof 845"
+    },
+    {
+      "map": 171445761,
+      "element": 540802,
+      "message": 465,
+      "what": "pressed on the official server: lof 465"
+    },
+    {
+      "map": 171445763,
+      "element": 511364,
+      "message": 838,
+      "what": "pressed on the official server: lof 838"
+    },
+    {
+      "map": 189531147,
+      "element": 540797,
+      "message": 465,
+      "what": "pressed on the official server: lof 465"
+    },
+    {
+      "map": 205520898,
+      "element": 518647,
+      "message": 1200,
+      "what": "pressed on the official server: lof 1200"
+    },
+    {
+      "map": 91750913,
+      "element": 472519,
+      "message": 0,
+      "skill": 184,
+      "emote": 5,
+      "what": "pressed on the official server: keo { 5 }, the emote learned, nothing said"
+    },
+    {
+      "map": 130811393,
+      "element": 488044,
+      "message": 0,
+      "skill": 184,
+      "emote": 28,
+      "what": "pressed on the official server: keo { 28 }, the emote learned, nothing said"
+    },
+    {
+      "map": 91751951,
+      "element": 538581,
+      "message": 0,
+      "skill": 184,
+      "gives": [
+        { "item": 31477, "count": 1 }
+      ],
+      "what": "pressed on the official server: iqx 31477 (roleplay buff, put on), lof 21, kjm; a second press was not measured, so it is given only to who has none"
+    },
+    {"map": 145097728, "element": 486746, "type": 249, "cases": [{"gives": [{"item": 15855, "count": 7}], "stacks": true, "uses": 5, "lockFor": 300}], "what": "Quest 1572 (Énergie renouvelable): the left sundial of [2,6] («Clock That's 7 Minutes Fast», gfx 48661, a fast clock) gives 7 Minute from Xelorium (15855) at each use. Dofus pour les noobs: «prenez 3 fois 7 minutes sur le cadran de gauche et 1 fois 2 minutes sur celui de droite»; each dial gives or takes its own number of minutes and, after many uses, rests for a few minutes. INFERRED: left and right by the cells (259 left of 360), the 5 uses before the dial rests and its 300 seconds of rest."},
+    {"map": 145097728, "element": 486747, "type": 247, "cases": [{"gives": [{"item": 15855, "count": 2}], "stacks": true, "uses": 5, "lockFor": 300}], "what": "Quest 1572 (Énergie renouvelable): the right sundial of [2,6] («Clock That's 2 Minutes Fast», gfx 48661, a fast clock) gives 2 Minute from Xelorium (15855) at each use. Dofus pour les noobs: «prenez 3 fois 7 minutes sur le cadran de gauche et 1 fois 2 minutes sur celui de droite»; each dial gives or takes its own number of minutes and, after many uses, rests for a few minutes. INFERRED: left and right by the cells (259 left of 360), the 5 uses before the dial rests and its 300 seconds of rest."},
+    {"map": 168822790, "element": 508184, "message": 0, "gives": [{"item": 17944, "count": 1}], "criterion": "Qo=11072", "what": "Quest 1741 (Apostarse un ojo de la cara): the algae sample of the rift map [21,29] (gfx 53009, the map's only element without a skill), picked up while objective 11072 «Lleva 5 muestras de algas a Pulpalas» is in hand. Dofus pour les noobs, «Risquer un oeil»: «Algue en [21,29]», the circled element of its screenshot matches the element's place on the map. INFERRED: which of the five samples (17944, 17946-17949) each place gives; the player cannot tell them apart and all five are needed."},
+    {"map": 168821768, "element": 508185, "message": 0, "gives": [{"item": 17946, "count": 1}], "criterion": "Qo=11072", "what": "Quest 1741 (Apostarse un ojo de la cara): the algae sample of the rift map [20,30] (gfx 60297, the map's only element without a skill), picked up while objective 11072 «Lleva 5 muestras de algas a Pulpalas» is in hand. Dofus pour les noobs, «Risquer un oeil»: «Algue en [20,30]», the circled element of its screenshot matches the element's place on the map. INFERRED: which of the five samples (17944, 17946-17949) each place gives; the player cannot tell them apart and all five are needed."},
+    {"map": 168821770, "element": 508188, "message": 0, "gives": [{"item": 17947, "count": 1}], "criterion": "Qo=11072", "what": "Quest 1741 (Apostarse un ojo de la cara): the algae sample of the rift map [20,31] (gfx 52970, the map's only element without a skill), picked up while objective 11072 «Lleva 5 muestras de algas a Pulpalas» is in hand. Dofus pour les noobs, «Risquer un oeil»: «Algue en [20,31]», the circled element of its screenshot matches the element's place on the map. INFERRED: which of the five samples (17944, 17946-17949) each place gives; the player cannot tell them apart and all five are needed."},
+    {"map": 168820744, "element": 508525, "message": 0, "gives": [{"item": 17948, "count": 1}], "criterion": "Qo=11072", "what": "Quest 1741 (Apostarse un ojo de la cara): the algae sample of the rift map [19,30] (gfx 53004, the map's only element without a skill), picked up while objective 11072 «Lleva 5 muestras de algas a Pulpalas» is in hand. Dofus pour les noobs, «Risquer un oeil»: «Algue en [19,30]», the circled element of its screenshot matches the element's place on the map. INFERRED: which of the five samples (17944, 17946-17949) each place gives; the player cannot tell them apart and all five are needed."},
+    {"map": 168820742, "element": 508186, "message": 0, "gives": [{"item": 17949, "count": 1}], "criterion": "Qo=11072", "what": "Quest 1741 (Apostarse un ojo de la cara): the algae sample of the rift map [19,29] (gfx 60274, the map's only element without a skill), picked up while objective 11072 «Lleva 5 muestras de algas a Pulpalas» is in hand. Dofus pour les noobs, «Risquer un oeil»: «Algue en [19,29]», the circled element of its screenshot matches the element's place on the map. INFERRED: which of the five samples (17944, 17946-17949) each place gives; the player cannot tell them apart and all five are needed."},
+    {"map": 168822792, "element": 508189, "message": 0, "gives": [{"item": 17945, "count": 1}], "criterion": "Qo=11072|Qo=11073", "what": "Quest 1741: the Aquatic Mercury 17945 of the rift map [21,30] (gfx 40562, the map's only element without a skill; the hatch 508326 beside it is the passage 114), picked up while the algae or the mercury objective (11072, 11073) is in hand. Dofus pour les noobs, «Risquer un oeil»: «Mercure Aquatique en [21,30]». INFERRED: the element by being the only skill-less one of the map; the screenshot circles the brass tank by the hatch."},
+    {"map": 169084940, "element": 508291, "message": 0, "gives": [{"item": 17954, "count": 1, "upTo": 6}], "criterion": "Qo=11099", "what": "Quest 1743 (La clef de l'enigme): the opaline coral 17954 of the sunken ruins map [24,32] (gfx 3556, an element without a skill; Dofus pour les noobs lists coral on [24,32], [24,34], [23,34], [22,34] and [23,33], six in all for objective 11099), picked up while that objective is in hand. One coral per node («upTo» 6): each node gives its piece once, up to six carried. Which of the two [23,33] elements is the coral is INFERRED."},
+    {"map": 169084944, "element": 508279, "message": 0, "gives": [{"item": 17954, "count": 1, "upTo": 6}], "criterion": "Qo=11099", "what": "Quest 1743 (La clef de l'enigme): the opaline coral 17954 of the sunken ruins map [24,34] (gfx 3556, an element without a skill; Dofus pour les noobs lists coral on [24,32], [24,34], [23,34], [22,34] and [23,33], six in all for objective 11099), picked up while that objective is in hand. One coral per node («upTo» 6): each node gives its piece once, up to six carried. Which of the two [23,33] elements is the coral is INFERRED."},
+    {"map": 169083920, "element": 508276, "message": 0, "gives": [{"item": 17954, "count": 1, "upTo": 6}], "criterion": "Qo=11099", "what": "Quest 1743 (La clef de l'enigme): the opaline coral 17954 of the sunken ruins map [23,34] (gfx 3556, an element without a skill; Dofus pour les noobs lists coral on [24,32], [24,34], [23,34], [22,34] and [23,33], six in all for objective 11099), picked up while that objective is in hand. One coral per node («upTo» 6): each node gives its piece once, up to six carried. Which of the two [23,33] elements is the coral is INFERRED."},
+    {"map": 169082896, "element": 508288, "message": 0, "gives": [{"item": 17954, "count": 1, "upTo": 6}], "criterion": "Qo=11099", "what": "Quest 1743 (La clef de l'enigme): the opaline coral 17954 of the sunken ruins map [22,34] (gfx 3556, an element without a skill; Dofus pour les noobs lists coral on [24,32], [24,34], [23,34], [22,34] and [23,33], six in all for objective 11099), picked up while that objective is in hand. One coral per node («upTo» 6): each node gives its piece once, up to six carried. Which of the two [23,33] elements is the coral is INFERRED."},
+    {"map": 169083918, "element": 508306, "message": 0, "gives": [{"item": 17954, "count": 1, "upTo": 6}], "criterion": "Qo=11099", "what": "Quest 1743 (La clef de l'enigme): the opaline coral 17954 of the sunken ruins map [23,33] (gfx 3556, an element without a skill; Dofus pour les noobs lists coral on [24,32], [24,34], [23,34], [22,34] and [23,33], six in all for objective 11099), picked up while that objective is in hand. One coral per node («upTo» 6): each node gives its piece once, up to six carried. Which of the two [23,33] elements is the coral is INFERRED."},
+    {"map": 169083918, "element": 508308, "message": 0, "gives": [{"item": 17954, "count": 1, "upTo": 6}], "criterion": "Qo=11099", "what": "Quest 1743 (La clef de l'enigme): the opaline coral 17954 of the sunken ruins map [23,33] (gfx 3556, an element without a skill; Dofus pour les noobs lists coral on [24,32], [24,34], [23,34], [22,34] and [23,33], six in all for objective 11099), picked up while that objective is in hand. One coral per node («upTo» 6): each node gives its piece once, up to six carried. Which of the two [23,33] elements is the coral is INFERRED."},
+    {"map": 181403656, "element": 511295, "message": 0, "gives": [{"item": 19174, "count": 1, "upTo": 1}], "criterion": "Qo=13116", "what": "Quest 1911 (Le bonheur est dans le spray): «Cliquez sur le gros pot de fleur marron au fond de la pièce» gives the enchanted sarsaparilla leaf 19174 in the mushroom house of the miniature village (Dofus pour les noobs, «Le bonheur est dans le spray»). Which of the two elements of the house (511294 books, 511295 pot) is the pot is INFERRED from their cells."},
+    {"map": 183763968, "element": 511974, "message": 0, "gives": [{"item": 19178, "count": 1, "upTo": 1}], "criterion": "Qo=13118", "what": "Quest 1911 (Le bonheur est dans le spray): «Dans la première salle du Temple Eniripsa [7,1], cliquez sur le petit pot rose à l'entrée» gives the pink seeds 19178 (Dofus pour les noobs, «Le bonheur est dans le spray»). The pot is INFERRED to be element 511974 (cell 408, no skill)."},
+  {"map": 90707715, "element": 508124, "message": 0, "cases": [{"criterion": "Qf=1745|(Qa=1745&Qo>11115)", "toMap": 170131460, "toCell": 328}], "what": "Quest 1745 (La que glougloutait dans les ténèbres): Justine Smauss's door [21,22] (508124, an inferred house door, not a house). After the lock pick opens it (11115) the door leads into her house 170131460; a click that ticks 11115 is taken by the quest first, the next one enters. Dofus pour les noobs: «Cliquez sur la porte pour enfin entrer, puis cliquez sur le bassin»."},
+    {
+      "map": 206045187,
+      "element": 519885,
+      "message": 0,
+      "gives": [{"item": 23358, "count": 1, "upTo": 3}],
+      "criterion": "Qa=2159",
+      "what": "Quest 2159 (DPLN, Le Mur du Silence): INFERRED element, gathered by clicking it while the quest is under way. Bark (23358), three in all."
+    },
+    {
+      "map": 206045698,
+      "element": 519614,
+      "message": 0,
+      "gives": [{"item": 23358, "count": 1, "upTo": 3}],
+      "criterion": "Qa=2159",
+      "what": "Quest 2159 (DPLN, Le Mur du Silence): INFERRED element, gathered by clicking it while the quest is under way. Bark (23358), three in all."
+    },
+    {
+      "map": 206045697,
+      "element": 519612,
+      "message": 0,
+      "gives": [{"item": 23358, "count": 1, "upTo": 3}],
+      "criterion": "Qa=2159",
+      "what": "Quest 2159 (DPLN, Le Mur du Silence): INFERRED element, gathered by clicking it while the quest is under way. Bark (23358), three in all."
+    },
+    {
+      "map": 209191172,
+      "element": 519604,
+      "message": 0,
+      "gives": [{"item": 23359, "count": 1, "upTo": 5}],
+      "criterion": "Qa=2159",
+      "what": "Quest 2159 (DPLN, Le Mur du Silence): INFERRED element, gathered by clicking it while the quest is under way. Petals (23359), five in all."
+    },
+    {
+      "map": 209192198,
+      "element": 519605,
+      "message": 0,
+      "gives": [{"item": 23359, "count": 1, "upTo": 5}],
+      "criterion": "Qa=2159",
+      "what": "Quest 2159 (DPLN, Le Mur du Silence): INFERRED element, gathered by clicking it while the quest is under way. Petals (23359), five in all."
+    },
+    {
+      "map": 209192708,
+      "element": 519606,
+      "message": 0,
+      "gives": [{"item": 23359, "count": 1, "upTo": 5}],
+      "criterion": "Qa=2159",
+      "what": "Quest 2159 (DPLN, Le Mur du Silence): INFERRED element, gathered by clicking it while the quest is under way. Petals (23359), five in all."
+    },
+    {
+      "map": 209193218,
+      "element": 519607,
+      "message": 0,
+      "gives": [{"item": 23359, "count": 1, "upTo": 5}],
+      "criterion": "Qa=2159",
+      "what": "Quest 2159 (DPLN, Le Mur du Silence): INFERRED element, gathered by clicking it while the quest is under way. Petals (23359), five in all."
+    },
+    {
+      "map": 209192705,
+      "element": 519608,
+      "message": 0,
+      "gives": [{"item": 23359, "count": 1, "upTo": 5}],
+      "criterion": "Qa=2159",
+      "what": "Quest 2159 (DPLN, Le Mur du Silence): INFERRED element, gathered by clicking it while the quest is under way. Petals (23359), five in all."
+    },
+    {
+      "map": 206176774,
+      "element": 518409,
+      "message": 0,
+      "gives": [{"item": 23162, "count": 1, "upTo": 5}],
+      "criterion": "Qa=2175&Qo>16564&Qo<16531",
+      "what": "Quest 2175 (Dofus pour les noobs («Le foux fou Fifoux»)): the element is clicked while the shaman's list is under way. Candle (23162), five in all: [16,-31], [17,-30], [18,-30], [16,-33], [17,-34]."
+    },
+    {
+      "map": 206045191,
+      "element": 518408,
+      "message": 0,
+      "gives": [{"item": 23162, "count": 1, "upTo": 5}],
+      "criterion": "Qa=2175&Qo>16564&Qo<16531",
+      "what": "Quest 2175 (Dofus pour les noobs («Le foux fou Fifoux»)): the element is clicked while the shaman's list is under way. Candle (23162), five in all: [16,-31], [17,-30], [18,-30], [16,-33], [17,-34]."
+    },
+    {
+      "map": 206045703,
+      "element": 518411,
+      "message": 0,
+      "gives": [{"item": 23162, "count": 1, "upTo": 5}],
+      "criterion": "Qa=2175&Qo>16564&Qo<16531",
+      "what": "Quest 2175 (Dofus pour les noobs («Le foux fou Fifoux»)): the element is clicked while the shaman's list is under way. Candle (23162), five in all: [16,-31], [17,-30], [18,-30], [16,-33], [17,-34]."
+    },
+    {
+      "map": 206176772,
+      "element": 518410,
+      "message": 0,
+      "gives": [{"item": 23162, "count": 1, "upTo": 5}],
+      "criterion": "Qa=2175&Qo>16564&Qo<16531",
+      "what": "Quest 2175 (Dofus pour les noobs («Le foux fou Fifoux»)): the element is clicked while the shaman's list is under way. Candle (23162), five in all: [16,-31], [17,-30], [18,-30], [16,-33], [17,-34]."
+    },
+    {
+      "map": 206046721,
+      "element": 518412,
+      "message": 0,
+      "gives": [{"item": 23162, "count": 1, "upTo": 5}],
+      "criterion": "Qa=2175&Qo>16564&Qo<16531",
+      "what": "Quest 2175 (Dofus pour les noobs («Le foux fou Fifoux»)): the element is clicked while the shaman's list is under way. Candle (23162), five in all: [16,-31], [17,-30], [18,-30], [16,-33], [17,-34]."
+    },
+    {
+      "map": 206045189,
+      "element": 518416,
+      "message": 0,
+      "gives": [{"item": 23161, "count": 1, "upTo": 1}],
+      "criterion": "Qa=2175&Qo>16564&Qo<16531",
+      "what": "Quest 2175 (Dofus pour les noobs («Le foux fou Fifoux»)): the element is clicked while the shaman's list is under way. The Primordial Lantern [17,-32]: Centella del Espiritu del Fuego (23161)."
+    },
+    {
+      "map": 204998656,
+      "element": 519616,
+      "message": 0,
+      "gives": [{"item": 23160, "count": 1, "upTo": 1}],
+      "criterion": "Qa=2175&Qo>16564&Qo<16531",
+      "what": "Quest 2175 (Dofus pour les noobs («Le foux fou Fifoux»)): the element is clicked while the shaman's list is under way. The reeds out of the water [21,-23] (element INFERRED by gfx 61018): Agua milagrosa (23160)."
+    },
+    {
+      "map": 206046727,
+      "element": 519877,
+      "message": 0,
+      "gives": [{"item": 23192, "count": 1, "upTo": 1}],
+      "criterion": "Qa=2175&Qo>16531&Qo<16532&PO!23192&PO!23193",
+      "what": "Quest 2175: the table of the cave [15,-31] (element INFERRED by gfx 54134): the lit candles are set on it (mark 23192)."
+    },
+    {"map": 137369602, "element": 485475, "message": 0, "gives": [{"item": 15530, "count": 5, "upTo": 20}], "criterion": "Qa=1532&Qo>8745&Qo<8747", "what": "Quest 1532 (Dofus pour les noobs, «La voix de son maître»): the jailer of Sramvil asks the prisoner to peel 20 sweet potatoes (18122). Each of the four sacks of the cell (cell 458, gfx 2869, no skill) is peeled for 5 Sweet potatoes (15530), 20 in all, while the jail is the objective in hand (8746). INFERRED elements (the four skill-less gfx 2869 elements of the cell)."},
+    {"map": 137369602, "element": 485476, "message": 0, "gives": [{"item": 15530, "count": 5, "upTo": 20}], "criterion": "Qa=1532&Qo>8745&Qo<8747", "what": "Quest 1532 (Dofus pour les noobs, «La voix de son maître»): the jailer of Sramvil asks the prisoner to peel 20 sweet potatoes (18122). Each of the four sacks of the cell (cell 474, gfx 2869, no skill) is peeled for 5 Sweet potatoes (15530), 20 in all, while the jail is the objective in hand (8746). INFERRED elements (the four skill-less gfx 2869 elements of the cell)."},
+    {"map": 137369602, "element": 485477, "message": 0, "gives": [{"item": 15530, "count": 5, "upTo": 20}], "criterion": "Qa=1532&Qo>8745&Qo<8747", "what": "Quest 1532 (Dofus pour les noobs, «La voix de son maître»): the jailer of Sramvil asks the prisoner to peel 20 sweet potatoes (18122). Each of the four sacks of the cell (cell 517, gfx 2869, no skill) is peeled for 5 Sweet potatoes (15530), 20 in all, while the jail is the objective in hand (8746). INFERRED elements (the four skill-less gfx 2869 elements of the cell)."},
+    {"map": 137369602, "element": 485478, "message": 0, "gives": [{"item": 15530, "count": 5, "upTo": 20}], "criterion": "Qa=1532&Qo>8745&Qo<8747", "what": "Quest 1532 (Dofus pour les noobs, «La voix de son maître»): the jailer of Sramvil asks the prisoner to peel 20 sweet potatoes (18122). Each of the four sacks of the cell (cell 539, gfx 2869, no skill) is peeled for 5 Sweet potatoes (15530), 20 in all, while the jail is the objective in hand (8746). INFERRED elements (the four skill-less gfx 2869 elements of the cell)."},
+    {"map": 144967680, "element": 486758, "type": 251, "skill": 281, "cases": [{"criterion": "Qo=9144", "gives": [{"item": 15870, "count": 1}], "stacks": true, "uses": 1, "lockFor": 300}], "what": "Quest 1591 (DPLN C'est ton destin): the time spider egg lying on the ground of Chemins d'hier [5,6] gives 1 Egg of the time spider (15870) while 9144 is in hand; it is gone for 300 s after a pick up (DPLN: respawn about 5 minutes). Type 251 Paxtim Eggs, skill 281 Pick Up Eggs (client data). Element gfx 3026: on [5,6] it matches the DPLN tooltip capture, and it stands on all five listed maps."},
+    {"map": 145098754, "element": 486730, "type": 251, "skill": 281, "cases": [{"criterion": "Qo=9144", "gives": [{"item": 15870, "count": 1}], "stacks": true, "uses": 1, "lockFor": 300}], "what": "Quest 1591 (DPLN C'est ton destin): the time spider egg lying on the ground of Chemins d'hier [1,7] gives 1 Egg of the time spider (15870) while 9144 is in hand; it is gone for 300 s after a pick up (DPLN: respawn about 5 minutes). Type 251 Paxtim Eggs, skill 281 Pick Up Eggs (client data). Element gfx 3026: on [5,6] it matches the DPLN tooltip capture, and it stands on all five listed maps."},
+    {"map": 145097986, "element": 486752, "type": 251, "skill": 281, "cases": [{"criterion": "Qo=9144", "gives": [{"item": 15870, "count": 1}], "stacks": true, "uses": 1, "lockFor": 300}], "what": "Quest 1591 (DPLN C'est ton destin): the time spider egg lying on the ground of Chemins d'hier [2,5] gives 1 Egg of the time spider (15870) while 9144 is in hand; it is gone for 300 s after a pick up (DPLN: respawn about 5 minutes). Type 251 Paxtim Eggs, skill 281 Pick Up Eggs (client data). Element gfx 3026: on [5,6] it matches the DPLN tooltip capture, and it stands on all five listed maps."},
+    {"map": 144965890, "element": 486755, "type": 251, "skill": 281, "cases": [{"criterion": "Qo=9144", "gives": [{"item": 15870, "count": 1}], "stacks": true, "uses": 1, "lockFor": 300}], "what": "Quest 1591 (DPLN C'est ton destin): the time spider egg lying on the ground of Chemins d'hier [3,5] gives 1 Egg of the time spider (15870) while 9144 is in hand; it is gone for 300 s after a pick up (DPLN: respawn about 5 minutes). Type 251 Paxtim Eggs, skill 281 Pick Up Eggs (client data). Element gfx 3026: on [5,6] it matches the DPLN tooltip capture, and it stands on all five listed maps."},
+    {"map": 144965632, "element": 486754, "type": 251, "skill": 281, "cases": [{"criterion": "Qo=9144", "gives": [{"item": 15870, "count": 1}], "stacks": true, "uses": 1, "lockFor": 300}], "what": "Quest 1591 (DPLN C'est ton destin): the time spider egg lying on the ground of Chemins d'hier [3,6] gives 1 Egg of the time spider (15870) while 9144 is in hand; it is gone for 300 s after a pick up (DPLN: respawn about 5 minutes). Type 251 Paxtim Eggs, skill 281 Pick Up Eggs (client data). Element gfx 3026: on [5,6] it matches the DPLN tooltip capture, and it stands on all five listed maps."},
+    {
+      "map": 209456128,
+      "element": 520323,
+      "message": 0,
+      "opens": 520323,
+      "opensCell": 533,
+      "opensState": 1,
+      "frees": [533],
+      "what": "A magic slab of the Lenald maze [35,-45] (gfx 5987). Dofus pour les noobs («Maudite disparition») (Zoyo 42683: 57 slabs: 17 the normal way, 13 to the starting point, 14 to the cemetery, 13 decoys). Slab 1 of the way, from the guide's picture."
+    },
+    {
+      "map": 209456128,
+      "element": 520327,
+      "message": 0,
+      "opens": 520327,
+      "opensCell": 534,
+      "opensState": 1,
+      "frees": [534],
+      "what": "A magic slab of the Lenald maze [35,-45] (gfx 5987). Dofus pour les noobs («Maudite disparition») (Zoyo 42683: 57 slabs: 17 the normal way, 13 to the starting point, 14 to the cemetery, 13 decoys). Slab 2 of the way, from the guide's picture."
+    },
+    {
+      "map": 209456128,
+      "element": 520328,
+      "message": 0,
+      "opens": 520328,
+      "opensCell": 507,
+      "opensState": 1,
+      "frees": [507],
+      "what": "A magic slab of the Lenald maze [35,-45] (gfx 5987). Dofus pour les noobs («Maudite disparition») (Zoyo 42683: 57 slabs: 17 the normal way, 13 to the starting point, 14 to the cemetery, 13 decoys). Slab 3 of the way, from the guide's picture."
+    },
+    {
+      "map": 209456128,
+      "element": 520332,
+      "message": 0,
+      "opens": 520332,
+      "opensCell": 522,
+      "opensState": 1,
+      "frees": [522],
+      "what": "A magic slab of the Lenald maze [35,-45] (gfx 5987). Dofus pour les noobs («Maudite disparition») (Zoyo 42683: 57 slabs: 17 the normal way, 13 to the starting point, 14 to the cemetery, 13 decoys). Slab 4 of the way, from the guide's picture."
+    },
+    {
+      "map": 209456128,
+      "element": 520336,
+      "message": 0,
+      "opens": 520336,
+      "opensCell": 523,
+      "opensState": 1,
+      "frees": [523],
+      "what": "A magic slab of the Lenald maze [35,-45] (gfx 5987). Dofus pour les noobs («Maudite disparition») (Zoyo 42683: 57 slabs: 17 the normal way, 13 to the starting point, 14 to the cemetery, 13 decoys). Slab 5 of the way, from the guide's picture."
+    },
+    {
+      "map": 209456128,
+      "element": 520337,
+      "message": 0,
+      "opens": 520337,
+      "opensCell": 469,
+      "opensState": 1,
+      "frees": [469],
+      "what": "A magic slab of the Lenald maze [35,-45] (gfx 5987). Dofus pour les noobs («Maudite disparition») (Zoyo 42683: 57 slabs: 17 the normal way, 13 to the starting point, 14 to the cemetery, 13 decoys). Slab 6 of the way, from the guide's picture."
+    },
+    {
+      "map": 209456128,
+      "element": 520338,
+      "message": 0,
+      "opens": 520338,
+      "opensCell": 442,
+      "opensState": 1,
+      "frees": [442],
+      "what": "A magic slab of the Lenald maze [35,-45] (gfx 5987). Dofus pour les noobs («Maudite disparition») (Zoyo 42683: 57 slabs: 17 the normal way, 13 to the starting point, 14 to the cemetery, 13 decoys). Slab 7 of the way, from the guide's picture."
+    },
+    {
+      "map": 209456128,
+      "element": 520342,
+      "message": 0,
+      "opens": 520342,
+      "opensCell": 443,
+      "opensState": 1,
+      "frees": [443],
+      "what": "A magic slab of the Lenald maze [35,-45] (gfx 5987). Dofus pour les noobs («Maudite disparition») (Zoyo 42683: 57 slabs: 17 the normal way, 13 to the starting point, 14 to the cemetery, 13 decoys). Slab 8 of the way, from the guide's picture."
+    },
+    {
+      "map": 209456128,
+      "element": 520343,
+      "message": 0,
+      "opens": 520343,
+      "opensCell": 431,
+      "opensState": 1,
+      "frees": [431],
+      "what": "A magic slab of the Lenald maze [35,-45] (gfx 5987). Dofus pour les noobs («Maudite disparition») (Zoyo 42683: 57 slabs: 17 the normal way, 13 to the starting point, 14 to the cemetery, 13 decoys). Slab 9 of the way, from the guide's picture."
+    },
+    {
+      "map": 209456128,
+      "element": 520317,
+      "message": 0,
+      "opens": 520317,
+      "opensCell": 286,
+      "opensState": 1,
+      "frees": [286],
+      "what": "A magic slab of the Lenald maze [35,-45] (gfx 5987). Dofus pour les noobs («Maudite disparition») (Zoyo 42683: 57 slabs: 17 the normal way, 13 to the starting point, 14 to the cemetery, 13 decoys). Slab 10 of the way, from the guide's picture."
+    },
+    {
+      "map": 209456128,
+      "element": 520316,
+      "message": 0,
+      "opens": 520316,
+      "opensCell": 258,
+      "opensState": 1,
+      "frees": [258],
+      "what": "A magic slab of the Lenald maze [35,-45] (gfx 5987). Dofus pour les noobs («Maudite disparition») (Zoyo 42683: 57 slabs: 17 the normal way, 13 to the starting point, 14 to the cemetery, 13 decoys). Slab 11 of the way, from the guide's picture."
+    },
+    {
+      "map": 209456128,
+      "element": 520320,
+      "message": 0,
+      "opens": 520320,
+      "opensCell": 219,
+      "opensState": 1,
+      "frees": [219],
+      "what": "A magic slab of the Lenald maze [35,-45] (gfx 5987). Dofus pour les noobs («Maudite disparition») (Zoyo 42683: 57 slabs: 17 the normal way, 13 to the starting point, 14 to the cemetery, 13 decoys). Slab 12 of the way, from the guide's picture."
+    },
+    {
+      "map": 209456128,
+      "element": 520321,
+      "message": 0,
+      "opens": 520321,
+      "opensCell": 261,
+      "opensState": 1,
+      "frees": [261],
+      "what": "A magic slab of the Lenald maze [35,-45] (gfx 5987). Dofus pour les noobs («Maudite disparition») (Zoyo 42683: 57 slabs: 17 the normal way, 13 to the starting point, 14 to the cemetery, 13 decoys). Slab 13 of the way, from the guide's picture."
+    },
+    {
+      "map": 209456128,
+      "element": 520326,
+      "message": 0,
+      "opens": 520326,
+      "opensCell": 290,
+      "opensState": 1,
+      "frees": [290],
+      "what": "A magic slab of the Lenald maze [35,-45] (gfx 5987). Dofus pour les noobs («Maudite disparition») (Zoyo 42683: 57 slabs: 17 the normal way, 13 to the starting point, 14 to the cemetery, 13 decoys). Slab 14 of the way, from the guide's picture."
+    },
+    {
+      "map": 209456128,
+      "element": 520335,
+      "message": 0,
+      "opens": 520335,
+      "opensCell": 320,
+      "opensState": 1,
+      "frees": [320],
+      "what": "A magic slab of the Lenald maze [35,-45] (gfx 5987). Dofus pour les noobs («Maudite disparition») (Zoyo 42683: 57 slabs: 17 the normal way, 13 to the starting point, 14 to the cemetery, 13 decoys). Slab 15 of the way, from the guide's picture."
+    },
+    {
+      "map": 209456128,
+      "element": 520339,
+      "message": 0,
+      "opens": 520339,
+      "opensCell": 321,
+      "opensState": 1,
+      "frees": [321],
+      "what": "A magic slab of the Lenald maze [35,-45] (gfx 5987). Dofus pour les noobs («Maudite disparition») (Zoyo 42683: 57 slabs: 17 the normal way, 13 to the starting point, 14 to the cemetery, 13 decoys). Slab 16 of the way, from the guide's picture."
+    },
+    {
+      "map": 209456128,
+      "element": 520331,
+      "message": 0,
+      "opens": 520331,
+      "opensCell": 278,
+      "opensState": 1,
+      "frees": [278],
+      "toMap": 209457152,
+      "toCell": 400,
+      "what": "A magic slab of the Lenald maze [35,-45] (gfx 5987). Dofus pour les noobs («Maudite disparition») (Zoyo 42683: 57 slabs: 17 the normal way, 13 to the starting point, 14 to the cemetery, 13 decoys). Slab 17 of the way from the guide's picture (slab-by-slab route read off its screenshot, each label matched to a slab element): lowering it carries over to the burial chamber (the guide: «une fois la dalle 17 baissée, vous êtes automatiquement téléporté dans la salle suivante»). INFERRED: the arrival cell 400."
+    },
+    {
+      "map": 209456128,
+      "element": 520299,
+      "message": 0,
+      "opens": 520299,
+      "opensCell": 248,
+      "opensState": 1,
+      "frees": [248],
+      "toMap": 206831619,
+      "toCell": 282,
+      "what": "A magic slab of the Lenald maze [35,-45] (gfx 5987). Dofus pour les noobs («Maudite disparition») (Zoyo 42683: 57 slabs: 17 the normal way, 13 to the starting point, 14 to the cemetery, 13 decoys). A trapped slab that sends to the cemetery [34,-42]. INFERRED which of the 40 off-way slabs it is (the guide only gives the counts) and the arrival cell."
+    },
+    {
+      "map": 209456128,
+      "element": 520310,
+      "message": 0,
+      "opens": 520310,
+      "opensCell": 249,
+      "opensState": 1,
+      "frees": [249],
+      "toMap": 209456128,
+      "toCell": 532,
+      "what": "A magic slab of the Lenald maze [35,-45] (gfx 5987). Dofus pour les noobs («Maudite disparition») (Zoyo 42683: 57 slabs: 17 the normal way, 13 to the starting point, 14 to the cemetery, 13 decoys). A trapped slab that sends back to the starting point of the maze. INFERRED which of the 40 off-way slabs it is (the guide only gives the counts)."
+    },
+    {
+      "map": 209456128,
+      "element": 520298,
+      "message": 0,
+      "opens": 520298,
+      "opensCell": 259,
+      "opensState": 1,
+      "frees": [259],
+      "what": "A magic slab of the Lenald maze [35,-45] (gfx 5987). Dofus pour les noobs («Maudite disparition») (Zoyo 42683: 57 slabs: 17 the normal way, 13 to the starting point, 14 to the cemetery, 13 decoys). A decoy slab: it lowers and leads nowhere. INFERRED which of the 40 off-way slabs it is (the guide only gives the counts)."
+    },
+    {
+      "map": 209456128,
+      "element": 520319,
+      "message": 0,
+      "opens": 520319,
+      "opensCell": 260,
+      "opensState": 1,
+      "frees": [260],
+      "toMap": 206831619,
+      "toCell": 282,
+      "what": "A magic slab of the Lenald maze [35,-45] (gfx 5987). Dofus pour les noobs («Maudite disparition») (Zoyo 42683: 57 slabs: 17 the normal way, 13 to the starting point, 14 to the cemetery, 13 decoys). A trapped slab that sends to the cemetery [34,-42]. INFERRED which of the 40 off-way slabs it is (the guide only gives the counts) and the arrival cell."
+    },
+    {
+      "map": 209456128,
+      "element": 520300,
+      "message": 0,
+      "opens": 520300,
+      "opensCell": 277,
+      "opensState": 1,
+      "frees": [277],
+      "toMap": 209456128,
+      "toCell": 532,
+      "what": "A magic slab of the Lenald maze [35,-45] (gfx 5987). Dofus pour les noobs («Maudite disparition») (Zoyo 42683: 57 slabs: 17 the normal way, 13 to the starting point, 14 to the cemetery, 13 decoys). A trapped slab that sends back to the starting point of the maze. INFERRED which of the 40 off-way slabs it is (the guide only gives the counts)."
+    },
+    {
+      "map": 209456128,
+      "element": 520304,
+      "message": 0,
+      "opens": 520304,
+      "opensCell": 298,
+      "opensState": 1,
+      "frees": [298],
+      "what": "A magic slab of the Lenald maze [35,-45] (gfx 5987). Dofus pour les noobs («Maudite disparition») (Zoyo 42683: 57 slabs: 17 the normal way, 13 to the starting point, 14 to the cemetery, 13 decoys). A decoy slab: it lowers and leads nowhere. INFERRED which of the 40 off-way slabs it is (the guide only gives the counts)."
+    },
+    {
+      "map": 209456128,
+      "element": 520309,
+      "message": 0,
+      "opens": 520309,
+      "opensCell": 302,
+      "opensState": 1,
+      "frees": [302],
+      "toMap": 206831619,
+      "toCell": 282,
+      "what": "A magic slab of the Lenald maze [35,-45] (gfx 5987). Dofus pour les noobs («Maudite disparition») (Zoyo 42683: 57 slabs: 17 the normal way, 13 to the starting point, 14 to the cemetery, 13 decoys). A trapped slab that sends to the cemetery [34,-42]. INFERRED which of the 40 off-way slabs it is (the guide only gives the counts) and the arrival cell."
+    },
+    {
+      "map": 209456128,
+      "element": 520297,
+      "message": 0,
+      "opens": 520297,
+      "opensCell": 331,
+      "opensState": 1,
+      "frees": [331],
+      "toMap": 209456128,
+      "toCell": 532,
+      "what": "A magic slab of the Lenald maze [35,-45] (gfx 5987). Dofus pour les noobs («Maudite disparition») (Zoyo 42683: 57 slabs: 17 the normal way, 13 to the starting point, 14 to the cemetery, 13 decoys). A trapped slab that sends back to the starting point of the maze. INFERRED which of the 40 off-way slabs it is (the guide only gives the counts)."
+    },
+    {
+      "map": 209456128,
+      "element": 520311,
+      "message": 0,
+      "opens": 520311,
+      "opensCell": 332,
+      "opensState": 1,
+      "frees": [332],
+      "what": "A magic slab of the Lenald maze [35,-45] (gfx 5987). Dofus pour les noobs («Maudite disparition») (Zoyo 42683: 57 slabs: 17 the normal way, 13 to the starting point, 14 to the cemetery, 13 decoys). A decoy slab: it lowers and leads nowhere. INFERRED which of the 40 off-way slabs it is (the guide only gives the counts)."
+    },
+    {
+      "map": 209456128,
+      "element": 520315,
+      "message": 0,
+      "opens": 520315,
+      "opensCell": 339,
+      "opensState": 1,
+      "frees": [339],
+      "toMap": 206831619,
+      "toCell": 282,
+      "what": "A magic slab of the Lenald maze [35,-45] (gfx 5987). Dofus pour les noobs («Maudite disparition») (Zoyo 42683: 57 slabs: 17 the normal way, 13 to the starting point, 14 to the cemetery, 13 decoys). A trapped slab that sends to the cemetery [34,-42]. INFERRED which of the 40 off-way slabs it is (the guide only gives the counts) and the arrival cell."
+    },
+    {
+      "map": 209456128,
+      "element": 520289,
+      "message": 0,
+      "opens": 520289,
+      "opensCell": 341,
+      "opensState": 1,
+      "frees": [341],
+      "toMap": 209456128,
+      "toCell": 532,
+      "what": "A magic slab of the Lenald maze [35,-45] (gfx 5987). Dofus pour les noobs («Maudite disparition») (Zoyo 42683: 57 slabs: 17 the normal way, 13 to the starting point, 14 to the cemetery, 13 decoys). A trapped slab that sends back to the starting point of the maze. INFERRED which of the 40 off-way slabs it is (the guide only gives the counts)."
+    },
+    {
+      "map": 209456128,
+      "element": 520325,
+      "message": 0,
+      "opens": 520325,
+      "opensCell": 357,
+      "opensState": 1,
+      "frees": [357],
+      "what": "A magic slab of the Lenald maze [35,-45] (gfx 5987). Dofus pour les noobs («Maudite disparition») (Zoyo 42683: 57 slabs: 17 the normal way, 13 to the starting point, 14 to the cemetery, 13 decoys). A decoy slab: it lowers and leads nowhere. INFERRED which of the 40 off-way slabs it is (the guide only gives the counts)."
+    },
+    {
+      "map": 209456128,
+      "element": 520330,
+      "message": 0,
+      "opens": 520330,
+      "opensCell": 359,
+      "opensState": 1,
+      "frees": [359],
+      "toMap": 206831619,
+      "toCell": 282,
+      "what": "A magic slab of the Lenald maze [35,-45] (gfx 5987). Dofus pour les noobs («Maudite disparition») (Zoyo 42683: 57 slabs: 17 the normal way, 13 to the starting point, 14 to the cemetery, 13 decoys). A trapped slab that sends to the cemetery [34,-42]. INFERRED which of the 40 off-way slabs it is (the guide only gives the counts) and the arrival cell."
+    },
+    {
+      "map": 209456128,
+      "element": 520312,
+      "message": 0,
+      "opens": 520312,
+      "opensCell": 361,
+      "opensState": 1,
+      "frees": [361],
+      "toMap": 209456128,
+      "toCell": 532,
+      "what": "A magic slab of the Lenald maze [35,-45] (gfx 5987). Dofus pour les noobs («Maudite disparition») (Zoyo 42683: 57 slabs: 17 the normal way, 13 to the starting point, 14 to the cemetery, 13 decoys). A trapped slab that sends back to the starting point of the maze. INFERRED which of the 40 off-way slabs it is (the guide only gives the counts)."
+    },
+    {
+      "map": 209456128,
+      "element": 520313,
+      "message": 0,
+      "opens": 520313,
+      "opensCell": 362,
+      "opensState": 1,
+      "frees": [362],
+      "what": "A magic slab of the Lenald maze [35,-45] (gfx 5987). Dofus pour les noobs («Maudite disparition») (Zoyo 42683: 57 slabs: 17 the normal way, 13 to the starting point, 14 to the cemetery, 13 decoys). A decoy slab: it lowers and leads nowhere. INFERRED which of the 40 off-way slabs it is (the guide only gives the counts)."
+    },
+    {
+      "map": 209456128,
+      "element": 520305,
+      "message": 0,
+      "opens": 520305,
+      "opensCell": 369,
+      "opensState": 1,
+      "frees": [369],
+      "toMap": 206831619,
+      "toCell": 282,
+      "what": "A magic slab of the Lenald maze [35,-45] (gfx 5987). Dofus pour les noobs («Maudite disparition») (Zoyo 42683: 57 slabs: 17 the normal way, 13 to the starting point, 14 to the cemetery, 13 decoys). A trapped slab that sends to the cemetery [34,-42]. INFERRED which of the 40 off-way slabs it is (the guide only gives the counts) and the arrival cell."
+    },
+    {
+      "map": 209456128,
+      "element": 520306,
+      "message": 0,
+      "opens": 520306,
+      "opensCell": 370,
+      "opensState": 1,
+      "frees": [370],
+      "toMap": 209456128,
+      "toCell": 532,
+      "what": "A magic slab of the Lenald maze [35,-45] (gfx 5987). Dofus pour les noobs («Maudite disparition») (Zoyo 42683: 57 slabs: 17 the normal way, 13 to the starting point, 14 to the cemetery, 13 decoys). A trapped slab that sends back to the starting point of the maze. INFERRED which of the 40 off-way slabs it is (the guide only gives the counts)."
+    },
+    {
+      "map": 209456128,
+      "element": 520296,
+      "message": 0,
+      "opens": 520296,
+      "opensCell": 386,
+      "opensState": 1,
+      "frees": [386],
+      "what": "A magic slab of the Lenald maze [35,-45] (gfx 5987). Dofus pour les noobs («Maudite disparition») (Zoyo 42683: 57 slabs: 17 the normal way, 13 to the starting point, 14 to the cemetery, 13 decoys). A decoy slab: it lowers and leads nowhere. INFERRED which of the 40 off-way slabs it is (the guide only gives the counts)."
+    },
+    {
+      "map": 209456128,
+      "element": 520295,
+      "message": 0,
+      "opens": 520295,
+      "opensCell": 388,
+      "opensState": 1,
+      "frees": [388],
+      "toMap": 206831619,
+      "toCell": 282,
+      "what": "A magic slab of the Lenald maze [35,-45] (gfx 5987). Dofus pour les noobs («Maudite disparition») (Zoyo 42683: 57 slabs: 17 the normal way, 13 to the starting point, 14 to the cemetery, 13 decoys). A trapped slab that sends to the cemetery [34,-42]. INFERRED which of the 40 off-way slabs it is (the guide only gives the counts) and the arrival cell."
+    },
+    {
+      "map": 209456128,
+      "element": 520302,
+      "message": 0,
+      "opens": 520302,
+      "opensCell": 393,
+      "opensState": 1,
+      "frees": [393],
+      "toMap": 209456128,
+      "toCell": 532,
+      "what": "A magic slab of the Lenald maze [35,-45] (gfx 5987). Dofus pour les noobs («Maudite disparition») (Zoyo 42683: 57 slabs: 17 the normal way, 13 to the starting point, 14 to the cemetery, 13 decoys). A trapped slab that sends back to the starting point of the maze. INFERRED which of the 40 off-way slabs it is (the guide only gives the counts)."
+    },
+    {
+      "map": 209456128,
+      "element": 520318,
+      "message": 0,
+      "opens": 520318,
+      "opensCell": 395,
+      "opensState": 1,
+      "frees": [395],
+      "what": "A magic slab of the Lenald maze [35,-45] (gfx 5987). Dofus pour les noobs («Maudite disparition») (Zoyo 42683: 57 slabs: 17 the normal way, 13 to the starting point, 14 to the cemetery, 13 decoys). A decoy slab: it lowers and leads nowhere. INFERRED which of the 40 off-way slabs it is (the guide only gives the counts)."
+    },
+    {
+      "map": 209456128,
+      "element": 520290,
+      "message": 0,
+      "opens": 520290,
+      "opensCell": 397,
+      "opensState": 1,
+      "frees": [397],
+      "toMap": 206831619,
+      "toCell": 282,
+      "what": "A magic slab of the Lenald maze [35,-45] (gfx 5987). Dofus pour les noobs («Maudite disparition») (Zoyo 42683: 57 slabs: 17 the normal way, 13 to the starting point, 14 to the cemetery, 13 decoys). A trapped slab that sends to the cemetery [34,-42]. INFERRED which of the 40 off-way slabs it is (the guide only gives the counts) and the arrival cell."
+    },
+    {
+      "map": 209456128,
+      "element": 520291,
+      "message": 0,
+      "opens": 520291,
+      "opensCell": 398,
+      "opensState": 1,
+      "frees": [398],
+      "toMap": 209456128,
+      "toCell": 532,
+      "what": "A magic slab of the Lenald maze [35,-45] (gfx 5987). Dofus pour les noobs («Maudite disparition») (Zoyo 42683: 57 slabs: 17 the normal way, 13 to the starting point, 14 to the cemetery, 13 decoys). A trapped slab that sends back to the starting point of the maze. INFERRED which of the 40 off-way slabs it is (the guide only gives the counts)."
+    },
+    {
+      "map": 209456128,
+      "element": 520294,
+      "message": 0,
+      "opens": 520294,
+      "opensCell": 405,
+      "opensState": 1,
+      "frees": [405],
+      "what": "A magic slab of the Lenald maze [35,-45] (gfx 5987). Dofus pour les noobs («Maudite disparition») (Zoyo 42683: 57 slabs: 17 the normal way, 13 to the starting point, 14 to the cemetery, 13 decoys). A decoy slab: it lowers and leads nowhere. INFERRED which of the 40 off-way slabs it is (the guide only gives the counts)."
+    },
+    {
+      "map": 209456128,
+      "element": 520307,
+      "message": 0,
+      "opens": 520307,
+      "opensCell": 413,
+      "opensState": 1,
+      "frees": [413],
+      "toMap": 206831619,
+      "toCell": 282,
+      "what": "A magic slab of the Lenald maze [35,-45] (gfx 5987). Dofus pour les noobs («Maudite disparition») (Zoyo 42683: 57 slabs: 17 the normal way, 13 to the starting point, 14 to the cemetery, 13 decoys). A trapped slab that sends to the cemetery [34,-42]. INFERRED which of the 40 off-way slabs it is (the guide only gives the counts) and the arrival cell."
+    },
+    {
+      "map": 209456128,
+      "element": 520334,
+      "message": 0,
+      "opens": 520334,
+      "opensCell": 414,
+      "opensState": 1,
+      "frees": [414],
+      "toMap": 209456128,
+      "toCell": 532,
+      "what": "A magic slab of the Lenald maze [35,-45] (gfx 5987). Dofus pour les noobs («Maudite disparition») (Zoyo 42683: 57 slabs: 17 the normal way, 13 to the starting point, 14 to the cemetery, 13 decoys). A trapped slab that sends back to the starting point of the maze. INFERRED which of the 40 off-way slabs it is (the guide only gives the counts)."
+    },
+    {
+      "map": 209456128,
+      "element": 520344,
+      "message": 0,
+      "opens": 520344,
+      "opensCell": 432,
+      "opensState": 1,
+      "frees": [432],
+      "what": "A magic slab of the Lenald maze [35,-45] (gfx 5987). Dofus pour les noobs («Maudite disparition») (Zoyo 42683: 57 slabs: 17 the normal way, 13 to the starting point, 14 to the cemetery, 13 decoys). A decoy slab: it lowers and leads nowhere. INFERRED which of the 40 off-way slabs it is (the guide only gives the counts)."
+    },
+    {
+      "map": 209456128,
+      "element": 520301,
+      "message": 0,
+      "opens": 520301,
+      "opensCell": 434,
+      "opensState": 1,
+      "frees": [434],
+      "toMap": 206831619,
+      "toCell": 282,
+      "what": "A magic slab of the Lenald maze [35,-45] (gfx 5987). Dofus pour les noobs («Maudite disparition») (Zoyo 42683: 57 slabs: 17 the normal way, 13 to the starting point, 14 to the cemetery, 13 decoys). A trapped slab that sends to the cemetery [34,-42]. INFERRED which of the 40 off-way slabs it is (the guide only gives the counts) and the arrival cell."
+    },
+    {
+      "map": 209456128,
+      "element": 520288,
+      "message": 0,
+      "opens": 520288,
+      "opensCell": 435,
+      "opensState": 1,
+      "frees": [435],
+      "toMap": 209456128,
+      "toCell": 532,
+      "what": "A magic slab of the Lenald maze [35,-45] (gfx 5987). Dofus pour les noobs («Maudite disparition») (Zoyo 42683: 57 slabs: 17 the normal way, 13 to the starting point, 14 to the cemetery, 13 decoys). A trapped slab that sends back to the starting point of the maze. INFERRED which of the 40 off-way slabs it is (the guide only gives the counts)."
+    },
+    {
+      "map": 209456128,
+      "element": 520292,
+      "message": 0,
+      "opens": 520292,
+      "opensCell": 440,
+      "opensState": 1,
+      "frees": [440],
+      "what": "A magic slab of the Lenald maze [35,-45] (gfx 5987). Dofus pour les noobs («Maudite disparition») (Zoyo 42683: 57 slabs: 17 the normal way, 13 to the starting point, 14 to the cemetery, 13 decoys). A decoy slab: it lowers and leads nowhere. INFERRED which of the 40 off-way slabs it is (the guide only gives the counts)."
+    },
+    {
+      "map": 209456128,
+      "element": 520333,
+      "message": 0,
+      "opens": 520333,
+      "opensCell": 441,
+      "opensState": 1,
+      "frees": [441],
+      "toMap": 206831619,
+      "toCell": 282,
+      "what": "A magic slab of the Lenald maze [35,-45] (gfx 5987). Dofus pour les noobs («Maudite disparition») (Zoyo 42683: 57 slabs: 17 the normal way, 13 to the starting point, 14 to the cemetery, 13 decoys). A trapped slab that sends to the cemetery [34,-42]. INFERRED which of the 40 off-way slabs it is (the guide only gives the counts) and the arrival cell."
+    },
+    {
+      "map": 209456128,
+      "element": 520303,
+      "message": 0,
+      "opens": 520303,
+      "opensCell": 451,
+      "opensState": 1,
+      "frees": [451],
+      "toMap": 209456128,
+      "toCell": 532,
+      "what": "A magic slab of the Lenald maze [35,-45] (gfx 5987). Dofus pour les noobs («Maudite disparition») (Zoyo 42683: 57 slabs: 17 the normal way, 13 to the starting point, 14 to the cemetery, 13 decoys). A trapped slab that sends back to the starting point of the maze. INFERRED which of the 40 off-way slabs it is (the guide only gives the counts)."
+    },
+    {
+      "map": 209456128,
+      "element": 520324,
+      "message": 0,
+      "opens": 520324,
+      "opensCell": 452,
+      "opensState": 1,
+      "frees": [452],
+      "what": "A magic slab of the Lenald maze [35,-45] (gfx 5987). Dofus pour les noobs («Maudite disparition») (Zoyo 42683: 57 slabs: 17 the normal way, 13 to the starting point, 14 to the cemetery, 13 decoys). A decoy slab: it lowers and leads nowhere. INFERRED which of the 40 off-way slabs it is (the guide only gives the counts)."
+    },
+    {
+      "map": 209456128,
+      "element": 520329,
+      "message": 0,
+      "opens": 520329,
+      "opensCell": 453,
+      "opensState": 1,
+      "frees": [453],
+      "toMap": 206831619,
+      "toCell": 282,
+      "what": "A magic slab of the Lenald maze [35,-45] (gfx 5987). Dofus pour les noobs («Maudite disparition») (Zoyo 42683: 57 slabs: 17 the normal way, 13 to the starting point, 14 to the cemetery, 13 decoys). A trapped slab that sends to the cemetery [34,-42]. INFERRED which of the 40 off-way slabs it is (the guide only gives the counts) and the arrival cell."
+    },
+    {
+      "map": 209456128,
+      "element": 520341,
+      "message": 0,
+      "opens": 520341,
+      "opensCell": 470,
+      "opensState": 1,
+      "frees": [470],
+      "toMap": 209456128,
+      "toCell": 532,
+      "what": "A magic slab of the Lenald maze [35,-45] (gfx 5987). Dofus pour les noobs («Maudite disparition») (Zoyo 42683: 57 slabs: 17 the normal way, 13 to the starting point, 14 to the cemetery, 13 decoys). A trapped slab that sends back to the starting point of the maze. INFERRED which of the 40 off-way slabs it is (the guide only gives the counts)."
+    },
+    {
+      "map": 209456128,
+      "element": 520308,
+      "message": 0,
+      "opens": 520308,
+      "opensCell": 486,
+      "opensState": 1,
+      "frees": [486],
+      "what": "A magic slab of the Lenald maze [35,-45] (gfx 5987). Dofus pour les noobs («Maudite disparition») (Zoyo 42683: 57 slabs: 17 the normal way, 13 to the starting point, 14 to the cemetery, 13 decoys). A decoy slab: it lowers and leads nowhere. INFERRED which of the 40 off-way slabs it is (the guide only gives the counts)."
+    },
+    {
+      "map": 209456128,
+      "element": 520287,
+      "message": 0,
+      "opens": 520287,
+      "opensCell": 490,
+      "opensState": 1,
+      "frees": [490],
+      "toMap": 206831619,
+      "toCell": 282,
+      "what": "A magic slab of the Lenald maze [35,-45] (gfx 5987). Dofus pour les noobs («Maudite disparition») (Zoyo 42683: 57 slabs: 17 the normal way, 13 to the starting point, 14 to the cemetery, 13 decoys). A trapped slab that sends to the cemetery [34,-42]. INFERRED which of the 40 off-way slabs it is (the guide only gives the counts) and the arrival cell."
+    },
+    {
+      "map": 209456128,
+      "element": 520322,
+      "message": 0,
+      "opens": 520322,
+      "opensCell": 491,
+      "opensState": 1,
+      "frees": [491],
+      "toMap": 209456128,
+      "toCell": 532,
+      "what": "A magic slab of the Lenald maze [35,-45] (gfx 5987). Dofus pour les noobs («Maudite disparition») (Zoyo 42683: 57 slabs: 17 the normal way, 13 to the starting point, 14 to the cemetery, 13 decoys). A trapped slab that sends back to the starting point of the maze. INFERRED which of the 40 off-way slabs it is (the guide only gives the counts)."
+    },
+    {
+      "map": 209456128,
+      "element": 520340,
+      "message": 0,
+      "opens": 520340,
+      "opensCell": 511,
+      "opensState": 1,
+      "frees": [511],
+      "what": "A magic slab of the Lenald maze [35,-45] (gfx 5987). Dofus pour les noobs («Maudite disparition») (Zoyo 42683: 57 slabs: 17 the normal way, 13 to the starting point, 14 to the cemetery, 13 decoys). A decoy slab: it lowers and leads nowhere. INFERRED which of the 40 off-way slabs it is (the guide only gives the counts)."
+    },
+    {
+      "map": 209456128,
+      "element": 520293,
+      "message": 0,
+      "opens": 520293,
+      "opensCell": 526,
+      "opensState": 1,
+      "frees": [526],
+      "toMap": 206831619,
+      "toCell": 282,
+      "what": "A magic slab of the Lenald maze [35,-45] (gfx 5987). Dofus pour les noobs («Maudite disparition») (Zoyo 42683: 57 slabs: 17 the normal way, 13 to the starting point, 14 to the cemetery, 13 decoys). A trapped slab that sends to the cemetery [34,-42]. INFERRED which of the 40 off-way slabs it is (the guide only gives the counts) and the arrival cell."
+    },
+  {"map": 209454086, "element": 520250, "message": 0, "gives": [{"item": 23635, "count": 1}], "criterion": "Qa=2198&Qo>16782", "what": "Quest 2198 (DPLN): the big fumerole of the Breath of Airgil cavern [25,-23] gives the blessing Souffle d'airgile (23635), good for the four ghost tanuki fights. INFERRED element (the only non-teleport element of the cave)."},
+  {"map": 207623172, "element": 520349, "message": 0, "gives": [{"item": 23579, "count": 1}], "criterion": "Qa=2180&Qo>16912&Qo<16914", "what": "Quest 2180 (DPLN, Maudite disparition): the enchanted grimoire of Talma Esmya among the books of the Pandala library [21,-27] (2180 16913/16914): brushing the works hands it over while the step is in hand, one at a time. INFERRED element (the bookcase elements without a skill)."},
+  {"map": 207623172, "element": 518646, "message": 0, "gives": [{"item": 23579, "count": 1}], "criterion": "Qa=2180&Qo>16912&Qo<16914", "what": "Quest 2180 (DPLN, Maudite disparition): the enchanted grimoire of Talma Esmya among the books of the Pandala library [21,-27] (2180 16913/16914): brushing the works hands it over while the step is in hand, one at a time. INFERRED element (the bookcase elements without a skill)."},
+  {"map": 207623172, "element": 519677, "message": 0, "gives": [{"item": 23579, "count": 1}], "criterion": "Qa=2180&Qo>16912&Qo<16914", "what": "Quest 2180 (DPLN, Maudite disparition): the enchanted grimoire of Talma Esmya among the books of the Pandala library [21,-27] (2180 16913/16914): brushing the works hands it over while the step is in hand, one at a time. INFERRED element (the bookcase elements without a skill)."},
+    {
+      "map": 99093003,
+      "element": 474862,
+      "message": 0,
+      "skill": 179,
+      "what": "the lever of 99093003, the second tile room of quest 1585 (DPLN, De fil en aiguille): a plate gate's lever (content/maps/gates.json, PlateGates.PulledAsync). It opens the door 474911 towards Henual's room only while six characters stand on the slabs in the barrels' shape; this row only declares the element and its skill."
+    },
+    {"map": 88081921, "element": 509570, "message": 0, "criterion": "Qa=1825", "what": "Quest 1825 (Dofus pour les noobs, «Investigation embarquée»): a boat of the bay of Sufokia; listed so the client lets the type -1 element be pressed; the objective takes the click first."},
+    {"map": 88082944, "element": 509568, "message": 0, "criterion": "Qa=1825", "what": "Quest 1825 (Dofus pour les noobs, «Investigation embarquée»): a boat of the bay of Sufokia; listed so the client lets the type -1 element be pressed; the objective takes the click first."},
+    {"map": 88083456, "element": 509568, "message": 0, "criterion": "Qa=1825", "what": "Quest 1825 (Dofus pour les noobs, «Investigation embarquée»): a boat of the bay of Sufokia; listed so the client lets the type -1 element be pressed; the objective takes the click first."},
+    {"map": 88083461, "element": 509571, "message": 0, "criterion": "Qa=1825", "what": "Quest 1825 (Dofus pour les noobs, «Investigation embarquée»): a boat of the bay of Sufokia; listed so the client lets the type -1 element be pressed; the objective takes the click first."},
+    {"map": 88084225, "element": 509567, "message": 0, "criterion": "Qa=1825", "what": "Quest 1825 (Dofus pour les noobs, «Investigation embarquée»): a boat of the bay of Sufokia; listed so the client lets the type -1 element be pressed; the objective takes the click first."},
+    {"map": 88086273, "element": 509573, "message": 0, "criterion": "Qa=1825", "what": "Quest 1825 (Dofus pour les noobs, «Investigation embarquée»): a boat of the bay of Sufokia; listed so the client lets the type -1 element be pressed; the objective takes the click first."},
+    {"map": 216530950, "element": 522471, "message": 0, "criterion": "Qa=1858", "what": "Quest 1858 (Dofus pour les noobs, «Le mort dort»): the skull sign that lifts the containment field; listed so the client lets the type -1 element be pressed."},
+    {"map": 171442694, "element": 510458, "message": 0, "criterion": "Qa=1859", "what": "Quest 1859 (Dofus pour les noobs, «Faire le mort»): the glowing skull clue; listed so the client lets the type -1 element be pressed."},
+    {"map": 171443718, "element": 510459, "message": 0, "criterion": "Qa=1859", "what": "Quest 1859 (Dofus pour les noobs, «Faire le mort»): the black tofu clue; listed so the client lets the type -1 element be pressed."},
+    {"map": 176947200, "element": 510387, "message": 0, "criterion": "Qa=1861", "what": "Quest 1861 (Dofus pour les noobs, «Les morts vivants»): a sample or clue of the quest; listed so the client lets the type -1 element be pressed."},
+    {"map": 176948224, "element": 510388, "message": 0, "criterion": "Qa=1861", "what": "Quest 1861 (Dofus pour les noobs, «Les morts vivants»): a sample or clue of the quest; listed so the client lets the type -1 element be pressed."},
+    {"map": 176949248, "element": 510389, "message": 0, "criterion": "Qa=1861", "what": "Quest 1861 (Dofus pour les noobs, «Les morts vivants»): a sample or clue of the quest; listed so the client lets the type -1 element be pressed."},
+    {"map": 176950272, "element": 510390, "message": 0, "criterion": "Qa=1861", "what": "Quest 1861 (Dofus pour les noobs, «Les morts vivants»): a sample or clue of the quest; listed so the client lets the type -1 element be pressed."},
+    {"map": 176952320, "element": 510391, "message": 0, "criterion": "Qa=1861", "what": "Quest 1861 (Dofus pour les noobs, «Les morts vivants»): a sample or clue of the quest; listed so the client lets the type -1 element be pressed."},
+    {"map": 173017603, "element": 510392, "message": 0, "criterion": "Qa=1861", "what": "Quest 1861 (Dofus pour les noobs, «Les morts vivants»): a sample or clue of the quest; listed so the client lets the type -1 element be pressed."},
+    {"map": 173020161, "element": 510393, "message": 0, "criterion": "Qa=1861", "what": "Quest 1861 (Dofus pour les noobs, «Les morts vivants»): a sample or clue of the quest; listed so the client lets the type -1 element be pressed."},
+    {"map": 173018119, "element": 510394, "message": 0, "criterion": "Qa=1861", "what": "Quest 1861 (Dofus pour les noobs, «Les morts vivants»): a sample or clue of the quest; listed so the client lets the type -1 element be pressed."},
+    {"map": 176817413, "element": 510866, "message": 0, "criterion": "Qa=1862", "what": "Quest 1862 (Dofus pour les noobs, «L'entrée des artistes»): a clue or the lever of the quest; listed so the client lets the type -1 element be pressed."},
+    {"map": 176685315, "element": 510865, "message": 0, "criterion": "Qa=1862", "what": "Quest 1862 (Dofus pour les noobs, «L'entrée des artistes»): a clue or the lever of the quest; listed so the client lets the type -1 element be pressed."},
+    {"map": 176685313, "element": 510864, "message": 0, "criterion": "Qa=1862", "what": "Quest 1862 (Dofus pour les noobs, «L'entrée des artistes»): a clue or the lever of the quest; listed so the client lets the type -1 element be pressed."},
+    {"map": 172492293, "element": 510495, "message": 0, "criterion": "Qa=1862", "what": "Quest 1862 (Dofus pour les noobs, «L'entrée des artistes»): a clue or the lever of the quest; listed so the client lets the type -1 element be pressed."},
+    {"map": 172754432, "element": 510496, "message": 0, "criterion": "Qa=1862", "what": "Quest 1862 (Dofus pour les noobs, «L'entrée des artistes»): a clue or the lever of the quest; listed so the client lets the type -1 element be pressed."},
+    {"map": 176820229, "element": 510408, "message": 0, "criterion": "Qa=1862", "what": "Quest 1862 (Dofus pour les noobs, «L'entrée des artistes»): a clue or the lever of the quest; listed so the client lets the type -1 element be pressed."},
+    {
+      "map": 99094017,
+      "element": 474833,
+      "message": 0,
+      "skill": 179,
+      "what": "the lever of the plate gate of map 99094017, quest 26 «Manuscrito de Terra Cogita» (DPLN, Manuscrit de Terra Cogita): it opens the gate only while characters stand on every marked plate (content/maps/gates.json, PlateGates.PulledAsync); skill 179 as quest 1585's lever."
+    },
+    {
+      "map": 99095041,
+      "element": 474835,
+      "message": 0,
+      "skill": 179,
+      "what": "the lever of the plate gate of map 99095041, quest 26 «Manuscrito de Terra Cogita» (DPLN, Manuscrit de Terra Cogita): it opens the gate only while characters stand on every marked plate (content/maps/gates.json, PlateGates.PulledAsync); skill 179 as quest 1585's lever."
+    },
+    {
+      "map": 97258013,
+      "element": 474349,
+      "message": 0,
+      "skill": 179,
+      "what": "the lever of the plate gate of map 97258013, quest 26 «Manuscrito de Terra Cogita» (DPLN, Manuscrit de Terra Cogita): it opens the gate only while characters stand on every marked plate (content/maps/gates.json, PlateGates.PulledAsync); skill 179 as quest 1585's lever."
+    },
+    {
+      "map": 97259037,
+      "element": 474352,
+      "message": 0,
+      "skill": 179,
+      "what": "the lever of the plate gate of map 97259037, quest 26 «Manuscrito de Terra Cogita» (DPLN, Manuscrit de Terra Cogita): it opens the gate only while characters stand on every marked plate (content/maps/gates.json, PlateGates.PulledAsync); skill 179 as quest 1585's lever."
+    },
+    {
+      "map": 33818112,
+      "element": 446294,
+      "message": 0,
+      "skill": 179,
+      "what": "the lever of the plate gate of map 33818112, quest 26 «Manuscrito de Terra Cogita» (DPLN, Manuscrit de Terra Cogita): it opens the gate only while characters stand on every marked plate (content/maps/gates.json, PlateGates.PulledAsync); skill 179 as quest 1585's lever."
+    },
+    {
+      "map": 33819648,
+      "element": 446296,
+      "message": 0,
+      "skill": 179,
+      "what": "the lever of the plate gate of map 33819648, quest 26 «Manuscrito de Terra Cogita» (DPLN, Manuscrit de Terra Cogita): it opens the gate only while characters stand on every marked plate (content/maps/gates.json, PlateGates.PulledAsync); skill 179 as quest 1585's lever."
+    },
+    {
+      "map": 86246410,
+      "element": 474958,
+      "message": 0,
+      "skill": 179,
+      "what": "the lever of the plate gate of map 86246410, quest 26 «Manuscrito de Terra Cogita» (DPLN, Manuscrit de Terra Cogita): it opens the gate only while characters stand on every marked plate (content/maps/gates.json, PlateGates.PulledAsync); skill 179 as quest 1585's lever."
+    },
+    {
+      "map": 86247434,
+      "element": 474960,
+      "message": 0,
+      "skill": 179,
+      "what": "the lever of the plate gate of map 86247434, quest 26 «Manuscrito de Terra Cogita» (DPLN, Manuscrit de Terra Cogita): it opens the gate only while characters stand on every marked plate (content/maps/gates.json, PlateGates.PulledAsync); skill 179 as quest 1585's lever."
+    },
+    {
+      "map": 104859139,
+      "element": 477760,
+      "message": 0,
+      "skill": 179,
+      "what": "the lever of the plate gate of map 104859139, quest 26 «Manuscrito de Terra Cogita» (DPLN, Manuscrit de Terra Cogita): it opens the gate only while characters stand on every marked plate (content/maps/gates.json, PlateGates.PulledAsync); skill 179 as quest 1585's lever."
+    },
+    {
+      "map": 104860163,
+      "element": 477762,
+      "message": 0,
+      "skill": 179,
+      "what": "the lever of the plate gate of map 104860163, quest 26 «Manuscrito de Terra Cogita» (DPLN, Manuscrit de Terra Cogita): it opens the gate only while characters stand on every marked plate (content/maps/gates.json, PlateGates.PulledAsync); skill 179 as quest 1585's lever."
+    },
+    {
+      "map": 188485128,
+      "element": 516208,
+      "message": 0,
+      "skill": 179,
+      "what": "the lever of the plate gate of map 188485128, quest 26 «Manuscrito de Terra Cogita» (DPLN, Manuscrit de Terra Cogita): it opens the gate only while characters stand on every marked plate (content/maps/gates.json, PlateGates.PulledAsync); skill 179 as quest 1585's lever."
+    },
+    {
+      "map": 99096065,
+      "element": 474837,
+      "message": 0,
+      "skill": 184,
+      "emote": 2,
+      "what": "the pedestal of the library cellar's last room, quest 26 (DPLN): learns the emote 2, Faire un signe de la main (client emote 2, AnimEmoteBye). Skill 184 as the measured emote pedestals."
+    },
+    {
+      "map": 33821184,
+      "element": 446237,
+      "message": 0,
+      "skill": 184,
+      "emote": 3,
+      "what": "the pedestal of the last room of the [-2,-6] cave, quest 26 (DPLN): learns the emote 3, Applaudir (client emote 3, AnimEmoteAppl). Skill 184 as the measured emote pedestals."
+    },
+    {
+      "map": 86248458,
+      "element": 474940,
+      "message": 0,
+      "skill": 184,
+      "emote": 4,
+      "what": "the pedestal of the last room of the [-6,24] cave, quest 26 (DPLN): learns the emote 4, Se mettre en colere (client emote 4, AnimEmoteMad). Skill 184 as the measured emote pedestals."
+    },
+    {
+      "map": 104861187,
+      "element": 479308,
+      "message": 0,
+      "skill": 184,
+      "emote": 6,
+      "what": "the pedestal of the bworks' cave last room, quest 26 (DPLN): learns a weapon emote, INFERRED emote 6 Brandir son arme (AnimEmoteWeap): the client names no emote 'Montrer son arme'. Skill 184 as the measured emote pedestals."
+    },
+    {
+      "map": 188485126,
+      "element": 516167,
+      "message": 0,
+      "skill": 184,
+      "emote": 14,
+      "what": "the pedestal of the Astrub mine totem room, quest 26 (DPLN): learns the emote 14, Croiser les bras (client emote 14, AnimEmoteCross). Skill 184 as the measured emote pedestals."
+    },
+    {"map": 161350658, "element": 503199, "type": 251, "skill": 281, "cases": [{"criterion": "Qo=10414", "gives": [{"item": 17634, "count": 1}], "stacks": true, "uses": 1, "lockFor": 300}], "what": "Quest 1692 (DPLN Ca saute aux oeufs): the zurcapulga egg hole of [-2,-7] gives 1 Egg of the zurcapulga (17634) while 10414 is in hand; empty for 300 s after a pick up. Skill 281 Pick Up Eggs (client data); element read from the client's own map (no skill placed there), so type 251 + skill 281 are INFERRED like quest 1591's eggs; the one egg item 17634 for all five holes is INFERRED."},
+    {"map": 161218562, "element": 503198, "type": 251, "skill": 281, "cases": [{"criterion": "Qo=10414", "gives": [{"item": 17634, "count": 1}], "stacks": true, "uses": 1, "lockFor": 300}], "what": "Quest 1692 (DPLN Ca saute aux oeufs): the zurcapulga egg hole of [-1,-7] gives 1 Egg of the zurcapulga (17634) while 10414 is in hand; empty for 300 s after a pick up. Skill 281 Pick Up Eggs (client data); element read from the client's own map (no skill placed there), so type 251 + skill 281 are INFERRED like quest 1591's eggs; the one egg item 17634 for all five holes is INFERRED."},
+    {"map": 161218560, "element": 503197, "type": 251, "skill": 281, "cases": [{"criterion": "Qo=10414", "gives": [{"item": 17634, "count": 1}], "stacks": true, "uses": 1, "lockFor": 300}], "what": "Quest 1692 (DPLN Ca saute aux oeufs): the zurcapulga egg hole of [-1,-8] gives 1 Egg of the zurcapulga (17634) while 10414 is in hand; empty for 300 s after a pick up. Skill 281 Pick Up Eggs (client data); element read from the client's own map (no skill placed there), so type 251 + skill 281 are INFERRED like quest 1591's eggs; the one egg item 17634 for all five holes is INFERRED."},
+    {"map": 161219586, "element": 503196, "type": 251, "skill": 281, "cases": [{"criterion": "Qo=10414", "gives": [{"item": 17634, "count": 1}], "stacks": true, "uses": 1, "lockFor": 300}], "what": "Quest 1692 (DPLN Ca saute aux oeufs): the zurcapulga egg hole of [0,-7] gives 1 Egg of the zurcapulga (17634) while 10414 is in hand; empty for 300 s after a pick up. Skill 281 Pick Up Eggs (client data); element read from the client's own map (no skill placed there), so type 251 + skill 281 are INFERRED like quest 1591's eggs; the one egg item 17634 for all five holes is INFERRED."},
+    {"map": 161221632, "element": 503195, "type": 251, "skill": 281, "cases": [{"criterion": "Qo=10414", "gives": [{"item": 17634, "count": 1}], "stacks": true, "uses": 1, "lockFor": 300}], "what": "Quest 1692 (DPLN Ca saute aux oeufs): the zurcapulga egg hole of [2,-8] gives 1 Egg of the zurcapulga (17634) while 10414 is in hand; empty for 300 s after a pick up. Skill 281 Pick Up Eggs (client data); element read from the client's own map (no skill placed there), so type 251 + skill 281 are INFERRED like quest 1591's eggs; the one egg item 17634 for all five holes is INFERRED."},
+    {"map": 160957442, "element": 502630, "type": 251, "skill": 338, "cases": [{"criterion": "Qo=10456&PO<17562,9", "gives": [{"item": 17562, "count": 1}], "stacks": true, "uses": 1, "lockFor": 300}], "what": "Quest 1706 (Dofus pour les noobs («La chance aux chanceux»)): a four-leaf clover of the Landa Peluda [2,2] (graphic 3409, the 25 such props of the subarea 856) gives 1 Trébol de cuatro hojas (17562) while 10456 is in hand, up to nine carried; gone for 300 s after a pick up. Skill 338 Pick Up gathers item 17562 (client data); the type 251 is INFERRED like quest 1591's eggs."},
+    {"map": 160957442, "element": 502639, "type": 251, "skill": 338, "cases": [{"criterion": "Qo=10456&PO<17562,9", "gives": [{"item": 17562, "count": 1}], "stacks": true, "uses": 1, "lockFor": 300}], "what": "Quest 1706 (Dofus pour les noobs («La chance aux chanceux»)): a four-leaf clover of the Landa Peluda [2,2] (graphic 3409, the 25 such props of the subarea 856) gives 1 Trébol de cuatro hojas (17562) while 10456 is in hand, up to nine carried; gone for 300 s after a pick up. Skill 338 Pick Up gathers item 17562 (client data); the type 251 is INFERRED like quest 1591's eggs."},
+    {"map": 160956417, "element": 502629, "type": 251, "skill": 338, "cases": [{"criterion": "Qo=10456&PO<17562,9", "gives": [{"item": 17562, "count": 1}], "stacks": true, "uses": 1, "lockFor": 300}], "what": "Quest 1706 (Dofus pour les noobs («La chance aux chanceux»)): a four-leaf clover of the Landa Peluda [0,1] (graphic 3409, the 25 such props of the subarea 856) gives 1 Trébol de cuatro hojas (17562) while 10456 is in hand, up to nine carried; gone for 300 s after a pick up. Skill 338 Pick Up gathers item 17562 (client data); the type 251 is INFERRED like quest 1591's eggs."},
+    {"map": 160956417, "element": 502634, "type": 251, "skill": 338, "cases": [{"criterion": "Qo=10456&PO<17562,9", "gives": [{"item": 17562, "count": 1}], "stacks": true, "uses": 1, "lockFor": 300}], "what": "Quest 1706 (Dofus pour les noobs («La chance aux chanceux»)): a four-leaf clover of the Landa Peluda [0,1] (graphic 3409, the 25 such props of the subarea 856) gives 1 Trébol de cuatro hojas (17562) while 10456 is in hand, up to nine carried; gone for 300 s after a pick up. Skill 338 Pick Up gathers item 17562 (client data); the type 251 is INFERRED like quest 1591's eggs."},
+    {"map": 160956930, "element": 502630, "type": 251, "skill": 338, "cases": [{"criterion": "Qo=10456&PO<17562,9", "gives": [{"item": 17562, "count": 1}], "stacks": true, "uses": 1, "lockFor": 300}], "what": "Quest 1706 (Dofus pour les noobs («La chance aux chanceux»)): a four-leaf clover of the Landa Peluda [1,2] (graphic 3409, the 25 such props of the subarea 856) gives 1 Trébol de cuatro hojas (17562) while 10456 is in hand, up to nine carried; gone for 300 s after a pick up. Skill 338 Pick Up gathers item 17562 (client data); the type 251 is INFERRED like quest 1591's eggs."},
+    {"map": 160956930, "element": 502639, "type": 251, "skill": 338, "cases": [{"criterion": "Qo=10456&PO<17562,9", "gives": [{"item": 17562, "count": 1}], "stacks": true, "uses": 1, "lockFor": 300}], "what": "Quest 1706 (Dofus pour les noobs («La chance aux chanceux»)): a four-leaf clover of the Landa Peluda [1,2] (graphic 3409, the 25 such props of the subarea 856) gives 1 Trébol de cuatro hojas (17562) while 10456 is in hand, up to nine carried; gone for 300 s after a pick up. Skill 338 Pick Up gathers item 17562 (client data); the type 251 is INFERRED like quest 1591's eggs."},
+    {"map": 160957440, "element": 502635, "type": 251, "skill": 338, "cases": [{"criterion": "Qo=10456&PO<17562,9", "gives": [{"item": 17562, "count": 1}], "stacks": true, "uses": 1, "lockFor": 300}], "what": "Quest 1706 (Dofus pour les noobs («La chance aux chanceux»)): a four-leaf clover of the Landa Peluda [2,0] (graphic 3409, the 25 such props of the subarea 856) gives 1 Trébol de cuatro hojas (17562) while 10456 is in hand, up to nine carried; gone for 300 s after a pick up. Skill 338 Pick Up gathers item 17562 (client data); the type 251 is INFERRED like quest 1591's eggs."},
+    {"map": 160957440, "element": 502638, "type": 251, "skill": 338, "cases": [{"criterion": "Qo=10456&PO<17562,9", "gives": [{"item": 17562, "count": 1}], "stacks": true, "uses": 1, "lockFor": 300}], "what": "Quest 1706 (Dofus pour les noobs («La chance aux chanceux»)): a four-leaf clover of the Landa Peluda [2,0] (graphic 3409, the 25 such props of the subarea 856) gives 1 Trébol de cuatro hojas (17562) while 10456 is in hand, up to nine carried; gone for 300 s after a pick up. Skill 338 Pick Up gathers item 17562 (client data); the type 251 is INFERRED like quest 1591's eggs."},
+    {"map": 160957952, "element": 502638, "type": 251, "skill": 338, "cases": [{"criterion": "Qo=10456&PO<17562,9", "gives": [{"item": 17562, "count": 1}], "stacks": true, "uses": 1, "lockFor": 300}], "what": "Quest 1706 (Dofus pour les noobs («La chance aux chanceux»)): a four-leaf clover of the Landa Peluda [3,0] (graphic 3409, the 25 such props of the subarea 856) gives 1 Trébol de cuatro hojas (17562) while 10456 is in hand, up to nine carried; gone for 300 s after a pick up. Skill 338 Pick Up gathers item 17562 (client data); the type 251 is INFERRED like quest 1591's eggs."},
+    {"map": 160957441, "element": 502633, "type": 251, "skill": 338, "cases": [{"criterion": "Qo=10456&PO<17562,9", "gives": [{"item": 17562, "count": 1}], "stacks": true, "uses": 1, "lockFor": 300}], "what": "Quest 1706 (Dofus pour les noobs («La chance aux chanceux»)): a four-leaf clover of the Landa Peluda [2,1] (graphic 3409, the 25 such props of the subarea 856) gives 1 Trébol de cuatro hojas (17562) while 10456 is in hand, up to nine carried; gone for 300 s after a pick up. Skill 338 Pick Up gathers item 17562 (client data); the type 251 is INFERRED like quest 1591's eggs."},
+    {"map": 161089794, "element": 534332, "type": 251, "skill": 338, "cases": [{"criterion": "Qo=10456&PO<17562,9", "gives": [{"item": 17562, "count": 1}], "stacks": true, "uses": 1, "lockFor": 300}], "what": "Quest 1706 (Dofus pour les noobs («La chance aux chanceux»)): a four-leaf clover of the Landa Peluda [0,0] (graphic 3409, the 25 such props of the subarea 856) gives 1 Trébol de cuatro hojas (17562) while 10456 is in hand, up to nine carried; gone for 300 s after a pick up. Skill 338 Pick Up gathers item 17562 (client data); the type 251 is INFERRED like quest 1591's eggs."},
+    {"map": 161089540, "element": 534335, "type": 251, "skill": 338, "cases": [{"criterion": "Qo=10456&PO<17562,9", "gives": [{"item": 17562, "count": 1}], "stacks": true, "uses": 1, "lockFor": 300}], "what": "Quest 1706 (Dofus pour les noobs («La chance aux chanceux»)): a four-leaf clover of the Landa Peluda [0,0] (graphic 3409, the 25 such props of the subarea 856) gives 1 Trébol de cuatro hojas (17562) while 10456 is in hand, up to nine carried; gone for 300 s after a pick up. Skill 338 Pick Up gathers item 17562 (client data); the type 251 is INFERRED like quest 1591's eggs."},
+    {"map": 160958465, "element": 502631, "type": 251, "skill": 338, "cases": [{"criterion": "Qo=10456&PO<17562,9", "gives": [{"item": 17562, "count": 1}], "stacks": true, "uses": 1, "lockFor": 300}], "what": "Quest 1706 (Dofus pour les noobs («La chance aux chanceux»)): a four-leaf clover of the Landa Peluda [4,1] (graphic 3409, the 25 such props of the subarea 856) gives 1 Trébol de cuatro hojas (17562) while 10456 is in hand, up to nine carried; gone for 300 s after a pick up. Skill 338 Pick Up gathers item 17562 (client data); the type 251 is INFERRED like quest 1591's eggs."},
+    {"map": 160958465, "element": 502636, "type": 251, "skill": 338, "cases": [{"criterion": "Qo=10456&PO<17562,9", "gives": [{"item": 17562, "count": 1}], "stacks": true, "uses": 1, "lockFor": 300}], "what": "Quest 1706 (Dofus pour les noobs («La chance aux chanceux»)): a four-leaf clover of the Landa Peluda [4,1] (graphic 3409, the 25 such props of the subarea 856) gives 1 Trébol de cuatro hojas (17562) while 10456 is in hand, up to nine carried; gone for 300 s after a pick up. Skill 338 Pick Up gathers item 17562 (client data); the type 251 is INFERRED like quest 1591's eggs."},
+    {"map": 160956928, "element": 502635, "type": 251, "skill": 338, "cases": [{"criterion": "Qo=10456&PO<17562,9", "gives": [{"item": 17562, "count": 1}], "stacks": true, "uses": 1, "lockFor": 300}], "what": "Quest 1706 (Dofus pour les noobs («La chance aux chanceux»)): a four-leaf clover of the Landa Peluda [1,0] (graphic 3409, the 25 such props of the subarea 856) gives 1 Trébol de cuatro hojas (17562) while 10456 is in hand, up to nine carried; gone for 300 s after a pick up. Skill 338 Pick Up gathers item 17562 (client data); the type 251 is INFERRED like quest 1591's eggs."},
+    {"map": 160956416, "element": 502637, "type": 251, "skill": 338, "cases": [{"criterion": "Qo=10456&PO<17562,9", "gives": [{"item": 17562, "count": 1}], "stacks": true, "uses": 1, "lockFor": 300}], "what": "Quest 1706 (Dofus pour les noobs («La chance aux chanceux»)): a four-leaf clover of the Landa Peluda [0,0] (graphic 3409, the 25 such props of the subarea 856) gives 1 Trébol de cuatro hojas (17562) while 10456 is in hand, up to nine carried; gone for 300 s after a pick up. Skill 338 Pick Up gathers item 17562 (client data); the type 251 is INFERRED like quest 1591's eggs."},
+    {"map": 161089538, "element": 534334, "type": 251, "skill": 338, "cases": [{"criterion": "Qo=10456&PO<17562,9", "gives": [{"item": 17562, "count": 1}], "stacks": true, "uses": 1, "lockFor": 300}], "what": "Quest 1706 (Dofus pour les noobs («La chance aux chanceux»)): a four-leaf clover of the Landa Peluda [0,0] (graphic 3409, the 25 such props of the subarea 856) gives 1 Trébol de cuatro hojas (17562) while 10456 is in hand, up to nine carried; gone for 300 s after a pick up. Skill 338 Pick Up gathers item 17562 (client data); the type 251 is INFERRED like quest 1591's eggs."},
+    {"map": 161089542, "element": 534336, "type": 251, "skill": 338, "cases": [{"criterion": "Qo=10456&PO<17562,9", "gives": [{"item": 17562, "count": 1}], "stacks": true, "uses": 1, "lockFor": 300}], "what": "Quest 1706 (Dofus pour les noobs («La chance aux chanceux»)): a four-leaf clover of the Landa Peluda [0,0] (graphic 3409, the 25 such props of the subarea 856) gives 1 Trébol de cuatro hojas (17562) while 10456 is in hand, up to nine carried; gone for 300 s after a pick up. Skill 338 Pick Up gathers item 17562 (client data); the type 251 is INFERRED like quest 1591's eggs."},
+    {"map": 160957954, "element": 502628, "type": 251, "skill": 338, "cases": [{"criterion": "Qo=10456&PO<17562,9", "gives": [{"item": 17562, "count": 1}], "stacks": true, "uses": 1, "lockFor": 300}], "what": "Quest 1706 (Dofus pour les noobs («La chance aux chanceux»)): a four-leaf clover of the Landa Peluda [3,2] (graphic 3409, the 25 such props of the subarea 856) gives 1 Trébol de cuatro hojas (17562) while 10456 is in hand, up to nine carried; gone for 300 s after a pick up. Skill 338 Pick Up gathers item 17562 (client data); the type 251 is INFERRED like quest 1591's eggs."},
+    {"map": 161089536, "element": 534333, "type": 251, "skill": 338, "cases": [{"criterion": "Qo=10456&PO<17562,9", "gives": [{"item": 17562, "count": 1}], "stacks": true, "uses": 1, "lockFor": 300}], "what": "Quest 1706 (Dofus pour les noobs («La chance aux chanceux»)): a four-leaf clover of the Landa Peluda [0,0] (graphic 3409, the 25 such props of the subarea 856) gives 1 Trébol de cuatro hojas (17562) while 10456 is in hand, up to nine carried; gone for 300 s after a pick up. Skill 338 Pick Up gathers item 17562 (client data); the type 251 is INFERRED like quest 1591's eggs."},
+    {"map": 160956929, "element": 502629, "type": 251, "skill": 338, "cases": [{"criterion": "Qo=10456&PO<17562,9", "gives": [{"item": 17562, "count": 1}], "stacks": true, "uses": 1, "lockFor": 300}], "what": "Quest 1706 (Dofus pour les noobs («La chance aux chanceux»)): a four-leaf clover of the Landa Peluda [1,1] (graphic 3409, the 25 such props of the subarea 856) gives 1 Trébol de cuatro hojas (17562) while 10456 is in hand, up to nine carried; gone for 300 s after a pick up. Skill 338 Pick Up gathers item 17562 (client data); the type 251 is INFERRED like quest 1591's eggs."},
+    {"map": 160957443, "element": 502632, "type": 251, "skill": 338, "cases": [{"criterion": "Qo=10456&PO<17562,9", "gives": [{"item": 17562, "count": 1}], "stacks": true, "uses": 1, "lockFor": 300}], "what": "Quest 1706 (Dofus pour les noobs («La chance aux chanceux»)): a four-leaf clover of the Landa Peluda [2,3] (graphic 3409, the 25 such props of the subarea 856) gives 1 Trébol de cuatro hojas (17562) while 10456 is in hand, up to nine carried; gone for 300 s after a pick up. Skill 338 Pick Up gathers item 17562 (client data); the type 251 is INFERRED like quest 1591's eggs."},
+    {"map": 160956931, "element": 502632, "type": 251, "skill": 338, "cases": [{"criterion": "Qo=10456&PO<17562,9", "gives": [{"item": 17562, "count": 1}], "stacks": true, "uses": 1, "lockFor": 300}], "what": "Quest 1706 (Dofus pour les noobs («La chance aux chanceux»)): a four-leaf clover of the Landa Peluda [1,3] (graphic 3409, the 25 such props of the subarea 856) gives 1 Trébol de cuatro hojas (17562) while 10456 is in hand, up to nine carried; gone for 300 s after a pick up. Skill 338 Pick Up gathers item 17562 (client data); the type 251 is INFERRED like quest 1591's eggs."},
+    {"map": 160957953, "element": 502628, "type": 251, "skill": 338, "cases": [{"criterion": "Qo=10456&PO<17562,9", "gives": [{"item": 17562, "count": 1}], "stacks": true, "uses": 1, "lockFor": 300}], "what": "Quest 1706 (Dofus pour les noobs («La chance aux chanceux»)): a four-leaf clover of the Landa Peluda [3,1] (graphic 3409, the 25 such props of the subarea 856) gives 1 Trébol de cuatro hojas (17562) while 10456 is in hand, up to nine carried; gone for 300 s after a pick up. Skill 338 Pick Up gathers item 17562 (client data); the type 251 is INFERRED like quest 1591's eggs."},
+    {"map": 160957953, "element": 502631, "type": 251, "skill": 338, "cases": [{"criterion": "Qo=10456&PO<17562,9", "gives": [{"item": 17562, "count": 1}], "stacks": true, "uses": 1, "lockFor": 300}], "what": "Quest 1706 (Dofus pour les noobs («La chance aux chanceux»)): a four-leaf clover of the Landa Peluda [3,1] (graphic 3409, the 25 such props of the subarea 856) gives 1 Trébol de cuatro hojas (17562) while 10456 is in hand, up to nine carried; gone for 300 s after a pick up. Skill 338 Pick Up gathers item 17562 (client data); the type 251 is INFERRED like quest 1591's eggs."},
+    {
+      "criterion": "Qa=2488&Qo>18955&Qo<18956&PO=28688",
+      "element": 535036,
+      "map": 213910274,
+      "skill": 184,
+      "why": "Candidate sphere in Jiva room; native element use records Ue=535036. Visual confirmation and actor refresh required."
+    },
+    {
+      "map": 220987905,
+      "element": 534984,
+      "skill": 184,
+      "criterion": "Qa=2488&Qo>18955&Qo<18957&PO=28688&PO!28690&Ue=-2488040&Ue=-2488041&Ue=-2488042&Ue=-2488043&Ue=-2488044&PO=29005&PO=29419&PO!29420",
+      "cases": [
+        {
+          "criterion": "Qa=2488&Qo>18955&Qo<18957&PO=28688&PO!28690&Ue=-2488040&Ue=-2488041&Ue=-2488042&Ue=-2488043&Ue=-2488044&PO=29005&PO=29419&PO!29420&PO=29421&PO=29422&PO=29423",
+          "gives": [
+            {
+              "item": 29420
+            },
+            {
+              "item": 29006
+            }
+          ],
+          "takes": [
+            {
+              "item": 29005
+            },
+            {
+              "item": 29419
+            }
+          ]
+        },
+        {
+          "criterion": "Qa=2488&Qo>18955&Qo<18957&PO=28688&PO!28690&Ue=-2488040&Ue=-2488041&Ue=-2488042&Ue=-2488043&Ue=-2488044&PO=29005&PO=29419&PO!29420",
+          "gives": [
+            {
+              "item": 29420
+            }
+          ],
+          "takes": [
+            {
+              "item": 29005
+            },
+            {
+              "item": 29419
+            }
+          ]
+        }
+      ],
+      "why": "Plant a cutting and a discoloured scale; persistent marker prevents repeat collection. Last planting is distinguished for sigil handover. Optional Malter ambush still to implement."
+    },
+    {
+      "map": 220989957,
+      "element": 534985,
+      "skill": 184,
+      "criterion": "Qa=2488&Qo>18955&Qo<18957&PO=28688&PO!28690&Ue=-2488040&Ue=-2488041&Ue=-2488042&Ue=-2488043&Ue=-2488044&PO=29005&PO=29419&PO!29421",
+      "cases": [
+        {
+          "criterion": "Qa=2488&Qo>18955&Qo<18957&PO=28688&PO!28690&Ue=-2488040&Ue=-2488041&Ue=-2488042&Ue=-2488043&Ue=-2488044&PO=29005&PO=29419&PO!29421&PO=29420&PO=29422&PO=29423",
+          "gives": [
+            {
+              "item": 29421
+            },
+            {
+              "item": 29007
+            }
+          ],
+          "takes": [
+            {
+              "item": 29005
+            },
+            {
+              "item": 29419
+            }
+          ]
+        },
+        {
+          "criterion": "Qa=2488&Qo>18955&Qo<18957&PO=28688&PO!28690&Ue=-2488040&Ue=-2488041&Ue=-2488042&Ue=-2488043&Ue=-2488044&PO=29005&PO=29419&PO!29421",
+          "gives": [
+            {
+              "item": 29421
+            }
+          ],
+          "takes": [
+            {
+              "item": 29005
+            },
+            {
+              "item": 29419
+            }
+          ]
+        }
+      ],
+      "why": "Plant a cutting and a discoloured scale; persistent marker prevents repeat collection. Last planting is distinguished for sigil handover. Optional Malter ambush still to implement."
+    },
+    {
+      "map": 220987913,
+      "element": 534986,
+      "skill": 184,
+      "criterion": "Qa=2488&Qo>18955&Qo<18957&PO=28688&PO!28690&Ue=-2488040&Ue=-2488041&Ue=-2488042&Ue=-2488043&Ue=-2488044&PO=29005&PO=29419&PO!29422",
+      "cases": [
+        {
+          "criterion": "Qa=2488&Qo>18955&Qo<18957&PO=28688&PO!28690&Ue=-2488040&Ue=-2488041&Ue=-2488042&Ue=-2488043&Ue=-2488044&PO=29005&PO=29419&PO!29422&PO=29420&PO=29421&PO=29423",
+          "gives": [
+            {
+              "item": 29422
+            },
+            {
+              "item": 29008
+            }
+          ],
+          "takes": [
+            {
+              "item": 29005
+            },
+            {
+              "item": 29419
+            }
+          ]
+        },
+        {
+          "criterion": "Qa=2488&Qo>18955&Qo<18957&PO=28688&PO!28690&Ue=-2488040&Ue=-2488041&Ue=-2488042&Ue=-2488043&Ue=-2488044&PO=29005&PO=29419&PO!29422",
+          "gives": [
+            {
+              "item": 29422
+            }
+          ],
+          "takes": [
+            {
+              "item": 29005
+            },
+            {
+              "item": 29419
+            }
+          ]
+        }
+      ],
+      "why": "Plant a cutting and a discoloured scale; persistent marker prevents repeat collection. Last planting is distinguished for sigil handover. Optional Malter ambush still to implement."
+    },
+    {
+      "map": 221119493,
+      "element": 534987,
+      "skill": 184,
+      "criterion": "Qa=2488&Qo>18955&Qo<18957&PO=28688&PO!28690&Ue=-2488040&Ue=-2488041&Ue=-2488042&Ue=-2488043&Ue=-2488044&PO=29005&PO=29419&PO!29423",
+      "cases": [
+        {
+          "criterion": "Qa=2488&Qo>18955&Qo<18957&PO=28688&PO!28690&Ue=-2488040&Ue=-2488041&Ue=-2488042&Ue=-2488043&Ue=-2488044&PO=29005&PO=29419&PO!29423&PO=29420&PO=29421&PO=29422",
+          "gives": [
+            {
+              "item": 29423
+            },
+            {
+              "item": 29009
+            }
+          ],
+          "takes": [
+            {
+              "item": 29005
+            },
+            {
+              "item": 29419
+            }
+          ]
+        },
+        {
+          "criterion": "Qa=2488&Qo>18955&Qo<18957&PO=28688&PO!28690&Ue=-2488040&Ue=-2488041&Ue=-2488042&Ue=-2488043&Ue=-2488044&PO=29005&PO=29419&PO!29423",
+          "gives": [
+            {
+              "item": 29423
+            }
+          ],
+          "takes": [
+            {
+              "item": 29005
+            },
+            {
+              "item": 29419
+            }
+          ]
+        }
+      ],
+      "why": "Plant a cutting and a discoloured scale; persistent marker prevents repeat collection. Last planting is distinguished for sigil handover. Optional Malter ambush still to implement."
+    },
+    {
+      "map": 183763984,
+      "element": 534982,
+      "skill": 184,
+      "message": 0,
+      "gives": [
+        {
+          "item": 29117,
+          "count": 12
+        }
+      ],
+      "criterion": "Qa=2488&Qo>18956&Qo>18957&Qo>18958&Qo>18959&Qo>18960&Qo>18961&Qo>18962&Qo>18963&Qo>18964&Qo>18965&Qo>18966&Qo<18968&Ue=-2488090&Qo<18967&Ue=-2488091&PO!29117&PO!29110&PO!29133&PO>13367,1&PO>19916,0&PO>750,5&PO>13988,3&PO>29379,23&PO>397,2&PO>21217,0",
+      "why": "The chest on the lower platform (cell 478) supplies twelve Menologium pieces after delivery and recipe check."
+    },
+    {
+      "map": 183763970,
+      "element": 511686,
+      "skill": 184,
+      "message": 0,
+      "criterion": "Qa=2489&Qo<18983&(PO=27803|Qo>18982)",
+      "toMap": 232259586,
+      "toCell": 324,
+      "why": "Restoration from native 3.6.10.11 catalogue and https://www.dofuspourlesnoobs.com/flovoraison.html; dialogue links and NPC cells inferred until live replay."
+    },
+    {"map": 173670915, "element": 509515, "message": 0, "skill": 114, "type": -1, "opens": 509514, "opensCell": 172, "opensState": 1, "criterion": "Qf=1817|(Qa=1817&Qo>11923)", "what": "Quest1817: native small rock54303 opens native boulder3787 in AnimState1, exposing mine mouth54917. Both graphics were extracted and visually checked. Requires the reviewed quest-inspection opening handler fix so the first successful inspection also plays this state, without transporting."},
+    {"map": 175114242, "element": 509654, "message": 0, "skill": 114, "type": -1, "gives": [{"item": 18547, "count": 1}], "criterion": "Qa=1832&Qo>12099&Qo<12101&PO!18547", "what": "Quest1832: native quest2472/reward5615, NPC texts, items and map assets; route checked at https://www.dofuspourlesnoobs.com/momies-en-folie.html. Dialogue edges and absent NPC cells are reconstructed and require native replay. Key18546 and spice18548 are native monster drops; book18547 opens document480 and natively validates12100. No QA quest-item grant. The two-map four-character cooperative gate circuit is a separate pending engine restoration. Native table journal gfx55683/cell347. Picking up the journal does not validate reading12100; only the real inventory book use does."},
+    {
+      "map": 223480587,
+      "element": 529081,
+      "message": 0,
+      "skill": 84,
+      "type": 300,
+      "toMap": 225969667,
+      "toCell": 453,
+      "why": "Native-validated normal archive entry: existing non-ownable House84 at223480587/529081 leads to225969667. Landing453 remains a reconstructed walkable cell. A separate184 alternative coexisted on the test server; it is not credited or included in this selected publication. No quest flags, items or rewards are granted by this route."
+    }
+  ]
+}
