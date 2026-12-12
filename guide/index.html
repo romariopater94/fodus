@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Guía del servidor JondoEmu — Patria Milagro</title>
+<style>
+:root{--bg:#0d1117;--panel:#161b22;--line:#30363d;--text:#e6edf3;--dim:#9aa7b4;--gold:#e3b341;--blue:#58a6ff;--green:#3fb950;--red:#f85149}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--blue)}a:hover{text-decoration:none}
+header{padding:28px 20px;background:linear-gradient(135deg,#161b22,#1d2430);border-bottom:1px solid var(--line)}
+header h1{margin:0;font-size:30px;color:var(--gold)}
+header p{margin:6px 0 0;color:var(--dim)}
+nav{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;gap:8px;padding:10px 20px;background:rgba(13,17,23,.94);border-bottom:1px solid var(--line)}
+nav a{padding:4px 10px;border:1px solid var(--line);border-radius:16px;text-decoration:none;font-size:13px}
+nav a:hover{border-color:var(--gold);color:var(--gold)}
+main{max-width:1180px;margin:auto;padding:22px 20px 80px}
+section{margin-bottom:34px}
+h2{font-size:22px;margin:0 0 12px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+h3{font-size:17px;margin:18px 0 8px;color:var(--gold)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px}
+.card b{display:block;color:var(--gold);font-size:13px;text-transform:uppercase;letter-spacing:.5px}
+.card span{font-size:22px;font-weight:700}
+table{width:100%;border-collapse:collapse;background:var(--panel);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+th,td{padding:8px 10px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top;font-size:14px}
+th{background:#1c2330;color:var(--gold);white-space:nowrap}
+tr:last-child td{border-bottom:0}
+code{background:#202733;border:1px solid var(--line);border-radius:4px;padding:1px 5px;color:#a5d6ff;white-space:nowrap}
+.tag{display:inline-block;padding:1px 7px;border-radius:10px;font-size:12px;border:1px solid var(--line)}
+.tag.j{color:var(--green)}.tag.g{color:var(--blue)}.tag.m{color:#d2a8ff}.tag.a{color:var(--red)}
+details{background:var(--panel);border:1px solid var(--line);border-radius:8px;margin:8px 0;padding:8px 12px}
+summary{cursor:pointer;font-weight:700;color:var(--gold)}
+details p{margin:8px 0 4px}
+.small{color:var(--dim);font-size:13px}
+.warn{border-left:3px solid var(--gold);padding:8px 12px;background:#201c12;margin:10px 0}
+input{width:100%;max-width:320px;padding:8px 10px;border-radius:6px;border:1px solid var(--line);background:var(--panel);color:var(--text)}
+footer{border-top:1px solid var(--line);padding:18px 20px;color:var(--dim);text-align:center}
+</style>
+</head>
+<body>
+<header>
+  <h1>⚔ Guía del servidor JondoEmu — «Patria Milagro»</h1>
+  <p>Todo lo que hay en este servidor: comandos, vendedores, sistemas, mazmorras y combinaciones de equipo nivel 200 para cada clase. Buscado y contrastado en guías públicas de Dofus 3.x.</p>
+</header>
+<nav>
+  <a href="#rates">Rates</a><a href="#start">Primeros pasos</a><a href="#cmd">Comandos</a>
+  <a href="#shops">Vendedores</a><a href="#sys">Sistemas</a><a href="#dungs">Mazmorras</a>
+  <a href="#sets">Sets lvl 200</a><a href="#sources">Fuentes</a>
+</nav>
+<main>
+
+<section id="rates">
+<h2>📊 Rates del servidor</h2>
+<div class="cards">
+  <div class="card"><b>Experiencia</b><span>×10</span><div class="small">×100 viernes, sábado y domingo (hora Perú, UTC−5)</div></div>
+  <div class="card"><b>Kamas de combate</b><span>×100</span><div class="small">×100 también en fin de semana</div></div>
+  <div class="card"><b>PA / PM</b><span>12 / 7</span><div class="small">Límite de puntos de acción y movimiento</div></div>
+  <div class="card"><b>Kamas iniciales</b><span>50.000.000</span><div class="small">Por personaje nuevo</div></div>
+  <div class="card"><b>Zaaps</b><span>Todos</span><div class="small">Sin necesidad de descubrirlos</div></div>
+  <div class="card"><b>Drop de zona</b><span>20% / 1%</span><div class="small">1 pieza de set / 1 Dofus por combate y jugador, del bestiario de la zona</div></div>
+</div>
+<div class="warn">Los objetos de equipamiento de nivel 200+ <b>ya no se venden</b>: se fabrican. Los recursos para fabricarlos sí se compran (100 kamas × nivel).</div>
+</section>
+
+<section id="start">
+<h2>🚀 Primeros pasos</h2>
+<ol>
+  <li>Crea tu personaje: empiezas con <b>50M kamas</b>, todos los zaaps abiertos, 12 PA y 7 PM.</li>
+  <li>Escribe <code>.shop</code> para ir a la calle de vendedores de Amakna (mapa <code>88212759</code>, [-1,0]).</li>
+  <li>En esa calle están: llaves (celda 95), comida curativa (celda 86), Dofus (celda 415) y vendedores de apariencia.</li>
+  <li>Para los recursos de fabricación ve a Astrub (mapa <code>191105026</code>) y busca al NPC <b>Urakoru</b>, celda 370, al lado de Tokageko.</li>
+  <li><code>.zaap</code> te abre todos los zaaps; <code>.dung</code> te abre las 202 entradas de mazmorra.</li>
+  <li>Acepta el <b>contrato del aventurero</b> (NPC 4464, celda 260 en Astrub; también en Frigost celda 93) y el <b>contrato de hielo</b> (Frigostina, mapa 54172969 celda 94). Consulta con <code>.contrato</code> y <code>.hielo</code>.</li>
+  <li>Pulsa <b>Ctrl+Tab</b> en el juego para abrir el modo Héroe (hasta 7 personajes de tu cuenta).</li>
+</ol>
+</section>
+
+<section id="cmd">
+<h2>⌨️ Comandos</h2>
+<p class="small">Todos empiezan con <code>.</code>, no distinguen mayúsculas y se responden en privado. Los roles se comprueban siempre en el servidor.</p>
+
+<h3>Jugador</h3>
+<table><tr><th>Comando</th><th>Qué hace</th></tr>
+<tr><td><code>.shop</code></td><td>Va a la calle de vendedores (mapa 88212759, [-1,0]).</td></tr>
+<tr><td><code>.zaap</code> / <code>.zaap &lt;mapa&gt;</code></td><td>Abre el mapa de zaaps o viaja a uno.</td></tr>
+<tr><td><code>.dung</code> / <code>.mazmorra</code></td><td>Abre la lista de las 202 mazmorras; con id o nombre (sin importar vocales) teleporta a la entrada.</td></tr>
+<tr><td><code>.contrato</code></td><td>Progreso del contrato de 18 etapas.</td></tr>
+<tr><td><code>.hielo</code> / <code>.hielo aceptar</code></td><td>Progreso / aceptar el contrato F1-F3.</td></tr>
+<tr><td><code>.gremio crear|invitar|expulsar|rango|salir|solicitar</code></td><td>Gestión de gremios.</td></tr>
+<tr><td><code>.evolucionar</code></td><td>Hace legendaria tu mascota equipada.</td></tr>
+<tr><td><code>.croqueta &lt;nombre|id&gt;</code></td><td>Da una croqueta impregnada a tu mascota legendaria.</td></tr>
+</table>
+
+<h3>Master de juego (GM)</h3>
+<table><tr><th>Comando</th><th>Qué hace</th></tr>
+<tr><td><code>.kamas &lt;cantidad&gt;</code></td><td>Añade o quita kamas.</td></tr>
+<tr><td><code>.level &lt;nivel&gt;</code></td><td>Pone nivel y recalcula puntos y hechizos.</td></tr>
+<tr><td><code>.size &lt;%&gt;</code></td><td>Cambia el tamaño del personaje.</td></tr>
+<tr><td><code>.oficio &lt;id&gt; &lt;nivel&gt;</code> / <code>.oficios [nivel]</code></td><td>Pone oficios (o todos a 200).</td></tr>
+<tr><td><code>.quest start|finish|forget &lt;id&gt;</code> / <code>.quests</code></td><td>Misiones.</td></tr>
+<tr><td><code>.energy [valor]</code> / <code>.heal</code></td><td>Energía / vida completa.</td></tr>
+<tr><td><code>.stats &lt;stat&gt; &lt;valor&gt;</code></td><td>Característica base o reducción de PA/PM.</td></tr>
+<tr><td><code>.spawn npc|monster &lt;id&gt;</code> / <code>.remove npc|group &lt;id&gt;</code></td><td>Crea o quita NPCs/grupos en tu celda.</td></tr>
+<tr><td><code>.gate open</code> / <code>.skin &lt;id&gt;|off</code></td><td>Abre compuerta / prueba un aspecto.</td></tr>
+</table>
+
+<h3>Moderador</h3>
+<table><tr><th>Comando</th><th>Qué hace</th></tr>
+<tr><td><code>.who</code> / <code>.whoami</code> / <code>.whois &lt;nombre&gt;</code></td><td>Lista o fichas de jugadores conectados.</td></tr>
+<tr><td><code>.where</code> / <code>.mapinfo</code> / <code>.version</code></td><td>Posición, información del mapa, versión.</td></tr>
+<tr><td><code>.teleport [x,y]|&lt;mapa&gt;</code> / <code>.goto &lt;nombre&gt;</code> / <code>.summon &lt;nombre&gt;</code></td><td>Teletransportes.</td></tr>
+<tr><td><code>.jail</code> / <code>.unjail</code> / <code>.jailed</code> / <code>.kick</code></td><td>Cárcel y expulsión.</td></tr>
+<tr><td><code>.mute</code> / <code>.unmute</code> / <code>.warn</code></td><td>Silencio y aviso privado.</td></tr>
+</table>
+
+<h3>Administrador</h3>
+<table><tr><th>Comando</th><th>Qué hace</th></tr>
+<tr><td><code>.item &lt;gid&gt; [cantidad] [max|random]</code> / <code>.itemset &lt;set&gt;</code></td><td>Da objetos o un set completo.</td></tr>
+<tr><td><code>.receta &lt;objeto&gt; [veces]</code></td><td>Pone en la bolsa los ingredientes de una receta.</td></tr>
+<tr><td><code>.forjadios on|off</code></td><td>Forja sin fallos, límites ni nivel de oficio.</td></tr>
+<tr><td><code>.allycontrol &lt;clase&gt;…</code> / <code>.heroes</code></td><td Combate de prueba con héroes controlados.</td></tr>
+<tr><td><code>.gift</code> / <code>.ban</code> / <code>.unban</code> / <code>.bans</code></td><td>Regalos y baneos.</td></tr>
+<tr><td><code>.announce</code> / <code>.save</code> / <code>.reload</code> / <code>.shutdown</code> / <code>.packets</code></td><td>Anuncio, guardado, recarga de contenido, apagado, paquetes.</td></tr>
+<tr><td><code>.relative</code> / <code>.sueno [fila]</code></td><td>Cambia de mapa con misma posición / salta un sueño infinito.</td></tr>
+</table>
+</section>
+
+<section id="shops">
+<h2>🛒 Dónde comprar cada cosa</h2>
+<table><tr><th>Vendedor</th><th>Dónde</th><th>Qué vende</th><th>Precio</th></tr>
+<tr><td>Llaves y runas de transporte · NPC <b>7575</b></td><td>Amakna, mapa <code>88212759</code>, celda <b>95</b></td><td>82 llaves de mazmorra + 6 runas</td><td>1.000 kamas / 50.000 kamas</td></tr>
+<tr><td>Recursos de fabricación · NPC <b>5992 «Urakoru»</b></td><td>Astrub, mapa <code>191105026</code>, celda <b>370</b> (junto a Tokageko)</td><td>Los 2.957 recursos de todas las recetas</td><td><b>100 kamas × nivel</b></td></tr>
+<tr><td>Panes, pocimas, peces y comida que cura · NPC <b>23 «Carlota»</b></td><td>Amakna, mapa <code>88212759</code>, celda <b>86</b></td><td>293 objetos que devuelven vida</td><td><b>SLMV</b> (moneda dracónica), 1 × nivel</td></tr>
+<tr><td>Dofus · NPC <b>5549</b></td><td>Amakna, mapa <code>88212759</code>, celda <b>415</b></td><td>Dofus y prismaraditas (sin vulbis, hielos, ocre ni silvestre)</td><td><b>SLMV</b>, 50 × nivel</td></tr>
+<tr><td>Apariencia (sombreros, capas, botas, cinturones, amuletos, anillos, trofeos, armas)</td><td>Amakna, mapa <code>88212759</code> (calle de vendedores)</td><td>Piezas cosméticas</td><td>Kamas / SLMV según tienda</td></tr>
+</table>
+<p class="small"><b>SLMV</b> es la moneda dracónica (objeto 32501, icono de moneda dragón). Cae en todos los monstruos: 1 moneda por cada 25 niveles, máximo 9 por monstruo. Los JC antiguos ya fueron convertidos a SLMV.</p>
+</section>
+
+<section id="sys">
+<h2>✨ Sistemas propios</h2>
+<div class="cards">
+<div class="card"><b>Héroe (Ctrl+Tab)</b>8 personajes en pantalla: tú + hasta 7 héroes de tu cuenta, jugados desde tu cliente en su turno. <code>Tab</code> cambia de héroe.</div>
+<div class="card"><b>Contrato de 18 etapas</b>5 mazmorras por etapa, 4M XP por mazmorra y recompensas especiales en las etapas 4, 7, 14, 15 y 18 (Dofus, kamas, SLMV).</div>
+<div class="card"><b>Contratos F1-F3</b>En Frigostina (mapa 54172969, celda 94). 13 mazmorras, hasta 100M XP por sala y piezas de Dofus de hielo.</div>
+<div class="card"><b>Forjamagia</b>Una runa que cabe entra al 100%, no quita nada y no se gasta si se rechaza. Exo de PA/PM/alcance limitado; trascendencia cierra el objeto. <code>.forjadios</code> para administradores.</div>
+<div class="card"><b>Lotería de la bolsa</b>Máquina de la casa de aldeano. 6 horas de espera por personaje; premio de equipo de tu nivel o 1% de Dofus.</div>
+<div class="card"><b>Mascotas legendarias</b><code>.evolucionar</code> + <code>.croqueta &lt;nombre&gt;</code> (32 croquetas, p. ej. bwork, chafer, dragohuevo).</div>
+<div class="card"><b>Mercadillos</b>7 categorías, 40 mostradores; compra por lotes de 1/10/100/1000, 2% de impuesto, historial de ventas.</div>
+<div class="card"><b>Almanax</b>376 santos con ofrenda diaria y bonus. Ontoral Zo entrega la ofrenda y cambia 365 hojas por el Dolmanax.</div>
+<div class="card"><b>Bestiario / drop de zona</b>Tras cada combate: 20% de una pieza de set y 1% de un Dofus, elegidos entre los monsters de la subárea.</div>
+<div class="card"><b>Headhunters</b>F7 para cazar jugadores del otra ciudad (15 min de caza, 30 min de descanso). Paquete no cargado actualmente en este servidor.</div>
+</div>
+</section>
+
+<section id="dungs">
+<h2>🗺️ Mazmorras y zaaps</h2>
+<p>Hay <b>202 mazmorras</b> y <b>763 salas</b>. Todas se listan con <code>.dung</code>, ordenadas por nivel recomendado. Hay <b>62 zaaps</b> (todos abiertos) y redes de <b>zaapi</b> en Bonta, Brakmar, Sufokia y Frigost a 20 kamas el salto.</p>
+<table><tr><th>Mazmorra</th><th>Entrada (mapa)</th><th>Nivel</th></tr>
+<tr><td>90 Cripta de Chadalid</td><td>153881600</td><td>10</td></tr>
+<tr><td>19 Castillo de Arena</td><td>190056961</td><td>20</td></tr>
+<tr><td>34 Mansión Encantada</td><td>139723265</td><td>40</td></tr>
+<tr><td>54 Invernáculo de Jalamut Real</td><td>54176049</td><td>120</td></tr>
+<tr><td>59 Antro del Cil</td><td>60036612</td><td>180</td></tr>
+<tr><td>69 Forjafría de Mizz Frizz</td><td>108927238</td><td>200</td></tr>
+<tr><td>70 Laboratorio de Nileza</td><td>108794630</td><td>200</td></tr>
+<tr><td>71 Mazmorra del Conde Kontatrás</td><td>112460048</td><td>200</td></tr>
+<tr><td>108 Torre de Bethel</td><td>186384896</td><td>200</td></tr>
+<tr><td>109 Torre de Solar</td><td>183108098</td><td>200</td></tr>
+</table>
+<p class="small">Las llaves se compran al NPC 7575; el llavero da acceso ilimitado durante una semana (resetea el martes) y hace falta uno por miembro del grupo.</p>
+</section>
+
+<section id="sets">
+<h2>🧰 Combinaciones de set nivel 200 por clase</h2>
+<p>Objetivo general: <b>11-12 PA, 5-6 PM, 4.000+ vida</b> y 25-40% de resistencias. En este servidor las piezas de set 200 <b>se fabrican</b>, no se compran, con los recursos del NPC 5992. Los enlaces son las guías consultadas (comunidad, no listas oficiales; Cra se revisó en 3.6, Xelor y Huppermage en 3.7).</p>
+<input id="filter" placeholder="Filtrar por clase, elemento o set…" oninput="filtrar()">
+<div id="builds"></div>
+</section>
+
+<section id="sources">
+<h2>📚 Fuentes consultadas</h2>
+<ul class="small">
+<li><a href="https://lezaapdusavoir.fr/stuff-dofus/" target="_blank">Le Zaap du Savoir — builds por clase (2026)</a></li>
+<li><a href="https://huzounet.fr/equipments?mode=pvm" target="_blank">Huzounet — biblioteca de equipos PvM</a></li>
+<li><a href="https://dofusforge.com/sets" target="_blank">DofusForge — base de datos de sets y bonos</a></li>
+<li><a href="https://dofusdb.fr/en/database/item-sets" target="_blank">DofusDB — conjuntos de objetos</a></li>
+<li><a href="https://www.dofusbook.net/" target="_blank">Dofusbook — builds de jugadores</a></li>
+<li><a href="https://dofuscreator.com/projects" target="_blank">Dofus Creator — builds de comunidad</a></li>
+<li><a href="https://solwaris.com/blog/dofus-class-tier-list" target="_blank">Solwaris — tier list Dofus 3.7 (nov 2026)</a></li>
+<li><a href="https://www.dofus.com/en/forum/1342-miscellaneous-information/345500-update-3-4-word-rare-drops" target="_blank">Foro oficial — drops raros vs. fabricación</a></li>
+<li><a href="https://www.dofuspourlesnoobs.com/guide-de-progression-dofus3-p1.html" target="_blank">Dofuspourlesnoobs — guía de progresión y recursos</a></li>
+<li><a href="https://dofuswiki.fandom.com/wiki/Profession" target="_blank">Dofus Wiki — oficios y fabricación</a></li>
+</ul>
+<p class="small">Fuentes de servidor: <code>CommandHandler.cs</code>, <code>CommandTexts.cs</code>, <code>docs/heroes.md</code>, <code>Managers/JondoCoin.cs</code>, <code>Managers/ZoneLoot.cs</code>, <code>content/fights/dungeon_stages.json</code>, <code>content/fights/ice_dofus_stages.json</code> y la configuración en vivo.</p>
+</section>
+</main>
+<footer>JondoEmu · guía generada para este servidor · los builds son orientativos y dependen del parche</footer>
+<script>
+const builds=[
+{cls:"Feca",role:"Tanque / soporte",build:"Maldición de Cire Momore (6 piezas)",items:"Amuleto Peso Pesado, Escudo Poseído/Espino, Anillo Signo del Destino, Cinturón Rhineetle, Botas Carrera Eterna, Capa/Sombrero Pena de Cire, arma Arcilla de Momore",why:"+3 PA, +1 PM y +2.600 vida: la mejor base para proteger al equipo.",alt:"Fuego solitario: Lunar + Chocomancer; granjeo: Nocturnowl + Maskrobial.",src:"https://lezaapdusavoir.fr/stuff-dofus/feca/"},
+{cls:"Osamodas",role:"Invocador",build:"Allister + Jammy Jack (aire)",items:"Collar Jammy Jack, Égida de Allister, Anillo de Allister, Cinturón Bluster, Botas de Allister, Corona de Allister, maza Macetacean",why:"+3 invocaciones, +2 alcance, +26 crítico y +1.150 vida: escala directamente con el bestiario.",alt:"Agua Spookkoth + Ilyzaelle; fuego Voldelor.",src:"https://lezaapdusavoir.fr/stuff-dofus/osamodas/"},
+{cls:"Enutrof",role:"Prospección / distancia",build:"Nocturnowl + Erotegg + Ogivol (tierra)",items:"Amuleto Nocturnowl, Disco Erotegg, Anillo Erotegg, Cinturón y Botas Nocturnowl, Casco Ogivol, Arco Erotegg",why:"+3 PA, +1 PM, +4 alcance y mucha prospección; pala a larga distancia.",alt:"Agua con reducción de PM: Spookkoth, Cubista, Anillo Bearbaric.",src:"https://lezaapdusavoir.fr/stuff-dofus/enutrof/"},
+{cls:"Sram",role:"Asesino",build:"Brouce + Crabtun (tierra crítico)",items:"Collar Crabtun, Corteza Broucey, Anillo Crustic, Cinturón Broucey, Botas Boot, Máscara Koutoulou, martillo Hammerture",why:"11-12 PA Baratos y mucho crítico para el burst invisible.",alt:"Premium: Gein + Cycloid (+2 PA, +1 PM, +2 alcance).",src:"https://lezaapdusavoir.fr/stuff-dofus/sram/"},
+{cls:"Xelor",role:"Mago del tiempo",build:"Gein + Nomarow + Cycloid (multi/fuego)",items:"Amuleto Gein, Escudo Cocodrilo, Anillo Cycloid, Cinturón Gein, Botas Nomarow, Casco Nomarow, cetro Sepulcral",why:"Gein +2 PA, Nomarow +1 PA/+1 PM, Cycloid +2 PA/+1 PM; Xelor devuelve PA y el apilamiento se multiplica.",alt:"Songes Faux, agua Brumaire, Multi/PP.",src:"https://lezaapdusavoir.fr/stuff-dofus/xelor/"},
+{cls:"Ecaflip",role:"Suerte / crítico",build:"Voldelor + Cycloid (aire)",items:"Amuleto Voldelor, Escudo y Anillo Cycloid, Cinturón Voldelor, Botas Cycloid, Casco Nomarow, varita Turtelonia",why:"+2 PA/+1 PM/+2 alcance y +23 crítico: Ecaflip multiplica golpes y críticos.",alt:"Do Crit Erotegg + Misery; fuego War; agua Voldelor.",src:"https://lezaapdusavoir.fr/stuff-dofus/ecaflip/"},
+{cls:"Eniripsa",role:"Sanador",build:"Treadfast + Erotegg + Ogivol (multi)",items:"Amuleto y Cinturón Treadfast, Disco y Anillo Erotegg, Botas Treadfast, Casco Ogivol, Arco Erotegg",why:"+2 PA/+1 PM/+1.250 vida y +2 alcance: cura sin perder PA.",alt:"Agua Crocoshield + Nomarow; Multi/PP.",src:"https://lezaapdusavoir.fr/stuff-dofus/eniripsa/"},
+{cls:"Iop",role:"Cuerpo a cuerpo",build:"Cycloid + Grithril (tierra)",items:"Amuleto Cycloid, Escudo Cycloid, Anillo Grithril, Cinturón Grithril, Botas Baleena, Casco Grithril, maza Macetacean",why:"+2 PA/+1 PM/+2 alcance y 1.200 vida: combos completos con supervivencia.",alt:"PvP tanque: Crabtun, Escudo Solar, Grithril, Botas Volcánicas.",src:"https://lezaapdusavoir.fr/stuff-dofus/iop/"},
+{cls:"Cra",role:"A distancia",build:"Jammy Jack + Allister (aire)",items:"Collar Jammy Jack, Égida de Allister, Anillo Allister, Cinturón Meno, Botas Tritun, Corona Allister, Arco Erotegg",why:"+2 PA/+2 alcance: el Cra escala con alcance como ningún otro (revisado en 3.6).",alt:"Multi Culbutœuf (Treadfast + Erotegg + Ogivol); tierra/fuego.",src:"https://lezaapdusavoir.fr/stuff-dofus/cra/"},
+{cls:"Sadida",role:"Invocador / veneno",build:"Treadfast + Erotegg (aire/agua)",items:"Amuleto y Cinturón Treadfast, Disco y Anillo Erotegg, Botas Treadfast, Casco Ogivol, Arco Erotegg",why:"PA, alcance y bonos a invocaciones alimentan muñecas y venenos.",alt:"Jammy Jack + Allister; fuego War; Multi con reducción de PM.",src:"https://lezaapdusavoir.fr/stuff-dofus/sadida/"},
+{cls:"Sacrieur",role:"Tanque / sacrificio",build:"War (fuego)",items:"Amuleto Lai Blanca, Fortaleza de War, Anillo Ryng, Cinturón Epeni, Botas de War, Yelmo de War, hacha de War",why:"Daño fuego y crítico que se multiplican con sacrificio; la sangre sostiene el coste.",alt:"Agua Treadfast + Erotegg; tierra tanque con Escudo Solar.",src:"https://lezaapdusavoir.fr/stuff-dofus/sacrier/"},
+{cls:"Pandawa",role:"Apoyo / posición",build:"Allister + Jammy Jack / Treadfast (aire/agua)",items:"Collar Valet, Égida de Allister, Anillo Allister, Cinturón Oriole/Treadfast, Botas Baleena, Corona Allister, maza Macetacean",why:"El mejor PvM: sus bonuses de PA/PM/alcance se multiplican en todo el equipo.",alt:"Tanque Bearbaric/Anerice/Vortex; tierra cuerpo a cuerpo.",src:"https://lezaapdusavoir.fr/stuff-dofus/pandawa/"},
+{cls:"Roublard",role:"Trampas",build:"Hairsh + Reina de Ladrones + Erotegg (aire)",items:"Amuleto Hairsh, Disco Erotegg, Anillo Erotegg, Cinturón Reina de Ladrones, Zapatillas Hairsh, Yelmo Reina, Arco Erotegg",why:"+2 PA/+1 PM/+3 alcance para poner bombas a distancia segura.",alt:"Fuego/PP Otomai + Capitán Chafar; tierra Rhineetle.",src:"https://lezaapdusavoir.fr/stuff-dofus/roublard/"},
+{cls:"Zobal",role:"Máscaras",build:"Corazón Valiente + Corrupción + Cycloid (tierra)",items:"Amuleto Corazón Valiente, Escudo Cycloid, Anillo Corrupción, Cinturón Espino, Botas Corazón, Capa Atcham, maza Macetacean",why:"+2 PA/+1 PM por máscara: cada forma mantiene sus umbrales de PA.",alt:"Aire Allister + Jammy Jack; agua Ilyzaelle.",src:"https://lezaapdusavoir.fr/stuff-dofus/zobal/"},
+{cls:"Steamer",role:"Torretas / distancia",build:"Grithril + Solar/Kamasterisk (tierra/agua)",items:"Collar Tourthon, Escudo Solar, Anillo y Cinturón Grithril, Botas Volcánicas, Casco Grithril, lanza/varita",why:"+1 PA, 1.200 vida y 120 sabiduría para mantener torretas vivas.",alt:"Agua Ilyzaelle; fuego War; Multi/PP.",src:"https://lezaapdusavoir.fr/stuff-dofus/steamer/"},
+{cls:"Eliotrope",role:"Portales / burst",build:"Cryochrone + Reina del Destino (aire/fuego)",items:"Amuleto, Anillo y Casco Cryochrone, Caparazón Onance, Cinturón Sneerena, Botas Reina del Destino, Pyraring",why:"+2 PA/+3 alcance/+950 vida y +2 PA/+1 PM: los portales convierten alcance en combo.",alt:"Multi Treadfast + Cuatro Hojas + Nomarow.",src:"https://lezaapdusavoir.fr/stuff-dofus/eliotrope/"},
+{cls:"Huppermage",role:"Combinaciones elementales",build:"Jammy Jack + Allister o Erotegg + Cycloid (aire Do-Crit)",items:"Collar Jammy Jack, Égida Allister, Anillo Allister/Erotegg, Cinturón Bluster, Botas Tritun/Cycloid, Corona Allister, Arco Erotegg",why:"Aire da PA, alcance y crítico; Do Crit con +18/+23 crítico es su firma.",alt:"Fuego War; agua Crocobur; tierra.",src:"https://lezaapdusavoir.fr/stuff-dofus/huppermage/"},
+{cls:"Ouginak",role:"Rabia / cuerpo a cuerpo",build:"Jammy Jack + Ilyzaelle (aire)",items:"Collar Jammy Jack, Escudo Ilyzaelle, Guante Jammy Jack, Cinturón Meno, Botas Tritun, Casco Allister, hacha Mantax",why:"+2 PA/+2 alcance y +2 PA/+1 alcance para mantener el bucle de rabia.",alt:"Agua Ilyzaelle; fuego Lai Blanca + War.",src:"https://lezaapdusavoir.fr/stuff-dofus/ouginak/"},
+{cls:"Forgelance",role:"Lanza / movilidad",build:"Erotegg + Voldelor / Treadfast (agua)",items:"Amuleto y Botas Voldelor, Disco y Anillo Erotegg, Cinturón Voldelor, Casco Ogivol, Arco Erotegg o lanza 200",why:"+2 PA/+1 PM/+2 alcance y +1 PA/+2 alcance/+18 crítico para su estilo móvil.",alt:"Tierra, fuego, agua/resistencias; 24 variantes a 200.",src:"https://lezaapdusavoir.fr/stuff-dofus/forgelance/"}
+];
+const box=document.getElementById('builds');
+box.innerHTML=builds.map(b=>`<details><summary>${b.cls} — ${b.role} · ${b.build}</summary><p><b>Piezas clave:</b> ${b.items}</p><p><b>Por qué:</b> ${b.why}</p><p><b>Alternativas:</b> ${b.alt}</p><p><a href="${b.src}" target="_blank">Guía consultada ↗</a></p></details>`).join('');
+function filtrar(){const q=document.getElementById('filter').value.toLowerCase();[...box.children].forEach((d,i)=>{d.style.display=JSON.stringify(builds[i]).toLowerCase().includes(q)?'':'none'})}
+</script>
+</body>
+</html>

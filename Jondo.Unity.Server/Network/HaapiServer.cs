@@ -162,6 +162,14 @@ namespace Jondo.Unity.Server.Network
                 Console.WriteLine($"[HAAPI] {req.HttpMethod} {path} from {clientIp}");
             }
 
+            // The player guide is a single static page out of launcher_assets. The caller names
+            // the file with a literal, so nothing from the request reaches the disk.
+            if (path == "/guia" || path == "/guia/")
+            {
+                await ServeLauncherIconAsync("guia.html", resp);
+                return;
+            }
+
             // The launcher is no longer a web page: it is the native window in the UI folder. All
             // that is left here are the icons, which a stray request still asks for.
             if (path == "/favicon.ico" || path == "/icon.ico")
