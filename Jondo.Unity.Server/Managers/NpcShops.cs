@@ -381,7 +381,14 @@ namespace Jondo.Unity.Server.Managers
             }
         });
 
-        public static long PriceOf(int npcId, int gid) => PriceOf(gid);
+        public static long PriceOf(int npcId, int gid)
+            => npcId == ResourceVendorNpc
+                ? ResourcePricePerLevel * Math.Max(1, TemplateLevelOf(gid))
+                : PriceOf(gid);
+
+        /// <summary>The single crafting-resource vendor next to Tokageko, at 100 kamas per level.</summary>
+        public const int ResourceVendorNpc = 5992;
+        public const long ResourcePricePerLevel = 100;
 
         /// <summary>A vendor buys back at a tenth of the item's own price: «se vend à 30 000k à un PNJ […] 1/10 du prix».</summary>
         public const int BuyBackDivisor = 10;
