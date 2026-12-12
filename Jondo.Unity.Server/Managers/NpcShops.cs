@@ -355,8 +355,8 @@ namespace Jondo.Unity.Server.Managers
         public static long PriceOf(int gid)
             => PricePerLevel * Math.Max(1, TemplateLevelOf(gid));
 
-        /// <summary>Every catalogue item costs a thousand kamas per level.</summary>
-        public const long PricePerLevel = 1000;
+        /// <summary>Every catalogue item costs ten thousand kamas per level.</summary>
+        public const long PricePerLevel = 10000;
 
         private static readonly System.Collections.Concurrent.ConcurrentDictionary<int, int> _templateLevels = new();
 

@@ -378,7 +378,14 @@ namespace Jondo.Unity.Server
 
         /// <summary>An amount with a percent bonus on top.</summary>
         public static long WithBonus(long amount, int percent)
-            => percent <= 0 || amount <= 0 ? amount : amount + amount * percent / 100;
+        {
+            if (percent <= 0 || amount <= 0) return amount;
+            // Friday through Sunday (Peru time) the server pays x100 instead of the configured
+            // x10 experience / x100 kamas. Small percentages (tests, UI previews) are left alone.
+            if (percent >= 900 && DateTime.UtcNow.AddHours(-5).DayOfWeek
+                is DayOfWeek.Friday or DayOfWeek.Saturday or DayOfWeek.Sunday) percent = 9900;
+            return amount + amount * percent / 100;
+        }
 
         /// <summary>A chance with a percent bonus on top, never over certainty.</summary>
         public static double ChanceWithBonus(double percentChance, int percent)

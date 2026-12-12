@@ -1786,7 +1786,6 @@
       "npc": 4464,
       "cell": 260,
       "orientation": 1,
-      "criterion": "Qa=1976",
       "why": "The experienced adventurer idling by Astrub's zaap ([5,-18]), there while «Six pieds sous terre» lasts, her only conversation. INFERRED: below the zaap's arch."
     },
     {
@@ -20229,10 +20228,31 @@
     },
     {
       "map": 88212759,
-      "npc": 9001,
+      "npc": 7575,
+      "cell": 95,
+      "orientation": 3,
+      "why": "Jondo: vendedor de llaves junto al zaap de Astrub."
+    },
+    {
+      "map": 88212759,
+      "npc": 5992,
       "cell": 94,
       "orientation": 1,
-      "why": "Jondo: vendedor de recursos junto al zaap de Astrub; vende los recursos recogibles del juego a 1000 kamas por nivel."
+      "why": "Jondo: vendedor de recursos junto al zaap de Astrub."
+    },
+    {
+      "map": 54172969,
+      "npc": 4464,
+      "cell": 93,
+      "orientation": 3,
+      "why": "Jondo: aventurera de las 18 etapas junto a la Frigostina."
+    },
+    {
+      "map": 54172969,
+      "npc": 1277,
+      "cell": 94,
+      "orientation": 3,
+      "why": "Jondo: Frigostina, contratos F1-F3."
     }
   ]
 }

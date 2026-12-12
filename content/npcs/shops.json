@@ -4202,56 +4202,6 @@
       "why": "Lambik: catalogue and kama prices transcribed from https://dofuswiki.fandom.com/wiki/Lambik. Community wiki source; current official stock has not been verified."
     },
     {
-      "npc": 5992,
-      "items": [
-        {
-          "gid": 7047,
-          "price": 20,
-          "criterion": "PG=12"
-        },
-        {
-          "gid": 7055,
-          "price": 20
-        },
-        {
-          "gid": 23180,
-          "price": 40
-        },
-        {
-          "gid": 23179,
-          "price": 40
-        },
-        {
-          "gid": 23972,
-          "price": 100
-        },
-        {
-          "gid": 24007,
-          "price": 200
-        },
-        {
-          "gid": 7053,
-          "price": 200,
-          "criterion": "Qf=2406"
-        },
-        {
-          "gid": 24008,
-          "price": 2000
-        },
-        {
-          "gid": 23844,
-          "price": 2000,
-          "criterion": "Qf=2158"
-        },
-        {
-          "gid": 24021,
-          "price": 2000,
-          "criterion": "Qa=2200|Qf=2200"
-        }
-      ],
-      "why": "Urakoru: catalogue and kama prices transcribed from https://dofuswiki.fandom.com/wiki/Urakoru. Community wiki source; current official stock has not been verified."
-    },
-    {
       "npc": 6383,
       "items": [
         {
@@ -4867,7 +4817,365 @@
       "why": "Valonia2473/2474 QA reconstruction. Native catalogue owns IDs, text, objectives, templates and rewards. Dialogue edges and supplemental cells are reconstructed, not captured official transitions. Preserve other wares; ten beers cost5000 kamas, no free grant."
     },
     {
-      "npc": 9001,
+      "npc": 7575,
+      "items": [
+        {
+          "gid": 1573,
+          "price": 1000
+        },
+        {
+          "gid": 1568,
+          "price": 1000
+        },
+        {
+          "gid": 1569,
+          "price": 1000
+        },
+        {
+          "gid": 1570,
+          "price": 1000
+        },
+        {
+          "gid": 7309,
+          "price": 1000
+        },
+        {
+          "gid": 7310,
+          "price": 1000
+        },
+        {
+          "gid": 7311,
+          "price": 1000
+        },
+        {
+          "gid": 7312,
+          "price": 1000
+        },
+        {
+          "gid": 7511,
+          "price": 1000
+        },
+        {
+          "gid": 7557,
+          "price": 1000
+        },
+        {
+          "gid": 7908,
+          "price": 1000
+        },
+        {
+          "gid": 7918,
+          "price": 1000
+        },
+        {
+          "gid": 7924,
+          "price": 1000
+        },
+        {
+          "gid": 7926,
+          "price": 1000
+        },
+        {
+          "gid": 7927,
+          "price": 1000
+        },
+        {
+          "gid": 8073,
+          "price": 1000
+        },
+        {
+          "gid": 8135,
+          "price": 1000
+        },
+        {
+          "gid": 8139,
+          "price": 1000
+        },
+        {
+          "gid": 8142,
+          "price": 1000
+        },
+        {
+          "gid": 8143,
+          "price": 1000
+        },
+        {
+          "gid": 8156,
+          "price": 1000
+        },
+        {
+          "gid": 8305,
+          "price": 1000
+        },
+        {
+          "gid": 8306,
+          "price": 1000
+        },
+        {
+          "gid": 8307,
+          "price": 1000
+        },
+        {
+          "gid": 8320,
+          "price": 1000
+        },
+        {
+          "gid": 8342,
+          "price": 1000
+        },
+        {
+          "gid": 8343,
+          "price": 1000
+        },
+        {
+          "gid": 8436,
+          "price": 1000
+        },
+        {
+          "gid": 8437,
+          "price": 1000
+        },
+        {
+          "gid": 8438,
+          "price": 1000
+        },
+        {
+          "gid": 8439,
+          "price": 1000
+        },
+        {
+          "gid": 8545,
+          "price": 1000
+        },
+        {
+          "gid": 8917,
+          "price": 1000
+        },
+        {
+          "gid": 8971,
+          "price": 1000
+        },
+        {
+          "gid": 8972,
+          "price": 1000
+        },
+        {
+          "gid": 8975,
+          "price": 1000
+        },
+        {
+          "gid": 8977,
+          "price": 1000
+        },
+        {
+          "gid": 9248,
+          "price": 1000
+        },
+        {
+          "gid": 9254,
+          "price": 1000
+        },
+        {
+          "gid": 11174,
+          "price": 1000
+        },
+        {
+          "gid": 11175,
+          "price": 1000
+        },
+        {
+          "gid": 11176,
+          "price": 1000
+        },
+        {
+          "gid": 11177,
+          "price": 1000
+        },
+        {
+          "gid": 11178,
+          "price": 1000
+        },
+        {
+          "gid": 11798,
+          "price": 1000
+        },
+        {
+          "gid": 11799,
+          "price": 1000
+        },
+        {
+          "gid": 12017,
+          "price": 1000
+        },
+        {
+          "gid": 12073,
+          "price": 1000
+        },
+        {
+          "gid": 12150,
+          "price": 1000
+        },
+        {
+          "gid": 12151,
+          "price": 1000
+        },
+        {
+          "gid": 12351,
+          "price": 1000
+        },
+        {
+          "gid": 12735,
+          "price": 1000
+        },
+        {
+          "gid": 13333,
+          "price": 1000
+        },
+        {
+          "gid": 14464,
+          "price": 1000
+        },
+        {
+          "gid": 14465,
+          "price": 1000
+        },
+        {
+          "gid": 14560,
+          "price": 1000
+        },
+        {
+          "gid": 15093,
+          "price": 1000
+        },
+        {
+          "gid": 15162,
+          "price": 1000
+        },
+        {
+          "gid": 15278,
+          "price": 1000
+        },
+        {
+          "gid": 15279,
+          "price": 1000
+        },
+        {
+          "gid": 15477,
+          "price": 1000
+        },
+        {
+          "gid": 15806,
+          "price": 1000
+        },
+        {
+          "gid": 15807,
+          "price": 1000
+        },
+        {
+          "gid": 15991,
+          "price": 1000
+        },
+        {
+          "gid": 16179,
+          "price": 1000
+        },
+        {
+          "gid": 17112,
+          "price": 1000
+        },
+        {
+          "gid": 17113,
+          "price": 1000
+        },
+        {
+          "gid": 17563,
+          "price": 1000
+        },
+        {
+          "gid": 17564,
+          "price": 1000
+        },
+        {
+          "gid": 18421,
+          "price": 1000
+        },
+        {
+          "gid": 18422,
+          "price": 1000
+        },
+        {
+          "gid": 18552,
+          "price": 1000
+        },
+        {
+          "gid": 19041,
+          "price": 1000
+        },
+        {
+          "gid": 20918,
+          "price": 1000
+        },
+        {
+          "gid": 20919,
+          "price": 1000
+        },
+        {
+          "gid": 21249,
+          "price": 1000
+        },
+        {
+          "gid": 23591,
+          "price": 1000
+        },
+        {
+          "gid": 23630,
+          "price": 1000
+        },
+        {
+          "gid": 26333,
+          "price": 1000
+        },
+        {
+          "gid": 26680,
+          "price": 1000
+        },
+        {
+          "gid": 27374,
+          "price": 1000
+        },
+        {
+          "gid": 31649,
+          "price": 1000
+        },
+        {
+          "gid": 90001,
+          "price": 50000
+        },
+        {
+          "gid": 90002,
+          "price": 50000
+        },
+        {
+          "gid": 90003,
+          "price": 50000
+        },
+        {
+          "gid": 90004,
+          "price": 50000
+        },
+        {
+          "gid": 90005,
+          "price": 50000
+        },
+        {
+          "gid": 90006,
+          "price": 50000
+        }
+      ],
+      "why": "Jondo: vendedor de llaves y runas de transporte a mazmorras; tenia accion de tienda pero no vendia nada."
+    },
+    {
+      "npc": 5992,
       "items": [
         {
           "gid": 289
@@ -5123,6 +5431,140 @@
         },
         {
           "gid": 17995
+        }
+      ]
+    },
+    {
+      "npc": 5549,
+      "currency": 32501,
+      "items": [
+        {
+          "gid": 21970,
+          "price": 1
+        },
+        {
+          "gid": 21971,
+          "price": 1
+        },
+        {
+          "gid": 21972,
+          "price": 1
+        },
+        {
+          "gid": 21973,
+          "price": 1
+        },
+        {
+          "gid": 21974,
+          "price": 1
+        },
+        {
+          "gid": 21975,
+          "price": 1
+        },
+        {
+          "gid": 21976,
+          "price": 1
+        },
+        {
+          "gid": 21977,
+          "price": 1
+        },
+        {
+          "gid": 21978,
+          "price": 1
+        },
+        {
+          "gid": 21979,
+          "price": 1
+        },
+        {
+          "gid": 21980,
+          "price": 1
+        },
+        {
+          "gid": 21981,
+          "price": 1
+        },
+        {
+          "gid": 32078,
+          "price": 1
+        },
+        {
+          "gid": 737,
+          "price": 5000
+        },
+        {
+          "gid": 7115,
+          "price": 9000
+        },
+        {
+          "gid": 694,
+          "price": 5500
+        },
+        {
+          "gid": 739,
+          "price": 8000
+        },
+        {
+          "gid": 18043,
+          "price": 9000
+        },
+        {
+          "gid": 20833,
+          "price": 1
+        },
+        {
+          "gid": 20987,
+          "price": 2500
+        },
+        {
+          "gid": 16061,
+          "price": 5000
+        },
+        {
+          "gid": 26066,
+          "price": 9000
+        },
+        {
+          "gid": 19398,
+          "price": 9000
+        },
+        {
+          "gid": 8072,
+          "price": 5000
+        },
+        {
+          "gid": 7112,
+          "price": 9000
+        },
+        {
+          "gid": 8698,
+          "price": 9000
+        },
+        {
+          "gid": 19629,
+          "price": 1000
+        },
+        {
+          "gid": 20286,
+          "price": 9000
+        },
+        {
+          "gid": 29135,
+          "price": 1
+        },
+        {
+          "gid": 21186,
+          "price": 1
+        },
+        {
+          "gid": 972,
+          "price": 3000
+        },
+        {
+          "gid": 7114,
+          "price": 9000
         }
       ]
     }

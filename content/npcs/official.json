@@ -774,7 +774,20 @@
         -78,
         -41
       ],
-      "spawns": []
+      "spawns": [
+        {
+          "npc": 4464,
+          "cell": 93,
+          "orientation": 3,
+          "name": "Aventureira Experiente"
+        },
+        {
+          "npc": 1277,
+          "cell": 94,
+          "orientation": 3,
+          "name": "Frigostina"
+        }
+      ]
     },
     {
       "map": 54172970,
@@ -5932,11 +5945,16 @@
           "kept": "authored in Jondo, not shown to the capturing character"
         },
         {
-          "npc": 9001,
+          "npc": 7575,
+          "cell": 95,
+          "orientation": 3,
+          "name": "Vendedor de llaves"
+        },
+        {
+          "npc": 5992,
           "cell": 94,
           "orientation": 1,
-          "name": "Vendedor de recursos",
-          "kept": "Jondo: vendedor de recursos junto al zaap de Astrub."
+          "name": "Vendedor de recursos"
         }
       ]
     },
@@ -20737,7 +20755,6 @@
           "npc": 4464,
           "cell": 260,
           "orientation": 1,
-          "criterion": "Qa=1976",
           "name": "Aventureira Experiente",
           "kept": "authored in Jondo, not shown to the capturing character"
         }
