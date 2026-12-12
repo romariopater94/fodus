@@ -28,10 +28,10 @@ namespace Jondo.Unity.Server.Managers
     public static class JondoCoin
     {
         /// <summary>
-        /// The template that acts as the coin. «Moneda onírica minúscula» in Ankama's data,
-        /// «Jondo Coin» on the player's screen.
+        /// The template that acts as the coin: the dragon coin («Moneda dracónica», icon 148037),
+        /// renamed «SLMV» on the player's screen by JondoFix.
         /// </summary>
-        public const int TemplateId = 20440;
+        public const int TemplateId = 32501;
 
         /// <summary>How wide each bracket is: 25 levels at a time.</summary>
         public const int LevelsPerBand = 25;

@@ -56,14 +56,13 @@ namespace JondoFix
 
         public static readonly Dictionary<int, Rename> ById = new Dictionary<int, Rename>
         {
-            // The server's currency. In Ankama's data it is the «Moneda onirica minuscula»:
-            // icon 148013, a turquoise coin with sparkles, and zero weight, which is what allows
-            // piling it up without touching the pods.
-            [20440] = new Rename
+            // The server's currency. The dragon coin («Moneda draconica», icon 148037),
+            // renamed SLMV; weightless, so piling it up does not touch the pods.
+            [32501] = new Rename
             {
-                Name = "Jondo Coin",
-                NameId = 777279,
-                DescriptionId = 777280,
+                Name = "SLMV",
+                NameId = 1169175,
+                DescriptionId = 1169176,
                 Description = new Dictionary<string, string>
                 {
                     ["es"] = "No existe fuera de Jondo: ningún banco la reconoce, ningún mercader "

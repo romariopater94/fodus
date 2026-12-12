@@ -14173,6 +14173,9 @@ namespace Jondo.Unity.Server.Handlers
             }
             var worn = Managers.Equipment.WornTemplates();
             bool inDungeon = DungeonManager.IsRoom(fight.RoleplayMapId);
+            // The set piece and the Dofus are a personal, once-per-fight present for this winner.
+            bool setTaken = false, dofusTaken = false;
+            int bestiaryZone = DatabaseManager.SubAreaOfMap(fight.RoleplayMapId);
             // An open anomaly's zone: its 120 %, on the rows prospecting raises.
             int zoneBonus = AnomalyHandler.ZoneBonusAt(fight.RoleplayMapId);
             // His prospecting, which the client's tooltip applies to the monster's own table.
@@ -14193,6 +14196,32 @@ namespace Jondo.Unity.Server.Handlers
                 int monedas = Managers.JondoCoin.RewardFor(monster.Level);
                 loot.TryGetValue(Managers.JondoCoin.TemplateId, out int llevadas);
                 loot[Managers.JondoCoin.TemplateId] = llevadas + monedas;
+
+                // A set piece from this same zone's bestiary: 20 %, one per winner and fight.
+                if (!setTaken && TirarPorcentaje() < Managers.ZoneLoot.SetChancePercent)
+                {
+                    int pieza = Managers.ZoneLoot.PickSetPiece(bestiaryZone, Random.Shared);
+                    if (pieza > 0)
+                    {
+                        loot.TryGetValue(pieza, out int tenia);
+                        loot[pieza] = tenia + 1;
+                        Own("SLMV", pieza);
+                        setTaken = true;
+                    }
+                }
+
+                // And a Dofus from the same bestiary: 1 %, one per winner and fight.
+                if (!dofusTaken && TirarPorcentaje() < Managers.ZoneLoot.DofusChancePercent)
+                {
+                    int dofus = Managers.ZoneLoot.PickDofus(bestiaryZone, Random.Shared);
+                    if (dofus > 0)
+                    {
+                        loot.TryGetValue(dofus, out int tenia);
+                        loot[dofus] = tenia + 1;
+                        Own("Dofus", dofus);
+                        dofusTaken = true;
+                    }
+                }
 
                 // Today's Almanax raises the chances where its day says so (type 16): this monster,
                 // this place, what he wears.
