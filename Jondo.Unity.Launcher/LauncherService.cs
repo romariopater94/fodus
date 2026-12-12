@@ -449,7 +449,8 @@ namespace Jondo.Unity.Launcher
             ClientModDeployment.Plan modPlan, int accountRole, string token)
         {
             start.Environment["JONDO_ACCOUNT_ROLE"] = accountRole.ToString(System.Globalization.CultureInfo.InvariantCulture);
-            if (!modPlan.BundledOnly) return;
+            // An approved manifest is enough: gate the session token on BundledOnly left the hero
+            // mods asleep whenever the launcher had no matching bundled copy of the server DLL.
             if (Roles.AlMenos(accountRole, Roles.Administrador))
                 start.Environment["JONDO_CONTROL_TOKEN"] = token;
             start.Environment["JONDO_PLAYER_TOKEN"] = token;
