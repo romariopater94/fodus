@@ -1096,8 +1096,8 @@ namespace Jondo.Unity.Server.Handlers
 
         /// <summary>
         /// Fills both contracts of a character: every stage of the adventurer's eighteen and the
-        /// three Ice Dofus stages, all dungeons written as done. Rewards are NOT paid -- this is a
-        /// shortcut for the staff, not a substitute for clearing the dungeons.
+        /// three Ice Dofus stages, all dungeons written as done, and pays every stage's reward
+        /// (XP, kamas, SLMV and items) straight into the database, even for an offline character.
         /// </summary>
         private static async Task ContractsAllAsync(NetworkStream stream, string rest, int channel, long accountId)
         {
@@ -1133,8 +1133,9 @@ VALUES ($id,$iceStage,$ice,$ice,$now,$now);";
                 command.Parameters.AddWithValue("$ice", iceDungeons);
                 command.ExecuteNonQuery();
 
+                string paid = ContractRewards.GrantAll(id);
                 await NotifyAsync(stream, $".contratotodo: etapas 1-{last.Number} y F1-F3 completadas " +
-                                          $"para {name} (id {id}).", channel, accountId);
+                                          $"para {name} (id {id}). Recompensas: {paid}.", channel, accountId);
             }
             catch (Exception ex)
             {
