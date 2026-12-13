@@ -1,4 +1,5 @@
 using Jondo.Unity.Launcher;
+using Microsoft.Data.Sqlite;
 using System;
 using System.Collections.Generic;
 using System.Globalization;
@@ -1091,6 +1092,54 @@ namespace Jondo.Unity.Server.Handlers
             ActivityJournal.Current.Write("admin.croquette", session.AccountId, session.CharacterId,
                                           new { gid = match.Gid, name = match.Name });
             await NotifyAsync(stream, T("croqueta.result", session.State.CharacterName, match.Name), channel, 0);
+        }
+
+        /// <summary>
+        /// Fills both contracts of a character: every stage of the adventurer's eighteen and the
+        /// three Ice Dofus stages, all dungeons written as done. Rewards are NOT paid -- this is a
+        /// shortcut for the staff, not a substitute for clearing the dungeons.
+        /// </summary>
+        private static async Task ContractsAllAsync(NetworkStream stream, string rest, int channel, long accountId)
+        {
+            string name = (rest ?? "").Trim();
+            long id = name.Length > 0 ? DatabaseManager.CharacterIdOfName(name) : GameState.CharacterId;
+            if (id <= 0)
+            {
+                await NotifyAsync(stream, ".contratotodo: personaje no encontrado (" + name + ").", channel, accountId);
+                return;
+            }
+
+            long now = DateTimeOffset.UtcNow.ToUnixTimeSeconds();
+            try
+            {
+                var last = DungeonContracts.Stages[^1];
+                string dungeons = string.Join(",", last.Dungeons.Select(d => d.Dungeon));
+                var ice = IceDofusContracts.Stages;
+                string iceDungeons = string.Join(",", ice.SelectMany(s => s.Dungeons).Select(d => d.Dungeon));
+
+                using var connection = new SqliteConnection(DatabaseManager.WorldConnectionString);
+                connection.Open();
+                using var command = connection.CreateCommand();
+                command.CommandText = @"
+INSERT OR REPLACE INTO CharacterDungeonContracts (CharacterId,DungeonIds,Done,StartedAt,CompletedAt,Stage)
+VALUES ($id,$d,$d,$now,$now,$stage);
+INSERT OR REPLACE INTO CharacterIceDofusContracts (CharacterId,Stage,DungeonIds,Done,StartedAt,CompletedAt)
+VALUES ($id,$iceStage,$ice,$ice,$now,$now);";
+                command.Parameters.AddWithValue("$id", id);
+                command.Parameters.AddWithValue("$d", dungeons);
+                command.Parameters.AddWithValue("$now", now);
+                command.Parameters.AddWithValue("$stage", last.Number);
+                command.Parameters.AddWithValue("$iceStage", ice.Count);
+                command.Parameters.AddWithValue("$ice", iceDungeons);
+                command.ExecuteNonQuery();
+
+                await NotifyAsync(stream, $".contratotodo: etapas 1-{last.Number} y F1-F3 completadas " +
+                                          $"para {name} (id {id}).", channel, accountId);
+            }
+            catch (Exception ex)
+            {
+                await NotifyAsync(stream, ".contratotodo falló: " + ex.Message, channel, accountId);
+            }
         }
     }
 }

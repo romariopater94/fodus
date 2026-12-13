@@ -151,6 +151,7 @@ namespace Jondo.Unity.Server.Handlers
                 // The adventurer's two contracts: any player reads his own progress with them.
                 [".contrato"] = Roles.Jugador,
                 [".hielo"] = Roles.Jugador,
+                [".contratotodo"] = Roles.Administrador,
                 // The dungeon window is a door too: everybody opens it.
                 [".dung"] = Roles.Jugador,
                 [".mazmorra"] = Roles.Jugador,
@@ -418,6 +419,7 @@ namespace Jondo.Unity.Server.Handlers
                 case ".mazmorra": await DungeonCommandAsync(stream, rest, channel, accountId); break;
                 case ".size": await SizeAsync(stream, rest, channel, accountId); break;
                 case ".item": await ItemAsync(stream, rest, channel, accountId); break;
+                case ".contratotodo": await ContractsAllAsync(stream, rest, channel, accountId); break;
                 case ".itemset": await ItemSetAsync(stream, rest, channel, accountId); break;
                 case ".receta": await RecipeAsync(stream, rest, channel, accountId); break;
                 case ".packets": await PacketsAsync(stream, rest, channel, accountId); break;
