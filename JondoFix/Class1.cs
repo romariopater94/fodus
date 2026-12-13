@@ -82,7 +82,7 @@ namespace JondoFix
                            + "consta em nenhum mapa.",
                 },
             },
-            [90000] = new Rename
+            [30356] = new Rename
             {
                 Name = "Jyfus",
                 NameId = 1999100,

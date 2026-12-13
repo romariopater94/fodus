@@ -7,7 +7,7 @@ namespace Jondo.Unity.Server.Managers;
 /// </summary>
 public static class Jyfus
 {
-    public const int TemplateId = 90000;
+    public const int TemplateId = 30356;
 
     /// <summary>Whether the character in session has the Dofus equipped.</summary>
     public static bool Worn() => Equipment.WornTemplates().Contains(TemplateId);
