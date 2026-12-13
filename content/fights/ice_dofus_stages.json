@@ -1,0 +1,205 @@
+{
+  "_comment": "Contrato del Dofus de los hielos: tres etapas (F1, F2, F3) entregadas por la Aventurera en el zaap del burgo de Frigost (mapa 54172969). Las recompensas se entregan al terminar cada etapa.",
+  "stages": [
+    {
+      "name": "F1",
+      "dungeons": [
+        {
+          "name": "Invernáculo de Jalamut Real",
+          "level": 120,
+          "dungeon": 54
+        },
+        {
+          "name": "Excavación de Morsagüino Real",
+          "level": 140,
+          "dungeon": 55
+        },
+        {
+          "name": "Restos del Roca Negra",
+          "level": 150,
+          "dungeon": 56
+        },
+        {
+          "name": "Hipogeo del Obsidiantre",
+          "level": 160,
+          "dungeon": 57
+        }
+      ],
+      "xpPerDungeon": 8000000,
+      "reward": {
+        "xp": 40000000,
+        "kamas": 10000000,
+        "jc": 5000,
+        "items": [
+          {
+            "gid": 10861,
+            "quantity": 1
+          },
+          {
+            "gid": 16147,
+            "quantity": 1
+          }
+        ]
+      }
+    },
+    {
+      "name": "F2",
+      "dungeons": [
+        {
+          "name": "Guarida de los Gélifux",
+          "level": 170,
+          "dungeon": 58
+        },
+        {
+          "name": "Antro del Cil",
+          "level": 180,
+          "dungeon": 59
+        },
+        {
+          "name": "Cavernas de Tejossus",
+          "level": 190,
+          "dungeon": 60
+        },
+        {
+          "name": "Antecámara de los Golosotes",
+          "level": 195,
+          "dungeon": 61
+        }
+      ],
+      "xpPerDungeon": 20000000,
+      "reward": {
+        "xp": 80000000,
+        "kamas": 50000000,
+        "jc": 25000,
+        "items": [
+          {
+            "gid": 10861,
+            "quantity": 1
+          },
+          {
+            "gid": 16147,
+            "quantity": 1
+          }
+        ]
+      }
+    },
+    {
+      "name": "F3",
+      "dungeons": [
+        {
+          "name": "Forjafría de Mizz Frizz",
+          "level": 200,
+          "dungeon": 69
+        },
+        {
+          "name": "Laboratorio de Nileza",
+          "level": 200,
+          "dungeon": 70
+        },
+        {
+          "name": "Sala Privada de Klim",
+          "level": 200,
+          "dungeon": 68
+        },
+        {
+          "name": "Transportador de Sylargh",
+          "level": 200,
+          "dungeon": 67
+        },
+        {
+          "name": "Mazmorra del Conde Kontatrás",
+          "level": 200,
+          "dungeon": 71
+        }
+      ],
+      "xpPerDungeon": 100000000,
+      "reward": {
+        "xp": 400000000,
+        "kamas": 0,
+        "jc": 0,
+        "items": [
+          {
+            "gid": 14076,
+            "quantity": 1
+          },
+          {
+            "gid": 14077,
+            "quantity": 1
+          },
+          {
+            "gid": 14078,
+            "quantity": 1
+          },
+          {
+            "gid": 14060,
+            "quantity": 1
+          },
+          {
+            "gid": 14061,
+            "quantity": 1
+          },
+          {
+            "gid": 14062,
+            "quantity": 1
+          },
+          {
+            "gid": 14070,
+            "quantity": 1
+          },
+          {
+            "gid": 14071,
+            "quantity": 1
+          },
+          {
+            "gid": 14072,
+            "quantity": 1
+          },
+          {
+            "gid": 14050,
+            "quantity": 1
+          },
+          {
+            "gid": 14051,
+            "quantity": 1
+          },
+          {
+            "gid": 14052,
+            "quantity": 1
+          },
+          {
+            "gid": 1557,
+            "quantity": 200
+          },
+          {
+            "gid": 1558,
+            "quantity": 200
+          },
+          {
+            "gid": 1523,
+            "quantity": 200
+          },
+          {
+            "gid": 1523,
+            "quantity": 5
+          },
+          {
+            "gid": 7433,
+            "quantity": 5
+          },
+          {
+            "gid": 18719,
+            "quantity": 5
+          },
+          {
+            "gid": 18720,
+            "quantity": 5
+          },
+          {
+            "gid": 7043,
+            "quantity": 1
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,578 @@
+{
+  "_comment": [
+    "18 etapas de 5 mazmorras. Cada mazmorra da 4.000.000 de XP al completarla.",
+    "Las recompensas especiales se entregan al terminar la etapa indicada."
+  ],
+  "xpPerDungeon": 4000000,
+  "stages": [
+    {
+      "stage": 1,
+      "dungeons": [
+        {
+          "name": "Cripta de Chadalid",
+          "level": 10,
+          "dungeon": 90
+        },
+        {
+          "name": "Granero del Girasol Hambriento",
+          "level": 20,
+          "dungeon": 8
+        },
+        {
+          "name": "Castillo de Arena",
+          "level": 20,
+          "dungeon": 19
+        },
+        {
+          "name": "Corte del Jalató Real",
+          "level": 30,
+          "dungeon": 1
+        },
+        {
+          "name": "Castillo de Arena",
+          "level": 30,
+          "dungeon": 19
+        }
+      ]
+    },
+    {
+      "stage": 2,
+      "dungeons": [
+        {
+          "name": "Mansión Encantada",
+          "level": 40,
+          "dungeon": 34
+        },
+        {
+          "name": "Akademia de los Goblins",
+          "level": 40,
+          "dungeon": 138
+        },
+        {
+          "name": "Escondrijo de Blatarata",
+          "level": 40,
+          "dungeon": 88
+        },
+        {
+          "name": "Mazmorra de los Tofus",
+          "level": 40,
+          "dungeon": 48
+        },
+        {
+          "name": "Mazmorra de los Esqueletos",
+          "level": 40,
+          "dungeon": 47
+        }
+      ]
+    },
+    {
+      "stage": 3,
+      "dungeons": [
+        {
+          "name": "Nido de Kwoknan",
+          "level": 50,
+          "dungeon": 32
+        },
+        {
+          "name": "Gruta Grut'Hesqua",
+          "level": 50,
+          "dungeon": 25
+        },
+        {
+          "name": "Mazmorra de las Larvas",
+          "level": 50,
+          "dungeon": 33
+        },
+        {
+          "name": "Mazmorra de los Escarahojas",
+          "level": 50,
+          "dungeon": 45
+        },
+        {
+          "name": "Mazmorra de los Herreros",
+          "level": 50,
+          "dungeon": 21
+        }
+      ]
+    },
+    {
+      "stage": 4,
+      "dungeons": [
+        {
+          "name": "Mazmorra de los Bworks",
+          "level": 60,
+          "dungeon": 13
+        },
+        {
+          "name": "La Gelexta Dimensión",
+          "level": 60,
+          "dungeon": 24
+        },
+        {
+          "name": "Pueblo Kaníbola",
+          "level": 60,
+          "dungeon": 27
+        },
+        {
+          "name": "Fundición de los Waddictos",
+          "level": 60,
+          "dungeon": 113
+        },
+        {
+          "name": "Castillo del Wey Wabbit",
+          "level": 60,
+          "dungeon": 52
+        }
+      ],
+      "reward": {
+        "xp": 20000000,
+        "jc": 2500,
+        "kamas": 10000000,
+        "dofus": 13344
+      }
+    },
+    {
+      "stage": 5,
+      "dungeons": [
+        {
+          "name": "Enclave de los Blops",
+          "level": 70,
+          "dungeon": 11
+        },
+        {
+          "name": "Laboratorio de Brumen Tinctorias",
+          "level": 70,
+          "dungeon": 35
+        },
+        {
+          "name": "Navío de Le Chuko",
+          "level": 70,
+          "dungeon": 91
+        },
+        {
+          "name": "Cementerio de los Mastodontes",
+          "level": 70,
+          "dungeon": 100
+        },
+        {
+          "name": "Picos Rocosos de los Crujidores",
+          "level": 70,
+          "dungeon": 18
+        }
+      ]
+    },
+    {
+      "stage": 6,
+      "dungeons": [
+        {
+          "name": "Madriguera del Wey Wabbit",
+          "level": 80,
+          "dungeon": 17
+        },
+        {
+          "name": "Puesto de Control del Bzupervibzor",
+          "level": 80,
+          "dungeon": 163
+        },
+        {
+          "name": "Carpa de los Magik Riktus",
+          "level": 80,
+          "dungeon": 105
+        },
+        {
+          "name": "Cala del Arca de Otomai",
+          "level": 80,
+          "dungeon": 39
+        },
+        {
+          "name": "Huerto de Haluín",
+          "level": 80,
+          "dungeon": 66
+        }
+      ]
+    },
+    {
+      "stage": 7,
+      "dungeons": [
+        {
+          "name": "Árbol de Moon",
+          "level": 90,
+          "dungeon": 92
+        },
+        {
+          "name": "Territorio Ancestral",
+          "level": 90,
+          "dungeon": 9
+        },
+        {
+          "name": "Antro del Blop Multicolor Real",
+          "level": 90,
+          "dungeon": 49
+        },
+        {
+          "name": "Centro del Laberinto del Minotauroro",
+          "level": 100,
+          "dungeon": 4
+        },
+        {
+          "name": "Guarida del Maxilubo",
+          "level": 100,
+          "dungeon": 15
+        }
+      ],
+      "reward": {
+        "xp": 20000000,
+        "jc": 10000,
+        "kamas": 20000000,
+        "dofus": 6980
+      }
+    },
+    {
+      "stage": 8,
+      "dungeons": [
+        {
+          "name": "Cueva del Trankitronko",
+          "level": 100,
+          "dungeon": 30
+        },
+        {
+          "name": "Tofullinero Real",
+          "level": 100,
+          "dungeon": 50
+        },
+        {
+          "name": "Biblioteca del Maestro Cuerbok",
+          "level": 100,
+          "dungeon": 3
+        },
+        {
+          "name": "Despensa de la Rata Blanca",
+          "level": 110,
+          "dungeon": 42
+        },
+        {
+          "name": "Raratonera de la Rata Negra",
+          "level": 110,
+          "dungeon": 43
+        }
+      ]
+    },
+    {
+      "stage": 9,
+      "dungeons": [
+        {
+          "name": "Fundición de los Waddictos",
+          "level": 110,
+          "dungeon": 113
+        },
+        {
+          "name": "Invernáculo de Jalamut Real",
+          "level": 120,
+          "dungeon": 54
+        },
+        {
+          "name": "Boca del Rasgabola",
+          "level": 120,
+          "dungeon": 41
+        },
+        {
+          "name": "Sala del Minotot",
+          "level": 120,
+          "dungeon": 53
+        },
+        {
+          "name": "Megalito de Fraktal",
+          "level": 120,
+          "dungeon": 85
+        }
+      ]
+    },
+    {
+      "stage": 10,
+      "dungeons": [
+        {
+          "name": "Guarida de Sfinter Cell",
+          "level": 130,
+          "dungeon": 44
+        },
+        {
+          "name": "Excavación de Morsagüino Real",
+          "level": 140,
+          "dungeon": 55
+        },
+        {
+          "name": "Claro del Roble Blando",
+          "level": 140,
+          "dungeon": 10
+        },
+        {
+          "name": "Laboratorio del Tynril",
+          "level": 140,
+          "dungeon": 51
+        },
+        {
+          "name": "Antro de Cocabulia",
+          "level": 140,
+          "dungeon": 7
+        }
+      ]
+    },
+    {
+      "stage": 11,
+      "dungeons": [
+        {
+          "name": "Restos del Roca Negra",
+          "level": 150,
+          "dungeon": 56
+        },
+        {
+          "name": "Canopea del Kimbo",
+          "level": 150,
+          "dungeon": 28
+        },
+        {
+          "name": "Hipogeo del Obsidiantre",
+          "level": 160,
+          "dungeon": 57
+        },
+        {
+          "name": "Fábrica de Fux Artificiales",
+          "level": 160,
+          "dungeon": 124
+        },
+        {
+          "name": "Cueva de Bworker",
+          "level": 160,
+          "dungeon": 14
+        }
+      ]
+    },
+    {
+      "stage": 12,
+      "dungeons": [
+        {
+          "name": "Guarida de los Gélifux",
+          "level": 170,
+          "dungeon": 58
+        },
+        {
+          "name": "Antro del Cil",
+          "level": 180,
+          "dungeon": 59
+        },
+        {
+          "name": "Antro del Kralamar Gigante",
+          "level": 180,
+          "dungeon": 31
+        },
+        {
+          "name": "Templo del Gran Ugah",
+          "level": 180,
+          "dungeon": 22
+        },
+        {
+          "name": "Templo Maldito de Araknas",
+          "level": 180,
+          "dungeon": 96
+        }
+      ]
+    },
+    {
+      "stage": 13,
+      "dungeons": [
+        {
+          "name": "Cavernas de Tejossus",
+          "level": 190,
+          "dungeon": 60
+        },
+        {
+          "name": "Pirámide de Sombra",
+          "level": 190,
+          "dungeon": 74
+        },
+        {
+          "name": "Cueva de Toxoliat",
+          "level": 190,
+          "dungeon": 82
+        },
+        {
+          "name": "Túmulo del Largo Sueño",
+          "level": 190,
+          "dungeon": 139
+        },
+        {
+          "name": "Campamento del Conde Razof",
+          "level": 190,
+          "dungeon": 104
+        }
+      ]
+    },
+    {
+      "stage": 14,
+      "dungeons": [
+        {
+          "name": "Antecámara de los Golosotes",
+          "level": 200,
+          "dungeon": 61
+        },
+        {
+          "name": "Mazmorra del Conde Kontatrás",
+          "level": 200,
+          "dungeon": 71
+        },
+        {
+          "name": "Forjafría de Mizz Frizz",
+          "level": 200,
+          "dungeon": 69
+        },
+        {
+          "name": "Laboratorio de Nileza",
+          "level": 200,
+          "dungeon": 70
+        },
+        {
+          "name": "Transportador de Sylargh",
+          "level": 200,
+          "dungeon": 67
+        }
+      ],
+      "reward": {
+        "xp": 40000000,
+        "jc": 15000,
+        "kamas": 40000000,
+        "dofus": 7754
+      }
+    },
+    {
+      "stage": 15,
+      "dungeons": [
+        {
+          "name": "Sala Privada de Klim",
+          "level": 200,
+          "dungeon": 68
+        },
+        {
+          "name": "Palacio del Rey Nidas",
+          "level": 200,
+          "dungeon": 76
+        },
+        {
+          "name": "Trono de la Corte Tenebrosa",
+          "level": 200,
+          "dungeon": 83
+        },
+        {
+          "name": "Ojo de Vórtex",
+          "level": 200,
+          "dungeon": 87
+        },
+        {
+          "name": "Reto de Miauvizor",
+          "level": 200,
+          "dungeon": 95
+        }
+      ],
+      "reward": {
+        "xp": 60000000,
+        "jc": 20000,
+        "kamas": 60000000
+      }
+    },
+    {
+      "stage": 16,
+      "dungeons": [
+        {
+          "name": "Acuadomo de Merkator",
+          "level": 200,
+          "dungeon": 73
+        },
+        {
+          "name": "Nave del Capitán Meno",
+          "level": 200,
+          "dungeon": 97
+        },
+        {
+          "name": "Templo de Kutulú",
+          "level": 200,
+          "dungeon": 98
+        },
+        {
+          "name": "Palacio de Dientinea",
+          "level": 200,
+          "dungeon": 99
+        },
+        {
+          "name": "Vientre de la Ballena",
+          "level": 200,
+          "dungeon": 84
+        }
+      ]
+    },
+    {
+      "stage": 17,
+      "dungeons": [
+        {
+          "name": "Memoria de Orukam",
+          "level": 200,
+          "dungeon": 133
+        },
+        {
+          "name": "Torre de Bethel",
+          "level": 200,
+          "dungeon": 108
+        },
+        {
+          "name": "Torre de Solar",
+          "level": 200,
+          "dungeon": 109
+        },
+        {
+          "name": "Altar de la Despedazadora",
+          "level": 200,
+          "dungeon": 165
+        },
+        {
+          "name": "Ritual de Kabaal",
+          "level": 200,
+          "dungeon": 135
+        }
+      ]
+    },
+    {
+      "stage": 18,
+      "dungeons": [
+        {
+          "name": "Coto del Venerable",
+          "level": 200,
+          "dungeon": 164
+        },
+        {
+          "name": "Cámara de Tal Kasha",
+          "level": 200,
+          "dungeon": 103
+        },
+        {
+          "name": "Mansión de Kuatropatas",
+          "level": 200,
+          "dungeon": 106
+        },
+        {
+          "name": "Bastión de los Martilloseco",
+          "level": 200,
+          "dungeon": 141
+        },
+        {
+          "name": "Cadenas de la Tiranía",
+          "level": 200,
+          "dungeon": 118
+        }
+      ],
+      "reward": {
+        "xp": 0,
+        "jc": 0,
+        "kamas": 0,
+        "dofus": 29134
+      }
+    }
+  ]
+}
