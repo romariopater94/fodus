@@ -57,6 +57,7 @@ namespace Jondo.Unity.Server.Managers
         {
             if (experience <= 0) return false;
             if (serverBonus) experience = ServerSettings.WithBonus(experience, ServerSettings.Current.ExperienceBonusPercent);
+            if (serverBonus) experience = Managers.Jyfus.With(experience);
 
             var session = SessionContext.Current;
             var state = session.State;

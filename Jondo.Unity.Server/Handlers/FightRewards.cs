@@ -220,6 +220,7 @@ namespace Jondo.Unity.Server.Handlers
                 else if (dream != null)
                     xp = DreamExperience(xp, dream.Difficulty);
                 // And last, as the client cuts its tooltip: the limit he set on what he earns.
+                using (SessionContext.Push(session)) xp = Managers.Jyfus.With(xp);
                 xp = ExperienceLimit.ApplyFor(fighter.Id, xp);
                 plan[fighter.Id] = new Reward
                 {

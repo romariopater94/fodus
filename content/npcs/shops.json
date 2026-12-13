@@ -6,7 +6,8 @@
     "",
     "  { \"npc\": 7580, \"items\": [ { \"gid\": 1575, \"price\": 1 }, { \"gid\": 30810 } ] }",
     "",
-    "An item with no price costs what datos/npc_shops.json says, or one kama.",
+    "An item with no price costs what datos/npc_shops.json says, or a thousand kamas per level",
+    "—a hundred in the resource seller 5992.",
     "",
     "GREMIA, the vendor outside the Guild Temple (NPC 7580 on 106168320). Measured in the capture",
     "'comprar gremialogema-crear gremio-...': her kbd lists the guildalogem 1575 at 30,000, the",
@@ -48,7 +49,13 @@
     "THE TROOL FAIR, for «La foire aux gobs» (1770, Dofus pour les noobs): Maxims (397) and his tofu hot dog",
     "(6668), trool burger (6669) and wild sunflower fries (6670), what the hungry goblin eats; the ticket",
     "seller (7519), the fair ticket (30328) Yova Etna asks for and the Gladiatrool one (30449); Rubén Paket",
-    "Hado (1573), the wrapping papers his workshop makes presents of (GiftWrapping)."
+    "Hado (1573), the wrapping papers his workshop makes presents of (GiftWrapping).",
+    "",
+    "VENDOR OF RUNES (NPC 7379, Pueblo de Amakna, 88212759, casilla 93): the 194 runes of the",
+    "smithmagic kind, a hundred kamas each, and five thousand the PA, PM, Al and Invo ones —the",
+    "twenty-four the server treats as strong. The dungeon teleport runes are 7575's, not his.",
+    "The resource seller (5992) charges the same for the 99 runes he carries alongside the",
+    "resources, which stay at a hundred kamas per level."
   ],
   "_wiki_import": {
     "source": "Dofus Wiki (Fandom), retrieved 2026-11-17. Community catalogues, not verified against the current official server.",
@@ -5233,6 +5240,10 @@
         {
           "gid": 7114,
           "price": 9000
+        },
+        {
+          "gid": 90000,
+          "price": 10000
         }
       ]
     },
@@ -5903,22 +5914,28 @@
           "gid": 1491
         },
         {
-          "gid": 1519
+          "gid": 1519,
+          "price": 100
         },
         {
-          "gid": 1521
+          "gid": 1521,
+          "price": 100
         },
         {
-          "gid": 1522
+          "gid": 1522,
+          "price": 100
         },
         {
-          "gid": 1523
+          "gid": 1523,
+          "price": 100
         },
         {
-          "gid": 1524
+          "gid": 1524,
+          "price": 100
         },
         {
-          "gid": 1525
+          "gid": 1525,
+          "price": 100
         },
         {
           "gid": 1526
@@ -5945,43 +5962,56 @@
           "gid": 1538
         },
         {
-          "gid": 1545
+          "gid": 1545,
+          "price": 100
         },
         {
-          "gid": 1546
+          "gid": 1546,
+          "price": 100
         },
         {
-          "gid": 1547
+          "gid": 1547,
+          "price": 100
         },
         {
-          "gid": 1548
+          "gid": 1548,
+          "price": 100
         },
         {
-          "gid": 1549
+          "gid": 1549,
+          "price": 100
         },
         {
-          "gid": 1550
+          "gid": 1550,
+          "price": 100
         },
         {
-          "gid": 1551
+          "gid": 1551,
+          "price": 100
         },
         {
-          "gid": 1553
+          "gid": 1553,
+          "price": 100
         },
         {
-          "gid": 1554
+          "gid": 1554,
+          "price": 100
         },
         {
-          "gid": 1555
+          "gid": 1555,
+          "price": 100
         },
         {
-          "gid": 1556
+          "gid": 1556,
+          "price": 100
         },
         {
-          "gid": 1557
+          "gid": 1557,
+          "price": 5000
         },
         {
-          "gid": 1558
+          "gid": 1558,
+          "price": 5000
         },
         {
           "gid": 1568
@@ -7334,76 +7364,100 @@
           "gid": 7423
         },
         {
-          "gid": 7433
+          "gid": 7433,
+          "price": 100
         },
         {
-          "gid": 7434
+          "gid": 7434,
+          "price": 100
         },
         {
-          "gid": 7436
+          "gid": 7436,
+          "price": 100
         },
         {
-          "gid": 7437
+          "gid": 7437,
+          "price": 100
         },
         {
-          "gid": 7438
+          "gid": 7438,
+          "price": 5000
         },
         {
-          "gid": 7442
+          "gid": 7442,
+          "price": 5000
         },
         {
-          "gid": 7443
+          "gid": 7443,
+          "price": 100
         },
         {
-          "gid": 7444
+          "gid": 7444,
+          "price": 100
         },
         {
-          "gid": 7445
+          "gid": 7445,
+          "price": 100
         },
         {
-          "gid": 7446
+          "gid": 7446,
+          "price": 100
         },
         {
-          "gid": 7447
+          "gid": 7447,
+          "price": 100
         },
         {
-          "gid": 7448
+          "gid": 7448,
+          "price": 100
         },
         {
-          "gid": 7449
+          "gid": 7449,
+          "price": 100
         },
         {
-          "gid": 7450
+          "gid": 7450,
+          "price": 100
         },
         {
-          "gid": 7451
+          "gid": 7451,
+          "price": 100
         },
         {
-          "gid": 7452
+          "gid": 7452,
+          "price": 100
         },
         {
-          "gid": 7453
+          "gid": 7453,
+          "price": 100
         },
         {
-          "gid": 7454
+          "gid": 7454,
+          "price": 100
         },
         {
-          "gid": 7455
+          "gid": 7455,
+          "price": 100
         },
         {
-          "gid": 7456
+          "gid": 7456,
+          "price": 100
         },
         {
-          "gid": 7457
+          "gid": 7457,
+          "price": 100
         },
         {
-          "gid": 7458
+          "gid": 7458,
+          "price": 100
         },
         {
-          "gid": 7459
+          "gid": 7459,
+          "price": 100
         },
         {
-          "gid": 7460
+          "gid": 7460,
+          "price": 100
         },
         {
           "gid": 7509
@@ -7421,7 +7475,8 @@
           "gid": 7557
         },
         {
-          "gid": 7560
+          "gid": 7560,
+          "price": 100
         },
         {
           "gid": 7652
@@ -8423,16 +8478,20 @@
           "gid": 10314
         },
         {
-          "gid": 10615
+          "gid": 10615,
+          "price": 100
         },
         {
-          "gid": 10618
+          "gid": 10618,
+          "price": 100
         },
         {
-          "gid": 10619
+          "gid": 10619,
+          "price": 100
         },
         {
-          "gid": 10662
+          "gid": 10662,
+          "price": 100
         },
         {
           "gid": 10831
@@ -8819,94 +8878,124 @@
           "gid": 11562
         },
         {
-          "gid": 11637
+          "gid": 11637,
+          "price": 100
         },
         {
-          "gid": 11638
+          "gid": 11638,
+          "price": 100
         },
         {
-          "gid": 11639
+          "gid": 11639,
+          "price": 100
         },
         {
-          "gid": 11640
+          "gid": 11640,
+          "price": 100
         },
         {
-          "gid": 11641
+          "gid": 11641,
+          "price": 5000
         },
         {
-          "gid": 11642
+          "gid": 11642,
+          "price": 5000
         },
         {
-          "gid": 11643
+          "gid": 11643,
+          "price": 5000
         },
         {
-          "gid": 11644
+          "gid": 11644,
+          "price": 5000
         },
         {
-          "gid": 11645
+          "gid": 11645,
+          "price": 5000
         },
         {
-          "gid": 11646
+          "gid": 11646,
+          "price": 5000
         },
         {
-          "gid": 11647
+          "gid": 11647,
+          "price": 5000
         },
         {
-          "gid": 11648
+          "gid": 11648,
+          "price": 5000
         },
         {
-          "gid": 11649
+          "gid": 11649,
+          "price": 100
         },
         {
-          "gid": 11650
+          "gid": 11650,
+          "price": 100
         },
         {
-          "gid": 11651
+          "gid": 11651,
+          "price": 100
         },
         {
-          "gid": 11652
+          "gid": 11652,
+          "price": 100
         },
         {
-          "gid": 11653
+          "gid": 11653,
+          "price": 100
         },
         {
-          "gid": 11654
+          "gid": 11654,
+          "price": 100
         },
         {
-          "gid": 11655
+          "gid": 11655,
+          "price": 100
         },
         {
-          "gid": 11656
+          "gid": 11656,
+          "price": 100
         },
         {
-          "gid": 11657
+          "gid": 11657,
+          "price": 100
         },
         {
-          "gid": 11658
+          "gid": 11658,
+          "price": 100
         },
         {
-          "gid": 11659
+          "gid": 11659,
+          "price": 100
         },
         {
-          "gid": 11660
+          "gid": 11660,
+          "price": 100
         },
         {
-          "gid": 11661
+          "gid": 11661,
+          "price": 100
         },
         {
-          "gid": 11662
+          "gid": 11662,
+          "price": 100
         },
         {
-          "gid": 11663
+          "gid": 11663,
+          "price": 100
         },
         {
-          "gid": 11664
+          "gid": 11664,
+          "price": 100
         },
         {
-          "gid": 11665
+          "gid": 11665,
+          "price": 100
         },
         {
-          "gid": 11666
+          "gid": 11666,
+          "price": 100
         },
         {
           "gid": 11695
@@ -12119,22 +12208,28 @@
           "gid": 18568
         },
         {
-          "gid": 18719
+          "gid": 18719,
+          "price": 100
         },
         {
-          "gid": 18720
+          "gid": 18720,
+          "price": 100
         },
         {
-          "gid": 18721
+          "gid": 18721,
+          "price": 100
         },
         {
-          "gid": 18722
+          "gid": 18722,
+          "price": 100
         },
         {
-          "gid": 18723
+          "gid": 18723,
+          "price": 100
         },
         {
-          "gid": 18724
+          "gid": 18724,
+          "price": 100
         },
         {
           "gid": 18729
@@ -12251,22 +12346,28 @@
           "gid": 19237
         },
         {
-          "gid": 19337
+          "gid": 19337,
+          "price": 100
         },
         {
-          "gid": 19338
+          "gid": 19338,
+          "price": 100
         },
         {
-          "gid": 19339
+          "gid": 19339,
+          "price": 100
         },
         {
-          "gid": 19340
+          "gid": 19340,
+          "price": 100
         },
         {
-          "gid": 19341
+          "gid": 19341,
+          "price": 100
         },
         {
-          "gid": 19342
+          "gid": 19342,
+          "price": 100
         },
         {
           "gid": 19399
@@ -12668,22 +12769,28 @@
           "gid": 21948
         },
         {
-          "gid": 21964
+          "gid": 21964,
+          "price": 100
         },
         {
-          "gid": 21965
+          "gid": 21965,
+          "price": 100
         },
         {
-          "gid": 21966
+          "gid": 21966,
+          "price": 100
         },
         {
-          "gid": 21967
+          "gid": 21967,
+          "price": 100
         },
         {
-          "gid": 21968
+          "gid": 21968,
+          "price": 100
         },
         {
-          "gid": 21969
+          "gid": 21969,
+          "price": 100
         },
         {
           "gid": 21982
@@ -13190,10 +13297,12 @@
           "gid": 29444
         },
         {
-          "gid": 29683
+          "gid": 29683,
+          "price": 100
         },
         {
-          "gid": 29684
+          "gid": 29684,
+          "price": 100
         },
         {
           "gid": 30067
@@ -13211,7 +13320,8 @@
           "gid": 30095
         },
         {
-          "gid": 30699
+          "gid": 30699,
+          "price": 100
         },
         {
           "gid": 30779
@@ -15287,6 +15397,788 @@
         {
           "gid": 24059,
           "price": 200
+        }
+      ]
+    },
+    {
+      "npc": 7379,
+      "source": "runas de forjamagia: 100 kamas; Ga/Re/Ret PA y PM, Al e Invo, 5.000 (precio del servidor)",
+      "items": [
+        {
+          "gid": 1519,
+          "price": 100
+        },
+        {
+          "gid": 1521,
+          "price": 100
+        },
+        {
+          "gid": 1522,
+          "price": 100
+        },
+        {
+          "gid": 1523,
+          "price": 100
+        },
+        {
+          "gid": 1524,
+          "price": 100
+        },
+        {
+          "gid": 1525,
+          "price": 100
+        },
+        {
+          "gid": 1545,
+          "price": 100
+        },
+        {
+          "gid": 1546,
+          "price": 100
+        },
+        {
+          "gid": 1547,
+          "price": 100
+        },
+        {
+          "gid": 1548,
+          "price": 100
+        },
+        {
+          "gid": 1549,
+          "price": 100
+        },
+        {
+          "gid": 1550,
+          "price": 100
+        },
+        {
+          "gid": 1551,
+          "price": 100
+        },
+        {
+          "gid": 1552,
+          "price": 100
+        },
+        {
+          "gid": 1553,
+          "price": 100
+        },
+        {
+          "gid": 1554,
+          "price": 100
+        },
+        {
+          "gid": 1555,
+          "price": 100
+        },
+        {
+          "gid": 1556,
+          "price": 100
+        },
+        {
+          "gid": 1557,
+          "price": 5000
+        },
+        {
+          "gid": 1558,
+          "price": 5000
+        },
+        {
+          "gid": 7433,
+          "price": 100
+        },
+        {
+          "gid": 7434,
+          "price": 100
+        },
+        {
+          "gid": 7435,
+          "price": 100
+        },
+        {
+          "gid": 7436,
+          "price": 100
+        },
+        {
+          "gid": 7437,
+          "price": 100
+        },
+        {
+          "gid": 7438,
+          "price": 5000
+        },
+        {
+          "gid": 7442,
+          "price": 5000
+        },
+        {
+          "gid": 7443,
+          "price": 100
+        },
+        {
+          "gid": 7444,
+          "price": 100
+        },
+        {
+          "gid": 7445,
+          "price": 100
+        },
+        {
+          "gid": 7446,
+          "price": 100
+        },
+        {
+          "gid": 7447,
+          "price": 100
+        },
+        {
+          "gid": 7448,
+          "price": 100
+        },
+        {
+          "gid": 7449,
+          "price": 100
+        },
+        {
+          "gid": 7450,
+          "price": 100
+        },
+        {
+          "gid": 7451,
+          "price": 100
+        },
+        {
+          "gid": 7452,
+          "price": 100
+        },
+        {
+          "gid": 7453,
+          "price": 100
+        },
+        {
+          "gid": 7454,
+          "price": 100
+        },
+        {
+          "gid": 7455,
+          "price": 100
+        },
+        {
+          "gid": 7456,
+          "price": 100
+        },
+        {
+          "gid": 7457,
+          "price": 100
+        },
+        {
+          "gid": 7458,
+          "price": 100
+        },
+        {
+          "gid": 7459,
+          "price": 100
+        },
+        {
+          "gid": 7460,
+          "price": 100
+        },
+        {
+          "gid": 7508,
+          "price": 100
+        },
+        {
+          "gid": 7560,
+          "price": 100
+        },
+        {
+          "gid": 10057,
+          "price": 100
+        },
+        {
+          "gid": 10613,
+          "price": 100
+        },
+        {
+          "gid": 10615,
+          "price": 100
+        },
+        {
+          "gid": 10616,
+          "price": 100
+        },
+        {
+          "gid": 10618,
+          "price": 100
+        },
+        {
+          "gid": 10619,
+          "price": 100
+        },
+        {
+          "gid": 10662,
+          "price": 100
+        },
+        {
+          "gid": 11637,
+          "price": 100
+        },
+        {
+          "gid": 11638,
+          "price": 100
+        },
+        {
+          "gid": 11639,
+          "price": 100
+        },
+        {
+          "gid": 11640,
+          "price": 100
+        },
+        {
+          "gid": 11641,
+          "price": 5000
+        },
+        {
+          "gid": 11642,
+          "price": 5000
+        },
+        {
+          "gid": 11643,
+          "price": 5000
+        },
+        {
+          "gid": 11644,
+          "price": 5000
+        },
+        {
+          "gid": 11645,
+          "price": 5000
+        },
+        {
+          "gid": 11646,
+          "price": 5000
+        },
+        {
+          "gid": 11647,
+          "price": 5000
+        },
+        {
+          "gid": 11648,
+          "price": 5000
+        },
+        {
+          "gid": 11649,
+          "price": 100
+        },
+        {
+          "gid": 11650,
+          "price": 100
+        },
+        {
+          "gid": 11651,
+          "price": 100
+        },
+        {
+          "gid": 11652,
+          "price": 100
+        },
+        {
+          "gid": 11653,
+          "price": 100
+        },
+        {
+          "gid": 11654,
+          "price": 100
+        },
+        {
+          "gid": 11655,
+          "price": 100
+        },
+        {
+          "gid": 11656,
+          "price": 100
+        },
+        {
+          "gid": 11657,
+          "price": 100
+        },
+        {
+          "gid": 11658,
+          "price": 100
+        },
+        {
+          "gid": 11659,
+          "price": 100
+        },
+        {
+          "gid": 11660,
+          "price": 100
+        },
+        {
+          "gid": 11661,
+          "price": 100
+        },
+        {
+          "gid": 11662,
+          "price": 100
+        },
+        {
+          "gid": 11663,
+          "price": 100
+        },
+        {
+          "gid": 11664,
+          "price": 100
+        },
+        {
+          "gid": 11665,
+          "price": 100
+        },
+        {
+          "gid": 11666,
+          "price": 100
+        },
+        {
+          "gid": 18719,
+          "price": 100
+        },
+        {
+          "gid": 18720,
+          "price": 100
+        },
+        {
+          "gid": 18721,
+          "price": 100
+        },
+        {
+          "gid": 18722,
+          "price": 100
+        },
+        {
+          "gid": 18723,
+          "price": 100
+        },
+        {
+          "gid": 18724,
+          "price": 100
+        },
+        {
+          "gid": 19337,
+          "price": 100
+        },
+        {
+          "gid": 19338,
+          "price": 100
+        },
+        {
+          "gid": 19339,
+          "price": 100
+        },
+        {
+          "gid": 19340,
+          "price": 100
+        },
+        {
+          "gid": 19341,
+          "price": 100
+        },
+        {
+          "gid": 19342,
+          "price": 100
+        },
+        {
+          "gid": 20492,
+          "price": 100
+        },
+        {
+          "gid": 20556,
+          "price": 100
+        },
+        {
+          "gid": 20557,
+          "price": 100
+        },
+        {
+          "gid": 20558,
+          "price": 100
+        },
+        {
+          "gid": 20559,
+          "price": 100
+        },
+        {
+          "gid": 20560,
+          "price": 100
+        },
+        {
+          "gid": 20561,
+          "price": 100
+        },
+        {
+          "gid": 20562,
+          "price": 100
+        },
+        {
+          "gid": 20563,
+          "price": 100
+        },
+        {
+          "gid": 20564,
+          "price": 100
+        },
+        {
+          "gid": 20565,
+          "price": 100
+        },
+        {
+          "gid": 20566,
+          "price": 100
+        },
+        {
+          "gid": 20567,
+          "price": 100
+        },
+        {
+          "gid": 20568,
+          "price": 100
+        },
+        {
+          "gid": 20569,
+          "price": 100
+        },
+        {
+          "gid": 20570,
+          "price": 100
+        },
+        {
+          "gid": 20571,
+          "price": 100
+        },
+        {
+          "gid": 20572,
+          "price": 100
+        },
+        {
+          "gid": 20573,
+          "price": 100
+        },
+        {
+          "gid": 20574,
+          "price": 100
+        },
+        {
+          "gid": 20575,
+          "price": 100
+        },
+        {
+          "gid": 20576,
+          "price": 100
+        },
+        {
+          "gid": 20577,
+          "price": 100
+        },
+        {
+          "gid": 20578,
+          "price": 100
+        },
+        {
+          "gid": 20579,
+          "price": 100
+        },
+        {
+          "gid": 20580,
+          "price": 100
+        },
+        {
+          "gid": 20581,
+          "price": 100
+        },
+        {
+          "gid": 20582,
+          "price": 100
+        },
+        {
+          "gid": 20583,
+          "price": 100
+        },
+        {
+          "gid": 20584,
+          "price": 100
+        },
+        {
+          "gid": 20585,
+          "price": 100
+        },
+        {
+          "gid": 20586,
+          "price": 100
+        },
+        {
+          "gid": 20596,
+          "price": 100
+        },
+        {
+          "gid": 20597,
+          "price": 100
+        },
+        {
+          "gid": 20598,
+          "price": 100
+        },
+        {
+          "gid": 20599,
+          "price": 100
+        },
+        {
+          "gid": 20600,
+          "price": 100
+        },
+        {
+          "gid": 20601,
+          "price": 100
+        },
+        {
+          "gid": 20602,
+          "price": 100
+        },
+        {
+          "gid": 20603,
+          "price": 100
+        },
+        {
+          "gid": 20604,
+          "price": 100
+        },
+        {
+          "gid": 20605,
+          "price": 100
+        },
+        {
+          "gid": 20606,
+          "price": 100
+        },
+        {
+          "gid": 20607,
+          "price": 100
+        },
+        {
+          "gid": 20608,
+          "price": 100
+        },
+        {
+          "gid": 20609,
+          "price": 100
+        },
+        {
+          "gid": 20610,
+          "price": 100
+        },
+        {
+          "gid": 20611,
+          "price": 100
+        },
+        {
+          "gid": 20612,
+          "price": 100
+        },
+        {
+          "gid": 20613,
+          "price": 100
+        },
+        {
+          "gid": 20614,
+          "price": 100
+        },
+        {
+          "gid": 20615,
+          "price": 100
+        },
+        {
+          "gid": 20616,
+          "price": 100
+        },
+        {
+          "gid": 20617,
+          "price": 100
+        },
+        {
+          "gid": 20618,
+          "price": 100
+        },
+        {
+          "gid": 20619,
+          "price": 100
+        },
+        {
+          "gid": 20620,
+          "price": 100
+        },
+        {
+          "gid": 20621,
+          "price": 100
+        },
+        {
+          "gid": 20622,
+          "price": 100
+        },
+        {
+          "gid": 20623,
+          "price": 5000
+        },
+        {
+          "gid": 20624,
+          "price": 5000
+        },
+        {
+          "gid": 20625,
+          "price": 5000
+        },
+        {
+          "gid": 20626,
+          "price": 5000
+        },
+        {
+          "gid": 20627,
+          "price": 5000
+        },
+        {
+          "gid": 20628,
+          "price": 5000
+        },
+        {
+          "gid": 20629,
+          "price": 5000
+        },
+        {
+          "gid": 20630,
+          "price": 5000
+        },
+        {
+          "gid": 20631,
+          "price": 5000
+        },
+        {
+          "gid": 20632,
+          "price": 5000
+        },
+        {
+          "gid": 20633,
+          "price": 5000
+        },
+        {
+          "gid": 20634,
+          "price": 5000
+        },
+        {
+          "gid": 20635,
+          "price": 100
+        },
+        {
+          "gid": 20636,
+          "price": 100
+        },
+        {
+          "gid": 20637,
+          "price": 100
+        },
+        {
+          "gid": 20638,
+          "price": 100
+        },
+        {
+          "gid": 20639,
+          "price": 100
+        },
+        {
+          "gid": 20640,
+          "price": 100
+        },
+        {
+          "gid": 20641,
+          "price": 100
+        },
+        {
+          "gid": 20642,
+          "price": 100
+        },
+        {
+          "gid": 20643,
+          "price": 100
+        },
+        {
+          "gid": 20644,
+          "price": 100
+        },
+        {
+          "gid": 21964,
+          "price": 100
+        },
+        {
+          "gid": 21965,
+          "price": 100
+        },
+        {
+          "gid": 21966,
+          "price": 100
+        },
+        {
+          "gid": 21967,
+          "price": 100
+        },
+        {
+          "gid": 21968,
+          "price": 100
+        },
+        {
+          "gid": 21969,
+          "price": 100
+        },
+        {
+          "gid": 25809,
+          "price": 100
+        },
+        {
+          "gid": 25950,
+          "price": 100
+        },
+        {
+          "gid": 29683,
+          "price": 100
+        },
+        {
+          "gid": 29684,
+          "price": 100
+        },
+        {
+          "gid": 30695,
+          "price": 100
+        },
+        {
+          "gid": 30696,
+          "price": 100
+        },
+        {
+          "gid": 30697,
+          "price": 100
+        },
+        {
+          "gid": 30698,
+          "price": 100
+        },
+        {
+          "gid": 30699,
+          "price": 100
+        },
+        {
+          "gid": 30700,
+          "price": 100
+        },
+        {
+          "gid": 30942,
+          "price": 100
         }
       ]
     }

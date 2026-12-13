@@ -82,6 +82,20 @@ namespace JondoFix
                            + "consta em nenhum mapa.",
                 },
             },
+            [90000] = new Rename
+            {
+                Name = "Jyfus",
+                NameId = 1999100,
+                DescriptionId = 1999101,
+                Description = new Dictionary<string, string>
+                {
+                    ["es"] = "Dofus forjado en Jondo: +50 a los cuatro elementos, +100 de vitalidad y +200% de experiencia.",
+                    ["en"] = "Forged in Jondo: +50 to every element, +100 vitality and +200% experience.",
+                    ["fr"] = "Forgé à Jondo : +50 à tous les éléments, +100 vitalité et +200% d'expérience.",
+                    ["de"] = "In Jondo geschmiedet: +50 auf alle Elemente, +100 Vitalität und +200% Erfahrung.",
+                    ["pt"] = "Forjado em Jondo: +50 a todos os elementos, +100 de vitalidade e +200% de experiência.",
+                },
+            },
         };
 
         /// <summary>
