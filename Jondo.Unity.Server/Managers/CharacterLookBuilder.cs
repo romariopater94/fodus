@@ -135,7 +135,7 @@ public static class CharacterLookBuilder
             var appearance = AppearanceMountFor(garments);
             // A player needs an actual ridden mount and usable bones. A cosmetic alone does not mount them.
             if (ridden != null && (appearance is { Bones: not 0 } ? appearance.Bones : ridden.Bones) != 0)
-                mount = BuildMountLook(ridden, appearance);
+                mount = BuildMountLook(ridden, appearance, colors);
         }
 
         int auraLevel = owner == character.Id ? character.Level : SessionContext.State.CharacterLevel;
@@ -225,7 +225,7 @@ public static class CharacterLookBuilder
         var body = new EntityLook(Ints(colors), LookType, riding ? Mounts.RiderBones : checked((int)bones),
             Ints(scales), Ints(skins), []);
         var root = riding ? BuildMountLook(mount ?? new Mounts.Look
-            { Bones = appearanceMount!.Bones, Scale = appearanceMount.Scale }, appearanceMount) : null;
+            { Bones = appearanceMount!.Bones, Scale = appearanceMount.Scale }, appearanceMount, Ints(colors)) : null;
         return Compose(body, root, []);
     }
 
@@ -238,10 +238,16 @@ public static class CharacterLookBuilder
         return appearance;
     }
 
-    private static EntityLook BuildMountLook(Mounts.Look mount, Cosmetics.PieceLook? appearance)
+    private static EntityLook BuildMountLook(Mounts.Look mount, Cosmetics.PieceLook? appearance,
+                                             IReadOnlyList<int> wearerColors)
     {
         int scale = appearance is { Scale: > 0 } ? appearance.Scale : mount.Scale;
-        return new(appearance?.Colors != null ? PackedColors(appearance.Colors) : Ints(mount.Colors),
+        // A chameleon mascotura is the look's root. It has to carry the wearer's palette like the
+        // pets do; a fixed, measured colour here made every player wear the same captured colours.
+        var lookColors = appearance?.ColorsFromWearer == true ? wearerColors
+            : appearance?.Colors != null ? PackedColors(appearance.Colors)
+            : Ints(mount.Colors);
+        return new(lookColors,
             LookType, appearance is { Bones: not 0 } ? appearance.Bones : mount.Bones,
             scale > 0 ? [scale] : [], appearance is { Skin: > 0 } ? [appearance.Skin] : [], []);
     }
