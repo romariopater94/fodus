@@ -553,8 +553,15 @@ namespace Jondo.Unity.Server.Managers
                     points = line.Max;
                 }
             }
+            // The four hard exos stay hard: there are no transcendence runes for AP, MP,
+            // range or invocations, whatever the rune's template would otherwise say.
+            if (ForbiddenTranscendence(effect) || ForbiddenTranscendence(InfoOf(effect).Opposite)) return null;
             return effect == 0 ? null : new Transcendence(gid, effect, points, density, chance);
         }
+
+        /// <summary>AP, MP, range and invocations have no transcendence runes at all.</summary>
+        private static bool ForbiddenTranscendence(int effect)
+            => effect is ActionPoints or MovementPoints or Range or Invocations;
 
         /// <summary>
         /// Why a transcendence cannot go onto this item, or null when it can: never twice, never on
@@ -566,6 +573,9 @@ namespace Jondo.Unity.Server.Managers
             if (effects.Any(e => e.Effect == NoMoreSmithmagic)) return "the item takes no smithmagic any more";
             foreach (var e in effects)
             {
+                // The hunting weapon characteristic is the one exception: an item carrying it may
+                // still be sealed, as the client's own help says ("salvo arma de caza").
+                if (e.Effect == PlayerCriteria.HuntingWeaponEffect) continue;
                 if (!IsStatLine(e) || InfoOf(e.Effect).IsMalus || e.Value <= 0) continue;
                 int? max = template.MaxOf(e.Effect);
                 if (max == null || max <= 0) return $"exo {e.Effect}";
