@@ -52,6 +52,8 @@ namespace Jondo.Unity.Server.Managers
         /// <summary>"Modificado por: #4", the magus' signature ('Hero-Example' in the captures).</summary>
         public const int ModifiedBy = 985;
 
+        /// <summary>Potencia / daños generales (effect 138).</summary>
+        public const int Power = 138;
         public const int ActionPoints = 111;
         public const int MovementPoints = 128;
         public const int Range = 117;
@@ -382,6 +384,9 @@ namespace Jondo.Unity.Server.Managers
             if (Math.Abs(w - 1.0) < 1e-9) return reduced ? LowStatCap : broad;       // fue/int/sue/agi 101 / 50
             if (Math.Abs(w - 20.0) < 1e-9) return reduced ? LowFixedDamageCap : broad; // daño fijo 5 / 15
             if (Math.Abs(w - 10.0) < 1e-9) return natural > 0 ? natural + 1 : LowCritCap; // críticos
+            // Power (general damage) is the one line where the server allows a full 100 points:
+            // at one unit of weight per point it still fits the single 101-point pool.
+            if (effect == Power) return 100;
             if (effect == Range) return Math.Min(natural + 1, MaxRange); // +1 alcance sobre el natural
             return broad;
         }
