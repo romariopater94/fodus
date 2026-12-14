@@ -582,7 +582,9 @@ namespace Jondo.Unity.Server.Managers
                 // still be sealed, as the client's own help says ("salvo arma de caza").
                 if (e.Effect == PlayerCriteria.HuntingWeaponEffect) continue;
                 if (!IsStatLine(e) || InfoOf(e.Effect).IsMalus || e.Value <= 0) continue;
-                int? max = template.MaxOf(e.Effect);
+                // Power may legally reach 100 in this server's smithmagic, so that is its natural
+                // ceiling for the over-check even though the client's template only rolls 50.
+                int? max = e.Effect == Power ? 100 : template.MaxOf(e.Effect);
                 if (max == null || max <= 0) return $"exo {e.Effect}";
                 if (e.Value > max) return $"over {e.Effect} ({e.Value} over {max})";
             }
