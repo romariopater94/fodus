@@ -37,7 +37,17 @@ internal sealed class WardrobeMessages(IWardrobeMessagesBackend backend)
             Copy(backend.Look(character, look, outfit.Kept != null)), outfit.Name,
             look.Garments.Where(worn => worn.Hidden).Select(worn => (ObjectSlot)worn.Slot).ToArray(),
             outfit.Icon, Optional(look.Ornament), look.Garments.Where(worn => worn.Gid != 0)
-                .ToDictionary(worn => worn.Slot, worn => new SkinOutfit(null, worn.Gid)));
+                .ToDictionary(worn => worn.Slot, worn => new SkinOutfit(SkinOfWorn(worn), worn.Gid)));
+    }
+
+    /// <summary>The skin a worn garment actually resolves to, so the client's outfit panel agrees
+    /// with the look sent in jsn/lxc instead of echoing a null skin for colorable pieces.</summary>
+    private static int? SkinOfWorn(Wardrobe.Worn worn)
+    {
+        long variant = worn.Uid - worn.Gid * 1000L;
+        if (variant is < 0 or >= 1000) variant = 0;
+        var skins = Cosmetics.SkinsOf(worn.Gid, (int)variant);
+        return skins.Count > 0 ? skins[0] : null;
     }
 
     internal static TitlesAndOrnamentsEvent Owned(IEnumerable<long> titles, IEnumerable<long> ornaments)

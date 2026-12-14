@@ -248,11 +248,15 @@ namespace Jondo.Unity.Server.Handlers
             byte[]? lyf = ConnectionProtocol.ReadPayload(frame, Op.Lyf);
             if (lyf == null) return;
 
-            int gid = 0, slot = 0;
+            int gid = 0, slot = 0, variant = 0;
             foreach (var f in ProtoMessage.Parse(lyf).Fields)
             {
                 if (f.WireType != 0) continue;
-                if (f.FieldNumber == 2) gid = (int)f.VarIntValue;
+                // f1 is the SkinId the client chose for a colorable garment. Dropping it used to
+                // store variant 0, for which the bestiary/skin table has no entry, so the look
+                // stayed at the breed's base skins and the cosmetic looked invisible.
+                if (f.FieldNumber == 1) variant = (int)f.VarIntValue;
+                else if (f.FieldNumber == 2) gid = (int)f.VarIntValue;
                 else if (f.FieldNumber == 3) slot = (int)f.VarIntValue;
             }
 
@@ -269,8 +273,8 @@ namespace Jondo.Unity.Server.Handlers
             }
             else
             {
-                Wardrobe.Wear(who, slot, VariantUid(gid, 0), gid);
-                Console.WriteLine($"[Appearances] Garment {gid} to slot {slot}.");
+                Wardrobe.Wear(who, slot, VariantUid(gid, variant), gid);
+                Console.WriteLine($"[Appearances] Garment {gid} (variant {variant}) to slot {slot}.");
             }
 
             await PreviewAsync(stream);
