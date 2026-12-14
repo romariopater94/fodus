@@ -683,6 +683,8 @@ namespace Jondo.Unity.Server.Handlers
                             Outcome = Forgemagic.Outcome.Failure, PoolChange = Forgemagic.PoolChange.Same,
                             Pool = Forgemagic.PoolOf(item.Effects), Effects = item.Effects.ToList(),
                         };
+                    Console.WriteLine($"[Workshop] Transcendence {rune.Template} applied on {item.Template}: " +
+                                      $"+{t.Points} (density {t.Density}, chance {t.Chance}%), item sealed.");
                 }
                 else if (signatureRune)
                 {
