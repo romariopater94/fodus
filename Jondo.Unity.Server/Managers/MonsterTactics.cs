@@ -39,6 +39,10 @@ namespace Jondo.Unity.Server.Managers
     /// </remarks>
     public static partial class MonsterTactics
     {
+        /// <summary>Ben el Ripata and the Hamrack of Restos del Roca Negra.</summary>
+        private const int BenTemplate = 2877;
+        private const int HamrackTemplate = 2955;
+
         /// <summary>One of the monster's spells, as the tactics see it.</summary>
         public sealed class Spell
         {
@@ -1109,7 +1113,14 @@ namespace Jondo.Unity.Server.Managers
                         yield return (enemy, cell);
             }
             else if (spell.Offensive)
+            {
                 foreach (var enemy in enemies) yield return (enemy, enemy.CellId);
+                // A Hamrack exists only to break Ben's invulnerability: it must aim at Ben,
+                // not at the players standing around him.
+                if (monster.MonsterId == HamrackTemplate)
+                    foreach (var boss in allies.Where(a => a.MonsterId == BenTemplate))
+                        yield return (boss, boss.CellId);
+            }
             if (spell.Heal > 0 || spell.Buff > 0 || spell.Escape > 0)
                 foreach (var ally in allies.Where(ally => spell.Supports(monster, ally)))
                     yield return (ally, ally == monster ? from : ally.CellId);
@@ -1228,6 +1239,10 @@ namespace Jondo.Unity.Server.Managers
         {
             double value = 0;
             bool onEnemy = target.TeamId != monster.TeamId;
+
+            // The Hamrack's one move wins over every blow: aim it at Ben, always.
+            if (monster.MonsterId == HamrackTemplate && target.MonsterId == BenTemplate)
+                return 100000;
 
             // A spell that hurts whoever stands on the aimed cell is never aimed at one of its
             // own, whatever else it gives: the JondoBot's Bumerán Pérfido "buffed" its own summon

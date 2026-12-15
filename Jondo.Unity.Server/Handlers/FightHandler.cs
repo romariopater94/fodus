@@ -5897,9 +5897,15 @@ namespace Jondo.Unity.Server.Handlers
             // Ben el Ripata must keep his Hamracks beside him: the aimed cell can be 5-10 cells
             // away, which used to drop them on the other side of the room. Clamp to ONE cell.
             bool rocaNegra = !quienInvoca.EsInvocado && quienInvoca.MonsterId == 2877;
-            int celda = soloElQueMuere ? deseada
-                : rocaNegra ? CasillaLibreCercaDe(fight, quienInvoca.CellId, deseada)
-                : CasillaLibreCerca(fight, deseada);
+            // For Ben even a death-replacement must stay beside him: otherwise the Hamrack that
+            // just blew itself up keeps reappearing on the far cell where it died.
+            int celda = rocaNegra
+                ? CasillaLibreCercaDe(fight, quienInvoca.CellId, deseada)
+                : soloElQueMuere ? deseada : CasillaLibreCerca(fight, deseada);
+            if (rocaNegra)
+                Console.WriteLine($"[RocaNegra] summon {plantilla}: boss cell {quienInvoca.CellId}, " +
+                                  $"aimed {deseada}, placed {celda} (distance " +
+                                  $"{MapGeometry.Distance(quienInvoca.CellId, celda)}).");
             if (celda < 0)
             {
                 Program.LogDebug($"[Fight] There is no free place to summon {plantilla}.");
