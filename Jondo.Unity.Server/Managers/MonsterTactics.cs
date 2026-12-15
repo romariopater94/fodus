@@ -39,6 +39,9 @@ namespace Jondo.Unity.Server.Managers
     /// </remarks>
     public static partial class MonsterTactics
     {
+        /// <summary>Ben el Ripata (Restos del Roca Negra) always goes for his own Hamrack.</summary>
+        private const int BlackRockBoss = 2877;
+        private const int Hamrack = 2955;
 
         /// <summary>One of the monster's spells, as the tactics see it.</summary>
         public sealed class Spell
@@ -1110,7 +1113,14 @@ namespace Jondo.Unity.Server.Managers
                         yield return (enemy, cell);
             }
             else if (spell.Offensive)
+            {
                 foreach (var enemy in enemies) yield return (enemy, enemy.CellId);
+                // The Roca Negra boss prefers its own Hamrack as a target: it is the only way
+                // to break its invulnerability, so the summon is not just another ally.
+                if (monster.MonsterId == BlackRockBoss)
+                    foreach (var own in allies.Where(a => a.MonsterId == Hamrack && a.EsInvocado))
+                        yield return (own, own.CellId);
+            }
             if (spell.Heal > 0 || spell.Buff > 0 || spell.Escape > 0)
                 foreach (var ally in allies.Where(ally => spell.Supports(monster, ally)))
                     yield return (ally, ally == monster ? from : ally.CellId);
@@ -1234,7 +1244,11 @@ namespace Jondo.Unity.Server.Managers
             // own, whatever else it gives: the JondoBot's Bumerán Pérfido "buffed" its own summon
             // to death.
             bool namedAlly = spell.NamedAllyStep && !onEnemy && target != monster && spell.UtilityReaches(monster, target);
-            if (!onEnemy && target != monster && spell.Damage > 0 && Hit(spell, from, aim, target) && !namedAlly) return 0;
+            bool ownHamrack = monster.MonsterId == BlackRockBoss && target.MonsterId == Hamrack
+                              && target.EsInvocado && !onEnemy;
+            if (!onEnemy && target != monster && spell.Damage > 0 && Hit(spell, from, aim, target)
+                && !namedAlly && !ownHamrack) return 0;
+            if (ownHamrack && spell.Damage > 0) return 100000;
 
             // Aimed at the one of its side it names, the blow lands round him on the enemies only.
             if (namedAlly && spell.Damage > 0)

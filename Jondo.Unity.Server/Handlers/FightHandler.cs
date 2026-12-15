@@ -5894,7 +5894,12 @@ namespace Jondo.Unity.Server.Handlers
             int deseada = celdaApuntada >= 0 ? celdaApuntada : quienInvoca.CellId;
             bool soloElQueMuere = MapGeometry.IsValid(deseada) && PisableEnCombate(fight, deseada)
                                   && TodosLosCombatientes(fight).Where(f => f != null && f.IsAlive && f.Occupies(deseada)).All(f => f.Muriendo);
-            int celda = soloElQueMuere ? deseada : CasillaLibreCerca(fight, deseada);
+            // Ben el Ripata must keep his Hamracks close: the aimed cell can be 5-10 cells away,
+            // which used to drop them on the other side of the room. Clamp to two cells of the caster.
+            bool rocaNegra = !quienInvoca.EsInvocado && quienInvoca.MonsterId == 2877;
+            int celda = soloElQueMuere ? deseada
+                : rocaNegra ? CasillaLibreCercaDe(fight, quienInvoca.CellId, deseada)
+                : CasillaLibreCerca(fight, deseada);
             if (celda < 0)
             {
                 Program.LogDebug($"[Fight] There is no free place to summon {plantilla}.");
@@ -8123,6 +8128,25 @@ namespace Jondo.Unity.Server.Handlers
                 }
             }
             return -1;
+        }
+
+        /// <summary>
+        /// A free cell no further than two steps from <paramref name="centro"/>, closest to the
+        /// cell the caster aimed at. Used by the Roca Negra boss, whose summon spell reaches far.
+        /// </summary>
+        private static int CasillaLibreCercaDe(FightInstance fight, int centro, int deseada)
+        {
+            var candidatas = new List<int> { centro };
+            foreach (int vecina in MapGeometry.GetNeighbors(centro))
+            {
+                candidatas.Add(vecina);
+                foreach (int lejos in MapGeometry.GetNeighbors(vecina)) candidatas.Add(lejos);
+            }
+            return candidatas.Where(c => MapGeometry.IsValid(c) && MapGeometry.Distance(centro, c) <= 2
+                                          && PisableEnCombate(fight, c) && !Occupied(fight, c))
+                             .OrderBy(c => MapGeometry.Distance(c, deseada))
+                             .ThenBy(c => MapGeometry.Distance(centro, c))
+                             .DefaultIfEmpty(-1).First();
         }
 
         /// <summary>
