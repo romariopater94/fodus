@@ -5894,8 +5894,8 @@ namespace Jondo.Unity.Server.Handlers
             int deseada = celdaApuntada >= 0 ? celdaApuntada : quienInvoca.CellId;
             bool soloElQueMuere = MapGeometry.IsValid(deseada) && PisableEnCombate(fight, deseada)
                                   && TodosLosCombatientes(fight).Where(f => f != null && f.IsAlive && f.Occupies(deseada)).All(f => f.Muriendo);
-            // Ben el Ripata must keep his Hamracks close: the aimed cell can be 5-10 cells away,
-            // which used to drop them on the other side of the room. Clamp to two cells of the caster.
+            // Ben el Ripata must keep his Hamracks beside him: the aimed cell can be 5-10 cells
+            // away, which used to drop them on the other side of the room. Clamp to ONE cell.
             bool rocaNegra = !quienInvoca.EsInvocado && quienInvoca.MonsterId == 2877;
             int celda = soloElQueMuere ? deseada
                 : rocaNegra ? CasillaLibreCercaDe(fight, quienInvoca.CellId, deseada)
@@ -8131,18 +8131,14 @@ namespace Jondo.Unity.Server.Handlers
         }
 
         /// <summary>
-        /// A free cell no further than two steps from <paramref name="centro"/>, closest to the
-        /// cell the caster aimed at. Used by the Roca Negra boss, whose summon spell reaches far.
+        /// A free cell next to <paramref name="centro"/>, closest to the cell the caster aimed at.
+        /// Used by the Roca Negra boss, whose summon spell reaches far.
         /// </summary>
         private static int CasillaLibreCercaDe(FightInstance fight, int centro, int deseada)
         {
             var candidatas = new List<int> { centro };
-            foreach (int vecina in MapGeometry.GetNeighbors(centro))
-            {
-                candidatas.Add(vecina);
-                foreach (int lejos in MapGeometry.GetNeighbors(vecina)) candidatas.Add(lejos);
-            }
-            return candidatas.Where(c => MapGeometry.IsValid(c) && MapGeometry.Distance(centro, c) <= 2
+            candidatas.AddRange(MapGeometry.GetNeighbors(centro));
+            return candidatas.Where(c => MapGeometry.IsValid(c) && MapGeometry.Distance(centro, c) <= 1
                                           && PisableEnCombate(fight, c) && !Occupied(fight, c))
                              .OrderBy(c => MapGeometry.Distance(c, deseada))
                              .ThenBy(c => MapGeometry.Distance(centro, c))
@@ -12304,6 +12300,14 @@ namespace Jondo.Unity.Server.Handlers
                                      && allyRows.Any(e => e.EffectId is Jondo.Unity.World.Combat.EffectSupport.AddState
                                                                      or Jondo.Unity.World.Combat.EffectSupport.RemoveState
                                                                      or Jondo.Unity.World.Combat.EffectSupport.DisableState);
+
+                // The Hamrack is made to break Ben el Ripata's invulnerability: its Timonel must
+                // be weighed as a scripted step aimed at Ben, never as a blow at a player.
+                if (monster.MonsterId == 2955 && spell == 2618)
+                {
+                    namedAllyStep = true;
+                    if (utilityAllyMasks.Count == 0) utilityAllyMasks.Add("a,F2877");
+                }
 
                 spells.Add(new Managers.MonsterTactics.Spell
                 {
