@@ -141,7 +141,9 @@ namespace Jondo.Unity.Server.Managers
             }
 
             // First session only: seed free slots with known spells and place weapon attack.
-            if (seed ?? (savedBar == null || savedBar.Count == 0))
+            // A bar saved with spells of another breed/level (the tutorial's new characters carry
+            // 19 slots) can lose every entry above; an empty bar must still be filled.
+            if ((seed ?? (savedBar == null || savedBar.Count == 0)) || layout.Bar.Count == 0)
             {
                 if (!placedSpells.Contains(Network.FightProtocol.Weapon))
                 {
