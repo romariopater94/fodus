@@ -16,7 +16,9 @@ public static partial class FightHandler
     private static void AdmitOpeningParticipants(FightInstance fight, GameSession opener,
         IFightParticipantPolicy policy, IReadOnlyList<ControlledFightParticipant> participants)
     {
-        int places = CapOf(fight) - fight.PeopleIn(FightInstance.Azules);
+        // Controlled heroes of the opener are not outsiders: a solo quest fight still has a place
+        // for each of them, even though CapOf is 1 for everybody else.
+        int places = MaxPeoplePerTeam - fight.PeopleIn(FightInstance.Azules);
         foreach (var participant in participants.Take(places))
         {
             if (participant.Session is not GameSession session || session.State.IsInFight

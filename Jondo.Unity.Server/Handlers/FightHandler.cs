@@ -173,10 +173,13 @@ namespace Jondo.Unity.Server.Handlers
 
             // A temporal anomaly's guardian is fought by four at most.
             if (Managers.AnomalyPlaces.ByRoom(mapId) != null) fight.PeopleCap = Managers.AnomalyPlaces.PeopleCap;
-            // A quest's fight played alone has one place per side.
+            // A quest's fight played alone has one place per side for OTHER people. The master's
+            // heroes are the same player on one client, so they still get their places: taking the
+            // places from the one-person cap left the tutorial fight with no hero and no bar.
+            int controlledPlaces = MaxPeoplePerTeam - 1;
             if (PlayedAlone(solo, namedArena ? arenaMapId : mapId)) fight.PeopleCap = 1;
             var policy = FightParticipants.Policy;
-            var participants = policy?.SelectOpeningParticipants(yo, CapOf(fight) - 1);
+            var participants = policy?.SelectOpeningParticipants(yo, controlledPlaces);
 
             GameState.IsInFight = true;
             GameState.CurrentFightMobId = mobGroup.MobId;
