@@ -1012,7 +1012,33 @@ namespace Jondo.Unity.World.Fights
         public bool JoinTeam(Fighter person, int team, int maxPeoplePerTeam)
         {
             if (person == null || CanJoin(team, maxPeoplePerTeam) != JoinRefusal.None) return false;
+            return PutOnTeam(person, team);
+        }
 
+        /// <summary>
+        /// The tutorial's fights can still take a companion who arrives after the countdown: the
+        /// same check as <see cref="CanJoin"/> with the placement-phase rule lifted.
+        /// </summary>
+        public JoinRefusal CanJoinLate(int team, int maxPeoplePerTeam)
+        {
+            if (State != FightState.Ongoing) return JoinRefusal.NotInPlacement;
+            if (team != Azules && team != Rojos) return JoinRefusal.NoSuchTeam;
+            if (DefendingAllianceId == 0 && Bando(team).Exists(f => f.IsMonster && !f.EsInvocado && !f.IsCompanion))
+                return JoinRefusal.MonsterTeam;
+            if (OptionOn(team, OptionClosed)) return JoinRefusal.Closed;
+            if (PeopleIn(team) >= maxPeoplePerTeam) return JoinRefusal.TeamFull;
+            if (FreePlacementCell(team) < 0) return JoinRefusal.TeamFull;
+            return JoinRefusal.None;
+        }
+
+        public bool JoinTeamLate(Fighter person, int team, int maxPeoplePerTeam)
+        {
+            if (person == null || CanJoinLate(team, maxPeoplePerTeam) != JoinRefusal.None) return false;
+            return PutOnTeam(person, team);
+        }
+
+        private bool PutOnTeam(Fighter person, int team)
+        {
             person.TeamId = team;
             person.CellId = FreePlacementCell(team);
             Bando(team).Add(person);

@@ -1,6 +1,7 @@
 using Jondo.Unity.Protocol.Game;
 using Jondo.Unity.Server.Handlers;
 using Jondo.Unity.Server.Managers;
+using Jondo.Unity.World.Fights;
 
 namespace Jondo.Unity.Server.Network;
 
@@ -161,7 +162,9 @@ internal sealed class MapInformationMessages(IMapInformationSource source)
         public (InteractiveElement[] Elements, StatedElement[] States) Interactives(GameSession session)
             => MapInteractiveMessages.Snapshot(session.MapId, session.AccountId);
         public IReadOnlyList<FightCommonInformation> Fights(long mapId)
-            => FightHandler.PlacementFightsOnMap(mapId).Select(FightHandler.MapSnapshotOf).ToArray();
+            => FightHandler.FightsOnMap(mapId)
+                .Where(f => f.State == FightState.Placement || FightHandler.IsTutorialFight(f))
+                .Select(FightHandler.MapSnapshotOf).ToArray();
 
         public MapSpecificComplementaryInformationCase Specific(GameSession session, DbCharacter character)
         {

@@ -508,9 +508,17 @@ namespace Jondo.Unity.Server.Handlers
                 if (AllianceFights.IsDefender(fight, who.CharacterId)) return "what is attacked is his alliance's";
             }
 
-            var refusal = fight.CanJoin(team, CapOf(fight));
+            // The tutorial's Puch/jalatine fights are the ones the other characters are asked to
+            // join while the first one is already fighting: allow them in during the fight.
+            var refusal = fight.State == FightState.Ongoing && IsTutorialFight(fight)
+                ? fight.CanJoinLate(team, CapOf(fight))
+                : fight.CanJoin(team, CapOf(fight));
             return refusal == FightInstance.JoinRefusal.None ? null : refusal.ToString();
         }
+
+        internal static bool IsTutorialFight(FightInstance fight)
+            => fight.Reglas.EnfrenteHayMonstruos
+               && fight.RoleplayMapId is 241438721 or 241439745 or 241441793;
 
         /// <summary>
         /// Puts one person into a fight being placed, on <paramref name="team"/>, from wherever he
@@ -530,6 +538,7 @@ namespace Jondo.Unity.Server.Handlers
         {
             Fighter fighter;
             Fighter? companion = null;
+            bool late = fight.State == FightState.Ongoing && IsTutorialFight(fight);
             using (SessionContext.Push(who))
             {
                 long me = GameState.CharacterId;
@@ -543,7 +552,9 @@ namespace Jondo.Unity.Server.Handlers
 
                 fighter = BuildPlayerFighter(fight);
                 bool joined;
-                lock (fight) joined = fight.JoinTeam(fighter, team, CapOf(fight));
+                lock (fight) joined = late
+                    ? fight.JoinTeamLate(fighter, team, CapOf(fight))
+                    : fight.JoinTeam(fighter, team, CapOf(fight));
                 if (!joined) return false;
 
                 // And the companion he wears, against monsters, beside him (FightCompanions.cs).
@@ -557,6 +568,7 @@ namespace Jondo.Unity.Server.Handlers
                 suyo.RoleplayMapId = mapaDeRol;
                 suyo.RoleplayCellId = casillaDeRol;
                 suyo.IsInFight = true;
+                suyo.FightRejoinPending = late;
                 suyo.CurrentFightMobId = fight.Reglas.EnfrenteHayMonstruos ? fight.DefenderLeaderId : 0;
                 suyo.PendingMovementMapId = 0;
                 suyo.PendingMovementCellId = -1;
@@ -565,6 +577,9 @@ namespace Jondo.Unity.Server.Handlers
                 _joinAfterWalk.TryRemove(me, out _);
 
                 await SendFightEntryAsync(who, fight, joining: true);
+                // A late arrival gets the same private board a reconnecting participant gets:
+                // placement frames alone would leave him without a bar in a running fight.
+                if (late) await ResumeForOneAsync(who, fight);
             }
 
             // Where he stands, with the side he faces: the enemies first and him last, as every
