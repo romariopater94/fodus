@@ -20,13 +20,13 @@ public static class Dracorunes
         [30698] = Kind.Ochre, [30699] = Kind.Ivory, [30700] = Kind.Ebony,
     };
 
-    // Attribute, matching elemental damage, % resistance, fixed resistance.
+    // Attribute, matching elemental damage, % resistance, fixed resistance, FIXED elemental damage.
     private static readonly int[][] Elements =
     [
-        [118, 97, 210, 240],   // earth / strength
-        [126, 99, 213, 243],   // fire / intelligence
-        [123, 96, 211, 241],   // water / chance
-        [119, 98, 212, 242],   // air / agility
+        [118, 97, 210, 240, 1063], // earth / strength
+        [126, 99, 213, 243, 1066], // fire / intelligence
+        [123, 96, 211, 241, 1065], // water / chance
+        [119, 98, 212, 242, 1064], // air / agility
     ];
 
     public static Kind? Of(int template) => ByTemplate.TryGetValue(template, out var kind) ? kind : null;
@@ -46,11 +46,11 @@ public static class Dracorunes
             foreach (var column in Elements)
             {
                 int stat = result.Where(e => e.Effect == column[0] && e.Value > 0).Select(e => (int)e.Value).DefaultIfEmpty(0).Max();
-                int blow = result.Where(e => e.Effect == column[1] && e.Value > 0).Select(e => (int)e.Value).DefaultIfEmpty(0).Max();
+                int blow = result.Where(e => e.Effect == column[1] || e.Effect == column[4]).Where(e => e.Value > 0).Select(e => (int)e.Value).DefaultIfEmpty(0).Max();
                 power = Math.Max(power, stat);
                 damage = Math.Max(damage, blow);
             }
-            result.RemoveAll(e => Elements.Any(c => (e.Effect == c[0] || e.Effect == c[1]) && e.Value > 0));
+            result.RemoveAll(e => Elements.Any(c => (e.Effect == c[0] || e.Effect == c[1] || e.Effect == c[4]) && e.Value > 0));
             if (power > 0) result.Add(new Equipment.ItemEffect(Forgemagic.Power, power * 7 / 10, 0, 0));
             if (damage > 0) result.Add(new Equipment.ItemEffect(138, damage * 7 / 10, 0, 0));
         }
@@ -70,13 +70,13 @@ public static class Dracorunes
             // colour fixes the destination (Turquoise = chance, Emerald = strength, etc.).
             long Score(int i)
             {
-                int[] lines = kind == Kind.Ivory ? [Elements[i][2], Elements[i][3]] : [Elements[i][0], Elements[i][1]];
+                int[] lines = kind == Kind.Ivory ? [Elements[i][2], Elements[i][3]] : [Elements[i][0], Elements[i][1], Elements[i][4]];
                 return result.Where(e => lines.Contains(e.Effect)).Sum(e => e.Value);
             }
             var candidates = Enumerable.Range(0, Elements.Length).Where(i => i != target &&
                 (kind == Kind.Ivory
                     ? Has(Elements[i][2]) || Has(Elements[i][3])
-                    : Has(Elements[i][0]) || Has(Elements[i][1]))).ToArray();
+                    : Has(Elements[i][0]) || Has(Elements[i][1]) || Has(Elements[i][4]))).ToArray();
             if (candidates.Length == 0) return null;
             long best = candidates.Max(Score);
             var tied = candidates.Where(i => Score(i) == best).ToArray();
@@ -84,8 +84,8 @@ public static class Dracorunes
             // by lot rather than always taking the first one in the table.
             int source = tied[Random.Shared.Next(tied.Length)];
             var from = Elements[source];
-            int[] dest = kind == Kind.Ivory ? [to[2], to[3]] : [to[0], to[1]];
-            int[] origins = kind == Kind.Ivory ? [from[2], from[3]] : [from[0], from[1]];
+            int[] dest = kind == Kind.Ivory ? [to[2], to[3]] : [to[0], to[1], to[4]];
+            int[] origins = kind == Kind.Ivory ? [from[2], from[3]] : [from[0], from[1], from[4]];
 
             for (int i = 0; i < result.Count; i++)
             {
