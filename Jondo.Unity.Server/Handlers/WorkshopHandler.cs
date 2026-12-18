@@ -563,7 +563,7 @@ namespace Jondo.Unity.Server.Handlers
 
             if (item == null || item.Position != Equipment.Bag) return;
             if (item.Template == Forgemagic.SignatureRune || Forgemagic.RuneOf(item.Template) != null
-                || Forgemagic.TranscendenceOf(item.Template) != null)
+                || Forgemagic.TranscendenceOf(item.Template) != null || Dracorunes.Of(item.Template) != null)
             {
                 bool signature = item.Template == Forgemagic.SignatureRune;
                 var slot = signature ? bench.SignatureSlot : bench.RuneSlot;
