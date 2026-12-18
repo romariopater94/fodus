@@ -82,6 +82,12 @@ namespace JondoFix
                            + "consta em nenhum mapa.",
                 },
             },
+            [90010] = new Rename { Name = "Runa Turquesa", NameId = 1999200 },
+            [90011] = new Rename { Name = "Runa Esmeralda", NameId = 1999201 },
+            [90012] = new Rename { Name = "Runa Carmesí", NameId = 1999202 },
+            [90013] = new Rename { Name = "Runa Ocre", NameId = 1999203 },
+            [90014] = new Rename { Name = "Runa Marfil", NameId = 1999204 },
+            [90015] = new Rename { Name = "Runa Ébano", NameId = 1999205 },
             [30356] = new Rename
             {
                 Name = "Jyfus",

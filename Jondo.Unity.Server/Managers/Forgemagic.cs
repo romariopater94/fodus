@@ -398,7 +398,7 @@ namespace Jondo.Unity.Server.Managers
             used = OverWeightOf(template, effects);
             add = 0;
             if (template == null || rune.Points <= 0) return false;
-            if (effects.Any(e => e.Effect == NoMoreSmithmagic)) return false; // item cerrado por una trascendental
+            if (effects.Any(e => e.Effect == NoMoreSmithmagic) || Dracorunes.IsSealed(effects)) return false; // item cerrado
 
             int effect = rune.Effect;
             double w = WeightOf(effect);

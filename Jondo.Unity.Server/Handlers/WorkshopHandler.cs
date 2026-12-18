@@ -660,8 +660,25 @@ namespace Jondo.Unity.Server.Handlers
 
                 bool signatureRune = rune.Template == Forgemagic.SignatureRune;
                 var transcendence = Forgemagic.TranscendenceOf(rune.Template);
+                var dracorune = Dracorunes.Of(rune.Template);
                 Forgemagic.Result result;
-                if (transcendence is { } t)
+                if (dracorune is { } d && !god)
+                {
+                    var altered = Dracorunes.Apply(d, item.Effects);
+                    if (altered == null)
+                    {
+                        Console.WriteLine($"[Workshop] Dracorune {rune.Template} refused: the target element is already on {item.Template}.");
+                        return;
+                    }
+                    result = new Forgemagic.Result
+                    {
+                        Outcome = Forgemagic.Outcome.Clean, PoolChange = Forgemagic.PoolChange.Same,
+                        Pool = Forgemagic.PoolOf(altered), Odds = new Forgemagic.Odds(1, 0, 0),
+                        Effects = altered,
+                    };
+                    Console.WriteLine($"[Workshop] Dracorune {rune.Template} ({d}) sealed onto {item.Template}.");
+                }
+                else if (transcendence is { } t)
                 {
                     // On someone else's item the customer is asked first ("¿Aceptas que el artesano
                     // fusione este objeto con una runa de trascendencia?"), and that question is not
