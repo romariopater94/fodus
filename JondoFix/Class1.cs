@@ -82,12 +82,44 @@ namespace JondoFix
                            + "consta em nenhum mapa.",
                 },
             },
-            [30695] = new Rename { Name = "Runa Turquesa", NameId = 1999200 },
-            [30696] = new Rename { Name = "Runa Esmeralda", NameId = 1999201 },
-            [30697] = new Rename { Name = "Runa Carmesí", NameId = 1999202 },
-            [30698] = new Rename { Name = "Runa Ocre", NameId = 1999203 },
-            [30699] = new Rename { Name = "Runa Marfil", NameId = 1999204 },
-            [30700] = new Rename { Name = "Runa Ébano", NameId = 1999205 },
+            // Dracorunas 3.8: el color fija el elemento de destino; el origen se elige al azar
+            // entre los elementos que ya lleva el objeto, y solo cambia uno.
+            [30695] = new Rename
+            {
+                Name = "Runa Dracónica Turquesa",
+                NameId = 1999200,
+                Description = new Dictionary<string, string> { ["es"] = "Convierte un elemento del objeto en Suerte/Agua (no puede tener ya Suerte).", ["en"] = "Convierte un elemento del objeto en Suerte/Agua (no puede tener ya Suerte).", ["fr"] = "Convierte un elemento del objeto en Suerte/Agua (no puede tener ya Suerte)." },
+            },
+            [30696] = new Rename
+            {
+                Name = "Runa Dracónica Esmeralda",
+                NameId = 1999201,
+                Description = new Dictionary<string, string> { ["es"] = "Convierte un elemento del objeto en Fuerza/Tierra (no puede tener ya Fuerza).", ["en"] = "Convierte un elemento del objeto en Fuerza/Tierra (no puede tener ya Fuerza).", ["fr"] = "Convierte un elemento del objeto en Fuerza/Tierra (no puede tener ya Fuerza)." },
+            },
+            [30697] = new Rename
+            {
+                Name = "Runa Dracónica Carmesí",
+                NameId = 1999202,
+                Description = new Dictionary<string, string> { ["es"] = "Convierte un elemento del objeto en Inteligencia/Fuego (no puede tener ya Inteligencia).", ["en"] = "Convierte un elemento del objeto en Inteligencia/Fuego (no puede tener ya Inteligencia).", ["fr"] = "Convierte un elemento del objeto en Inteligencia/Fuego (no puede tener ya Inteligencia)." },
+            },
+            [30698] = new Rename
+            {
+                Name = "Runa Dracónica Ocre",
+                NameId = 1999203,
+                Description = new Dictionary<string, string> { ["es"] = "Convierte un elemento del objeto en Agilidad/Aire (no puede tener ya Agilidad).", ["en"] = "Convierte un elemento del objeto en Agilidad/Aire (no puede tener ya Agilidad).", ["fr"] = "Convierte un elemento del objeto en Agilidad/Aire (no puede tener ya Agilidad)." },
+            },
+            [30699] = new Rename
+            {
+                Name = "Runa Dracónica Marfil",
+                NameId = 1999204,
+                Description = new Dictionary<string, string> { ["es"] = "Cambia las resistencias de un elemento a otro ausente en el objeto.", ["en"] = "Cambia las resistencias de un elemento a otro ausente en el objeto.", ["fr"] = "Cambia las resistencias de un elemento a otro ausente en el objeto." },
+            },
+            [30700] = new Rename
+            {
+                Name = "Runa Dracónica Ébano",
+                NameId = 1999205,
+                Description = new Dictionary<string, string> { ["es"] = "Convierte el mayor atributo elemental en Potencia y el mayor daño elemental en daño general (x0,70).", ["en"] = "Convierte el mayor atributo elemental en Potencia y el mayor daño elemental en daño general (x0,70).", ["fr"] = "Convierte el mayor atributo elemental en Potencia y el mayor daño elemental en daño general (x0,70)." },
+            },
             [30356] = new Rename
             {
                 Name = "Jyfus",

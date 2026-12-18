@@ -63,21 +63,27 @@ public static class Dracorunes
             };
             if (target < 0) return null;
             var to = Elements[target];
-            if (kind != Kind.Ivory && (Has(to[0]) || Has(to[1]))) return null;
-            if (kind == Kind.Ivory && (Has(to[2]) || Has(to[3]))) return null;
-            var from = kind == Kind.Ivory ? [210, 211, 212, 213, 240, 241, 242, 243]
-                                          : Elements.SelectMany(c => c.Take(2)).ToArray();
-            int[] dest = kind == Kind.Ivory ? [to[2], to[3]]
-                                            : [to[0], to[1]];
+            // An element already present cannot be the destination: no double strength, chance...
+            if (kind == Kind.Ivory ? Has(to[2]) || Has(to[3]) : Has(to[0]) || Has(to[1])) return null;
+
+            // Only one element changes. Which of the item's elements is taken is random; the
+            // colour fixes the destination (Turquoise = chance, Emerald = strength, etc.).
+            var candidates = Enumerable.Range(0, Elements.Length).Where(i => i != target &&
+                (kind == Kind.Ivory
+                    ? Has(Elements[i][2]) || Has(Elements[i][3])
+                    : Has(Elements[i][0]) || Has(Elements[i][1]))).ToArray();
+            if (candidates.Length == 0) return null;
+            int source = candidates[Random.Shared.Next(candidates.Length)];
+            var from = Elements[source];
+            int[] dest = kind == Kind.Ivory ? [to[2], to[3]] : [to[0], to[1]];
+            int[] origins = kind == Kind.Ivory ? [from[2], from[3]] : [from[0], from[1]];
+
             for (int i = 0; i < result.Count; i++)
             {
                 var e = result[i];
-                int slot = Array.IndexOf(from, e.Effect);
+                int slot = Array.IndexOf(origins, e.Effect);
                 if (slot < 0) continue;
-                int effect = kind == Kind.Ivory
-                    ? (slot < 4 ? dest[0] : dest[1])
-                    : (slot % 2 == 0 ? dest[0] : dest[1]);
-                result[i] = new Equipment.ItemEffect(effect, e.Value, e.DiceNum, e.DiceSide, e.Text);
+                result[i] = new Equipment.ItemEffect(dest[slot], e.Value, e.DiceNum, e.DiceSide, e.Text);
             }
         }
 
