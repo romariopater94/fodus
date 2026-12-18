@@ -587,10 +587,12 @@ namespace Jondo.Unity.Server.Handlers
                     if (Dracorunes.Of(item.Template) is { } drac)
                     {
                         ForgetDracorune(session.CharacterId);
+                        string tip = drac == Dracorunes.Kind.Ebony
+                            ? "Dracorruna Ébano: se aplica directamente, convierte los mayores valores positivos en Potencia y Daños."
+                            : $"Dracorruna {drac}: escribe .draco <origen> [destino] " +
+                              "(origen: fuerza, inteligencia, suerte o agilidad; destino solo para Marfil).";
                         await session.SendAsync(new Game.TextInformationEvent(
-                            Game.TextInformationType.TextInformationMessage, 0,
-                            [$"Dracorruna {drac}: escribe .draco <origen> [destino] " +
-                             "(origen: fuerza, inteligencia, suerte o agilidad; destino solo para Marfil)."]));
+                            Game.TextInformationType.TextInformationMessage, 0, [tip]));
                     }
                 }
                 await session.SendAsync(WorkshopMessages.Added(WorkshopMessages.Stack(item!, 1), solo));
@@ -693,7 +695,10 @@ namespace Jondo.Unity.Server.Handlers
                         Console.WriteLine($"[Workshop] Dracorune refused: template {item.Template} is blacklisted.");
                         return;
                     }
-                    if (!DracoruneChoices.TryGetValue(crafter.CharacterId, out var choice))
+                    // Ébano no necesita elección: convierte todos los valores positivos por su cuenta.
+                    var choice = DracoruneChoices.TryGetValue(crafter.CharacterId, out var picked)
+                        ? picked : (-1, -1);
+                    if (d != Dracorunes.Kind.Ebony && choice.Source < 0)
                     {
                         Console.WriteLine($"[Workshop] Dracorune {rune.Template} waits for .draco <origen> [destino].");
                         return;
