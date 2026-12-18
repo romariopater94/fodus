@@ -1095,6 +1095,26 @@ namespace Jondo.Unity.Server.Handlers
         }
 
         /// <summary>
+        /// Picks the source element (and, for Marfil, the destination) of the Dracorruna sitting
+        /// in the magus's rune slot. Typed from the workshop because the 3.6 client has no picker.
+        /// </summary>
+        private static async Task DracoAsync(NetworkStream stream, string rest, int channel, long accountId)
+        {
+            var words = (rest ?? "").Trim().Split(' ', StringSplitOptions.RemoveEmptyEntries);
+            int source = Managers.Dracorunes.ElementIndex(words.Length > 0 ? words[0] : "");
+            int destination = words.Length > 1 ? Managers.Dracorunes.ElementIndex(words[1]) : -1;
+            if (source < 0 || (words.Length > 1 && destination < 0))
+            {
+                await NotifyAsync(stream, ".draco <origen> [destino] — origen: fuerza, inteligencia, suerte o agilidad.", channel, accountId);
+                return;
+            }
+            WorkshopHandler.ChooseDracorune(GameState.CharacterId, source, destination);
+            await NotifyAsync(stream, $"Dracorruna: origen {Managers.Dracorunes.ElementName(source)}" +
+                                      (destination >= 0 ? $", destino {Managers.Dracorunes.ElementName(destination)}." : "."),
+                              channel, accountId);
+        }
+
+        /// <summary>
         /// Fills both contracts of a character: every stage of the adventurer's eighteen and the
         /// three Ice Dofus stages, all dungeons written as done, and pays every stage's reward
         /// (XP, kamas, SLMV and items) straight into the database, even for an offline character.

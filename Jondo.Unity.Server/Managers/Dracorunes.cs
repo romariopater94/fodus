@@ -34,8 +34,40 @@ public static class Dracorunes
     public static bool IsSealed(IEnumerable<Equipment.ItemEffect> effects)
         => effects.Any(e => e.Effect >= FirstSealEffect && e.Effect < FirstSealEffect + 6);
 
+    /// <summary>0 earth/strength, 1 fire/intelligence, 2 water/chance, 3 air/agility.</summary>
+    public static int ElementIndex(string? name) => (name ?? "").Trim().ToLowerInvariant() switch
+    {
+        "tierra" or "fuerza" or "earth" or "strength" or "0" => 0,
+        "fuego" or "inteligencia" or "fire" or "intelligence" or "1" => 1,
+        "agua" or "suerte" or "water" or "chance" or "2" => 2,
+        "aire" or "agilidad" or "air" or "agility" or "3" => 3,
+        _ => -1,
+    };
+
+    public static string ElementName(int index) => index switch
+    {
+        0 => "Tierra/Fuerza", 1 => "Fuego/Inteligencia", 2 => "Agua/Suerte", 3 => "Aire/Agilidad",
+        _ => "?",
+    };
+
+    /// <summary>Sets the 3.8 rules forbid; also honours a dracoruneForbidden flag in template data.</summary>
+    public static bool IsForbidden(int template)
+        => template is >= 12104 and <= 12107      // Boreal
+           or >= 13992 and <= 14099              // Nocturlabio
+           or >= 33135 and <= 33160;             // Vueloceronte
+
+
     /// <summary>The transformed lines, or null when the target element is already on the item.</summary>
     public static List<Equipment.ItemEffect>? Apply(Kind kind, IReadOnlyList<Equipment.ItemEffect> effects)
+        => Apply(kind, effects, -1, -1);
+
+    /// <summary>
+    /// Applies a Dracorruna. <paramref name="source"/> is the element to convert (chosen by the
+    /// player); <paramref name="destination"/> is the resistance target of Marfil. -1 keeps the
+    /// automatic highest-valued source for the forge-table shortcut.
+    /// </summary>
+    public static List<Equipment.ItemEffect>? Apply(Kind kind, IReadOnlyList<Equipment.ItemEffect> effects,
+                                                    int source, int destination)
     {
         var result = effects.Select(e => new Equipment.ItemEffect(e.Effect, e.Value, e.DiceNum, e.DiceSide, e.Text)).ToList();
         bool Has(int effect) => result.Any(e => e.Effect == effect && e.Value != 0);
@@ -56,11 +88,13 @@ public static class Dracorunes
         }
         else
         {
-            int target = kind switch
-            {
-                Kind.Turquoise => 2, Kind.Emerald => 0, Kind.Crimson => 1, Kind.Ochre => 3,
-                Kind.Ivory => 2, _ => -1,
-            };
+            int target = kind == Kind.Ivory
+                ? (destination >= 0 && destination < Elements.Length ? destination : -1)
+                : kind switch
+                {
+                    Kind.Turquoise => 2, Kind.Emerald => 3, Kind.Crimson => 1, Kind.Ochre => 0,
+                    _ => -1,
+                };
             if (target < 0) return null;
             var to = Elements[target];
             // An element already present cannot be the destination: no double strength, chance...
@@ -73,17 +107,19 @@ public static class Dracorunes
                 int[] lines = kind == Kind.Ivory ? [Elements[i][2], Elements[i][3]] : [Elements[i][0], Elements[i][1], Elements[i][4]];
                 return result.Where(e => lines.Contains(e.Effect)).Sum(e => e.Value);
             }
-            var candidates = Enumerable.Range(0, Elements.Length).Where(i => i != target &&
-                (kind == Kind.Ivory
-                    ? Has(Elements[i][2]) || Has(Elements[i][3])
-                    : Has(Elements[i][0]) || Has(Elements[i][1]) || Has(Elements[i][4]))).ToArray();
+            bool Presents(int i) => kind == Kind.Ivory
+                ? Has(Elements[i][2]) || Has(Elements[i][3])
+                : Has(Elements[i][0]) || Has(Elements[i][1]) || Has(Elements[i][4]);
+            var candidates = source >= 0
+                ? (source < Elements.Length && source != target && Presents(source) ? new[] { source } : Array.Empty<int>())
+                : Enumerable.Range(0, Elements.Length).Where(i => i != target && Presents(i)).ToArray();
             if (candidates.Length == 0) return null;
             long best = candidates.Max(Score);
             var tied = candidates.Where(i => Score(i) == best).ToArray();
             // The strongest element is changed; a draw between equally valued elements is broken
             // by lot rather than always taking the first one in the table.
-            int source = tied[Random.Shared.Next(tied.Length)];
-            var from = Elements[source];
+            int chosen = tied[Random.Shared.Next(tied.Length)];
+            var from = Elements[chosen];
             int[] dest = kind == Kind.Ivory ? [to[2], to[3]] : [to[0], to[1], to[4]];
             int[] origins = kind == Kind.Ivory ? [from[2], from[3]] : [from[0], from[1], from[4]];
 

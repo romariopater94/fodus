@@ -94,11 +94,11 @@ namespace JondoFix
             {
                 Name = "Runa Dracónica Esmeralda",
                 NameId = 1999201,
-                Description = new Dictionary<string, string> { ["es"] = "Convierte un elemento del objeto en Fuerza/Tierra (no puede tener ya Fuerza).", ["en"] = "Convierte un elemento del objeto en Fuerza/Tierra (no puede tener ya Fuerza).", ["fr"] = "Convierte un elemento del objeto en Fuerza/Tierra (no puede tener ya Fuerza)." },
+                Description = new Dictionary<string, string> { ["es"] = "Convierte un elemento del objeto en Agilidad/Aire (no puede tener ya Agilidad).", ["en"] = "Convierte un elemento del objeto en Agilidad/Aire (no puede tener ya Agilidad).", ["fr"] = "Convierte un elemento del objeto en Agilidad/Aire (no puede tener ya Agilidad)." },
             },
             [30697] = new Rename
             {
-                Name = "Runa Dracónica Carmesí",
+                Name = "Runa Dracónica Púrpura",
                 NameId = 1999202,
                 Description = new Dictionary<string, string> { ["es"] = "Convierte un elemento del objeto en Inteligencia/Fuego (no puede tener ya Inteligencia).", ["en"] = "Convierte un elemento del objeto en Inteligencia/Fuego (no puede tener ya Inteligencia).", ["fr"] = "Convierte un elemento del objeto en Inteligencia/Fuego (no puede tener ya Inteligencia)." },
             },
@@ -106,7 +106,7 @@ namespace JondoFix
             {
                 Name = "Runa Dracónica Ocre",
                 NameId = 1999203,
-                Description = new Dictionary<string, string> { ["es"] = "Convierte un elemento del objeto en Agilidad/Aire (no puede tener ya Agilidad).", ["en"] = "Convierte un elemento del objeto en Agilidad/Aire (no puede tener ya Agilidad).", ["fr"] = "Convierte un elemento del objeto en Agilidad/Aire (no puede tener ya Agilidad)." },
+                Description = new Dictionary<string, string> { ["es"] = "Convierte un elemento del objeto en Fuerza/Tierra (no puede tener ya Fuerza).", ["en"] = "Convierte un elemento del objeto en Fuerza/Tierra (no puede tener ya Fuerza).", ["fr"] = "Convierte un elemento del objeto en Fuerza/Tierra (no puede tener ya Fuerza)." },
             },
             [30699] = new Rename
             {

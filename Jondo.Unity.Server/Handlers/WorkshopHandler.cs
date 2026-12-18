@@ -59,6 +59,14 @@ namespace Jondo.Unity.Server.Handlers
     /// </remarks>
     public static class WorkshopHandler
     {
+        /// <summary>The source/destination a player chose for the Dracorruna on his table.</summary>
+        private static readonly System.Collections.Concurrent.ConcurrentDictionary<long, (int Source, int Destination)> DracoruneChoices = new();
+
+        public static void ChooseDracorune(long characterId, int source, int destination)
+            => DracoruneChoices[characterId] = (source, destination);
+
+        public static void ForgetDracorune(long characterId) => DracoruneChoices.TryRemove(characterId, out _);
+
         /// <summary>What one character has open.</summary>
         public sealed class Bench
         {
@@ -573,7 +581,18 @@ namespace Jondo.Unity.Server.Handlers
                     await SendAsync(customer, WorkshopMessages.Removed(slot.Value.Uid, remote: true));
                 }
                 if (signature) bench.SignatureSlot = (uid, false);
-                else bench.RuneSlot = (uid, false);
+                else
+                {
+                    bench.RuneSlot = (uid, false);
+                    if (Dracorunes.Of(item.Template) is { } drac)
+                    {
+                        ForgetDracorune(session.CharacterId);
+                        await session.SendAsync(new Game.TextInformationEvent(
+                            Game.TextInformationType.TextInformationMessage, 0,
+                            [$"Dracorruna {drac}: escribe .draco <origen> [destino] " +
+                             "(origen: fuerza, inteligencia, suerte o agilidad; destino solo para Marfil)."]));
+                    }
+                }
                 await session.SendAsync(WorkshopMessages.Added(WorkshopMessages.Stack(item!, 1), solo));
                 await SendAsync(customer, WorkshopMessages.Added(WorkshopMessages.Stack(item!, 1), false, remote: true));
                 return;
@@ -664,12 +683,28 @@ namespace Jondo.Unity.Server.Handlers
                 Forgemagic.Result result;
                 if (dracorune is { } d && !god)
                 {
-                    var altered = Dracorunes.Apply(d, item.Effects);
-                    if (altered == null)
+                    if (Dracorunes.IsSealed(item.Effects))
                     {
-                        Console.WriteLine($"[Workshop] Dracorune {rune.Template} refused: the target element is already on {item.Template}.");
+                        Console.WriteLine($"[Workshop] Item {item.Template} is already draconized.");
                         return;
                     }
+                    if (Dracorunes.IsForbidden(item.Template))
+                    {
+                        Console.WriteLine($"[Workshop] Dracorune refused: template {item.Template} is blacklisted.");
+                        return;
+                    }
+                    if (!DracoruneChoices.TryGetValue(crafter.CharacterId, out var choice))
+                    {
+                        Console.WriteLine($"[Workshop] Dracorune {rune.Template} waits for .draco <origen> [destino].");
+                        return;
+                    }
+                    var altered = Dracorunes.Apply(d, item.Effects, choice.Source, choice.Destination);
+                    if (altered == null)
+                    {
+                        Console.WriteLine($"[Workshop] Dracorune {rune.Template} refused: target element already on {item.Template}, or invalid source.");
+                        return;
+                    }
+                    ForgetDracorune(crafter.CharacterId);
                     result = new Forgemagic.Result
                     {
                         Outcome = Forgemagic.Outcome.Clean, PoolChange = Forgemagic.PoolChange.Same,

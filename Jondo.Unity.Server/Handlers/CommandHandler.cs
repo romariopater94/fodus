@@ -151,6 +151,7 @@ namespace Jondo.Unity.Server.Handlers
                 // The adventurer's two contracts: any player reads his own progress with them.
                 [".contrato"] = Roles.Jugador,
                 [".hielo"] = Roles.Jugador,
+                [".draco"] = Roles.Jugador,
                 [".contratotodo"] = Roles.Administrador,
                 // The dungeon window is a door too: everybody opens it.
                 [".dung"] = Roles.Jugador,
@@ -426,6 +427,7 @@ namespace Jondo.Unity.Server.Handlers
                 case ".gremio": await GremioAsync(stream, rest, channel, accountId); break;
                 case ".contrato": await Managers.DungeonContracts.StatusAsync(stream, GameState.CharacterId); break;
                 case ".hielo": await Managers.IceDofusContracts.CommandAsync(stream, GameState.CharacterId, rest); break;
+                case ".draco": await DracoAsync(stream, rest, channel, accountId); break;
                 case ".oficio": await JobAsync(stream, rest, channel, accountId); break;
                 case ".oficios": await AllJobsAsync(stream, rest, channel, accountId); break;
                 case ".forjadios":
