@@ -11,13 +11,13 @@ public static class Dracorunes
 {
     public enum Kind { Turquoise, Emerald, Crimson, Ochre, Ivory, Ebony }
 
-    public const int FirstTemplate = 90010;
+    public const int FirstTemplate = 30695;
     public const int FirstSealEffect = 9900;
 
     private static readonly Dictionary<int, Kind> ByTemplate = new()
     {
-        [90010] = Kind.Turquoise, [90011] = Kind.Emerald, [90012] = Kind.Crimson,
-        [90013] = Kind.Ochre, [90014] = Kind.Ivory, [90015] = Kind.Ebony,
+        [30695] = Kind.Turquoise, [30696] = Kind.Emerald, [30697] = Kind.Crimson,
+        [30698] = Kind.Ochre, [30699] = Kind.Ivory, [30700] = Kind.Ebony,
     };
 
     // Attribute, matching elemental damage, % resistance, fixed resistance.
