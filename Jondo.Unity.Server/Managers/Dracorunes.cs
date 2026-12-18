@@ -68,12 +68,21 @@ public static class Dracorunes
 
             // Only one element changes. Which of the item's elements is taken is random; the
             // colour fixes the destination (Turquoise = chance, Emerald = strength, etc.).
+            long Score(int i)
+            {
+                int[] lines = kind == Kind.Ivory ? [Elements[i][2], Elements[i][3]] : [Elements[i][0], Elements[i][1]];
+                return result.Where(e => lines.Contains(e.Effect)).Sum(e => e.Value);
+            }
             var candidates = Enumerable.Range(0, Elements.Length).Where(i => i != target &&
                 (kind == Kind.Ivory
                     ? Has(Elements[i][2]) || Has(Elements[i][3])
                     : Has(Elements[i][0]) || Has(Elements[i][1]))).ToArray();
             if (candidates.Length == 0) return null;
-            int source = candidates[Random.Shared.Next(candidates.Length)];
+            long best = candidates.Max(Score);
+            var tied = candidates.Where(i => Score(i) == best).ToArray();
+            // The strongest element is changed; a draw between equally valued elements is broken
+            // by lot rather than always taking the first one in the table.
+            int source = tied[Random.Shared.Next(tied.Length)];
             var from = Elements[source];
             int[] dest = kind == Kind.Ivory ? [to[2], to[3]] : [to[0], to[1]];
             int[] origins = kind == Kind.Ivory ? [from[2], from[3]] : [from[0], from[1]];
