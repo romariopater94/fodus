@@ -697,7 +697,7 @@ namespace Jondo.Unity.Server.Handlers
                     }
                     // Ébano no necesita elección: convierte todos los valores positivos por su cuenta.
                     var choice = DracoruneChoices.TryGetValue(crafter.CharacterId, out var picked)
-                        ? picked : (-1, -1);
+                        ? picked : (Source: -1, Destination: -1);
                     if (d != Dracorunes.Kind.Ebony && choice.Source < 0)
                     {
                         Console.WriteLine($"[Workshop] Dracorune {rune.Template} waits for .draco <origen> [destino].");
