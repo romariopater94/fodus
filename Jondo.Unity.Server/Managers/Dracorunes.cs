@@ -74,17 +74,19 @@ public static class Dracorunes
 
         if (kind == Kind.Ebony)
         {
-            int power = 0, damage = 0;
+            // Ébano sums every positive elemental attribute, halves that total and gives the
+            // result as Power; the same is done with elemental damage as general damage.
+            long stats = 0, blows = 0;
             foreach (var column in Elements)
             {
-                int stat = result.Where(e => e.Effect == column[0] && e.Value > 0).Select(e => (int)e.Value).DefaultIfEmpty(0).Max();
-                int blow = result.Where(e => e.Effect == column[1] || e.Effect == column[4]).Where(e => e.Value > 0).Select(e => (int)e.Value).DefaultIfEmpty(0).Max();
-                power = Math.Max(power, stat);
-                damage = Math.Max(damage, blow);
+                stats += result.Where(e => e.Effect == column[0] && e.Value > 0).Sum(e => e.Value);
+                blows += result.Where(e => e.Effect == column[1] || e.Effect == column[4])
+                               .Where(e => e.Value > 0).Sum(e => e.Value);
             }
+            long power = stats / 2, damage = blows / 2;
             result.RemoveAll(e => Elements.Any(c => (e.Effect == c[0] || e.Effect == c[1] || e.Effect == c[4]) && e.Value > 0));
-            if (power > 0) result.Add(new Equipment.ItemEffect(Forgemagic.Power, power * 7 / 10, 0, 0));
-            if (damage > 0) result.Add(new Equipment.ItemEffect(138, damage * 7 / 10, 0, 0));
+            if (power > 0) result.Add(new Equipment.ItemEffect(Forgemagic.Power, power, 0, 0));
+            if (damage > 0) result.Add(new Equipment.ItemEffect(138, damage, 0, 0));
         }
         else
         {

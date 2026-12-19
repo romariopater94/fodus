@@ -118,7 +118,7 @@ namespace JondoFix
             {
                 Name = "Runa Dracónica Ébano",
                 NameId = 1999205,
-                Description = new Dictionary<string, string> { ["es"] = "Convierte el mayor atributo elemental en Potencia y el mayor daño elemental en daño general (x0,70).", ["en"] = "Convierte el mayor atributo elemental en Potencia y el mayor daño elemental en daño general (x0,70).", ["fr"] = "Convierte el mayor atributo elemental en Potencia y el mayor daño elemental en daño general (x0,70)." },
+                Description = new Dictionary<string, string> { ["es"] = "Suma los atributos elementales positivos y da la mitad como Potencia; suma los daños elementales positivos y da la mitad como Daños generales.", ["en"] = "Suma los atributos elementales positivos y da la mitad como Potencia; suma los daños elementales positivos y da la mitad como Daños generales.", ["fr"] = "Suma los atributos elementales positivos y da la mitad como Potencia; suma los daños elementales positivos y da la mitad como Daños generales." },
             },
             [30356] = new Rename
             {
