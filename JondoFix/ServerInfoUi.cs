@@ -1,6 +1,8 @@
 using System;
 using System.Net.Http;
 using System.Text;
+using System.Text.Json;
+using System.Threading.Tasks;
 using Il2CppCore.UILogic.Bindings;
 using Il2CppCore.UILogic.Components;
 using Il2CppCore.UILogic.Components.Figma;
@@ -10,27 +12,16 @@ using UnityEngine.UIElements;
 namespace JondoFix
 {
     /// <summary>
-    /// A small informational window, the same shaped WindowFigma the client uses, with the
-    /// server's rates and shortcuts. Opened with F9; F10 is the item window and F11 the console.
+    /// Client-shaped windows for the server's welcome line and the Dracorruna element picker.
+    /// They open from one-shot flags the server sets; nothing is written in the chat. F9 also
+    /// opens the rates window by hand.
     /// </summary>
     public static class ServerInfoUi
     {
-        private static WindowFigma _open;
         private static readonly HttpClient Http = new HttpClient { Timeout = TimeSpan.FromSeconds(5) };
-
-        /// <summary>The same choice the chat answer gives, sent by a button to the control API.</summary>
-        private static void Choose(string source, string destination = "")
-        {
-            try
-            {
-                string token = (Environment.GetEnvironmentVariable("JONDO_PLAYER_TOKEN") ??
-                                Environment.GetEnvironmentVariable("JONDO_CONTROL_TOKEN") ?? "").Trim();
-                string body = "{\"token\":\"" + token + "\",\"origen\":\"" + source + "\",\"destino\":\"" + destination + "\"}";
-                _ = Http.PostAsync("http://127.0.0.1:8888/api/draco",
-                    new StringContent(body, Encoding.UTF8, "application/json"));
-            }
-            catch (Exception ex) { MelonLoader.MelonLogger.Warning($"[JondoFix] Dracorruna: {ex.Message}"); }
-        }
+        private static WindowFigma _info, _draco, _welcome;
+        private static float _nextPoll;
+        private static string _lastDracoKind;
 
         private static readonly string[] Lines =
         {
@@ -57,13 +48,77 @@ namespace JondoFix
                 var keyboard = UnityEngine.InputSystem.Keyboard.current;
                 if (keyboard != null && keyboard.f9Key.wasPressedThisFrame)
                 {
-                    if (_open != null && _open.panel != null) Close(); else Show();
+                    if (_info != null && _info.panel != null) CloseInfo(); else ShowInfo();
+                }
+                if (UnityEngine.Time.unscaledTime >= _nextPoll)
+                {
+                    _nextPoll = UnityEngine.Time.unscaledTime + 0.5f;
+                    _ = PollAsync();
                 }
             }
             catch (Exception ex)
             {
                 MelonLoader.MelonLogger.Warning($"[JondoFix] Server info: {ex.Message}");
             }
+        }
+
+        private static string Token()
+            => (Environment.GetEnvironmentVariable("JONDO_PLAYER_TOKEN") ??
+                Environment.GetEnvironmentVariable("JONDO_CONTROL_TOKEN") ?? "").Trim();
+
+        private static async Task<string> Post(string route)
+        {
+            try
+            {
+                string body = "{\"token\":\"" + Token() + "\"}";
+                var response = await Http.PostAsync("http://127.0.0.1:8888/api/" + route,
+                    new StringContent(body, Encoding.UTF8, "application/json"));
+                return await response.Content.ReadAsStringAsync();
+            }
+            catch (Exception) { return ""; }
+        }
+
+        private static async Task PollAsync()
+        {
+            string dracoJson = await Post("ui/draco");
+            string pending = JsonString(dracoJson, "pendiente");
+            if (pending.Length > 0 && (_draco == null || _draco.panel == null))
+            {
+                _lastDracoKind = pending;
+                AdminItemsUi._toUnity.Enqueue(() => ShowDraco(pending));
+            }
+            else if (pending.Length == 0 && _draco != null && _draco.panel != null)
+                AdminItemsUi._toUnity.Enqueue(CloseDraco);
+
+            string welcomeJson = await Post("ui/bienvenida");
+            string message = JsonString(welcomeJson, "mensaje");
+            if (message.Length > 0)
+                AdminItemsUi._toUnity.Enqueue(() => ShowWelcome(message));
+        }
+
+        private static string JsonString(string json, string key)
+        {
+            if (string.IsNullOrEmpty(json)) return "";
+            try
+            {
+                using var document = JsonDocument.Parse(json);
+                return document.RootElement.TryGetProperty(key, out var value) && value.ValueKind == JsonValueKind.String
+                    ? value.GetString() ?? "" : "";
+            }
+            catch (Exception) { return ""; }
+        }
+
+        /// <summary>The same choice the chat answer gives, sent by a button to the control API.</summary>
+        private static void Choose(string source, string destination = "")
+        {
+            try
+            {
+                string body = "{\"token\":\"" + Token() + "\",\"origen\":\"" + source + "\",\"destino\":\"" + destination + "\"}";
+                _ = Http.PostAsync("http://127.0.0.1:8888/api/draco",
+                    new StringContent(body, Encoding.UTF8, "application/json"));
+                CloseDraco();
+            }
+            catch (Exception ex) { MelonLoader.MelonLogger.Warning($"[JondoFix] Dracorruna: {ex.Message}"); }
         }
 
         private static VisualElement FindLayer()
@@ -85,19 +140,17 @@ namespace JondoFix
             return top;
         }
 
-        public static void Show()
+        private static WindowFigma Build(string name, string title, string text, bool picker, Action onClose)
         {
-            Close();
             var layer = FindLayer();
-            if (layer == null) return;
-
+            if (layer == null) return null;
             const float width = 620f, height = 560f;
-            var window = new WindowFigma(true, "Servidor Jondo", "", true);
+            var window = new WindowFigma(true, title, "", true);
             window.showCloseButton = true;
-            window.name = "JondoServerInfo";
+            window.name = name;
             window.style.position = new StyleEnum<Position>(Position.Absolute);
             window.style.width = new StyleLength(width);
-            window.style.height = new StyleLength(height);
+            window.style.height = new StyleLength(picker ? 380f : height);
             float layerWidth = layer.resolvedStyle.width, layerHeight = layer.resolvedStyle.height;
             window.style.left = new StyleLength(float.IsNaN(layerWidth) || layerWidth <= 0 ? 300f : Math.Max(0f, (layerWidth - width) / 2f));
             window.style.top = new StyleLength(float.IsNaN(layerHeight) || layerHeight <= 0 ? 160f : Math.Max(0f, (layerHeight - height) / 2f));
@@ -107,9 +160,8 @@ namespace JondoFix
             scroll.style.paddingLeft = new StyleLength(24f);
             scroll.style.paddingRight = new StyleLength(24f);
             scroll.style.paddingTop = new StyleLength(18f);
-
             var label = new DofusLabel();
-            label.text = string.Join("\n", Lines);
+            label.text = text;
             label.AddToClassList("textLong_largeRegular");
             label.AddToClassList("textColor_white_white100");
             label.style.whiteSpace = new StyleEnum<WhiteSpace>(WhiteSpace.Normal);
@@ -117,63 +169,94 @@ namespace JondoFix
             scroll.Add(label);
             window.Add(scroll);
 
-            // Element buttons for the Dracorruna on the magus table: one click and the fusion can
-            // be confirmed at the bench, with no command and no chat answer.
-            var draco = new VisualElement();
-            draco.style.flexDirection = new StyleEnum<FlexDirection>(FlexDirection.Row);
-            draco.style.justifyContent = new StyleEnum<Justify>(Justify.Center);
-            draco.style.flexWrap = new StyleEnum<Wrap>(Wrap.Wrap);
-            draco.style.paddingBottom = new StyleLength(6f);
-            foreach (var (name, element) in new[]
+            if (picker)
             {
-                ("Fuerza", "fuerza"), ("Inteligencia", "inteligencia"),
-                ("Suerte", "suerte"), ("Agilidad", "agilidad"),
-            })
-            {
-                string captured = element;
-                draco.Add(new DofusButtonCustom(DelegateSupport.ConvertDelegate<Il2CppSystem.Action>(
-                    new Action(() => Choose(captured))), name, AdminItemsUi.NoIcon()));
-            }
-            window.Add(draco);
+                var row = new VisualElement();
+                row.style.flexDirection = new StyleEnum<FlexDirection>(FlexDirection.Row);
+                row.style.justifyContent = new StyleEnum<Justify>(Justify.Center);
+                row.style.flexWrap = new StyleEnum<Wrap>(Wrap.Wrap);
+                row.style.paddingBottom = new StyleLength(6f);
+                foreach (var (buttonName, element) in new[]
+                {
+                    ("Fuerza", "fuerza"), ("Inteligencia", "inteligencia"),
+                    ("Suerte", "suerte"), ("Agilidad", "agilidad"),
+                })
+                {
+                    string captured = element;
+                    row.Add(new DofusButtonCustom(DelegateSupport.ConvertDelegate<Il2CppSystem.Action>(
+                        new Action(() => Choose(captured))), buttonName, AdminItemsUi.NoIcon()));
+                }
+                window.Add(row);
 
-            var ivory = new VisualElement();
-            ivory.style.flexDirection = new StyleEnum<FlexDirection>(FlexDirection.Row);
-            ivory.style.justifyContent = new StyleEnum<Justify>(Justify.Center);
-            ivory.style.flexWrap = new StyleEnum<Wrap>(Wrap.Wrap);
-            foreach (var (name, from, to) in new[]
-            {
-                ("T→F", "tierra", "fuego"), ("F→A", "fuego", "agua"),
-                ("A→T", "agua", "aire"), ("T→A", "tierra", "aire"),
-            })
-            {
-                string capturedFrom = from, capturedTo = to;
-                ivory.Add(new DofusButtonCustom(DelegateSupport.ConvertDelegate<Il2CppSystem.Action>(
-                    new Action(() => Choose(capturedFrom, capturedTo))), name, AdminItemsUi.NoIcon()));
+                var ivory = new VisualElement();
+                ivory.style.flexDirection = new StyleEnum<FlexDirection>(FlexDirection.Row);
+                ivory.style.justifyContent = new StyleEnum<Justify>(Justify.Center);
+                ivory.style.flexWrap = new StyleEnum<Wrap>(Wrap.Wrap);
+                foreach (var (buttonName, from, to) in new[]
+                {
+                    ("T→F", "tierra", "fuego"), ("F→A", "fuego", "agua"),
+                    ("A→T", "agua", "aire"), ("T→A", "tierra", "aire"),
+                })
+                {
+                    string capturedFrom = from, capturedTo = to;
+                    ivory.Add(new DofusButtonCustom(DelegateSupport.ConvertDelegate<Il2CppSystem.Action>(
+                        new Action(() => Choose(capturedFrom, capturedTo))), buttonName, AdminItemsUi.NoIcon()));
+                }
+                window.Add(ivory);
             }
-            window.Add(ivory);
 
             var footer = new VisualElement();
             footer.style.flexDirection = new StyleEnum<FlexDirection>(FlexDirection.Row);
             footer.style.justifyContent = new StyleEnum<Justify>(Justify.Center);
             footer.style.paddingBottom = new StyleLength(18f);
-            footer.Add(new DofusButtonCustom(
-                DelegateSupport.ConvertDelegate<Il2CppSystem.Action>(new Action(Close)),
-                "Cerrar", AdminItemsUi.NoIcon()));
+            footer.Add(new DofusButtonCustom(DelegateSupport.ConvertDelegate<Il2CppSystem.Action>(
+                new Action(onClose)), "Cerrar", AdminItemsUi.NoIcon()));
             window.Add(footer);
 
             layer.Add(window);
             window.BringToFront();
             var headerClose = window.header?.rightButton;
             if (headerClose != null)
-                headerClose.add_Clicked(DelegateSupport.ConvertDelegate<Il2CppSystem.Action>(new Action(Close)));
-            _open = window;
+                headerClose.add_Clicked(DelegateSupport.ConvertDelegate<Il2CppSystem.Action>(new Action(onClose)));
+            return window;
         }
 
-        public static void Close()
+        public static void ShowInfo()
         {
-            if (_open == null) return;
-            try { _open.RemoveFromHierarchy(); } catch (Exception) { }
-            _open = null;
+            CloseInfo();
+            _info = Build("JondoServerInfo", "Servidor Jondo", string.Join("\n", Lines), false, CloseInfo);
         }
+
+        public static void ShowDraco(string kind)
+        {
+            CloseDraco();
+            string text = new WindowFigmaText(kind).Value;
+            _draco = Build("JondoDracorruna", "Dracorruna", text, true, CloseDraco);
+        }
+
+        private readonly struct WindowFigmaText
+        {
+            public WindowFigmaText(string kind)
+                => Value = "Dracorruna " + kind + "\n\nElige el elemento que quieres cambiar " +
+                           "(Fuerza, Inteligencia, Suerte o Agilidad)." +
+                           "\nPara Marfil elige también el destino con los botones T→F, F→A, A→T o T→A.";
+            public string Value { get; }
+        }
+
+        public static void ShowWelcome(string message)
+        {
+            if (_welcome != null && _welcome.panel != null) return;
+            _welcome = Build("JondoWelcome", "Bienvenido", message, false, CloseWelcome);
+        }
+
+        private static void Remove(WindowFigma window)
+        {
+            if (window == null) return;
+            try { window.RemoveFromHierarchy(); } catch (Exception) { }
+        }
+
+        public static void CloseInfo() { Remove(_info); _info = null; }
+        public static void CloseDraco() { Remove(_draco); _draco = null; }
+        public static void CloseWelcome() { Remove(_welcome); _welcome = null; }
     }
 }

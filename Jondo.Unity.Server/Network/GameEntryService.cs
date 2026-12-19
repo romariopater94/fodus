@@ -241,8 +241,7 @@ internal sealed class GameEntryService(GameSession session, IGameEntryBackend ba
 
         string welcome = backend.WelcomeMessage;
         if (!string.IsNullOrWhiteSpace(welcome))
-            await session.SendAsync(new TextInformationEvent(TextInformationType.TextInformationMessage,
-                InfoMessages.FreeText, new[] { welcome.Trim() }));
+            UiFlags.WelcomeFor(character.Id, welcome.Trim());
 
         return true;
     }

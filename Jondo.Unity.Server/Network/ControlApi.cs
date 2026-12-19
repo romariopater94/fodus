@@ -96,6 +96,18 @@ namespace Jondo.Unity.Server.Network
 
                     // JondoFix's Dracorruna window: the player picks the element with a button
                     // instead of writing it in chat.
+                    case Prefijo + "ui/draco": return ConSesion(cuerpo, cuenta =>
+                    {
+                        var session = InTheWorld(cuenta);
+                        return Bien(new { pendiente = session == null ? "" :
+                            Handlers.WorkshopHandler.PendingDracoruneKind(session.CharacterId) ?? "" });
+                    });
+                    case Prefijo + "ui/bienvenida": return ConSesion(cuerpo, cuenta =>
+                    {
+                        var session = InTheWorld(cuenta);
+                        string? text = session == null ? null : UiFlags.TakeWelcome(session.CharacterId);
+                        return Bien(new { mensaje = text ?? "" });
+                    });
                     case Prefijo + "draco": return ConSesion(cuerpo, cuenta =>
                     {
                         var session = InTheWorld(cuenta);

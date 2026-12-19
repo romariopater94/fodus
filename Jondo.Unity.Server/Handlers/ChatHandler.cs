@@ -37,10 +37,6 @@ namespace Jondo.Unity.Server.Handlers
                     if (source >= 0)
                     {
                         WorkshopHandler.ChooseDracorune(GameState.CharacterId, source, destination);
-                        await SessionContext.Current.SendAsync(new Game.TextInformationEvent(
-                            Game.TextInformationType.TextInformationMessage, 0,
-                            [$"Dracorruna: origen {Dracorunes.ElementName(source)}" +
-                             (destination >= 0 ? $", destino {Dracorunes.ElementName(destination)}." : ".")]));
                         Console.WriteLine($"[Workshop] {GameState.CharacterName} chose dracorune {Dracorunes.ElementName(source)} -> {destination}.");
                         return;
                     }

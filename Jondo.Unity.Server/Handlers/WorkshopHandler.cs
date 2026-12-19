@@ -63,11 +63,18 @@ namespace Jondo.Unity.Server.Handlers
         private static readonly System.Collections.Concurrent.ConcurrentDictionary<long, (int Source, int Destination)> DracoruneChoices = new();
 
         private static readonly System.Collections.Generic.HashSet<long> DracoruneAwaiting = [];
+        private static readonly System.Collections.Concurrent.ConcurrentDictionary<long, string> DracoruneAwaitingKind = new();
+
+        public static string? PendingDracoruneKind(long characterId)
+            => DracoruneAwaiting.Contains(characterId)
+                ? DracoruneAwaitingKind.TryGetValue(characterId, out var kind) ? kind : "Dracorruna"
+                : null;
 
         public static void ChooseDracorune(long characterId, int source, int destination)
         {
             DracoruneChoices[characterId] = (source, destination);
             DracoruneAwaiting.Remove(characterId);
+            DracoruneAwaitingKind.TryRemove(characterId, out _);
         }
 
         public static bool HasPendingDracorune(long characterId) => DracoruneAwaiting.Contains(characterId);
@@ -76,6 +83,7 @@ namespace Jondo.Unity.Server.Handlers
         {
             DracoruneChoices.TryRemove(characterId, out _);
             DracoruneAwaiting.Remove(characterId);
+            DracoruneAwaitingKind.TryRemove(characterId, out _);
         }
 
         /// <summary>What one character has open.</summary>
@@ -602,20 +610,11 @@ namespace Jondo.Unity.Server.Handlers
                     if (Dracorunes.Of(item.Template) is { } drac)
                     {
                         ForgetDracorune(session.CharacterId);
-                        if (drac == Dracorunes.Kind.Ebony)
-                        {
-                            await session.SendAsync(new Game.TextInformationEvent(
-                                Game.TextInformationType.TextInformationMessage, 0,
-                                ["Dracorruna Ébano: se aplica directamente, convierte los mayores valores positivos en Potencia y Daños."]));
-                        }
-                        else
+                        // No chat text: the client's UI polls the flag and opens the picker itself.
+                        if (drac != Dracorunes.Kind.Ebony)
                         {
                             DracoruneAwaiting.Add(session.CharacterId);
-                            string tip = $"Dracorruna {drac}: escribe en el chat el elemento que quieres cambiar " +
-                                         "(fuerza, inteligencia, suerte o agilidad)" +
-                                         (drac == Dracorunes.Kind.Ivory ? " y el destino (tierra, fuego, agua o aire)." : ".");
-                            await session.SendAsync(new Game.TextInformationEvent(
-                                Game.TextInformationType.TextInformationPopup, 0, [tip]));
+                            DracoruneAwaitingKind[session.CharacterId] = drac.ToString();
                         }
                     }
                 }
