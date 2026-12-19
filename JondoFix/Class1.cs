@@ -813,6 +813,10 @@ namespace JondoFix
             // The monster group tooltip's loot and achievements, as the server answers them.
             MonsterGroupTooltip.Tick();
 
+            // F9: the server's rates and shortcuts, in a client-shaped window.
+            try { ServerInfoUi.Tick(); }
+            catch (Exception ex) { LoggerInstance.Warning($"[JondoFix] Server info: {ex.Message}"); }
+
             // The administrator's item window: its key, and what the server answered it.
             if (IsJondoAdministrator)
             {
