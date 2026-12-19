@@ -6,6 +6,8 @@ using System.Threading.Tasks;
 using Google.Protobuf;
 using Jondo.Unity.Server.Network;
 using Jondo.Unity.Protocol;
+using Jondo.Unity.Server.Managers;
+using Game = Jondo.Unity.Protocol.Game;
 
 namespace Jondo.Unity.Server.Handlers
 {
@@ -25,6 +27,25 @@ namespace Jondo.Unity.Server.Handlers
 
             if (!string.IsNullOrEmpty(msgText))
             {
+                // A Dracorruna on the magus table is waiting for its element: whatever the player
+                // writes in chat is the choice, not a command and not a message for everybody.
+                if (GameState.CharacterId > 0 && WorkshopHandler.HasPendingDracorune(GameState.CharacterId))
+                {
+                    var parts = msgText.Split(' ', StringSplitOptions.RemoveEmptyEntries);
+                    int source = Dracorunes.ElementIndex(parts.Length > 0 ? parts[0] : "");
+                    int destination = parts.Length > 1 ? Dracorunes.ElementIndex(parts[1]) : -1;
+                    if (source >= 0)
+                    {
+                        WorkshopHandler.ChooseDracorune(GameState.CharacterId, source, destination);
+                        await SessionContext.Current.SendAsync(new Game.TextInformationEvent(
+                            Game.TextInformationType.TextInformationMessage, 0,
+                            [$"Dracorruna: origen {Dracorunes.ElementName(source)}" +
+                             (destination >= 0 ? $", destino {Dracorunes.ElementName(destination)}." : ".")]));
+                        Console.WriteLine($"[Workshop] {GameState.CharacterName} chose dracorune {Dracorunes.ElementName(source)} -> {destination}.");
+                        return;
+                    }
+                }
+
                 // A command is NOT published: it is handled and that is the end of it, with no echo. If it
                 // fell through to the echo, a ".kamas 10000" would appear written in the tab where it was
                 // typed and everybody would see it. Only the ones that exist are swallowed; a line that

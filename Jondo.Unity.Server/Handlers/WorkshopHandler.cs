@@ -62,10 +62,21 @@ namespace Jondo.Unity.Server.Handlers
         /// <summary>The source/destination a player chose for the Dracorruna on his table.</summary>
         private static readonly System.Collections.Concurrent.ConcurrentDictionary<long, (int Source, int Destination)> DracoruneChoices = new();
 
-        public static void ChooseDracorune(long characterId, int source, int destination)
-            => DracoruneChoices[characterId] = (source, destination);
+        private static readonly System.Collections.Generic.HashSet<long> DracoruneAwaiting = [];
 
-        public static void ForgetDracorune(long characterId) => DracoruneChoices.TryRemove(characterId, out _);
+        public static void ChooseDracorune(long characterId, int source, int destination)
+        {
+            DracoruneChoices[characterId] = (source, destination);
+            DracoruneAwaiting.Remove(characterId);
+        }
+
+        public static bool HasPendingDracorune(long characterId) => DracoruneAwaiting.Contains(characterId);
+
+        public static void ForgetDracorune(long characterId)
+        {
+            DracoruneChoices.TryRemove(characterId, out _);
+            DracoruneAwaiting.Remove(characterId);
+        }
 
         /// <summary>What one character has open.</summary>
         public sealed class Bench
@@ -560,7 +571,11 @@ namespace Jondo.Unity.Server.Handlers
 
             if (delta < 0)
             {
-                if (bench.RuneSlot?.Uid == uid && !bench.RuneSlot.Value.Customers) bench.RuneSlot = null;
+                if (bench.RuneSlot?.Uid == uid && !bench.RuneSlot.Value.Customers)
+                {
+                    bench.RuneSlot = null;
+                    ForgetDracorune(session.CharacterId);
+                }
                 else if (bench.SignatureSlot?.Uid == uid && !bench.SignatureSlot.Value.Customers) bench.SignatureSlot = null;
                 else if (bench.Item == uid && bench.Commission == null) bench.Item = 0;
                 else return;
@@ -587,12 +602,21 @@ namespace Jondo.Unity.Server.Handlers
                     if (Dracorunes.Of(item.Template) is { } drac)
                     {
                         ForgetDracorune(session.CharacterId);
-                        string tip = drac == Dracorunes.Kind.Ebony
-                            ? "Dracorruna Ébano: se aplica directamente, convierte los mayores valores positivos en Potencia y Daños."
-                            : $"Dracorruna {drac}: escribe .draco <origen> [destino] " +
-                              "(origen: fuerza, inteligencia, suerte o agilidad; destino solo para Marfil).";
-                        await session.SendAsync(new Game.TextInformationEvent(
-                            Game.TextInformationType.TextInformationMessage, 0, [tip]));
+                        if (drac == Dracorunes.Kind.Ebony)
+                        {
+                            await session.SendAsync(new Game.TextInformationEvent(
+                                Game.TextInformationType.TextInformationMessage, 0,
+                                ["Dracorruna Ébano: se aplica directamente, convierte los mayores valores positivos en Potencia y Daños."]));
+                        }
+                        else
+                        {
+                            DracoruneAwaiting.Add(session.CharacterId);
+                            string tip = $"Dracorruna {drac}: escribe en el chat el elemento que quieres cambiar " +
+                                         "(fuerza, inteligencia, suerte o agilidad)" +
+                                         (drac == Dracorunes.Kind.Ivory ? " y el destino (tierra, fuego, agua o aire)." : ".");
+                            await session.SendAsync(new Game.TextInformationEvent(
+                                Game.TextInformationType.TextInformationMessage, 0, [tip]));
+                        }
                     }
                 }
                 await session.SendAsync(WorkshopMessages.Added(WorkshopMessages.Stack(item!, 1), solo));
