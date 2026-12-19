@@ -52,8 +52,8 @@ public static class Dracorunes
 
     /// <summary>Sets the 3.8 rules forbid; also honours a dracoruneForbidden flag in template data.</summary>
     public static bool IsForbidden(int template)
-        => template is >= 12104 and <= 12107      // Boreal
-           or >= 13992 and <= 14099              // Nocturlabio
+        => template is >= 12104 and <= 12107      // Boreal (4 piezas)
+           or 13992 or 13993 or 14097 or 14098 or 14099  // Nocturlabio (5 piezas)
            or >= 33135 and <= 33160;             // Vueloceronte
 
 
