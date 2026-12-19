@@ -615,7 +615,7 @@ namespace Jondo.Unity.Server.Handlers
                                          "(fuerza, inteligencia, suerte o agilidad)" +
                                          (drac == Dracorunes.Kind.Ivory ? " y el destino (tierra, fuego, agua o aire)." : ".");
                             await session.SendAsync(new Game.TextInformationEvent(
-                                Game.TextInformationType.TextInformationMessage, 0, [tip]));
+                                Game.TextInformationType.TextInformationPopup, 0, [tip]));
                         }
                     }
                 }
