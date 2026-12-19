@@ -94,6 +94,21 @@ namespace Jondo.Unity.Server.Network
                     case Prefijo + "monsters/tooltip": return ConSesion(cuerpo, cuenta => MonsterTooltip(cuerpo, cuenta));
                     case Prefijo + "palette/save": return ConSesion(cuerpo, cuenta => SavePalette(cuerpo, cuenta));
 
+                    // JondoFix's Dracorruna window: the player picks the element with a button
+                    // instead of writing it in chat.
+                    case Prefijo + "draco": return ConSesion(cuerpo, cuenta =>
+                    {
+                        var session = InTheWorld(cuenta);
+                        if (session == null) return Mal(400, "fuera-del-mundo");
+                        int source = Managers.Dracorunes.ElementIndex(Texto(cuerpo, "origen"));
+                        string destinationText = Texto(cuerpo, "destino");
+                        int destination = destinationText.Length > 0
+                            ? Managers.Dracorunes.ElementIndex(destinationText) : -1;
+                        if (source < 0 || (destinationText.Length > 0 && destination < 0)) return Mal(400, "elemento");
+                        Handlers.WorkshopHandler.ChooseDracorune(session.CharacterId, source, destination);
+                        return Bien(new { ok = true });
+                    });
+
                     // ─── Administration ─────────────────────────────────────────────────────
                     // They command the server, not an account. Role 4 and it is checked here,
                     // on the server, every time. Whether the launcher shows the button or not is cosmetic:

@@ -1,4 +1,6 @@
 using System;
+using System.Net.Http;
+using System.Text;
 using Il2CppCore.UILogic.Bindings;
 using Il2CppCore.UILogic.Components;
 using Il2CppCore.UILogic.Components.Figma;
@@ -14,6 +16,21 @@ namespace JondoFix
     public static class ServerInfoUi
     {
         private static WindowFigma _open;
+        private static readonly HttpClient Http = new HttpClient { Timeout = TimeSpan.FromSeconds(5) };
+
+        /// <summary>The same choice the chat answer gives, sent by a button to the control API.</summary>
+        private static void Choose(string source, string destination = "")
+        {
+            try
+            {
+                string token = (Environment.GetEnvironmentVariable("JONDO_PLAYER_TOKEN") ??
+                                Environment.GetEnvironmentVariable("JONDO_CONTROL_TOKEN") ?? "").Trim();
+                string body = "{\"token\":\"" + token + "\",\"origen\":\"" + source + "\",\"destino\":\"" + destination + "\"}";
+                _ = Http.PostAsync("http://127.0.0.1:8888/api/draco",
+                    new StringContent(body, Encoding.UTF8, "application/json"));
+            }
+            catch (Exception ex) { MelonLoader.MelonLogger.Warning($"[JondoFix] Dracorruna: {ex.Message}"); }
+        }
 
         private static readonly string[] Lines =
         {
@@ -99,6 +116,41 @@ namespace JondoFix
             label.style.flexShrink = new StyleFloat(0f);
             scroll.Add(label);
             window.Add(scroll);
+
+            // Element buttons for the Dracorruna on the magus table: one click and the fusion can
+            // be confirmed at the bench, with no command and no chat answer.
+            var draco = new VisualElement();
+            draco.style.flexDirection = new StyleEnum<FlexDirection>(FlexDirection.Row);
+            draco.style.justifyContent = new StyleEnum<Justify>(Justify.Center);
+            draco.style.flexWrap = new StyleEnum<Wrap>(Wrap.Wrap);
+            draco.style.paddingBottom = new StyleLength(6f);
+            foreach (var (name, element) in new[]
+            {
+                ("Fuerza", "fuerza"), ("Inteligencia", "inteligencia"),
+                ("Suerte", "suerte"), ("Agilidad", "agilidad"),
+            })
+            {
+                string captured = element;
+                draco.Add(new DofusButtonCustom(DelegateSupport.ConvertDelegate<Il2CppSystem.Action>(
+                    new Action(() => Choose(captured))), name, AdminItemsUi.NoIcon()));
+            }
+            window.Add(draco);
+
+            var ivory = new VisualElement();
+            ivory.style.flexDirection = new StyleEnum<FlexDirection>(FlexDirection.Row);
+            ivory.style.justifyContent = new StyleEnum<Justify>(Justify.Center);
+            ivory.style.flexWrap = new StyleEnum<Wrap>(Wrap.Wrap);
+            foreach (var (name, from, to) in new[]
+            {
+                ("T→F", "tierra", "fuego"), ("F→A", "fuego", "agua"),
+                ("A→T", "agua", "aire"), ("T→A", "tierra", "aire"),
+            })
+            {
+                string capturedFrom = from, capturedTo = to;
+                ivory.Add(new DofusButtonCustom(DelegateSupport.ConvertDelegate<Il2CppSystem.Action>(
+                    new Action(() => Choose(capturedFrom, capturedTo))), name, AdminItemsUi.NoIcon()));
+            }
+            window.Add(ivory);
 
             var footer = new VisualElement();
             footer.style.flexDirection = new StyleEnum<FlexDirection>(FlexDirection.Row);
