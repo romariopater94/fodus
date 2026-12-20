@@ -84,7 +84,9 @@ public static class Dracorunes
                                .Where(e => e.Value > 0).Sum(e => e.Value);
             }
             long power = stats / 2, damage = blows / 2;
-            result.RemoveAll(e => Elements.Any(c => (e.Effect == c[0] || e.Effect == c[1] || e.Effect == c[4] || e.Effect == c[5]) && e.Value > 0));
+            // Only the elemental ATTRIBUTES go away. The weapon's fixed elemental damages stay on
+            // the item: Ebony grants Power/general damage on top, it does not erase its blows.
+            result.RemoveAll(e => Elements.Any(c => e.Effect == c[0]) && e.Value > 0);
             if (power > 0) result.Add(new Equipment.ItemEffect(Forgemagic.Power, power, 0, 0));
             if (damage > 0) result.Add(new Equipment.ItemEffect(138, damage, 0, 0));
         }
