@@ -41,14 +41,16 @@ namespace JondoFix
             _done = true;
 
             LoadBundles();
-            DumpRoots();
 
-            Inject("breed", BelideDataBlob.Breeds);
-            Inject("body", BelideDataBlob.Bodies);
-            Inject("head", BelideDataBlob.Heads);
-            Inject("spellvariant", BelideDataBlob.SpellVariants);
-            Inject("spelllevel", BelideDataBlob.SpellLevels);
-            Inject("spell", BelideDataBlob.Spells);
+            // Disabled: adding entries to the 3.6 data roots broke the character creator.
+            // DumpRoots() and the Inject(...) calls are kept for a later, verified attempt.
+            // DumpRoots();
+            // Inject("breed", BelideDataBlob.Breeds);
+            // Inject("body", BelideDataBlob.Bodies);
+            // Inject("head", BelideDataBlob.Heads);
+            // Inject("spellvariant", BelideDataBlob.SpellVariants);
+            // Inject("spelllevel", BelideDataBlob.SpellLevels);
+            // Inject("spell", BelideDataBlob.Spells);
         }
 
         private static void LoadBundles()

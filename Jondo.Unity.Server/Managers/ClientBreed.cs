@@ -1,10 +1,14 @@
 namespace Jondo.Unity.Server.Managers;
 
 /// <summary>
-/// The breed code sent to the client. JondoFix registers breed 21 in the 3.6 client's breed
-/// data, so the database breed now goes out unchanged: no 21 -> Forgelance translation.
+/// The breed code sent to a 3.6 client. The client's data roots stop at breed 20, so a
+/// character stored as Belíade (21) is announced as a Forgelance on the wire. The database
+/// keeps the real breed for looks, spells and stat costs; only the outgoing protocol changes.
 /// </summary>
 public static class ClientBreed
 {
-    public static int Of(int breed) => breed;
+    public const int Beliade = 21;
+    public const int Forgelance = 20;
+
+    public static int Of(int breed) => breed == Beliade ? Forgelance : breed;
 }

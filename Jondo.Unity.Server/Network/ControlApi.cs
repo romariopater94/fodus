@@ -107,7 +107,7 @@ namespace Jondo.Unity.Server.Network
                         var colors = look?.Colors?.ToList() ?? new List<long>();
                         var (id, why) = Handlers.CharacterCreationHandler.Make(cuenta,
                             DatabaseManager.DefaultServerId, name, 21, sex,
-                            sex == 1 ? 677 : 676, colors);
+                            sex == 1 ? 302 : 294, colors);
                         return id > 0 ? Bien(new { id }) : Mal(400, why);
                     });
                     case Prefijo + "ui/draco": return ConSesion(cuerpo, cuenta =>
