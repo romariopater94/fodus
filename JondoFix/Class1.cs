@@ -598,6 +598,14 @@ namespace JondoFix
             }
         }
 
+        public override void OnSceneWasLoaded(int buildIndex, string sceneName)
+        {
+            // The data roots are only ready once a scene is up; the Belíade pack adds its
+            // breed, bodies, heads and spells to them here, after any load has finished.
+            try { BelideClientData.Install(); }
+            catch (Exception ex) { LoggerInstance.Warning($"[JondoFix] Belíade pack: {ex.Message}"); }
+        }
+
         public static void BypassSslStreamInstance(Il2CppSystem.Net.Security.SslStream stream)
         {
             if (stream == null) return;
@@ -1673,11 +1681,14 @@ namespace JondoFix
         {
             try
             {
-                if (!__result) return;
+                // A 3.8 text key (the Belíade's and its spells') is absent from the 3.6 table:
+                // TryGetLocalization answers false, but we still owe the player our own name.
+                if (!__result && !JondoRenames.NameByTextKey.ContainsKey(key) &&
+                                !JondoRenames.ByDescriptionKey.ContainsKey(key)) return;
 
                 // The server list's label comes from the client's own data by id 290 ("Talkasha").
                 // We do not need the text key: catch the resolved text and rename it here.
-                if (!string.IsNullOrEmpty(localization) &&
+                if (__result && !string.IsNullOrEmpty(localization) &&
                     (string.Equals(localization.Trim(), "Talkasha", StringComparison.OrdinalIgnoreCase) ||
                      string.Equals(localization.Trim(), "Tal Kasha", StringComparison.OrdinalIgnoreCase)))
                 {
