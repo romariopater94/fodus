@@ -57,6 +57,9 @@ namespace Jondo.Unity.Server.Managers
 
             /// <summary>What anything that fits in neither table is worth in this shop.</summary>
             public long ShopPrice;
+
+            /// <summary>When set, the only items the window lists (the currency itself is left out).</summary>
+            public HashSet<int> OnlyItems = new HashSet<int>();
         }
 
         private static readonly Dictionary<int, Shop> _byNpc = new Dictionary<int, Shop>();
@@ -118,6 +121,13 @@ namespace Jondo.Unity.Server.Managers
                             if (!int.TryParse(precio.Name, out int gid)) continue;
                             shop.Prices[gid] = precio.Value.GetInt64();
                         }
+                    }
+
+                    if (entrada.Value.TryGetProperty("solo", out var solo) &&
+                        solo.ValueKind == JsonValueKind.Array)
+                    {
+                        foreach (var item in solo.EnumerateArray())
+                            if (item.TryGetInt32(out int gid)) shop.OnlyItems.Add(gid);
                     }
 
                     _byNpc[npcId] = shop;

@@ -151,9 +151,9 @@ namespace Jondo.Unity.Server.Handlers
                     await OpenDialogAsync(session, npc, mapId);
                     return;
                 }
-                // The dragon champion's only trade button shows the kamas catalogue, where
-                // a SLMV costs 100,000 kamas. His dracorrunes are paid in SLMV at purchase.
-                await OpenShopAsync(stream, npc, false);
+                // The dragon champion's trade button is the SLMV shop: dracorrunes and Dofus
+                // are priced in SLMV. Buying SLMV itself with kamas is done from his dialogue.
+                await OpenShopAsync(stream, npc, action == Npcs.TradeCosmetics);
                 return;
             }
 
@@ -192,6 +192,8 @@ namespace Jondo.Unity.Server.Handlers
             // If this vendor charges in tokens, the client is told which the currency is. Without
             // this f3 does not travel and the client draws the price in kamas, which is the usual.
             var tokenShop = withTokens ? TokenShops.Of(npc.NpcId) : null;
+            if (tokenShop != null && tokenShop.OnlyItems.Count > 0)
+                catalogue = catalogue.Where(gid => tokenShop.OnlyItems.Contains(gid)).ToArray();
             byte[] kbd = ConnectionProtocol.BuildShop(npc.ContextualId, catalogue, tokenShop, npc.NpcId);
             await Jondo.Protocol.NetworkMessage.WriteFrameAsync(stream,
                 ConnectionProtocol.Push(Op.Kbd, kbd));
@@ -2114,6 +2116,23 @@ namespace Jondo.Unity.Server.Handlers
             // The choice taken above, not one looked up again: the mark it has just left hides it and
             // its twins alike, and the first of them would be taken -- the bounty hunter's tenth criminal
             // got the line of a paid one with no primaton.
+            // A reply that opens a shop does so BEFORE following the conversation. The dragon
+            // champion's answer is also a passage, so the conversation would consume it first and
+            // the kamas catalogue (where a SLMV costs 100,000) would never open.
+            if (elegidaAhora is { OpensShop: true })
+            {
+                long shopMap = SessionContext.State.OpenDialogueMapId != 0
+                    ? SessionContext.State.OpenDialogueMapId : SessionContext.State.MapId;
+                var seller = Npcs.Of(shopMap)
+                    .FirstOrDefault(s => s.NpcId == SessionContext.State.OpenDialogueNpcId);
+                if (seller != null)
+                {
+                    await CloseAsync(session);
+                    await OpenShopAsync(stream, seller, false);
+                    return;
+                }
+            }
+
             if (await SeguirLaConversacionAsync(stream, reply, elegidaAhora)) return;
 
             int spokenTo = SessionContext.State.OpenDialogueNpcId;
