@@ -194,6 +194,9 @@ namespace Jondo.Unity.Server.Handlers
             var tokenShop = withTokens ? TokenShops.Of(npc.NpcId) : null;
             if (tokenShop != null && tokenShop.OnlyItems.Count > 0)
                 catalogue = catalogue.Where(gid => tokenShop.OnlyItems.Contains(gid)).ToArray();
+            // His other window only sells the coin, for 100,000 kamas each: no Dofus there.
+            else if (!withTokens && npc.NpcId == 7913)
+                catalogue = catalogue.Where(gid => gid == Managers.JondoCoin.TemplateId).ToArray();
             byte[] kbd = ConnectionProtocol.BuildShop(npc.ContextualId, catalogue, tokenShop, npc.NpcId);
             await Jondo.Protocol.NetworkMessage.WriteFrameAsync(stream,
                 ConnectionProtocol.Push(Op.Kbd, kbd));
