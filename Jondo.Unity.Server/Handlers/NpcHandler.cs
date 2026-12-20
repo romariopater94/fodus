@@ -151,7 +151,9 @@ namespace Jondo.Unity.Server.Handlers
                     await OpenDialogAsync(session, npc, mapId);
                     return;
                 }
-                await OpenShopAsync(stream, npc, action == Npcs.TradeCosmetics);
+                // The dragon champion's only trade button shows the kamas catalogue, where
+                // a SLMV costs 100,000 kamas. His dracorrunes are paid in SLMV at purchase.
+                await OpenShopAsync(stream, npc, false);
                 return;
             }
 
@@ -2338,7 +2340,9 @@ namespace Jondo.Unity.Server.Handlers
             }
 
             // What is paid with here. Without a token shop it is the usual: kamas.
-            var tokenShop = OpenShopWithTokens ? TokenShops.Of(OpenShopNpc) : null;
+            const int DragonChampion = 7913;
+            bool dracorrune = OpenShopNpc == DragonChampion && gid is >= 30695 and <= 30700;
+            var tokenShop = (OpenShopWithTokens || dracorrune) ? TokenShops.Of(OpenShopNpc) : null;
             long unit = tokenShop == null ? NpcShops.PriceOf(OpenShopNpc, gid) : TokenShops.PriceOf(tokenShop, gid);
             long price;
             try
