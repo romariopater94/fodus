@@ -83,7 +83,8 @@ public static class Dracorunes
                 blows += result.Where(e => e.Effect == column[1] || e.Effect == column[4] || e.Effect == column[5])
                                .Where(e => e.Value > 0).Sum(e => e.Value);
             }
-            long power = stats / 2, damage = blows / 2;
+            // Nerf: neither the Power nor the general damage granted by Ebony passes 100.
+            long power = Math.Min(100, stats / 2), damage = Math.Min(100, blows / 2);
             // Only the elemental ATTRIBUTES go away. The weapon's fixed elemental damages stay on
             // the item: Ebony grants Power/general damage on top, it does not erase its blows.
             result.RemoveAll(e => Elements.Any(c => e.Effect == c[0]) && e.Value > 0);
