@@ -21,7 +21,6 @@ namespace JondoFix
     internal static class BelideClientData
     {
         private const string Tag = "[JondoFix Belíade]";
-        private static bool _done;
 
         private static readonly string[] Bundles =
         {
@@ -37,20 +36,9 @@ namespace JondoFix
 
         internal static void Install()
         {
-            if (_done) return;
-            _done = true;
-
-            LoadBundles();
-
-            // Disabled: adding entries to the 3.6 data roots broke the character creator.
-            // DumpRoots() and the Inject(...) calls are kept for a later, verified attempt.
-            // DumpRoots();
-            // Inject("breed", BelideDataBlob.Breeds);
-            // Inject("body", BelideDataBlob.Bodies);
-            // Inject("head", BelideDataBlob.Heads);
-            // Inject("spellvariant", BelideDataBlob.SpellVariants);
-            // Inject("spelllevel", BelideDataBlob.SpellLevels);
-            // Inject("spell", BelideDataBlob.Spells);
+            // Fully disabled. Loading the 3.8 bundles and injecting data broke the 3.6
+            // character creator (blank faces). The private helpers below are kept only as
+            // a reference for a future, verified attempt; nothing here runs now.
         }
 
         private static void LoadBundles()
