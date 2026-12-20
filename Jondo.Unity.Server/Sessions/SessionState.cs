@@ -453,6 +453,9 @@ namespace Jondo.Unity.Server
         public long OpenNpcShopId { get; set; }
         public int OpenNpcShopNpcId { get; set; }
 
+        /// <summary>Whether the shop that is open charges in an item instead of in kamas.</summary>
+        public bool OpenNpcShopWithTokens { get; set; }
+
         /// <summary>
         /// Which conversation is open and where it is at.
         ///

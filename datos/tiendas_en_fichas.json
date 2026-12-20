@@ -1,107 +1,145 @@
 {
-  "_comentario": [
-    "Las tiendas que cobran en un objeto en vez de en kamas. Escrito a MANO: esto es contenido de",
-    "Jondo y no sale de ninguna captura, asi que no lo toca ningun generador. El catalogo normal,",
-    "npc_shops.json, si lo rehace tools/extraer_tiendas.py, y por eso esto va aparte.",
-    "",
-    "La clave de cada tienda es el id de PLANTILLA del vendedor, el mismo que usa npc_shops.json.",
-    "'moneda' es el id del objeto que hace de moneda: 32501 es la Jondo Coin.",
-    "",
-    "El precio se busca en tres sitios y gana el mas concreto:",
-    "   'precios'        por objeto,  {gid: fichas}",
-    "   'preciosPorTipo' por tipo,    {tipo: fichas}",
-    "   'precio'         para toda la tienda",
-    "Lo que no este en ninguno vale 1 ficha, que es TokenShops.DefaultPrice.",
-    "",
-    "Esto solo cambia CON QUE se paga, nunca QUE se vende: el catalogo sigue saliendo de",
-    "npc_shops.json y solo se puede comprar lo que este en el.",
-    "",
-    "Los cinco vendedores de apariencia estan juntos en el mapa 88212759, el del zaap del pueblo",
-    "de Amakna. Entre los cinco venden 1.848 prendas, y por eso el precio va por TIPO y no por",
-    "objeto: son nueve numeros en vez de 1.848 lineas.",
-    "",
-    "Los tipos, con lo que hay de cada uno en el catalogo del juego:",
-    "   246 sombreros (464)   247 capas (357)       248 escudos (524)    251 armas (194)",
-    "   249 mascotas (242)    250 mascoturas (151)  324 monturas (121)",
-    "   300 alas (44)         113 objetos vivientes (61)",
-    "",
-    "CALIBRADO. Un combate deja entre 16 y 40 Jondo Coin, asi que:",
-    "   1.000 fichas  ~   40 combates   la ropa corriente",
-    "   2.000         ~   80            armas",
-    "  10.000         ~  400            alas y objetos vivientes",
-    "  15.000         ~  600            mascotas",
-    "  50.000         ~ 2.000           mascoturas",
-    " 100.000         ~ 4.000           monturas, que es lo mas caro del servidor",
-    "Un conjunto entero -sombrero, capa, escudo y arma- sale por 5.000, unos 200 combates."
-  ],
-
-  "tiendas": {
-    "2487": {"_quien": "Renemil Belok en el Cofre de los Tesoros: los trozos de la tabla de Totankama", "moneda": 32378, "precio": 5},
-    "5963": {"_quien": "Cazarrecompensas de la milicia de Amakna: copias del mapa de Cania", "moneda": 23746, "precio": 3},
-    "7562": {
-      "_quien": "Sombreros de apariencia, 444 prendas",
-      "moneda": 32501,
-      "preciosPorTipo": { "246": 1000, "113": 10000 },
-      "precio": 1000
-    },
-    "7565": {
-      "_quien": "Capas de apariencia, 348 prendas",
-      "moneda": 32501,
-      "preciosPorTipo": { "247": 1000, "300": 10000, "113": 10000 },
-      "precio": 1000
-    },
-    "7564": {
-      "_quien": "Escudos de apariencia, 444 prendas",
-      "moneda": 32501,
-      "preciosPorTipo": { "248": 1000, "113": 10000 },
-      "precio": 1000
-    },
-    "7563": {
-      "_quien": "Armas de apariencia, 184 prendas",
-      "moneda": 32501,
-      "preciosPorTipo": { "251": 2000 },
-      "precio": 2000
-    },
-    "7566": {
-      "_quien": "Arreos, mascotas y monturas de apariencia, 428 prendas",
-      "moneda": 32501,
-      "preciosPorTipo": { "249": 15000, "250": 50000, "324": 100000 },
-      "precio": 50000
-    },
-    "7030": {
-      "_quien": "Pepito, the Temple of Alliances: the pacifying crystal for nuggets (14635). INFERRED price: the client's help says only that it is traded for nuggets",
-      "moneda": 14635,
-      "precios": { "27632": 200 }
-    },
-    "7839": {
-      "_quien": "Neru Stalar, the Dream Market: in dream fragments (32080), the guide's prices",
-      "moneda": 32080,
-      "precios": {
-        "32079": 2,
-        "21964": 30,
-        "32078": 50,
-        "21965": 60,
-        "21966": 120,
-        "21967": 240,
-        "21969": 480,
-        "21968": 960,
-        "34274": 1000
-      }
-    },
-    "8000": {
-      "_quien": "Gobribe, the Dream Market: in bags of dream fragments (34274), the guide's prices",
-      "moneda": 34274,
-      "precios": {
-        "32083": 5,
-        "32082": 7,
-        "32084": 8,
-        "32153": 9,
-        "28281": 10,
-        "32090": 10,
-        "27972": 10,
-        "32143": 20,
-        "32091": 40
-      }
-    }
+ "_comentario": [
+  "Las tiendas que cobran en un objeto en vez de en kamas. Escrito a MANO: esto es contenido de",
+  "Jondo y no sale de ninguna captura, asi que no lo toca ningun generador. El catalogo normal,",
+  "npc_shops.json, si lo rehace tools/extraer_tiendas.py, y por eso esto va aparte.",
+  "",
+  "La clave de cada tienda es el id de PLANTILLA del vendedor, el mismo que usa npc_shops.json.",
+  "'moneda' es el id del objeto que hace de moneda: 32501 es la Jondo Coin.",
+  "",
+  "El precio se busca en tres sitios y gana el mas concreto:",
+  "   'precios'        por objeto,  {gid: fichas}",
+  "   'preciosPorTipo' por tipo,    {tipo: fichas}",
+  "   'precio'         para toda la tienda",
+  "Lo que no este en ninguno vale 1 ficha, que es TokenShops.DefaultPrice.",
+  "",
+  "Esto solo cambia CON QUE se paga, nunca QUE se vende: el catalogo sigue saliendo de",
+  "npc_shops.json y solo se puede comprar lo que este en el.",
+  "",
+  "Los cinco vendedores de apariencia estan juntos en el mapa 88212759, el del zaap del pueblo",
+  "de Amakna. Entre los cinco venden 1.848 prendas, y por eso el precio va por TIPO y no por",
+  "objeto: son nueve numeros en vez de 1.848 lineas.",
+  "",
+  "Los tipos, con lo que hay de cada uno en el catalogo del juego:",
+  "   246 sombreros (464)   247 capas (357)       248 escudos (524)    251 armas (194)",
+  "   249 mascotas (242)    250 mascoturas (151)  324 monturas (121)",
+  "   300 alas (44)         113 objetos vivientes (61)",
+  "",
+  "CALIBRADO. Un combate deja entre 16 y 40 Jondo Coin, asi que:",
+  "   1.000 fichas  ~   40 combates   la ropa corriente",
+  "   2.000         ~   80            armas",
+  "  10.000         ~  400            alas y objetos vivientes",
+  "  15.000         ~  600            mascotas",
+  "  50.000         ~ 2.000           mascoturas",
+  " 100.000         ~ 4.000           monturas, que es lo mas caro del servidor",
+  "Un conjunto entero -sombrero, capa, escudo y arma- sale por 5.000, unos 200 combates."
+ ],
+ "tiendas": {
+  "2487": {
+   "_quien": "Renemil Belok en el Cofre de los Tesoros: los trozos de la tabla de Totankama",
+   "moneda": 32378,
+   "precio": 5
+  },
+  "5963": {
+   "_quien": "Cazarrecompensas de la milicia de Amakna: copias del mapa de Cania",
+   "moneda": 23746,
+   "precio": 3
+  },
+  "7562": {
+   "_quien": "Sombreros de apariencia, 444 prendas",
+   "moneda": 32501,
+   "preciosPorTipo": {
+    "246": 1000,
+    "113": 10000
+   },
+   "precio": 1000
+  },
+  "7565": {
+   "_quien": "Capas de apariencia, 348 prendas",
+   "moneda": 32501,
+   "preciosPorTipo": {
+    "247": 1000,
+    "300": 10000,
+    "113": 10000
+   },
+   "precio": 1000
+  },
+  "7564": {
+   "_quien": "Escudos de apariencia, 444 prendas",
+   "moneda": 32501,
+   "preciosPorTipo": {
+    "248": 1000,
+    "113": 10000
+   },
+   "precio": 1000
+  },
+  "7563": {
+   "_quien": "Armas de apariencia, 184 prendas",
+   "moneda": 32501,
+   "preciosPorTipo": {
+    "251": 2000
+   },
+   "precio": 2000
+  },
+  "7566": {
+   "_quien": "Arreos, mascotas y monturas de apariencia, 428 prendas",
+   "moneda": 32501,
+   "preciosPorTipo": {
+    "249": 15000,
+    "250": 50000,
+    "324": 100000
+   },
+   "precio": 50000
+  },
+  "7030": {
+   "_quien": "Pepito, the Temple of Alliances: the pacifying crystal for nuggets (14635). INFERRED price: the client's help says only that it is traded for nuggets",
+   "moneda": 14635,
+   "precios": {
+    "27632": 200
+   }
+  },
+  "7839": {
+   "_quien": "Neru Stalar, the Dream Market: in dream fragments (32080), the guide's prices",
+   "moneda": 32080,
+   "precios": {
+    "32079": 2,
+    "21964": 30,
+    "32078": 50,
+    "21965": 60,
+    "21966": 120,
+    "21967": 240,
+    "21969": 480,
+    "21968": 960,
+    "34274": 1000
+   }
+  },
+  "8000": {
+   "_quien": "Gobribe, the Dream Market: in bags of dream fragments (34274), the guide's prices",
+   "moneda": 34274,
+   "precios": {
+    "32083": 5,
+    "32082": 7,
+    "32084": 8,
+    "32153": 9,
+    "28281": 10,
+    "32090": 10,
+    "27972": 10,
+    "32143": 20,
+    "32091": 40
+   }
+  },
+  "7913": {
+   "_quien": "Campeón de los dragones: 100 SLMV por una dracorruna",
+   "moneda": 32501,
+   "precio": 1000000000,
+   "precios": {
+    "30695": 100,
+    "30696": 100,
+    "30697": 100,
+    "30698": 100,
+    "30699": 100,
+    "30700": 100
+   }
   }
+ }
 }

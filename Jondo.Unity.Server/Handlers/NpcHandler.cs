@@ -59,6 +59,16 @@ namespace Jondo.Unity.Server.Handlers
             set => SessionContext.State.OpenNpcShopNpcId = value;
         }
 
+        /// <summary>
+        /// The dragon champion has two shops behind two buttons: «Comprar» charges kamas for
+        /// SLMV, «Trocar» charges SLMV for a dracorruna. Which one is open decides the currency.
+        /// </summary>
+        private static bool OpenShopWithTokens
+        {
+            get => SessionContext.State.OpenNpcShopWithTokens;
+            set => SessionContext.State.OpenNpcShopWithTokens = value;
+        }
+
         public static bool IsShopOpen => OpenShop != 0;
 
         /// <summary>
@@ -141,7 +151,7 @@ namespace Jondo.Unity.Server.Handlers
                     await OpenDialogAsync(session, npc, mapId);
                     return;
                 }
-                await OpenShopAsync(stream, npc);
+                await OpenShopAsync(stream, npc, action == Npcs.TradeCosmetics);
                 return;
             }
 
@@ -162,7 +172,7 @@ namespace Jondo.Unity.Server.Handlers
         }
 
         /// <summary>The whole catalogue, in one go, which is how the real server sends it.</summary>
-        private static async Task OpenShopAsync(NetworkStream stream, Npcs.Spawn npc)
+        private static async Task OpenShopAsync(NetworkStream stream, Npcs.Spawn npc, bool withTokens)
         {
             var subscribedDays = new Lazy<double>(ShopSubscriptionDays);
             var catalogue = NpcShops.CatalogueFor(npc.NpcId,
@@ -175,10 +185,11 @@ namespace Jondo.Unity.Server.Handlers
 
             OpenShop = npc.ContextualId;
             OpenShopNpc = npc.NpcId;
+            OpenShopWithTokens = withTokens;
 
             // If this vendor charges in tokens, the client is told which the currency is. Without
             // this f3 does not travel and the client draws the price in kamas, which is the usual.
-            var tokenShop = TokenShops.Of(npc.NpcId);
+            var tokenShop = withTokens ? TokenShops.Of(npc.NpcId) : null;
             byte[] kbd = ConnectionProtocol.BuildShop(npc.ContextualId, catalogue, tokenShop, npc.NpcId);
             await Jondo.Protocol.NetworkMessage.WriteFrameAsync(stream,
                 ConnectionProtocol.Push(Op.Kbd, kbd));
@@ -2125,7 +2136,7 @@ namespace Jondo.Unity.Server.Handlers
             if (elegidaAhora is { OpensShop: true } && spokenOn == SessionContext.State.MapId)
             {
                 var seller = Npcs.Of(spokenOn).FirstOrDefault(s => s.NpcId == spokenTo);
-                if (seller != null) await OpenShopAsync(stream, seller);
+                if (seller != null) await OpenShopAsync(stream, seller, false);
             }
 
             bool gaveAfterClosing = false;
@@ -2327,7 +2338,7 @@ namespace Jondo.Unity.Server.Handlers
             }
 
             // What is paid with here. Without a token shop it is the usual: kamas.
-            var tokenShop = TokenShops.Of(OpenShopNpc);
+            var tokenShop = OpenShopWithTokens ? TokenShops.Of(OpenShopNpc) : null;
             long unit = tokenShop == null ? NpcShops.PriceOf(OpenShopNpc, gid) : TokenShops.PriceOf(tokenShop, gid);
             long price;
             try
@@ -2554,6 +2565,7 @@ namespace Jondo.Unity.Server.Handlers
         {
             OpenShop = 0;
             OpenShopNpc = 0;
+            OpenShopWithTokens = false;
             CerrarConversacion();
         }
 
