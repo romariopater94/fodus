@@ -10,7 +10,7 @@ internal sealed partial class CharacterWorld
 {
     public IReadOnlyList<CharacterSummary> CharactersOf(ICharacterSession master)
         => DatabaseManager.GetCharactersByAccountId(master.AccountId, ((GameSession)master).ServerId)
-            .Select(c => new CharacterSummary(c.Id, c.Name ?? "", c.Level, c.Breed, c.Sex, LookOf(c), CharacterLookBuilder.Drawable(c))).ToArray();
+            .Select(c => new CharacterSummary(c.Id, c.Name ?? "", c.Level, ClientBreed.Of(c.Breed), c.Sex, LookOf(c), CharacterLookBuilder.Drawable(c))).ToArray();
 
     public int CharacterSlotsLeft(ICharacterSession master)
         => Math.Max(0, ConnectionService.MaxCharactersPerServer -

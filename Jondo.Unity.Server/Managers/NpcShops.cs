@@ -348,15 +348,17 @@ namespace Jondo.Unity.Server.Managers
         public static bool Sells(int npcId) => _byNpc.ContainsKey(npcId);
 
         /// <summary>
-        /// What it costs. The file only records the 317 prices that are NOT one kama —313 of them
-        /// at zero, which are the mounts, the harnesses and a hat— because the other 5,191 were
-        /// all worth the same and there was no need to repeat it.
+        /// What it costs: a price recorded for the item —the 317 of datos/npc_shops.json, among
+        /// them the 313 at zero which are given away, and the ones written by hand in
+        /// npcs/shops.json, which is how the rune seller charges a hundred kamas for an ordinary
+        /// rune— or, with none recorded, a thousand kamas per level.
         /// </summary>
         public static long PriceOf(int gid)
-            => PricePerLevel * Math.Max(1, TemplateLevelOf(gid));
+            => _prices.TryGetValue(gid, out long price) ? price
+             : PricePerLevel * Math.Max(1, TemplateLevelOf(gid));
 
-        /// <summary>Every catalogue item costs ten thousand kamas per level.</summary>
-        public const long PricePerLevel = 10000;
+        /// <summary>Every catalogue item costs a thousand kamas per level.</summary>
+        public const long PricePerLevel = 1000;
 
         private static readonly System.Collections.Concurrent.ConcurrentDictionary<int, int> _templateLevels = new();
 
@@ -382,9 +384,18 @@ namespace Jondo.Unity.Server.Managers
         });
 
         public static long PriceOf(int npcId, int gid)
-            => npcId == ResourceVendorNpc
-                ? ResourcePricePerLevel * Math.Max(1, TemplateLevelOf(gid))
-                : PriceOf(gid);
+        {
+            // A shop written with "currency": 0 is a kamas shop whose own prices are its prices:
+            // the food and the pets above all. Then a price recorded for the item —it is how the
+            // rune seller charges a hundred kamas for an ordinary rune and five thousand for the
+            // PA, PM, Al and Invo ones—. And with none of those, the rule.
+            if (_pricedCatalogues.TryGetValue(npcId, out var shop) && shop.TokenGid == 0
+                && shop.Prices.TryGetValue(gid, out long propia)) return propia;
+            if (_prices.TryGetValue(gid, out long price)) return price;
+
+            return (npcId == ResourceVendorNpc ? ResourcePricePerLevel : PricePerLevel)
+                 * Math.Max(1, TemplateLevelOf(gid));
+        }
 
         /// <summary>The single crafting-resource vendor next to Tokageko, at 100 kamas per level.</summary>
         public const int ResourceVendorNpc = 5992;

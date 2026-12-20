@@ -43,7 +43,7 @@ namespace Jondo.Unity.Server.Network
                 .VarIfNotZero(1, ficha?.Level ?? 0)
                 .VarIfNotZero(2, ficha?.Sex ?? 0)
                 .Var(3, characterId)
-                .VarIfNotZero(5, ficha?.Breed ?? 0)
+                .VarIfNotZero(5, ClientBreed.Of(ficha?.Breed ?? 0))
                 .Str(6, KeyOf(characterId))
                 .Msg(7, Status(characterId, online))
                 .StrIfNotEmpty(8, ficha?.Name);

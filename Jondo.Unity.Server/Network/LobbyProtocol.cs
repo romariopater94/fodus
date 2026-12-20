@@ -27,7 +27,7 @@ namespace Jondo.Unity.Server.Network
             => Pb.New()
                 .Var(1, player.CharacterId)
                 .Str(2, Date(player.Since))
-                .Var(3, player.Breed)
+                .Var(3, ClientBreed.Of(player.Breed))
                 .Var(4, player.Level)
                 .Str(5, player.Uid)
                 .VarIfNotZero(6, player.Sex)

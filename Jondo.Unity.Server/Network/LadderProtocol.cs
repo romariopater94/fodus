@@ -17,7 +17,7 @@ namespace Jondo.Unity.Server.Network
         public static Pb Person(Ladders.Person who)
             => Pb.New()
                 .VarIfNotZero(2, who.Server)
-                .VarIfNotZero(3, who.Breed)
+                .VarIfNotZero(3, ClientBreed.Of(who.Breed))
                 .StrIfNotEmpty(4, who.Name)
                 .VarIfNotZero(5, who.Sex)
                 .VarIfNotZero(6, who.Level)

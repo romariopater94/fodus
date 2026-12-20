@@ -12,7 +12,7 @@ internal static class CharacterSelectionMessages
     {
         var identity = new CharacterBaseInformation(character.Sex == 1 ? Gender.Female : Gender.Male,
             new CharacterBaseInformationComplementCaseNone());
-        var appearance = new CharacterLook(look, character.Breed, character.LastConnection, "",
+        var appearance = new CharacterLook(look, ClientBreed.Of(character.Breed), character.LastConnection, "",
             new CharacterLookComplementCaseBaseInformation(identity));
         var basic = new CharacterBasicInformation(character.Name, character.Level == 0 ? null : character.Level,
             new CharacterBasicInformationComplementCaseCharacterLook(appearance));

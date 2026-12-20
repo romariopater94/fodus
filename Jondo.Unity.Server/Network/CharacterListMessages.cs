@@ -22,7 +22,7 @@ internal sealed class CharacterListMessages(Func<DbCharacter, EntityLook> look)
         var identity = new CharacterBaseInformation(gender, new CharacterBaseInformationComplementCaseNone());
         // Dates order the list, but the selection screen's existing payload omits both.
         // Selection success has its own date policy in CharacterSelectionMessages.
-        var appearance = new CharacterLook(Snapshot(look(character)), character.Breed, "", "",
+        var appearance = new CharacterLook(Snapshot(look(character)), ClientBreed.Of(character.Breed), "", "",
             new CharacterLookComplementCaseBaseInformation(identity));
         var basic = new CharacterBasicInformation(character.Name, character.Level == 0 ? null : character.Level,
             new CharacterBasicInformationComplementCaseCharacterLook(appearance));

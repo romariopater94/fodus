@@ -16,7 +16,7 @@ internal static class RaidEntryMessages
             var character = DatabaseManager.GetCharacterById(id);
             var session = SessionRegistry.FindByCharacter(id);
             var card = new RaidPlayerInformation(character?.Level ?? 0, SocialStatusMessages.Gender(character?.Sex ?? 0),
-                id, character?.Breed ?? 0, key, SocialStatusMessages.Status(session?.State), character?.Name ?? "");
+                id, ClientBreed.Of(character?.Breed ?? 0), key, SocialStatusMessages.Status(session?.State), character?.Name ?? "");
             participants.Add(key, new(participant.Group == 0 ? null : participant.Group, null, card, State(raid, id)));
         }
         return new(new(participants, raid.RaidId, GuildRaidProtocol.IsoDate(raid.EndsUtc),

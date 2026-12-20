@@ -267,7 +267,7 @@ namespace Jondo.Unity.Server.Network
                 .VarIfNotZero(3, row.Online ? InTheWorld : 0)
                 .Var(4, row.Member.JoinedUtcMs)
                 .Var(5, MeasuredMinusOne)
-                .Var(6, row.Breed)
+                .Var(6, ClientBreed.Of(row.Breed))
                 .Msg(8, row.Online ? Pb.New().Var(1, 1) : Pb.New())
                 .VarIfNotZero(9, row.Sex)
                 .Var(10, row.AccountId);
@@ -282,7 +282,7 @@ namespace Jondo.Unity.Server.Network
         internal static AllianceMemberInformation MemberInformation(MemberRow row)
         {
             var social = new SocialMember(0, row.Member.Rank,
-                row.Online ? CharacterState.InRolePlay : CharacterState.NotConnected, row.AccountId, row.Breed,
+                row.Online ? CharacterState.InRolePlay : CharacterState.NotConnected, row.AccountId, ClientBreed.Of(row.Breed),
                 null, SocialStatusMessages.Status(null, row.Online), SocialStatusMessages.Gender(row.Sex), row.Member.JoinedUtcMs);
             return new(row.Role, new(row.Member.CharacterId, new CharacterComplementCaseCharacterBasicInformation(
                 new(row.Name, row.Level, new CharacterBasicInformationComplementCaseSocialMember(social)))));
@@ -375,7 +375,7 @@ namespace Jondo.Unity.Server.Network
 
         internal static AllianceApplicationInformationEvent ApplicationInformation(ApplicationRow row,
             AllianceStore.Alliance alliance, string nickname, string tag)
-            => new(new(row.Application.WhenMs, row.Application.Message ?? "", new(row.Breed,
+            => new(new(row.Application.WhenMs, row.Application.Message ?? "", new(ClientBreed.Of(row.Breed),
                 SocialStatusMessages.Gender(row.Sex), row.AccountId, row.Name, tag, row.Application.CharacterId,
                 nickname, SocialStatusMessages.Status(null, row.Online), row.Level)), MapActorMessages.Alliance(alliance));
 
@@ -389,7 +389,7 @@ namespace Jondo.Unity.Server.Network
                 .Var(1, row.Application.WhenMs)
                 .StrIfNotEmpty(3, row.Application.Message)
                 .Msg(4, Pb.New()
-                    .Var(1, row.Breed)
+                    .Var(1, ClientBreed.Of(row.Breed))
                     .VarIfNotZero(3, row.Sex)
                     .Var(4, row.AccountId)
                     .Str(5, row.Name)

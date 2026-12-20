@@ -384,7 +384,7 @@ namespace Jondo.Unity.Server.Network
             => Pb.New()
                 .VarIfNotZero(1, subscriber.Connected ? 1 : 0)
                 .Str(2, subscriber.Name)
-                .Var(3, subscriber.Breed)
+                .Var(3, ClientBreed.Of(subscriber.Breed))
                 .Var(5, subscriber.Level)
                 .VarIfNotZero(6, subscriber.Finished ? 1 : 0)
                 .VarIfNotZero(7, subscriber.Sex)

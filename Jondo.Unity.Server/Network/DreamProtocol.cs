@@ -125,10 +125,10 @@ namespace Jondo.Unity.Server.Network
                 ScaledLevel: Dreams.DreamerLevel(sueno), Seed: sueno.Seed, Maps: SnapshotMaps(sueno),
                 Bonuses: sueno.Ganados.Select(SnapshotBonus).ToArray(), Rerolls: sueno.Tormentas,
                 DreamPoints: sueno.DreamPoints, BonusLevels: sueno.DreamerLevels, KilledWaveGlobalTurn: lastWaveTurn,
-                CumulatedDuration: sueno.FightMs, Owner: new(sueno.Nombre, ownerGender, sueno.CharacterId, sueno.Breed),
+                CumulatedDuration: sueno.FightMs, Owner: new(sueno.Nombre, ownerGender, sueno.CharacterId, ClientBreed.Of(sueno.Breed)),
                 Outcome: won
                     ? new InfiniteDreamEndEventCaseWin(new(players.Select(p => new InfiniteDreamWinPlayer(
-                        new(p.Name, (Gender)p.Sex, p.Id, p.Breed), p.Wins)).ToArray()))
+                        new(p.Name, (Gender)p.Sex, p.Id, ClientBreed.Of(p.Breed)), p.Wins)).ToArray()))
                     : new InfiniteDreamEndEventCaseLoss(new(Texto(sueno.Actual), StageOfBand(sueno.Franja))));
         }
 
@@ -271,7 +271,7 @@ namespace Jondo.Unity.Server.Network
             // The shop, at a fountain: what is left of its offers, after the doors and before the
             // storms, as in the izg of the long capture's room 9. And a favour's three choices,
             // while none is chosen: the client's shop window reads the same list.
-            return new(Dreamer: new(sueno.Nombre, default, sueno.CharacterId, sueno.Breed), Intensity: sueno.Dificultad,
+            return new(Dreamer: new(sueno.Nombre, default, sueno.CharacterId, ClientBreed.Of(sueno.Breed)), Intensity: sueno.Dificultad,
                 Monsters: fightPending && bestiary != null ? bestiary : [], Doors: doors, Party: [],
                 Rewards: (fountain || favourPending) && room?.Offers is { } offers ? offers.Select(SnapshotReward).ToArray() : [],
                 Rerolls: sueno.Tormentas, LootBonusPercent: sueno.Bonus, DreamPoints: sueno.DreamPoints,

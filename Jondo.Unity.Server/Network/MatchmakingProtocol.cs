@@ -89,7 +89,7 @@ namespace Jondo.Unity.Server.Network
         {
             var kif = Pb.New();
             foreach (var place in places)
-                kif.Msg(1, Pb.New().VarIfNotZero(1, place.Waiting ? 1 : 0).VarIfNotZero(2, place.Sex).Var(3, place.Breed));
+                kif.Msg(1, Pb.New().VarIfNotZero(1, place.Waiting ? 1 : 0).VarIfNotZero(2, place.Sex).Var(3, ClientBreed.Of(place.Breed)));
             return kif.Var(2, Math.Max(0, secondsLeft))
                       .VarIfNotZero(3, accepted ? 1 : 0)
                       .Var(4, dungeonId)

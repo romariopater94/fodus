@@ -35,7 +35,7 @@ internal sealed class GuildRosterMessages(IGuildRosterBackend backend)
             // The former writer reversed account/enrollment and used gender as an offline flag.
             var social = new SocialMember(0, member.Rank,
                 !online ? CharacterState.NotConnected : state?.IsInFight == true ? CharacterState.InFight : CharacterState.InRolePlay,
-                character.AccountId, character.Breed, details, SocialStatusMessages.Status(state, online),
+                character.AccountId, ClientBreed.Of(character.Breed), details, SocialStatusMessages.Status(state, online),
                 SocialStatusMessages.Gender(character.Sex), member.JoinedUtcMs);
             result.Add(new(member.CharacterId, new CharacterComplementCaseCharacterBasicInformation(
                 new(character.Name, character.Level, new CharacterBasicInformationComplementCaseSocialMember(social)))));

@@ -707,7 +707,7 @@ namespace Jondo.Unity.Server.Handlers
                 : ficha != null
                     ? Managers.CharacterLookBuilder.BuildLook(ficha)
                     : Array.Empty<byte>();
-            return (look, ficha?.Breed ?? 0, ficha?.Sex ?? 0);
+            return (look, ClientBreed.Of(ficha?.Breed ?? 0), ficha?.Sex ?? 0);
         }
 
         /// <summary>A fighter's full sheet for the jxb, person or creature.</summary>
