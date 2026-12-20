@@ -2342,8 +2342,10 @@ namespace Jondo.Unity.Server.Handlers
             // What is paid with here. Without a token shop it is the usual: kamas.
             const int DragonChampion = 7913;
             bool dracorrune = OpenShopNpc == DragonChampion && gid is >= 30695 and <= 30700;
-            var tokenShop = (OpenShopWithTokens || dracorrune) ? TokenShops.Of(OpenShopNpc) : null;
-            long unit = tokenShop == null ? NpcShops.PriceOf(OpenShopNpc, gid) : TokenShops.PriceOf(tokenShop, gid);
+            bool dofus = OpenShopNpc == DragonChampion && Managers.DofusSlvm.IsDofus(gid);
+            var tokenShop = (OpenShopWithTokens || dracorrune || dofus) ? TokenShops.Of(OpenShopNpc) : null;
+            long unit = dofus ? Managers.DofusSlvm.PriceOf(gid)
+                       : tokenShop == null ? NpcShops.PriceOf(OpenShopNpc, gid) : TokenShops.PriceOf(tokenShop, gid);
             long price;
             try
             {
