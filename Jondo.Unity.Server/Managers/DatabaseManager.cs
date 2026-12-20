@@ -1875,7 +1875,7 @@ namespace Jondo.Unity.Server
         }
 
         /// <summary>Name of the open server. Only used by the emulator's own logs.</summary>
-        public const string DefaultServerName = "Tal Kasha";
+        public const string DefaultServerName = "Patria Milagro";
 
         public static List<DbServer> GetServers()
         {
