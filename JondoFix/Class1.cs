@@ -144,6 +144,56 @@ namespace JondoFix
         /// merge them—. That way the name the player sees and the catalogue that reaches him come from the same
         /// place and cannot say different things.
         /// </summary>
+        /// <summary>Belíade breed and its spells, from the Dofus 3.8 extraction.</summary>
+        public static readonly Dictionary<int, string> ExtraTextNames = new()
+        {
+            {1200044, "Belíade"},
+            {1200063, "Hojas de Viento"},
+            {1200065, "Jamsin"},
+            {1200067, "Golpetazo"},
+            {1200071, "Reminiscencia"},
+            {1200075, "Hacha de Ámbar"},
+            {1200084, "Canto de Sirenas"},
+            {1200086, "Sumersión"},
+            {1200088, "Lanza Azul"},
+            {1200090, "Tromba Marina"},
+            {1200092, "Marea Menguante"},
+            {1200122, "Fuego Blanco"},
+            {1200124, "Canto Majestuoso"},
+            {1200126, "Espada Opalina"},
+            {1200128, "Coro Cristalino"},
+            {1200134, "Fuego Negro"},
+            {1200138, "Guadaña Tenebrosa"},
+            {1200146, "Expiración"},
+            {1200148, "Inspiración"},
+            {1200152, "Extensión de Territorio"},
+            {1200156, "Recogimiento"},
+            {1200160, "Uróboro"},
+            {1200244, "Fuego Sagrado"},
+            {1200245, "Zancada Rubicunda"},
+            {1200246, "Hoguera"},
+            {1200247, "Puño de Dragón"},
+            {1200250, "Zigurat"},
+            {1200251, "Columna de Luz"},
+            {1200252, "Pozo de las Almas"},
+            {1200253, "Funeral"},
+            {1200255, "Canto Fúnebre"},
+            {1200257, "Discordia"},
+            {1200258, "Martillo Refulgente"},
+            {1200558, "Siroco"},
+            {1200562, "Céfiro"},
+            {1200571, "Ovación"},
+            {1200733, "Concordia"},
+            {1201023, "Barján"},
+            {1201024, "Túmulo Sepultado"},
+            {1201025, "Pirólisis"},
+            {1201037, "Cola de Pez"},
+            {1201059, "Serenata"},
+            {1201064, "Alborada"},
+            {1201209, "Golpe de Dragón"},
+            {1233577, "Yebel"},
+        };
+
         public static readonly Dictionary<int, string> NameByTextKey = BuildNameKeys();
 
         /// <summary>Adds a name by text key. The sellers' loading uses it.</summary>
@@ -161,6 +211,7 @@ namespace JondoFix
             var map = new Dictionary<int, string>();
             foreach (var entry in ById.Values)
                 if (entry.NameId != 0 && entry.Name != null) map[entry.NameId] = entry.Name;
+            foreach (var entry in ExtraTextNames) map[entry.Key] = entry.Value;
             return map;
         }
 

@@ -84,7 +84,9 @@ internal static class ConnectionAccountProjection
         10 => CharacterBreed.Sadida, 11 => CharacterBreed.Sacrier, 12 => CharacterBreed.Pandawa,
         13 => CharacterBreed.Rogue, 14 => CharacterBreed.Masqueraider, 15 => CharacterBreed.Foggernaut,
         16 => CharacterBreed.Eliotrope, 17 => CharacterBreed.Huppermage, 18 => CharacterBreed.Ouginak,
-        20 => CharacterBreed.Forgelance,
+        // The client 3.6 has no wire code for breed 21: it is identified as a Forgelance on
+        // that old protocol, while the server keeps the real DB breed (21) for looks and spells.
+        20 or 21 => CharacterBreed.Forgelance,
         _ => throw new InvalidOperationException($"Unknown database character breed: {value}.")
     };
 #endif
