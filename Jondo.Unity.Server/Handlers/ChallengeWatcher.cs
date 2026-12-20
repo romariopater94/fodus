@@ -1322,6 +1322,22 @@ namespace Jondo.Unity.Server.Handlers
         /// on different rounds, "Cada uno con su monstruo" and "El dos por uno" likewise -- the ones
         /// <see cref="FightEndedAsync"/> can only judge at the end.
         /// </summary>
+        /// <summary>How many of the fight's challenges were actually achieved.</summary>
+        public static int MetCount(FightInstance fight)
+        {
+            int count = 0;
+            foreach (var (id, _) in fight.ChallengesFixed)
+            {
+                if (fight.ChallengesBroken.Contains(id) && !fight.ChallengesMet.Contains(id)) continue;
+                if (id == Reparto && fight.Azul.Any(a => !fight.Killers.Contains(a.Id))) continue;
+                if (id == CadaUnoConSuMonstruo && fight.Azul.Any(a => !a.EsInvocado && !Notes(fight).KillOwners.Contains(a.Id))) continue;
+                if (id == DosPorUno && Notes(fight).TurnKills == 1) continue;
+                if (id == Dum && fight.KilledOnRound.Values.Distinct().Count() > 1) continue;
+                count++;
+            }
+            return count;
+        }
+
         public static int EndBonus(FightInstance fight, bool won)
         {
             if (!won) return 0;

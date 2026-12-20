@@ -14325,6 +14325,39 @@ namespace Jondo.Unity.Server.Handlers
         /// a criterion he met -- a quest's item -- is also counted in <paramref name="own"/>: his
         /// alone, which are kept by the character who earned them.
         /// </summary>
+        /// <summary>
+        /// The SLMV a whole fight pays. Under level 100 the old per-monster bands still apply.
+        /// A dungeon pays a flat amount per room, a fixed one for its boss, and 20 per challenge
+        /// achieved; outside, level 100-199 pays 40 and level 200+ pays 100, once per fight.
+        /// </summary>
+        private static int SlmvForFight(FightInstance fight, bool inDungeon, out bool flat)
+        {
+            var monsters = fight.Rojo.Where(m => m.IsMonster && !m.EsInvocado).ToList();
+            if (monsters.Count == 0) { flat = false; return 0; }
+
+            int strongest = monsters.Max(m => m.Level);
+            if (inDungeon)
+            {
+                var dungeon = DungeonManager.OfRoom(fight.RoleplayMapId);
+                int level = dungeon?.OptimalLevel ?? dungeon?.MinLevel ?? 0;
+                bool high = level >= 180;
+                bool boss = dungeon?.Bosses.Count > 0 && monsters.Any(m => dungeon.Bosses.Contains(m.MonsterId));
+                if (!boss && (dungeon?.Bosses.Count ?? 0) == 0 && monsters.Count(m => m.Level == strongest) == 1)
+                    boss = strongest >= level;
+                flat = true;
+                int money = boss ? (high ? 700 : 300) : (high ? 200 : 100);
+                return money + ChallengeWatcher.MetCount(fight) * 20;
+            }
+
+            if (strongest >= 100)
+            {
+                flat = true;
+                return strongest >= 200 ? 100 : 40;
+            }
+            flat = false;
+            return 0;
+        }
+
         private static Dictionary<int, int> RollLoot(FightInstance fight, int extra,
                                                      List<Managers.RandomLoot.Drop> perfect = null,
                                                      Dictionary<int, int> own = null)
@@ -14338,6 +14371,7 @@ namespace Jondo.Unity.Server.Handlers
             }
             var worn = Managers.Equipment.WornTemplates();
             bool inDungeon = DungeonManager.IsRoom(fight.RoleplayMapId);
+            int fightSlmv = SlmvForFight(fight, inDungeon, out bool flatSlmv);
             // The set piece and the Dofus are a personal, once-per-fight present for this winner.
             bool setTaken = false, dofusTaken = false;
             int bestiaryZone = DatabaseManager.SubAreaOfMap(fight.RoleplayMapId);
@@ -14358,9 +14392,12 @@ namespace Jondo.Unity.Server.Handlers
                 // The server's coin. It ALWAYS drops, without rolling the die: it is not an item of
                 // the monster's table, it is what the fight pays. The quantity comes from the level, in
                 // steps of 25 (see Managers.JondoCoin).
-                int monedas = Managers.JondoCoin.RewardFor(monster.Level);
-                loot.TryGetValue(Managers.JondoCoin.TemplateId, out int llevadas);
-                loot[Managers.JondoCoin.TemplateId] = llevadas + monedas;
+                if (!flatSlmv)
+                {
+                    int monedas = Managers.JondoCoin.RewardFor(monster.Level);
+                    loot.TryGetValue(Managers.JondoCoin.TemplateId, out int llevadas);
+                    loot[Managers.JondoCoin.TemplateId] = llevadas + monedas;
+                }
 
                 // A set piece from this same zone's bestiary: 20 %, one per winner and fight.
                 if (!setTaken && TirarPorcentaje() < Managers.ZoneLoot.SetChancePercent)
@@ -14507,6 +14544,13 @@ namespace Jondo.Unity.Server.Handlers
                         if (drop.Exo != 0) perfect?.Add(drop);
                     }
                 }
+            }
+
+            // The flat payment is once per fight, not once per monster.
+            if (flatSlmv && fightSlmv > 0)
+            {
+                loot.TryGetValue(Managers.JondoCoin.TemplateId, out int llevadas);
+                loot[Managers.JondoCoin.TemplateId] = llevadas + fightSlmv;
             }
 
             // The days that give the hunters more of a meat (type 26): the quantity, not the chance.
