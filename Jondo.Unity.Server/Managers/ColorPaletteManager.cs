@@ -27,7 +27,8 @@ namespace Jondo.Unity.Server.Managers
 
         /// <summary>Six colours, each a 24-bit RGB value.</summary>
         public static bool IsPalette(IReadOnlyList<int>? colors)
-            => colors != null && colors.Count == ColorsPerPalette && colors.All(c => c >= 0 && c <= 0xFFFFFF);
+            => colors != null && colors.Count == ColorsPerPalette &&
+               colors.All(c => c >= 0 && c <= 0xFFFFFF) && colors.Any(c => c != 0);
 
         // ─── Against an open connection ─────────────────────────────────────────────────────
 
