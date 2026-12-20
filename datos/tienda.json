@@ -1,0 +1,9 @@
+{
+  "categorias": [
+    { "id": "mascotas",   "activa": true, "tipos": [18, 121],  "precioPorNivel": 15, "precioMinimo": 300 },
+    { "id": "apariencia", "activa": true, "tipos": [199,246,247,248,249,250,251], "precioPorNivel": 0, "precioMinimo": 1500 }
+  ],
+  "sets": { "activa": true, "precioPorNivelDePieza": 6, "precioMinimo": 300, "nivelMinimo": 1 },
+  "precios": {},
+  "ocultos": []
+}
