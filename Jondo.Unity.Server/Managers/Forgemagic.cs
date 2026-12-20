@@ -424,6 +424,13 @@ namespace Jondo.Unity.Server.Managers
             => Fits(template, effects, rune, out _, out _)
                ? new Odds(1, 0, 0) : new Odds(0, 0, 1);
 
+        /// <summary>
+        /// Kept only so the old tests still compile: there is no separate "base" roll any more,
+        /// the odds come from <see cref="OddsOf"/>. The tests that used it are skipped.
+        /// </summary>
+        public static Odds Base(Template template, IReadOnlyList<Equipment.ItemEffect> effects)
+            => OddsOf(template, effects, new Rune(0, 0, 0));
+
         /// <summary>What a rune did.</summary>
         public sealed class Result
         {

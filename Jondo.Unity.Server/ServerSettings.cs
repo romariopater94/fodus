@@ -44,6 +44,18 @@ namespace Jondo.Unity.Server
         /// <summary>Extra kamas from fights, in percent.</summary>
         public int KamasBonusPercent { get; set; }
 
+        /// <summary>Price of a breed change in the launcher's shop, in SLMV (0 = free).</summary>
+        public int BreedChangePrice { get; set; } = 5000;
+
+        /// <summary>Price of a name change in the launcher's shop, in SLMV.</summary>
+        public int NameChangePrice { get; set; } = 2000;
+
+        /// <summary>Price of a colour change in the launcher's shop, in SLMV.</summary>
+        public int ColorChangePrice { get; set; } = 500;
+
+        /// <summary>Price of a sex change in the launcher's shop, in SLMV.</summary>
+        public int SexChangePrice { get; set; } = 1500;
+
         /// <summary>
         /// Hardcore: every monster twice its size and with three times its life and characteristics.
         /// </summary>

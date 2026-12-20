@@ -1,3 +1,4 @@
+using System.Globalization;
 ﻿using Jondo.Unity.Launcher;
 using System;
 using System.Collections.Generic;
@@ -93,6 +94,33 @@ namespace Jondo.Unity.Server.Network
                     // JondoFix's monster group tooltip: its loot and achievements (ControlApiMonsterTooltip.cs).
                     case Prefijo + "monsters/tooltip": return ConSesion(cuerpo, cuenta => MonsterTooltip(cuerpo, cuenta));
                     case Prefijo + "palette/save": return ConSesion(cuerpo, cuenta => SavePalette(cuerpo, cuenta));
+
+                    // The launcher's shop. All of these are answered with { bien, motivo, monedas }.
+                    case Prefijo + "tienda": return ConSesion(cuerpo, Tienda);
+                    case Prefijo + "tienda/catalogo": return ConSesion(cuerpo, cuenta =>
+                        Bien(new { bien = true, articulos = Managers.LauncherShop.Catalogue(Texto(cuerpo, "idioma")) }));
+                    case Prefijo + "tienda/comprar": return ConSesion(cuerpo, cuenta =>
+                        TiendaResultado(cuenta, Managers.LauncherShop.Buy(cuenta, Numero(cuerpo, "personaje"),
+                            Texto(cuerpo, "articulo"), out _)));
+                    case Prefijo + "tienda/cambiar-raza": return ConSesion(cuerpo, cuenta =>
+                        TiendaResultado(cuenta, Managers.BreedChange.Change(cuenta,
+                            Numero(cuerpo, "personaje"), (int)Numero(cuerpo, "raza"))));
+                    case Prefijo + "tienda/cambiar-nombre": return ConSesion(cuerpo, cuenta =>
+                        TiendaResultado(cuenta, Managers.LauncherShop.Rename(cuenta,
+                            Numero(cuerpo, "personaje"), Texto(cuerpo, "nombre"))));
+                    case Prefijo + "tienda/cambiar-colores": return ConSesion(cuerpo, cuenta =>
+                        TiendaColores(cuerpo, cuenta));
+                    case Prefijo + "tienda/cambiar-sexo": return ConSesion(cuerpo, cuenta =>
+                        TiendaResultado(cuenta, Managers.LauncherShop.ChangeSex(cuenta,
+                            Numero(cuerpo, "personaje"))));
+                    case Prefijo + "tienda/raza": return ConSesion(cuerpo, cuenta => Bien(new
+                    {
+                        bien = true,
+                        precio = Managers.BreedChange.Price,
+                        monedas = Managers.BreedChange.AccountCoins(cuenta),
+                        razas = Managers.BreedChange.Playable(),
+                        conectado = Managers.BreedChange.AccountInGame(cuenta),
+                    }));
 
                     // JondoFix's Dracorruna window: the player picks the element with a button
                     // instead of writing it in chat.
@@ -726,6 +754,43 @@ namespace Jondo.Unity.Server.Network
                     : 0;
             }
             catch { return 0; }
+        }
+
+        // ─── The launcher's shop ────────────────────────────────────────────────────────────
+
+        private static Respuesta Tienda(long cuenta) => Bien(new
+        {
+            bien = true,
+            monedas = Managers.BreedChange.AccountCoins(cuenta),
+            conectado = Managers.BreedChange.AccountInGame(cuenta),
+            razas = Managers.BreedChange.Playable(),
+            precios = new
+            {
+                raza = Managers.BreedChange.Price,
+                nombre = Managers.LauncherShop.NamePrice,
+                colores = Managers.LauncherShop.ColorsPrice,
+                sexo = Managers.LauncherShop.SexPrice,
+            },
+        });
+
+        private static Respuesta TiendaResultado(long cuenta, string motivo) => Bien(new
+        {
+            bien = motivo.Length == 0,
+            motivo,
+            monedas = Managers.BreedChange.AccountCoins(cuenta),
+        });
+
+        private static Respuesta TiendaColores(string cuerpo, long cuenta)
+        {
+            string text = Texto(cuerpo, "colores");
+            var parts = text.Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
+            var colors = new long[6];
+            for (int i = 0; i < colors.Length; i++)
+                if (i >= parts.Length || !long.TryParse(parts[i], NumberStyles.Integer,
+                        CultureInfo.InvariantCulture, out colors[i])) return TiendaResultado(cuenta,
+                        Managers.LauncherShop.BadColors);
+            return TiendaResultado(cuenta, Managers.LauncherShop.Recolor(cuenta,
+                Numero(cuerpo, "personaje"), colors));
         }
 
     }

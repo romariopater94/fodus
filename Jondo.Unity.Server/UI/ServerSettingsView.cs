@@ -91,7 +91,11 @@ internal sealed class ServerSettingsView : UserControl
         var world = Card("World",
             Number("CharacterSlots", "CharacterSlotsHint", s.CharacterSlots, 1, 20, 1, "", v => s.CharacterSlots = (int)v),
             Toggle("RequireZaap", "RequireZaapHint", s.RequireZaapDiscovery, v => s.RequireZaapDiscovery = v),
-            Toggle("OpenWorld", "OpenWorldHint", s.OpenWorld, v => s.OpenWorld = v));
+            Toggle("OpenWorld", "OpenWorldHint", s.OpenWorld, v => s.OpenWorld = v),
+            Number("BreedChangePrice", "BreedChangePriceHint", s.BreedChangePrice, 0, 100_000_000, 100, "SLMV", v => s.BreedChangePrice = (int)v),
+            Number("NameChangePrice", "NameChangePriceHint", s.NameChangePrice, 0, 100_000_000, 100, "SLMV", v => s.NameChangePrice = (int)v),
+            Number("ColorChangePrice", "ColorChangePriceHint", s.ColorChangePrice, 0, 100_000_000, 100, "SLMV", v => s.ColorChangePrice = (int)v),
+            Number("SexChangePrice", "SexChangePriceHint", s.SexChangePrice, 0, 100_000_000, 100, "SLMV", v => s.SexChangePrice = (int)v));
         foreach (var card in new[] { rates, lootCard, characters, conquests, raids, bots, welcomeCard, startingBonuses, world })
             _cards.Children.Add(card);
         var scroll = new ScrollViewer { Name = "SettingsScroll", Content = _cards, HorizontalScrollBarVisibility = Avalonia.Controls.Primitives.ScrollBarVisibility.Disabled };
