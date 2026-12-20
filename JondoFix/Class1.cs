@@ -1624,6 +1624,16 @@ namespace JondoFix
             {
                 if (!__result) return;
 
+                // The server list's label comes from the client's own data by id 290 ("Talkasha").
+                // We do not need the text key: catch the resolved text and rename it here.
+                if (!string.IsNullOrEmpty(localization) &&
+                    (string.Equals(localization.Trim(), "Talkasha", StringComparison.OrdinalIgnoreCase) ||
+                     string.Equals(localization.Trim(), "Tal Kasha", StringComparison.OrdinalIgnoreCase)))
+                {
+                    localization = "Patria Milagro";
+                    return;
+                }
+
                 if (JondoRenames.NameByTextKey.TryGetValue(key, out string nombre))
                 {
                     JondoLanguage.Sniff(localization);
