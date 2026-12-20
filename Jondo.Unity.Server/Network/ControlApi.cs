@@ -96,6 +96,20 @@ namespace Jondo.Unity.Server.Network
 
                     // JondoFix's Dracorruna window: the player picks the element with a button
                     // instead of writing it in chat.
+                    // JondoFix's character-creation window: the 3.6 client has no Beliade in its
+                    // selector, so the mod sends the name and the server creates breed 21.
+                    case Prefijo + "crear-belide": return ConSesion(cuerpo, cuenta =>
+                    {
+                        string name = Texto(cuerpo, "nombre");
+                        string sexText = Texto(cuerpo, "sexo");
+                        int sex = sexText == "1" ? 1 : 0;
+                        var look = Managers.BreedLookCatalog.Get(21, sex);
+                        var colors = look?.Colors?.ToList() ?? new List<long>();
+                        var (id, why) = Handlers.CharacterCreationHandler.Make(cuenta,
+                            DatabaseManager.DefaultServerId, name, 21, sex,
+                            sex == 1 ? 677 : 676, colors);
+                        return id > 0 ? Bien(new { id }) : Mal(400, why);
+                    });
                     case Prefijo + "ui/draco": return ConSesion(cuerpo, cuenta =>
                     {
                         var session = InTheWorld(cuenta);

@@ -20,6 +20,7 @@ namespace JondoFix
     {
         private static readonly HttpClient Http = new HttpClient { Timeout = TimeSpan.FromSeconds(5) };
         private static WindowFigma _info, _draco, _welcome;
+        private static TextInput _belideName;
         private static float _nextPoll;
         private static string _lastDracoKind;
 
@@ -121,6 +122,23 @@ namespace JondoFix
             catch (Exception ex) { MelonLoader.MelonLogger.Warning($"[JondoFix] Dracorruna: {ex.Message}"); }
         }
 
+        private static async void CreateBelide(string sex)
+        {
+            try
+            {
+                string name = _belideName?.text ?? "";
+                if (name.Trim().Length == 0) return;
+                string body = "{\"token\":\"" + Token() + "\",\"nombre\":\"" + name.Replace("\\", "\\\\").Replace("\"", "\\\"") +
+                              "\",\"sexo\":\"" + sex + "\"}";
+                var response = await Http.PostAsync("http://127.0.0.1:8888/api/crear-belide",
+                    new StringContent(body, Encoding.UTF8, "application/json"));
+                string text = await response.Content.ReadAsStringAsync();
+                MelonLoader.MelonLogger.Msg("[JondoFix] Crear Belíade: " + text);
+                if (response.IsSuccessStatusCode) CloseInfo();
+            }
+            catch (Exception ex) { MelonLoader.MelonLogger.Warning($"[JondoFix] Crear Belíade: {ex.Message}"); }
+        }
+
         private static VisualElement FindLayer()
         {
             VisualElement top = null;
@@ -168,6 +186,24 @@ namespace JondoFix
             label.style.flexShrink = new StyleFloat(0f);
             scroll.Add(label);
             window.Add(scroll);
+
+            if (!picker)
+            {
+                // The 3.6 creation screen has no Beliade: make one from here instead.
+                var creation = new VisualElement();
+                creation.style.flexDirection = new StyleEnum<FlexDirection>(FlexDirection.Row);
+                creation.style.justifyContent = new StyleEnum<Justify>(Justify.Center);
+                creation.style.paddingBottom = new StyleLength(6f);
+                _belideName = new TextInput();
+                _belideName.placeholderText = "Nombre de la Belíade";
+                _belideName.style.width = new StyleLength(220f);
+                creation.Add(_belideName);
+                creation.Add(new DofusButtonCustom(DelegateSupport.ConvertDelegate<Il2CppSystem.Action>(
+                    new Action(() => CreateBelide("0"))), "Crear ♀", AdminItemsUi.NoIcon()));
+                creation.Add(new DofusButtonCustom(DelegateSupport.ConvertDelegate<Il2CppSystem.Action>(
+                    new Action(() => CreateBelide("1"))), "Crear ♂", AdminItemsUi.NoIcon()));
+                window.Add(creation);
+            }
 
             if (picker)
             {
