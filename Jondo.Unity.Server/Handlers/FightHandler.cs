@@ -10199,16 +10199,18 @@ namespace Jondo.Unity.Server.Handlers
             AlquimiaUltimo[key] = bonus;
             int pick = Random.Shared.Next(4);
             int spell = 990101 + (bonus ? pick : 4 + pick);
-            string trigger = "APUESTA_" + (bonus ? 'B' : 'M') + (pick + 1).ToString(System.Globalization.CultureInfo.InvariantCulture);
-            var rows = Managers.SpellEffects.De(spell, 1)
-                .Where(e => e.Triggers.Split('|').Contains(trigger)).ToList();
+            // TB is the client's own "start of turn" trigger. A private APUESTA_* trigger was
+            // dropped by the 3.6 panel, so the buffs never showed up there.
+            const string trigger = Managers.EffectEngine.AlEmpezarElTurno;
+            var rows = Managers.SpellEffects.De(spell, 1).ToList();
             if (rows.Count == 0) return;
 
             // The rows are ours, but the spell announced to the client must be one it knows:
             // the private 9901xx ids are not in the 3.6 client's spell table, so its panel
-            // swallowed the buffs. The Ochre Dofus' own spell is a known, harmless origin.
+            // swallowed the buffs. The Ochre Dofus' own spell is a known, harmless origin;
+            // its own attitude uses its OWN rows, so nothing here touches the Ocre.
             await AplicarEfectosAsync(stream, fight, quien, 8394, 1, quien, trigger, tirada: rows);
-            Program.LogDebug($"[Alquimia] {quien.Id}: {trigger}");
+            Program.LogDebug($"[Alquimia] {quien.Id}: {spell}");
         }
 
         private static async Task ActitudesAsync(NetworkStream stream, FightInstance fight,
