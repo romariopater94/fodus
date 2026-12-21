@@ -10175,8 +10175,10 @@ namespace Jondo.Unity.Server.Handlers
             using var connection = new Microsoft.Data.Sqlite.SqliteConnection(DatabaseManager.WorldConnectionString);
             connection.Open();
             using var command = connection.CreateCommand();
+            // The Alchemical Dofus is a quest item (type 126): it lives in the bag at position 63,
+            // not in an equipment slot. Carrying it is enough for its passive.
             command.CommandText = @"SELECT 1 FROM CharacterItems
-                                     WHERE CharacterId=$c AND Gid=18306 AND Position BETWEEN 0 AND 62 LIMIT 1;";
+                                     WHERE CharacterId=$c AND Gid=18306 AND Position >= 0 LIMIT 1;";
             command.Parameters.AddWithValue("$c", personaje);
             return command.ExecuteScalar() != null;
         }
