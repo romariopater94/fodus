@@ -7,6 +7,7 @@ using Il2CppCore.UILogic.Bindings;
 using Il2CppCore.UILogic.Components;
 using Il2CppCore.UILogic.Components.Figma;
 using Il2CppInterop.Runtime;
+using UnityEngine;
 using UnityEngine.UIElements;
 
 namespace JondoFix
@@ -21,6 +22,8 @@ namespace JondoFix
         private static readonly HttpClient Http = new HttpClient { Timeout = TimeSpan.FromSeconds(5) };
         private static WindowFigma _info, _draco, _welcome;
         private static TextInput _belideName;
+        private static Label _hint;
+        private static float _hintUntil;
         private static float _nextPoll;
         private static string _lastDracoKind;
 
@@ -50,6 +53,12 @@ namespace JondoFix
                 if (keyboard != null && keyboard.f9Key.wasPressedThisFrame)
                 {
                     if (_info != null && _info.panel != null) CloseInfo(); else ShowInfo();
+                }
+                if (_hint != null && UnityEngine.Time.unscaledTime >= _hintUntil)
+                {
+                    var old = _hint;
+                    _hint = null;
+                    AdminItemsUi._toUnity.Enqueue(() => { try { old.RemoveFromHierarchy(); } catch { } });
                 }
                 if (UnityEngine.Time.unscaledTime >= _nextPoll)
                 {
@@ -95,6 +104,44 @@ namespace JondoFix
             string message = JsonString(welcomeJson, "mensaje");
             if (message.Length > 0)
                 AdminItemsUi._toUnity.Enqueue(() => ShowWelcome(message));
+
+            string alquimiaJson = await Post("ui/alquimia");
+            string hint = JsonString(alquimiaJson, "mensaje");
+            if (hint.Length > 0)
+                AdminItemsUi._toUnity.Enqueue(() => ShowCombatHint(hint));
+        }
+
+        /// <summary>
+        /// The Alchemical Dofus' result of this turn, drawn as a small floating label in the
+        /// combat HUD. The server sends it as a one-shot flag, so nothing is written in chat.
+        /// </summary>
+        public static void ShowCombatHint(string text)
+        {
+            try
+            {
+                if (_hint == null)
+                {
+                    var layer = FindLayer();
+                    if (layer == null) return;
+                    _hint = new Label();
+                    _hint.name = "JondoAlquimiaHint";
+                    _hint.style.position = new StyleEnum<Position>(Position.Absolute);
+                    _hint.style.top = new StyleLength(70f);
+                    _hint.style.left = new StyleLength(0f);
+                    _hint.style.right = new StyleLength(0f);
+                    _hint.style.unityTextAlign = new StyleEnum<TextAnchor>(TextAnchor.MiddleCenter);
+                    _hint.style.fontSize = new StyleLength(22f);
+                    _hint.style.color = new StyleColor(new Color(1f, 0.82f, 0.35f, 1f));
+                    layer.Add(_hint);
+                }
+                _hint.text = text;
+                _hint.BringToFront();
+                _hintUntil = UnityEngine.Time.unscaledTime + 3.5f;
+            }
+            catch (Exception ex)
+            {
+                MelonLoader.MelonLogger.Warning($"[JondoFix] Combat hint: {ex.Message}");
+            }
         }
 
         private static string JsonString(string json, string key)

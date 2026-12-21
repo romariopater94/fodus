@@ -136,6 +136,12 @@ namespace Jondo.Unity.Server.Network
                         string? text = session == null ? null : UiFlags.TakeWelcome(session.CharacterId);
                         return Bien(new { mensaje = text ?? "" });
                     });
+                    case Prefijo + "ui/alquimia": return ConSesion(cuerpo, cuenta =>
+                    {
+                        var session = InTheWorld(cuenta);
+                        string? text = session == null ? null : UiFlags.TakeCombatHint(session.CharacterId);
+                        return Bien(new { mensaje = text ?? "" });
+                    });
                     case Prefijo + "draco": return ConSesion(cuerpo, cuenta =>
                     {
                         var session = InTheWorld(cuenta);

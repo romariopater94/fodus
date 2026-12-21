@@ -10205,6 +10205,19 @@ namespace Jondo.Unity.Server.Handlers
             var rows = Managers.SpellEffects.De(spell, 1).ToList();
             if (rows.Count == 0) return;
 
+            string hint = spell switch
+            {
+                990101 => "Apuesta del Turno: BONUS · +2 PA",
+                990102 => "Apuesta del Turno: BONUS · +15 % daños finales",
+                990103 => "Apuesta del Turno: BONUS · +2 PM y +2 alcance",
+                990104 => "Apuesta del Turno: BONUS · escudo del 30 % de tu nivel",
+                990105 => "Apuesta del Turno: MALUS · -1 PA",
+                990106 => "Apuesta del Turno: MALUS · -10 % daños finales",
+                990107 => "Apuesta del Turno: MALUS · estado Pesado",
+                _ => "Apuesta del Turno: MALUS · +10 % daños recibidos",
+            };
+            Network.UiFlags.CombatHintFor(quien.Id, hint);
+
             // The rows are ours, but the spell announced to the client must be one it knows:
             // the private 9901xx ids are not in the 3.6 client's spell table, so its panel
             // swallowed the buffs. The Ochre Dofus' own spell is a known, harmless origin;
