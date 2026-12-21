@@ -10204,7 +10204,10 @@ namespace Jondo.Unity.Server.Handlers
                 .Where(e => e.Triggers.Split('|').Contains(trigger)).ToList();
             if (rows.Count == 0) return;
 
-            await AplicarEfectosAsync(stream, fight, quien, spell, 1, quien, trigger, tirada: rows);
+            // The rows are ours, but the spell announced to the client must be one it knows:
+            // the private 9901xx ids are not in the 3.6 client's spell table, so its panel
+            // swallowed the buffs. The Ochre Dofus' own spell is a known, harmless origin.
+            await AplicarEfectosAsync(stream, fight, quien, 8394, 1, quien, trigger, tirada: rows);
             Program.LogDebug($"[Alquimia] {quien.Id}: {trigger}");
         }
 
