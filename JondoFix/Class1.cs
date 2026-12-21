@@ -56,6 +56,38 @@ namespace JondoFix
 
         public static readonly Dictionary<int, Rename> ById = new Dictionary<int, Rename>
         {
+            // The Alchemical Dofus. Its 3.6 description only says it looks like the Ocre one;
+            // the server gives it "La Apuesta del Turno", so the client must say what it does.
+            [18306] = new Rename
+            {
+                Name = "Dofus alquímico",
+                NameId = 698978,
+                DescriptionId = 698911,
+                Description = new Dictionary<string, string>
+                {
+                    ["es"] = "Pasiva «La Apuesta del Turno». Al principio de cada turno recibes "
+                           + "aleatoriamente un bonus o un malus hasta tu siguiente turno, sin "
+                           + "repetir el mismo tipo dos turnos seguidos.\n"
+                           + "Bonus (50 %): +2 PA · +15 % de daños finales · +2 PM y +2 de alcance · "
+                           + "escudo del 30 % de tu nivel.\n"
+                           + "Malus (50 %): -1 PA · -10 % de daños finales · estado Pesado "
+                           + "(sin hechizos de teletransporte) · recibes un 10 % más de daños.",
+                    ["en"] = "Passive 'The Turn's Wager'. At the start of each turn you randomly get "
+                           + "a bonus or a malus until your next turn, never the same kind twice in a row.\n"
+                           + "Bonuses (50%): +2 AP · +15% final damage · +2 MP and +2 range · "
+                           + "a shield of 30% of your level.\n"
+                           + "Maluses (50%): -1 AP · -10% final damage · Heavy state (no teleport "
+                           + "spells) · you take 10% more damage.",
+                    ["fr"] = "Passif «Le Pari du Tour». Au début de chaque tour, vous recevez "
+                           + "aléatoirement un bonus ou un malus jusqu'à votre tour suivant, sans "
+                           + "jamais deux fois le même type de suite.\n"
+                           + "Bonus (50 %) : +2 PA · +15 % de dégâts finaux · +2 PM et +2 de portée · "
+                           + "un bouclier de 30 % de votre niveau.\n"
+                           + "Malus (50 %) : -1 PA · -10 % de dégâts finaux · état Lourd (pas de "
+                           + "sorts de téléportation) · vous subissez 10 % de dégâts en plus.",
+                }
+            },
+
             // The server's currency. The dragon coin («Moneda draconica», icon 148037),
             // renamed SLMV; weightless, so piling it up does not touch the pods.
             [32501] = new Rename
