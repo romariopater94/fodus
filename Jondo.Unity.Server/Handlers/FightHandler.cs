@@ -10217,6 +10217,12 @@ namespace Jondo.Unity.Server.Handlers
                 _ => "Apuesta del Turno: MALUS · +10 % daños recibidos",
             };
             Network.UiFlags.CombatHintFor(quien.Id, hint);
+            // And into the fight chat, so the information is visible even with an old client
+            // mod that never polls the one-shot UI flag. One line per turn, as asked.
+            await ATodosAsync(fight, new Game.ChatChannelMessageEvent(
+                null, "", DateTimeOffset.Now.ToString("yyyy-MM-ddTHH:mm:ss.fffzzz",
+                                                      System.Globalization.CultureInfo.InvariantCulture),
+                "Alquimia", quien.Id, 0, hint, Game.ChatChannel.Fight, false));
 
             // The rows are ours, but the spell announced to the client must be one it knows:
             // the private 9901xx ids are not in the 3.6 client's spell table, so its panel
