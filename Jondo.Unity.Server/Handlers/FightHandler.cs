@@ -3748,6 +3748,7 @@ namespace Jondo.Unity.Server.Handlers
             // has been hit since his previous turn.
             await ActitudesAsync(stream, fight, fighter, Managers.EffectEngine.AlEmpezarElTurno);
             await ActitudesQueLoVigilanAsync(stream, fight, fighter, Managers.EffectEngine.AlEmpezarElTurno);
+            await ApuestaDelTurnoAsync(stream, fight, fighter);
             await EngancheAsync(stream, fight, fighter, Managers.EffectEngine.AlEmpezarElTurno);
             fighter.LeHanPegado = false;
             await NonPlayingSummonsAnswerAsync(stream, fight, fighter, Managers.EffectEngine.AlEmpezarElTurno);
@@ -10164,6 +10165,47 @@ namespace Jondo.Unity.Server.Handlers
         /// start of turn -- that casts its own grade 3, and that one is what gives the action point if
         /// one has not been hit.
         /// </summary>
+        /// <summary>The last outcome of the Alchemical Dofus per fighter and fight: bonus after
+        /// malus and malus after bonus, with the first one drawn at random.</summary>
+        private static readonly ConcurrentDictionary<(long, long), bool> AlquimiaUltimo = new();
+
+        /// <summary>Whether the character carries the Alchemical Dofus in a real equipment slot.</summary>
+        private static bool LlevaDofusAlquimico(long personaje)
+        {
+            using var connection = new Microsoft.Data.Sqlite.SqliteConnection(DatabaseManager.WorldConnectionString);
+            connection.Open();
+            using var command = connection.CreateCommand();
+            command.CommandText = @"SELECT 1 FROM CharacterItems
+                                     WHERE CharacterId=$c AND Gid=18306 AND Position BETWEEN 0 AND 62 LIMIT 1;";
+            command.Parameters.AddWithValue("$c", personaje);
+            return command.ExecuteScalar() != null;
+        }
+
+        /// <summary>
+        /// «La Apuesta del Turno», the Alchemical Dofus' passive: at the start of each of his
+        /// turns the bearer gets a bonus or a malus until his next turn, alternating so the same
+        /// kind never comes up twice in a row. The eight rows live in eight private spells, each
+        /// with its own trigger; the engine applies the one drawn just like any other effect.
+        /// </summary>
+        private static async Task ApuestaDelTurnoAsync(NetworkStream stream, FightInstance fight, Fighter quien)
+        {
+            if (quien == null || !quien.IsAlive || !quien.IsCharacter || quien.IncarnatedMonster != 0) return;
+            if (!LlevaDofusAlquimico(quien.Id)) return;
+
+            var key = (fight.FightId, quien.Id);
+            bool bonus = AlquimiaUltimo.TryGetValue(key, out bool last) ? !last : Random.Shared.Next(2) == 0;
+            AlquimiaUltimo[key] = bonus;
+            int pick = Random.Shared.Next(4);
+            int spell = 990101 + (bonus ? pick : 4 + pick);
+            string trigger = "APUESTA_" + (bonus ? 'B' : 'M') + (pick + 1).ToString(System.Globalization.CultureInfo.InvariantCulture);
+            var rows = Managers.SpellEffects.De(spell, 1)
+                .Where(e => e.Triggers.Split('|').Contains(trigger)).ToList();
+            if (rows.Count == 0) return;
+
+            await AplicarEfectosAsync(stream, fight, quien, spell, 1, quien, trigger, tirada: rows);
+            Program.LogDebug($"[Alquimia] {quien.Id}: {trigger}");
+        }
+
         private static async Task ActitudesAsync(NetworkStream stream, FightInstance fight,
                                                  Fighter quien, string disparador)
         {
