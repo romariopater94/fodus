@@ -10223,6 +10223,9 @@ namespace Jondo.Unity.Server.Handlers
                 null, "", DateTimeOffset.Now.ToString("yyyy-MM-ddTHH:mm:ss.fffzzz",
                                                       System.Globalization.CultureInfo.InvariantCulture),
                 "Alquimia", quien.Id, 0, hint, Game.ChatChannel.Fight, false));
+            // The channel event is not drawn by every client; FreeText is the path the server
+            // already uses for command answers, so the line is also sent that way.
+            await ATodosAsync(fight, Managers.InfoMessages.Notice(hint));
 
             // The rows are ours, but the spell announced to the client must be one it knows:
             // the private 9901xx ids are not in the 3.6 client's spell table, so its panel

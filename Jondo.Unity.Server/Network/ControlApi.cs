@@ -102,11 +102,25 @@ namespace Jondo.Unity.Server.Network
                     case Prefijo + "tienda/comprar": return ConSesion(cuerpo, cuenta =>
                         TiendaResultado(cuenta, Managers.LauncherShop.Buy(cuenta, Numero(cuerpo, "personaje"),
                             Texto(cuerpo, "articulo"), out _)));
-                    // Only the name change is on sale. Breed, colours and sex were removed
-                    // from the launcher's shop, so those verbs are no longer served.
+                    case Prefijo + "tienda/cambiar-raza": return ConSesion(cuerpo, cuenta =>
+                        TiendaResultado(cuenta, Managers.BreedChange.Change(cuenta,
+                            Numero(cuerpo, "personaje"), (int)Numero(cuerpo, "raza"))));
                     case Prefijo + "tienda/cambiar-nombre": return ConSesion(cuerpo, cuenta =>
                         TiendaResultado(cuenta, Managers.LauncherShop.Rename(cuenta,
                             Numero(cuerpo, "personaje"), Texto(cuerpo, "nombre"))));
+                    case Prefijo + "tienda/cambiar-colores": return ConSesion(cuerpo, cuenta =>
+                        TiendaColores(cuerpo, cuenta));
+                    case Prefijo + "tienda/cambiar-sexo": return ConSesion(cuerpo, cuenta =>
+                        TiendaResultado(cuenta, Managers.LauncherShop.ChangeSex(cuenta,
+                            Numero(cuerpo, "personaje"))));
+                    case Prefijo + "tienda/raza": return ConSesion(cuerpo, cuenta => Bien(new
+                    {
+                        bien = true,
+                        precio = Managers.BreedChange.Price,
+                        monedas = Managers.BreedChange.AccountCoins(cuenta),
+                        razas = Managers.BreedChange.Playable(),
+                        conectado = Managers.BreedChange.AccountInGame(cuenta),
+                    }));
 
                     // JondoFix's Dracorruna window: the player picks the element with a button
                     // instead of writing it in chat.
@@ -756,11 +770,12 @@ namespace Jondo.Unity.Server.Network
             monedas = Managers.BreedChange.AccountCoins(cuenta),
             conectado = Managers.BreedChange.AccountInGame(cuenta),
             razas = Managers.BreedChange.Playable(),
-            // Only the name change is on sale in the launcher's shop. Breed, colours and sex
-            // are no longer offered there; the old verbs stay for older launchers.
             precios = new
             {
+                raza = Managers.BreedChange.Price,
                 nombre = Managers.LauncherShop.NamePrice,
+                colores = Managers.LauncherShop.ColorsPrice,
+                sexo = Managers.LauncherShop.SexPrice,
             },
         });
 
