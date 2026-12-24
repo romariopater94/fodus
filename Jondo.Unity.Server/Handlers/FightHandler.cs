@@ -3748,7 +3748,6 @@ namespace Jondo.Unity.Server.Handlers
             // has been hit since his previous turn.
             await ActitudesAsync(stream, fight, fighter, Managers.EffectEngine.AlEmpezarElTurno);
             await ActitudesQueLoVigilanAsync(stream, fight, fighter, Managers.EffectEngine.AlEmpezarElTurno);
-            await ApuestaDelTurnoAsync(stream, fight, fighter);
             await EngancheAsync(stream, fight, fighter, Managers.EffectEngine.AlEmpezarElTurno);
             fighter.LeHanPegado = false;
             await NonPlayingSummonsAnswerAsync(stream, fight, fighter, Managers.EffectEngine.AlEmpezarElTurno);
@@ -10165,76 +10164,6 @@ namespace Jondo.Unity.Server.Handlers
         /// start of turn -- that casts its own grade 3, and that one is what gives the action point if
         /// one has not been hit.
         /// </summary>
-        /// <summary>The last outcome of the Alchemical Dofus per fighter and fight: bonus after
-        /// malus and malus after bonus, with the first one drawn at random.</summary>
-        private static readonly ConcurrentDictionary<(long, long), bool> AlquimiaUltimo = new();
-
-        /// <summary>Whether the character carries the Alchemical Dofus in a real equipment slot.</summary>
-        private static bool LlevaDofusAlquimico(long personaje)
-        {
-            using var connection = new Microsoft.Data.Sqlite.SqliteConnection(DatabaseManager.WorldConnectionString);
-            connection.Open();
-            using var command = connection.CreateCommand();
-            // The Alchemical Dofus is a quest item (type 126): it lives in the bag at position 63,
-            // not in an equipment slot. Carrying it is enough for its passive.
-            command.CommandText = @"SELECT 1 FROM CharacterItems
-                                     WHERE CharacterId=$c AND Gid=18306 AND Position >= 0 LIMIT 1;";
-            command.Parameters.AddWithValue("$c", personaje);
-            return command.ExecuteScalar() != null;
-        }
-
-        /// <summary>
-        /// «La Apuesta del Turno», the Alchemical Dofus' passive: at the start of each of his
-        /// turns the bearer gets a bonus or a malus until his next turn, alternating so the same
-        /// kind never comes up twice in a row. The eight rows live in eight private spells, each
-        /// with its own trigger; the engine applies the one drawn just like any other effect.
-        /// </summary>
-        private static async Task ApuestaDelTurnoAsync(NetworkStream stream, FightInstance fight, Fighter quien)
-        {
-            if (quien == null || !quien.IsAlive || !quien.IsCharacter || quien.IncarnatedMonster != 0) return;
-            if (!LlevaDofusAlquimico(quien.Id)) return;
-
-            var key = (fight.FightId, quien.Id);
-            bool bonus = AlquimiaUltimo.TryGetValue(key, out bool last) ? !last : Random.Shared.Next(2) == 0;
-            AlquimiaUltimo[key] = bonus;
-            int pick = Random.Shared.Next(4);
-            int spell = 990101 + (bonus ? pick : 4 + pick);
-            // TB is the client's own "start of turn" trigger. A private APUESTA_* trigger was
-            // dropped by the 3.6 panel, so the buffs never showed up there.
-            const string trigger = Managers.EffectEngine.AlEmpezarElTurno;
-            var rows = Managers.SpellEffects.De(spell, 1).ToList();
-            if (rows.Count == 0) return;
-
-            string hint = spell switch
-            {
-                990101 => "Apuesta del Turno: BONUS · +2 PA",
-                990102 => "Apuesta del Turno: BONUS · +15 % daños finales",
-                990103 => "Apuesta del Turno: BONUS · +2 PM y +2 alcance",
-                990104 => "Apuesta del Turno: BONUS · escudo del 30 % de tu nivel",
-                990105 => "Apuesta del Turno: MALUS · -1 PA",
-                990106 => "Apuesta del Turno: MALUS · -10 % daños finales",
-                990107 => "Apuesta del Turno: MALUS · estado Pesado",
-                _ => "Apuesta del Turno: MALUS · +10 % daños recibidos",
-            };
-            Network.UiFlags.CombatHintFor(quien.Id, hint);
-            // And into the fight chat, so the information is visible even with an old client
-            // mod that never polls the one-shot UI flag. One line per turn, as asked.
-            await ATodosAsync(fight, new Game.ChatChannelMessageEvent(
-                null, "", DateTimeOffset.Now.ToString("yyyy-MM-ddTHH:mm:ss.fffzzz",
-                                                      System.Globalization.CultureInfo.InvariantCulture),
-                "Alquimia", quien.Id, 0, hint, Game.ChatChannel.Fight, false));
-            // The channel event is not drawn by every client; FreeText is the path the server
-            // already uses for command answers, so the line is also sent that way.
-            await ATodosAsync(fight, Managers.InfoMessages.Notice(hint));
-
-            // The rows are ours, but the spell announced to the client must be one it knows:
-            // the private 9901xx ids are not in the 3.6 client's spell table, so its panel
-            // swallowed the buffs. The Ochre Dofus' own spell is a known, harmless origin;
-            // its own attitude uses its OWN rows, so nothing here touches the Ocre.
-            await AplicarEfectosAsync(stream, fight, quien, 8394, 1, quien, trigger, tirada: rows);
-            Program.LogDebug($"[Alquimia] {quien.Id}: {spell}");
-        }
-
         private static async Task ActitudesAsync(NetworkStream stream, FightInstance fight,
                                                  Fighter quien, string disparador)
         {

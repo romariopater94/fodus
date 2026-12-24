@@ -6422,9 +6422,14 @@ namespace Jondo.Unity.Server.Managers
                     // and +damage, and took them away again at once -- its sheet's buff never stayed.
                     // On another spell -- a child of the cast, Flecha Masacrante's 32461 -- it is the
                     // cast clearing its own rows, and they go.
+                    // Tempestad de Potencia (13121) uses its 406 to clear the previous cast's
+                    // damage rows, but its states 590/591 are the "two consecutive casts on the
+                    // same enemy" counter: removing them reset the escalation on every cast.
                     BuffsQuitados = hechizoQuitado == combate.CastRootSpell && combate.CastRowsAfter != int.MaxValue
-                        ? sobre.Buffs.QuitarDelHechizoAntesDe(hechizoQuitado, combate.CastRowsAfter)
-                        : sobre.Buffs.QuitarDelHechizo(hechizoQuitado),
+                        ? sobre.Buffs.QuitarDelHechizoAntesDe(hechizoQuitado, combate.CastRowsAfter,
+                            b => hechizoQuitado == 13121 && b.Estado is 590 or 591)
+                        : sobre.Buffs.QuitarDelHechizo(hechizoQuitado,
+                            b => hechizoQuitado == 13121 && b.Estado is 590 or 591),
                 };
             }
 
