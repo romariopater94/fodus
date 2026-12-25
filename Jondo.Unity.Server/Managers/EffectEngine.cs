@@ -5551,17 +5551,12 @@ namespace Jondo.Unity.Server.Managers
                 // monster of his fight before it ever played.
                 if (efecto.Delay > 0) return Pendiente(combate, quienLanza, sobre, hechizo, grado, efecto, ronda);
 
-                // On the MAXIMUM, not on what he has left: if it were on what he has left, ninety per
-                // cent would never kill anybody however many times it was cast.
-                // Except one's own sacrifice, on what one has left: the Sacrogito's spells
-                // "sacrifican una parte de la vida del lanzador" -- Berserker 70%, Corte 10% -- and
-                // on the maximum Berserker killed him whenever he stood under 70% of his life.
-                // And a row whose delay is up, on what is left too: Mutación Inestable's 25, 33 and
-                // 50 take a quarter of the maximum each round (75%, 50%, 25%) only that way, and
-                // the kill row closes it; on the maximum the third one already killed.
-                int quita = sobre == quienLanza || efecto.Triggers == Esperando
-                    ? Math.Max(1, sobre.CurrentHP * porciento / 100)
-                    : Math.Max(1, sobre.MaxHP * porciento / 100);
+                // On the life he HAS LEFT. The client's row 1048 says "-#1% PdV" (no "máx.",
+                // unlike 1109's "% PdV máx."), so Merkator's Torpedeo Reo (4010, "-50% PdV")
+                // takes half of what the target still carries: 50% of 1121 is 560, not 2260
+                // out of a 4520 maximum, which one-turned a full party on round 3.
+                // A 99% row (Furor de Soon) leaves 1% behind; a 100% row finishes him.
+                int quita = Math.Max(1, sobre.CurrentHP * porciento / 100);
 
                 return new Outcome
                 {
