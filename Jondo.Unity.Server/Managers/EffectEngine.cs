@@ -494,12 +494,17 @@ namespace Jondo.Unity.Server.Managers
         /// redirection on its mobs. Only Protozorror (the boss) keeps that mechanic here;
         /// the other monsters of the dungeon take ordinary damage.
         /// </summary>
-        private static bool IsWhaleBellyMob(FightInstance combate, Fighter? quien)
+        private static readonly HashSet<long> WhaleBellyMaps = new()
         {
-            if (quien == null || !quien.IsMonster) return false;
-            var dungeon = DungeonManager.OfRoom(combate.RoleplayMapId);
-            return dungeon != null && dungeon.Id == 84 && !dungeon.Bosses.Contains(quien.MonsterId);
-        }
+            // Dungeon 84 (Vientre de la Ballena): six rooms.
+            140771328, 140772352, 140773376, 140774400, 140775424, 140776448,
+            // Expeditions of Audacia and Bravura of the Belly of the Whale.
+            239605271, 239606295, 239616023, 239617047,
+        };
+
+        private static bool IsWhaleBellyMob(FightInstance combate, Fighter? quien)
+            => quien != null && quien.IsMonster && WhaleBellyMaps.Contains(combate.RoleplayMapId)
+               && quien.MonsterId != 3828;   // Protozorror keeps its invulnerability
 
         private static readonly HashSet<int> PorElDanoSufrido = new HashSet<int> { 1123, 1124, 1125, 1126, 1127, 1128 };
 
