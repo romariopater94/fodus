@@ -489,6 +489,18 @@ namespace Jondo.Unity.Server.Managers
         /// </summary>
         private static readonly HashSet<int> Fijos = new HashSet<int> { 144, 1063, 1064, 1065, 1066 };
         private static readonly HashSet<int> PorLaVidaDelObjetivo = new HashSet<int> { 1067, 1068, 1069, 1070, 1071 };
+        /// <summary>
+        /// The Belly of the Whale (dungeon 84) puts invulnerability 56 and a 200% damage
+        /// redirection on its mobs. Only Protozorror (the boss) keeps that mechanic here;
+        /// the other monsters of the dungeon take ordinary damage.
+        /// </summary>
+        private static bool IsWhaleBellyMob(FightInstance combate, Fighter? quien)
+        {
+            if (quien == null || !quien.IsMonster) return false;
+            var dungeon = DungeonManager.OfRoom(combate.RoleplayMapId);
+            return dungeon != null && dungeon.Id == 84 && !dungeon.Bosses.Contains(quien.MonsterId);
+        }
+
         private static readonly HashSet<int> PorElDanoSufrido = new HashSet<int> { 1123, 1124, 1125, 1126, 1127, 1128 };
 
         /// <summary>
@@ -3412,6 +3424,9 @@ namespace Jondo.Unity.Server.Managers
                                  combat, caster, target, efecto, aimedCell, estadosAlEmpezar, celdasAlEmpezar, soloAlObjetivo: soloAlObjetivo))
                     {
                         if (recipient == null || !recipient.IsAlive) continue;
+                        // No Disyunción bounce on the non-boss mobs either: without their
+                        // invulnerability they would take the direct blow AND 200% of it again.
+                        if (DevuelveElGolpe(efecto.EffectId) && IsWhaleBellyMob(combat, recipient)) continue;
                         fuera.Add(new Outcome
                         {
                             Sobre = recipient,
@@ -6267,6 +6282,9 @@ namespace Jondo.Unity.Server.Managers
             {
                 int estado = efecto.Value != 0 ? efecto.Value : efecto.DiceNum;
                 if (estado == 0) return null;
+                // In the Belly of the Whale (84) the non-boss mobs lose their scripted
+                // invulnerability; Protozorror keeps it and its Disyunción redirection.
+                if (estado == 56 && IsWhaleBellyMob(combate, sobre)) return null;
 
                 // A delayed state goes on -- or comes off -- when its round comes, including
                 // the successive growth stages of a player's Sacrifiée.
